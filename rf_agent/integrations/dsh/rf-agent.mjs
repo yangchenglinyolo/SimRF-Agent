@@ -1,10 +1,13 @@
 import { execFile } from 'node:child_process'
-import { existsSync } from 'node:fs'
+import { randomBytes } from 'node:crypto'
+import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { homedir } from 'node:os'
-import { isAbsolute, join, relative, resolve, sep } from 'node:path'
+import { dirname, isAbsolute, join, relative, resolve, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const root = fileURLToPath(new URL('../../../', import.meta.url))
+const versionFile = join(root, 'rf_agent', 'VERSION')
+const agentVersion = existsSync(versionFile) ? (readFileSync(versionFile, 'utf8').trim() || 'unknown') : 'unknown'
 const bundledPython = join(homedir(), 'aris-mcp', 'pyaedt-mcp-venv', 'python.exe')
 const python = process.env.RF_BACKEND_PYTHON || process.env.RFDESIGNBENCH_HFSS_PYTHON
   || (existsSync(bundledPython) ? bundledPython : 'python')
@@ -35,10 +38,14 @@ function backend(args, payload, signal) {
       { cwd: root, windowsHide: true, shell: false, signal, timeout: 60000, maxBuffer: 8 * 1024 * 1024, encoding: 'utf8' },
       (error, stdout, stderr) => {
         let response
+        const isTimeout = Boolean(error && (error.killed || error.signal === 'SIGTERM' || error.code === 'ETIMEDOUT'))
         try { response = JSON.parse(stdout) }
         catch {
           const hint = (stderr || '').trim().split(/\r?\n/).slice(-1)[0]?.slice(0, 120)
           const suffix = hint ? ` (${hint})` : ''
+          if (isTimeout) {
+            return reject(toolError('RF_BACKEND_TIMEOUT', 'RF backend call timed out after 60s; check queue or retry with same request_id.' + suffix, true))
+          }
           return reject(error
             ? toolError('RF_BACKEND_UNAVAILABLE', 'RF backend did not return a receipt. Retry submissions with the same request_id.' + suffix, true)
             : toolError('INVALID_RESULT', 'The RF backend did not return valid JSON' + suffix))
@@ -46,7 +53,11 @@ function backend(args, payload, signal) {
         if (response?.ok === false) {
           return reject(new Error(JSON.stringify(response.error)))
         }
-        if (error) return reject(toolError('RF_BACKEND_UNAVAILABLE', 'RF backend process did not complete', true))
+        if (error) {
+          return reject(isTimeout
+            ? toolError('RF_BACKEND_TIMEOUT', 'RF backend call timed out after 60s; check queue or retry with same request_id.', true)
+            : toolError('RF_BACKEND_UNAVAILABLE', 'RF backend process did not complete', true))
+        }
         accept(response)
       })
     // An early interpreter exit can close stdin before its error reaches the callback.
@@ -134,6 +145,83 @@ function dshSchema(schema) {
   return converted
 }
 
+function maxToolCharsLimit() {
+  const parsed = Number(process.env.RF_DSH_MAX_TOOL_CHARS || 12000)
+  return Number.isFinite(parsed) && parsed >= 512 ? Math.floor(parsed) : 12000
+}
+
+function compactSummary(value, budgetChars) {
+  if (!value || typeof value !== 'object') return value
+  const out = {}
+  for (const [k, v] of Object.entries(value)) {
+    if (v === null || typeof v === 'boolean' || typeof v === 'number') {
+      out[k] = v
+    } else if (typeof v === 'string') {
+      out[k] = v.length > 240 ? v.slice(0, 237) + '...' : v
+    } else if (Array.isArray(v)) {
+      out[k] = `[array len=${v.length}]`
+    } else {
+      out[k] = `[object keys=${Object.keys(v).slice(0, 8).join(',')}]`
+    }
+    if (JSON.stringify(out).length > budgetChars) {
+      delete out[k]
+      out._omitted = true
+      break
+    }
+  }
+  return out
+}
+
+function renderToolOutput(toolName, value) {
+  // The native Session retains the full worksheet. The model only needs the
+  // candidate geometry and its provenance to choose its next tool.
+  const baseValue = (toolName === 'rf_synthesize_geometry' && value?.reference_artifacts?.model && value?.reference_artifacts?.touchstone)
+    ? { status: value.status, notice: value.notice, geometry_ir: value.geometry_ir,
+        reference_run_id: value.reference_run_id, reference_model: value.reference_artifacts.model.path,
+        reference_touchstone: value.reference_artifacts.touchstone.path }
+    : value
+  const rawText = JSON.stringify(baseValue)
+  const cap = maxToolCharsLimit()
+  if (rawText.length <= cap) {
+    return { text: rawText, truncated: false, originalChars: rawText.length }
+  }
+  const spillDir = process.env.RF_DSH_TOOL_OUTPUT_DIR || join(root, 'runs', 'rf_sessions', 'tool_outputs')
+  mkdirSync(spillDir, { recursive: true })
+  const stamp = new Date().toISOString().replace(/[:.]/g, '-')
+  const outPath = join(spillDir, `${toolName}_${stamp}_${randomBytes(3).toString('hex')}.json`)
+  writeFileSync(outPath, JSON.stringify(value, null, 2), 'utf8')
+  const overhead = 260 + outPath.length + toolName.length
+  const summaryBudget = Math.max(128, cap - overhead)
+  const envelope = {
+    truncated: true,
+    tool: toolName,
+    original_chars: rawText.length,
+    detail_path: outPath,
+    summary: compactSummary(baseValue, summaryBudget),
+  }
+  let text = JSON.stringify(envelope)
+  if (text.length > cap) {
+    text = JSON.stringify({
+      truncated: true,
+      tool: toolName,
+      original_chars: rawText.length,
+      detail_path: outPath,
+    })
+  }
+  return { text, truncated: true, originalChars: rawText.length }
+}
+
+function logToolCall(record) {
+  if (process.env.RF_DSH_DISABLE_TELEMETRY === '1') return
+  try {
+    const logPath = process.env.RF_DSH_TELEMETRY_LOG || join(root, 'runs', 'rf_sessions', 'tool_calls.jsonl')
+    mkdirSync(dirname(logPath), { recursive: true })
+    appendFileSync(logPath, JSON.stringify(record) + '\n', 'utf8')
+  } catch {
+    // Telemetry must never break tool execution.
+  }
+}
+
 export function apply(ctx) {
   const allowedRaw = String(process.env.RF_BLIND_ALLOWED_TOOLS || '').trim()
   const allowedTools = allowedRaw
@@ -150,27 +238,51 @@ export function apply(ctx) {
       parameters: dshSchema(spec.inputSchema),
       output: {
         schema: dshSchema(spec.outputSchema),
-        render: (_args, value) => {
-          // The native Session retains the full worksheet. The model only needs the
-          // candidate geometry and its provenance to choose its next tool.
-          const message = spec.name === 'rf_synthesize_geometry'
-            ? { status: value.status, notice: value.notice, geometry_ir: value.geometry_ir,
-                reference_run_id: value.reference_run_id, reference_model: value.reference_artifacts.model.path,
-                reference_touchstone: value.reference_artifacts.touchstone.path }
-            : value
-          return [{ type: 'text', text: JSON.stringify(message) }]
-        },
+        render: (_args, value) => [{ type: 'text', text: renderToolOutput(spec.name, value).text }],
         presentationMeta: (_args, value) => value,
       },
       async execute(args, exec) {
-        if (submit && !submissionsAllowed(ctx, exec.agent, spec)) {
-          throw toolError('RF_JOB_WRITE_DENIED', 'The host or DSH session has not authorized RF job submission')
+        const startedAt = Date.now()
+        const inBytes = Buffer.byteLength(JSON.stringify(args ?? {}), 'utf8')
+        try {
+          if (submit && !submissionsAllowed(ctx, exec.agent, spec)) {
+            throw toolError('RF_JOB_WRITE_DENIED', 'The host or DSH session has not authorized RF job submission')
+          }
+          const response = await backend([], { name: spec.name, arguments: args }, exec.signal)
+          if (response?.ok !== true || !response.result || typeof response.result !== 'object') {
+            throw toolError('INVALID_RESULT', 'Invalid RF capability result')
+          }
+          const outText = JSON.stringify(response.result)
+          logToolCall({
+            ts: new Date().toISOString(),
+            agent_version: agentVersion,
+            tool: spec.name,
+            ok: true,
+            error_code: null,
+            dur_ms: Math.max(0, Date.now() - startedAt),
+            in_bytes: inBytes,
+            out_bytes: Buffer.byteLength(outText, 'utf8'),
+            over_cap: outText.length > maxToolCharsLimit(),
+          })
+          return response.result
+        } catch (err) {
+          let errCode = err?.code || null
+          if (!errCode && typeof err?.message === 'string') {
+            try { errCode = JSON.parse(err.message)?.code || null } catch {}
+          }
+          logToolCall({
+            ts: new Date().toISOString(),
+            agent_version: agentVersion,
+            tool: spec.name,
+            ok: false,
+            error_code: errCode || 'ERROR',
+            dur_ms: Math.max(0, Date.now() - startedAt),
+            in_bytes: inBytes,
+            out_bytes: 0,
+            over_cap: false,
+          })
+          throw err
         }
-        const response = await backend([], { name: spec.name, arguments: args }, exec.signal)
-        if (response?.ok !== true || !response.result || typeof response.result !== 'object') {
-          throw toolError('INVALID_RESULT', 'Invalid RF capability result')
-        }
-        return response.result
       },
     }, submit ? { when: ({ agent }) => submissionsAllowed(ctx, agent, spec) } : {})
   }

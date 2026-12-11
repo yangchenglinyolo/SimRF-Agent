@@ -16,7 +16,7 @@
   <text x="750" y="198" font-size="22" fill="#142235" font-weight="600">stdio MCP</text>
   <text x="950" y="198" font-size="22" fill="#142235" font-weight="600">独立 CLI</text>
 
-  <text x="366" y="242" font-size="18.5" fill="#5A6677">统一暴露 27 项确定性工具，支持 JSON Schema 校验与白名单裁剪</text>
+  <text x="366" y="242" font-size="18.5" fill="#5A6677">统一暴露 42 项工具（默认 30 项只读 + 12 项受控写操作），支持白名单裁剪</text>
   <text x="366" y="276" font-size="18.5" fill="#5A6677">默认只读；写入与求解由 RF_TOOL_WRITE_SCOPE 与 RF_TOOL_SOLVE_BUDGET 隔离</text>
 
   <!-- Band 02: M1-M4 Tool Loop -->

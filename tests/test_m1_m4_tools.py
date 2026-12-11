@@ -923,8 +923,8 @@ class M1M4ToolsTests(unittest.TestCase):
         self.assertLess(jh["parameter_overrides"]["lp2_mm"], 46.5)
         self.assertGreater(jh["parameter_overrides"]["hb_mm"], 13.5)
 
-        # Narrow AR band (< 0.25 GHz) when S11 already passes -> Case 4 must bypass Case 1,
-        # scale lp1/lp2 with full ratio AND nudge hb_mm > 13.5 without waiting.
+        # Narrow single-valley (ar_bw=0.05 < 0.25, ar_saddle=None) when S11 already passes -> Case 4 scales lp1/lp2
+        # WITHOUT bumping hb_mm up (only over-coupled saddle > 2.3 raises hb_mm); lc1/lp1 ~ 0.39 is already optimal.
         active_m1_narrow = {
             "spec_compliance": {"status": "FAIL", "failing_metrics": ["ar_3db_fbw_pct"]},
             "engineering_diagnostics": {
@@ -952,7 +952,158 @@ class M1M4ToolsTests(unittest.TestCase):
         self.assertIsNotNone(jh_nar)
         self.assertLess(jh_nar["parameter_overrides"]["lp1_mm"], 35.0)
         self.assertLess(jh_nar["parameter_overrides"]["lp2_mm"], 41.5)
-        self.assertGreater(jh_nar["parameter_overrides"]["hb_mm"], 13.5)
+        self.assertNotIn("hb_mm", jh_nar["parameter_overrides"])
+
+        # Case 1 blended S11 + AR min freq jump + asymmetric lc1~0.38*lp1, keeping hb_mm=13.5
+        active_m1_base = {
+            "spec_compliance": {"status": "FAIL", "failing_metrics": ["s11_2p6_db", "ar_3db_fbw_pct"]},
+            "engineering_diagnostics": {
+                "current_parameters": {
+                    "board_s_mm": 90.0, "lp1_mm": 41.5, "lc1_mm": 11.5,
+                    "lp2_mm": 49.5, "lc2_mm": 12.0, "hb_mm": 13.5,
+                    "lf_mm": 10.0, "wf_mm": 10.8, "y0_mm": 6.0,
+                },
+                "far_field_cp": {"ar_min_db": 6.1, "ar_min_freq_ghz": 2.1, "ar_3db_band_ghz": None, "ar_3db_center_ghz": 2.1},
+            },
+        }
+        active_phys_base = {
+            "multi_band": False,
+            "scale_hint_applicable": True,
+            "observed_center_ghz": 2.445,
+            "target_center_ghz": 2.60,
+            "warm_start_length_scale_hint": 0.9404,
+            "matched_band_analysis": {},
+            "band_checkpoints": [],
+        }
+        jh_base = m1_m4_tools._build_budget_aware_joint_hint(
+            "paper_muntoni_access2024_cp_stacked_v4", spec_m, None, active_m1_base, active_phys_base, 0.1
+        )
+        self.assertIsNotNone(jh_base)
+        self.assertLess(jh_base["parameter_overrides"]["lp1_mm"], 37.5)
+        self.assertLess(jh_base["parameter_overrides"]["lp2_mm"], 44.5)
+        self.assertGreater(jh_base["parameter_overrides"]["lc1_mm"], 11.5)
+        self.assertNotIn("hb_mm", jh_base["parameter_overrides"])
+
+        # Case 4 under-split dual valleys (ar_min=0.457, saddle=0.592 <= 1.5, arbw < 16%) -> lc1 up & hb_mm down (15.5 -> 14.5)
+        active_m1_undersplit = {
+            "spec_compliance": {"status": "FAIL", "failing_metrics": ["ar_3db_fbw_pct"]},
+            "engineering_diagnostics": {
+                "current_parameters": {
+                    "board_s_mm": 90.0, "lp1_mm": 35.8, "lc1_mm": 12.5,
+                    "lp2_mm": 42.6, "lc2_mm": 12.0, "hb_mm": 15.5,
+                    "lf_mm": 10.0, "wf_mm": 10.8, "y0_mm": 6.0,
+                },
+                "far_field_cp": {
+                    "ar_min_db": 0.457,
+                    "ar_min_freq_ghz": 2.60,
+                    "ar_3db_band_ghz": [2.45, 2.85],
+                    "ar_3db_center_ghz": 2.65,
+                    "ar_saddle_max_db": 0.592,
+                },
+            },
+        }
+        jh_us = m1_m4_tools._build_budget_aware_joint_hint(
+            "paper_muntoni_access2024_cp_stacked_v4", spec_m, None, active_m1_undersplit, active_phys, 0.1
+        )
+        self.assertIsNotNone(jh_us)
+        self.assertGreater(jh_us["parameter_overrides"]["lc1_mm"], 12.5)
+        self.assertEqual(jh_us["parameter_overrides"]["hb_mm"], 14.5)
+
+        # Float-edge check: ar_3db_center=2.475 with band=[2.40, 2.55] triggers lp1/lp2 re-centering cleanly
+        active_m1_float_edge = {
+            "spec_compliance": {"status": "FAIL", "failing_metrics": ["ar_3db_fbw_pct"]},
+            "engineering_diagnostics": {
+                "current_parameters": {
+                    "board_s_mm": 90.0, "lp1_mm": 36.3, "lc1_mm": 11.6,
+                    "lp2_mm": 43.3, "lc2_mm": 12.0, "hb_mm": 14.5,
+                    "lf_mm": 10.0, "wf_mm": 10.8, "y0_mm": 6.0,
+                },
+                "far_field_cp": {
+                    "ar_min_db": 0.236,
+                    "ar_min_freq_ghz": 2.45,
+                    "ar_3db_band_ghz": [2.40, 2.55],
+                    "ar_3db_center_ghz": 2.475,
+                },
+            },
+        }
+        jh_fe = m1_m4_tools._build_budget_aware_joint_hint(
+            "paper_muntoni_access2024_cp_stacked_v4", spec_m, None, active_m1_float_edge, active_phys, 0.1
+        )
+        self.assertIsNotNone(jh_fe)
+        self.assertLess(jh_fe["parameter_overrides"]["lp1_mm"], 36.3)
+        self.assertGreater(jh_fe["parameter_overrides"]["lc1_mm"], 11.6)
+        self.assertEqual(jh_fe["parameter_overrides"]["hb_mm"], 14.0)
+
+    def test_m2_diagnose_exposes_joint_hint_and_upgrades_scarce_routing(self) -> None:
+        from unittest import mock
+
+        spec_m = m1_m4_tools.M4_NON_ARRAY_DEVICES["paper_muntoni_access2024_cp_stacked_v4"]
+        fake_m1 = {
+            "archive_dir": "runs/rf_agent/blind_cases/case_h",
+            "model_validity": {"status": "PASS", "verdict": "PASS"},
+            "physical_consistency": {"status": "PASS", "verdict": "PASS"},
+            "spec_compliance": {
+                "status": "FAIL",
+                "pvs": 0.41,
+                "passing_metrics": [],
+                "failing_metrics": ["s11_2p6_db", "ar_3db_fbw_pct"],
+                "metrics": [
+                    {"metric": "s11_2p6_db", "passed": False, "worst_value": -6.0, "threshold": -12.0, "violation": 6.0},
+                    {"metric": "ar_3db_fbw_pct", "passed": False, "worst_value": 0.0, "threshold": 16.0, "violation": 16.0},
+                ],
+            },
+            "gate_verdict": "VALID_FAIL",
+            "engineering_diagnostics": {
+                "current_parameters": {
+                    "board_s_mm": 90.0, "lp1_mm": 41.5, "lc1_mm": 12.5,
+                    "lp2_mm": 49.5, "lc2_mm": 12.0, "hb_mm": 13.5,
+                    "lf_mm": 10.0, "wf_mm": 10.8, "y0_mm": 6.0,
+                },
+                "far_field_cp": {"ar_min_db": 6.1, "ar_min_freq_ghz": 2.1, "ar_3db_band_ghz": None, "ar_3db_center_ghz": 2.1},
+                "physics_reduction_brief": {"summary": "shifted"},
+            },
+            "artifacts": {"touchstone_path": "fake.s1p"},
+        }
+        fake_phys = {
+            "multi_band": False,
+            "scale_hint_applicable": True,
+            "observed_center_ghz": 2.445,
+            "target_center_ghz": 2.60,
+            "warm_start_length_scale_hint": 0.9404,
+            "matched_band_analysis": {},
+            "band_checkpoints": [],
+        }
+        with (
+            mock.patch.object(m1_m4_tools, "resolve_m4_archive_dir", return_value=Path("runs/rf_agent/blind_cases/case_h")),
+            mock.patch.object(m1_m4_tools, "validate_archive_dir_in_runs", side_effect=lambda p: p),
+            mock.patch.object(m1_m4_tools, "m1_validity_gate", return_value=fake_m1),
+            mock.patch.object(m1_m4_tools, "parse_touchstone", return_value={"freqs_ghz": [], "S": []}),
+            mock.patch.object(m1_m4_tools, "_build_budget_aware_joint_hint", return_value={
+                "advisory_only": True,
+                "circuit_level_prediction_unverified_by_hfss": True,
+                "recommended_base_archive_dir": "runs/rf_agent/blind_cases/case_h",
+                "parameter_overrides": {"lp1_mm": 36.3, "lp2_mm": 43.3, "hb_mm": 14.5},
+                "rationale": "blended joint scaling",
+            }),
+            mock.patch.object(m1_m4_tools, "compile_first_principle_symptom_vector", return_value=fake_phys),
+            mock.patch.object(m1_m4_tools, "m4_route_decision", return_value={
+                "decision_token": "RUN_CONTROLLED_TRIAL",
+                "next_recommended_trial": {"strategy": "1d", "parameter_overrides": {"lp1_mm": 39.0}},
+            }),
+            mock.patch.object(m1_m4_tools, "Path") as mock_path_cls,
+        ):
+            fake_path_obj = mock.MagicMock()
+            fake_path_obj.is_file.return_value = True
+            mock_path_cls.return_value = fake_path_obj
+            out = m1_m4_tools.m2_diagnose(
+                device_id="paper_muntoni_access2024_cp_stacked_v4",
+                archive_dir="runs/rf_agent/blind_cases/case_h",
+                solve_budget=3,
+                solves_used=1,
+            )
+            self.assertEqual(out["budget_aware_joint_hint"]["parameter_overrides"]["lp1_mm"], 36.3)
+            self.assertEqual(out["m4_routing"]["next_recommended_trial"]["strategy"], "physics_warm_start_joint_repair")
+            self.assertEqual(out["m4_routing"]["next_recommended_trial"]["parameter_overrides"]["hb_mm"], 14.5)
 
 
 if __name__ == "__main__":

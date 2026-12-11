@@ -13,6 +13,11 @@
 | `device` | 完整器件 | `unit` |
 | `device_with_sma` | 带连接器的整件 | `device` 和 `sma_launch` |
 | `stacked_device` | 接上两层后的叠层器件 | `unit` 和 `transition` |
+| `antenna_unit` | 天线辐射单元（从头验证单体） | 无 |
+| `antenna_unit_mod` | 单元结构修改迭代（切角/开槽/寄生贴片等） | `antenna_unit` |
+| `antenna_array` | 天线阵列（基于已验证单元扩阵） | `antenna_unit` |
+
+> 天线默认门辅助函数：`staged_build.antenna_unit_gate(band_ghz, return_loss_db=10.0)`；功分器/耦合器从 `line -> unit -> device`，天线从 `antenna_unit -> antenna_unit_mod -> antenna_array`，计划创建阶段即校验祖先依赖图。
 
 计划创建时就检查这张表：缺少前置阶段的计划会被拒绝，并提示要补哪一级。
 
@@ -76,6 +81,18 @@
 | `rf_stage_settle` | 作业完成后核对证据并评门 |
 | `rf_stage_register_external` | 登记外部求解的工程并评门 |
 | `rf_stage_handoff` | 读取已通过阶段交给下游的量 |
+| `rf_stage_workflow_audit` | 审计从头构建顺序、每轮版本与结构更改记录、以及 HFSS 证据完整性 |
+
+## 设计版本、结构修改记录与工作流审计
+
+每次调用 `rf_stage_submit` 或 `rf_stage_register_external` 提交试算时，系统会同步写入 `runs/rf_agent/staged/<plan_id>/design_changelog.jsonl` 与可读 Markdown 表 `DESIGN_CHANGELOG.md`（也可手动调用 `staged_build.record_design_change`）。建议在每次结构迭代中显式传入 `structural_change`（例如 `["加入上下贴片对角切角", "介质总高从 13.5 增至 14.5 mm"]`）与 `change_rationale`：
+
+- `rf_stage_workflow_audit(plan_id)` 会逐项检查：
+  1. 是否严格满足自底向上先修图（如 `line -> unit`、`antenna_unit -> antenna_unit_mod -> antenna_array`）；
+  2. 回放 `journal.jsonl`，确认没有任何下游阶段在前置未 `passed` 时提前提交；
+  3. 每个阶段每次试算是否均已记录设计版本号；
+  4. 所有增量/复合阶段（`unit`、`antenna_unit_mod`、`antenna_array`、`device` 等）是否均写明了结构修改与修改原因；
+  5. 每个 `passed` 阶段是否均绑定通过校验的 `.aedt`、`.sNp` 哈希与门结果。
 
 只读工具（`rf_stage_status`、`rf_stage_handoff`）始终可用；其余需要宿主设置 `RF_TOOL_WRITE_SCOPE` 和 `RF_TOOL_SOLVE_BUDGET`。
 

@@ -331,7 +331,7 @@ M4_NON_ARRAY_DEVICES: dict[str, dict[str, Any]] = {
         "physics_tuning_rules": [
             "lp1_mm & lp2_mm scale the dual-patch stacked resonance band center inversely with patch size (~1/L).",
             "Corner truncations lc1_mm & lc2_mm split orthogonal degenerate modes for circular polarization (typical perturbation ratio lc/lp ~ 0.25-0.40).",
-            "Increasing hb_mm toward 14.5-15.5 mm relieves stacked-patch over-coupling and widens AR<=3 dB bandwidth (reducing hb_mm below 13.5 mm narrows ARBW); lf_mm & y0_mm trim coaxial probe inductive reactance.",
+            "Inter-patch height hb_mm controls stacked-patch coupling: increase hb_mm only when an over-coupled inter-valley AR saddle exceeds 2.3 dB; when AR has a single narrow valley or low saddle (<=1.5 dB) with narrow ARBW, keep/lower hb_mm (~13.5-14.0 mm) and strengthen driven-patch corner cut (lc1/lp1 ~ 0.36-0.40, lc2/lp2 ~ 0.28-0.31) to widen dual-valley AR<=3 dB bandwidth.",
             "Scale lp1_mm and lp2_mm together preserving lp2/lp1 ~ 1.19 when centering AR or merging dual AR valleys; shrinking lp2_mm alone breaks dual-patch mode overlap and collapses ARBW.",
         ],
         "hypothesis_templates": [
@@ -673,13 +673,17 @@ def m1_validity_gate(
     max_delta_s: float = 0.02,
     knowledge_notes: list[str] | None = None,
     require_3d_audit: bool = True,
+    custom_spec: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """M1 Three-Layer Failure Understanding Gate.
 
     Strictly separates model_validity, physical_consistency, and spec_compliance,
     emitting numbered evidence facts (F1..Fn) and keeping domain knowledge strictly
     as interpretive aid (never proof of cause). Never converts UNKNOWN into PASS.
+    Supports generic/staged archives via ``device_id=None`` with optional ``custom_spec``.
     """
+    if device_id is None and archive_dir is None and touchstone_path is None:
+        raise ValueError("Provide at least one of device_id, archive_dir, or touchstone_path")
     if device_id is not None and device_id not in M4_NON_ARRAY_DEVICES:
         raise ValueError(f"Unsupported M4 non-array device: {device_id}")
 
@@ -947,6 +951,42 @@ def m1_validity_gate(
                 eval_result = _score_partial_muntoni_s11(ts_parsed)
         else:
             eval_result = eval_fn(ts_parsed)
+    elif ts_parsed is not None and custom_spec is not None:
+        from . import stage_gates
+
+        gate_res = stage_gates.evaluate_gate(ts_parsed, custom_spec)
+        converted_rows: list[dict[str, Any]] = []
+        for c in gate_res.get("checks", []):
+            val = float(c["value"])
+            lim = float(c["limit"])
+            sense = str(c.get("sense", "max"))
+            viol = max(0.0, val - lim) if sense == "max" else max(0.0, lim - val)
+            metric_name = str(c["metric"])
+            unit = (
+                "deg"
+                if "deg" in metric_name
+                else ("%" if metric_name == "line_z0_ohm" else ("dB" if "_db" in metric_name else ""))
+            )
+            converted_rows.append(
+                {
+                    "metric": metric_name,
+                    "passed": bool(c["passed"]),
+                    "worst_value": val,
+                    "worst_frequency_ghz": float(c["frequency_ghz"]),
+                    "threshold": lim,
+                    "sense": sense,
+                    "unit": unit,
+                    "violation": round(viol, 4),
+                }
+            )
+        n_chk = len(converted_rows)
+        n_ok = sum(1 for r in converted_rows if r["passed"])
+        eval_result = {
+            "metrics": converted_rows,
+            "pvs": round(n_ok / n_chk, 6) if n_chk else None,
+            "derived": gate_res.get("derived") or {},
+            "evaluation_band_ghz": gate_res.get("band_ghz"),
+        }
     elif metrics_data and isinstance(metrics_data.get("metrics"), list):
         eval_result = metrics_data
 
@@ -1000,7 +1040,12 @@ def m1_validity_gate(
         "failing_metrics": failing_metrics,
         "unknown_metrics": unknown_metrics,
         "metrics": rows,
-        "evaluation_band_ghz": eval_result.get("evaluation_band_ghz") if eval_result else (spec["target_band_ghz"] if spec else None),
+        "evaluation_band_ghz": (
+            eval_result.get("evaluation_band_ghz") or eval_result.get("band_ghz")
+            if eval_result
+            else (custom_spec.get("band_ghz") if isinstance(custom_spec, dict) else (spec["target_band_ghz"] if spec else None))
+        ),
+        **({"derived": eval_result["derived"]} if eval_result and eval_result.get("derived") else {}),
     }
 
     # Gate verdict strictly separates model validity / physical consistency from spec pass/fail
@@ -1019,8 +1064,25 @@ def m1_validity_gate(
         freqs = ts_parsed["freqs_ghz"]
         s11 = ts_parsed["S"][:, 0, 0]
         z0 = float(ts_parsed.get("z0_ohm", 50.0))
-        f0 = float(spec["freq_cfg"][0]) if spec else float(freqs[len(freqs) // 2])
-        lo_t, hi_t = (spec["target_band_ghz"] if spec else [float(freqs[0]), float(freqs[-1])])
+        custom_band = (
+            custom_spec.get("band_ghz")
+            if isinstance(custom_spec, dict) and isinstance(custom_spec.get("band_ghz"), list) and len(custom_spec["band_ghz"]) == 2
+            else None
+        )
+        lo_t, hi_t = (
+            spec["target_band_ghz"]
+            if spec
+            else ([float(custom_band[0]), float(custom_band[1])] if custom_band else [float(freqs[0]), float(freqs[-1])])
+        )
+        f0 = (
+            float(spec["freq_cfg"][0])
+            if spec
+            else (
+                float(custom_spec["center_ghz"])
+                if isinstance(custom_spec, dict) and isinstance(custom_spec.get("center_ghz"), (int, float))
+                else (0.5 * (lo_t + hi_t) if custom_band else float(freqs[len(freqs) // 2]))
+            )
+        )
         i_c = int(min(range(len(freqs)), key=lambda i: abs(float(freqs[i]) - f0)))
         band_idx = [i for i, fv in enumerate(freqs) if lo_t - 1e-6 <= float(fv) <= hi_t + 1e-6] or [i_c]
         i_w = max(band_idx, key=lambda i: abs(s11[i]))
@@ -1036,7 +1098,7 @@ def m1_validity_gate(
 
         pr_full = compile_first_principle_symptom_vector(
             ts_parsed,
-            target_band_ghz=(spec["target_band_ghz"] if spec else None),
+            target_band_ghz=(spec["target_band_ghz"] if spec else ([lo_t, hi_t] if custom_band else None)),
             f0_ghz=f0,
             s11_limit_db=float(spec.get("s11_limit_db", -10.0)) if spec else -10.0,
             target_freqs_ghz=(spec.get("target_freqs_ghz") if spec else None),
@@ -1645,6 +1707,18 @@ def m2_diagnose(
     mono_res = check_monotonicity_conflict(machine_comps, expected_signs=expected_signs)
     chain_validations = [validate_signed_causal_chain(ch) for ch in (causal_chains or [])]
     effective_grid = float(grid_mm_override) if grid_mm_override is not None else float(spec.get("grid_mm") or 0.1)
+    joint_hint = (
+        _build_budget_aware_joint_hint(
+            device_id,
+            spec,
+            Path(m1["archive_dir"]) if m1.get("archive_dir") else None,
+            m1,
+            pr_full,
+            effective_grid,
+        )
+        if sc.get("status") != "PASS" and pr_full is not None
+        else None
+    )
     m4_routing = m4_route_decision(
         m1_report=m1,
         physics_reduction=pr_full,
@@ -1659,6 +1733,21 @@ def m2_diagnose(
         expected_signs=expected_signs,
         zero_cost_actions=zero_cost_actions,
     )
+    if (
+        m4_routing.get("decision_token") == "RUN_CONTROLLED_TRIAL"
+        and isinstance(joint_hint, dict)
+        and isinstance(joint_hint.get("parameter_overrides"), dict)
+        and joint_hint.get("parameter_overrides")
+        and solves_remaining <= 3
+    ):
+        m4_routing["next_recommended_trial"] = {
+            "circuit_level_prediction_unverified_by_hfss": True,
+            "status": "candidate_unverified_by_hfss",
+            "strategy": "physics_warm_start_joint_repair",
+            "recommended_base_archive_dir": joint_hint.get("recommended_base_archive_dir"),
+            "parameter_overrides": dict(joint_hint["parameter_overrides"]),
+            "rationale": joint_hint.get("rationale"),
+        }
 
     has_verified_evidence = any(
         v["archive_verified"] and v["classification"] in ("matched", "contradicted")
@@ -1693,6 +1782,7 @@ def m2_diagnose(
         "archive_comparisons": machine_comps,
         "engineering_diagnostics": eng_diag,
         "physics_reduction_brief": eng_diag.get("physics_reduction_brief"),
+        "budget_aware_joint_hint": joint_hint,
         "jacobian_sensitivity": jac_res,
         "monotonicity_check": mono_res,
         "causal_chain_validation": chain_validations,
@@ -1800,6 +1890,14 @@ def _build_budget_aware_joint_hint(
                 if 0.0 < fc_ghz < 0.95 * min(f_obs, f_tgt):
                     effective_scale = math.sqrt(f_obs * f_obs - fc_ghz * fc_ghz) / math.sqrt(f_tgt * f_tgt - fc_ghz * fc_ghz)
                     disp_note = f" [TE10 waveguide dispersion fc={fc_ghz:.2f} GHz -> guided scale={effective_scale:.4f}]"
+        if device_id == "paper_muntoni_access2024_cp_stacked_v4":
+            ff_cp_c1 = ((active_m1.get("engineering_diagnostics") or {}).get("far_field_cp") or {})
+            ar_min_f_c1 = ff_cp_c1.get("ar_min_freq_ghz")
+            f0_c1 = float((spec.get("freq_cfg") or (2.6,))[0])
+            if isinstance(ar_min_f_c1, (int, float)) and float(ar_min_f_c1) > 0.5 and abs(float(ar_min_f_c1) - f0_c1) >= 0.15:
+                ar_ratio_c1 = float(ar_min_f_c1) / max(f0_c1, 1e-6)
+                effective_scale = min(1.12, max(0.86, 0.5 * (effective_scale + ar_ratio_c1)))
+                disp_note += f" [blended S11 + AR min freq {ar_min_f_c1} GHz -> scale={effective_scale:.4f}]"
         primary_hyps = spec.get("hypothesis_templates") or []
         len_candidates: list[str] = []
         for _hid, _comp, hparams, mech, _sig in primary_hyps:
@@ -1842,7 +1940,11 @@ def _build_budget_aware_joint_hint(
                 )
         if device_id == "paper_muntoni_access2024_cp_stacked_v4" and any("ar" in fm or "axial" in fm for fm in failing):
             cp_edited: list[str] = []
-            for lp_k, lc_k in (("lp1_mm", "lc1_mm"), ("lp2_mm", "lc2_mm")):
+            cp_targets = (
+                ("lp1_mm", "lc1_mm", 0.38, 0.34, 0.44),
+                ("lp2_mm", "lc2_mm", 0.29, 0.25, 0.35),
+            )
+            for lp_k, lc_k, tgt_ratio, lo_r, hi_r in cp_targets:
                 if (
                     lc_k in editable
                     and isinstance(active_params.get(lp_k), (int, float))
@@ -1851,15 +1953,15 @@ def _build_budget_aware_joint_hint(
                     lp_ref = float(overrides.get(lp_k, active_params[lp_k]))
                     cur_lc = float(active_params[lc_k])
                     ratio_c = cur_lc / max(lp_ref, 1.0)
-                    if ratio_c < 0.25 or ratio_c > 0.44:
-                        tgt_lc = 0.32 * lp_ref
+                    if ratio_c < lo_r or ratio_c > hi_r:
+                        tgt_lc = tgt_ratio * lp_ref
                         step_lc = math.copysign(min(4.0, abs(tgt_lc - cur_lc)), tgt_lc - cur_lc)
                         new_lc = _snap_bounded_param(cur_lc + step_lc, var_meta.get(lc_k), effective_grid)
                         if abs(new_lc - cur_lc) > 1e-9:
                             overrides[lc_k] = new_lc
                             cp_edited.append(lc_k)
             if cp_edited:
-                notes.append(f"CP axial ratio failing with off-nominal corner ratio lc/lp; adjust corner cuts {cp_edited} toward degenerate-mode split.")
+                notes.append(f"CP axial ratio failing with off-nominal corner ratio lc/lp; adjust driven/parasitic corner cuts {cp_edited} (lc1/lp1~0.38, lc2/lp2~0.29) for wideband dual-valley CP.")
 
     # Case 2: 4-port SIW coupler upper-edge TE30 cutoff collapse vs low-edge taper mismatch
     elif device_id == "mmw_28g_siw_coupler_v4" and cps:
@@ -2092,11 +2194,10 @@ def _build_budget_aware_joint_hint(
             and float(ar_min_db) <= 2.5
             and ar_bw_ghz >= 0.25
         )
-        ar_ref_f = ar_ctr_f if (gentle_band_trim and isinstance(ar_ctr_f, (int, float))) else ar_min_f
-        if isinstance(ar_ref_f, (int, float)) and (
-            (gentle_band_trim and abs(float(ar_ref_f) - f0_m) >= 0.08)
-            or (not gentle_band_trim and abs(float(ar_ref_f) - f0_m) >= 0.15)
-        ):
+        has_ar_band = isinstance(ar_band_v, list) and len(ar_band_v) == 2 and isinstance(ar_ctr_f, (int, float))
+        ar_ref_f = float(ar_ctr_f) if has_ar_band else ar_min_f
+        ar_shift_thresh = 0.08 - 1e-6 if has_ar_band else 0.15 - 1e-6
+        if isinstance(ar_ref_f, (int, float)) and abs(float(ar_ref_f) - f0_m) >= ar_shift_thresh:
             raw_ratio = float(ar_ref_f) / max(f0_m, 1e-6)
             lp_scale = min(1.06, max(0.94, 0.5 * (1.0 + raw_ratio))) if gentle_band_trim else min(1.12, max(0.88, raw_ratio))
             lp_ed: list[str] = []
@@ -2112,20 +2213,26 @@ def _build_budget_aware_joint_hint(
                     f"CP AR 3-dB band center at {ar_ref_f} GHz vs {f0_m} GHz target; scale patch sizes {lp_ed} by {lp_scale:.4f} to center and expand AR<=3 dB bandwidth around {f0_m} GHz."
                 )
         if (
-            (gentle_band_trim and isinstance(ar_saddle, (int, float)) and float(ar_saddle) > 2.3)
-            or (not any("s11" in fm for fm in failing) and "ar_3db_fbw_pct" in failing)
-        ) and "hb_mm" in editable and isinstance(active_params.get("hb_mm"), (int, float)) and float(active_params["hb_mm"]) < 15.5:
+            isinstance(ar_saddle, (int, float))
+            and float(ar_saddle) > 2.3
+            and "hb_mm" in editable
+            and isinstance(active_params.get("hb_mm"), (int, float))
+            and float(active_params["hb_mm"]) < 15.5
+        ):
             cur_hb = float(active_params["hb_mm"])
             hb_step = 1.0 if cur_hb <= 14.0 else 0.5
             new_hb = _snap_bounded_param(min(15.5, cur_hb + hb_step), var_meta.get("hb_mm"), effective_grid)
             if abs(new_hb - cur_hb) > 1e-9:
                 overrides["hb_mm"] = new_hb
-                why_hb = f"Inter-valley AR saddle at {ar_saddle} dB (>2.3 dB)" if isinstance(ar_saddle, (int, float)) else "S11 already passes while AR<=3 dB FBW fails"
                 notes.append(
-                    f"{why_hb}; increase hb_mm ({cur_hb}->{new_hb} mm) to relieve stacked-patch over-coupling and widen AR<=3 dB bandwidth."
+                    f"Over-coupled inter-valley AR saddle at {ar_saddle} dB (>2.3 dB); increase hb_mm ({cur_hb}->{new_hb} mm) to relieve stacked-patch over-coupling."
                 )
         cp_edited = []
-        for lp_k, lc_k in (("lp1_mm", "lc1_mm"), ("lp2_mm", "lc2_mm")):
+        cp_targets_c4 = (
+            ("lp1_mm", "lc1_mm", 0.38, 0.34, 0.44),
+            ("lp2_mm", "lc2_mm", 0.29, 0.25, 0.35),
+        )
+        for lp_k, lc_k, tgt_ratio, lo_r, hi_r in cp_targets_c4:
             if (
                 lc_k in editable
                 and isinstance(active_params.get(lp_k), (int, float))
@@ -2134,15 +2241,67 @@ def _build_budget_aware_joint_hint(
                 lp_ref = float(overrides.get(lp_k, active_params[lp_k]))
                 cur_lc = float(active_params[lc_k])
                 ratio_c = cur_lc / max(lp_ref, 1.0)
-                if ratio_c < 0.25 or ratio_c > 0.44:
-                    tgt_lc = 0.32 * lp_ref
+                if ratio_c < lo_r or ratio_c > hi_r:
+                    tgt_lc = tgt_ratio * lp_ref
                     step_lc = math.copysign(min(4.0, abs(tgt_lc - cur_lc)), tgt_lc - cur_lc)
                     new_lc = _snap_bounded_param(cur_lc + step_lc, var_meta.get(lc_k), effective_grid)
                     if abs(new_lc - cur_lc) > 1e-9:
                         overrides[lc_k] = new_lc
                         cp_edited.append(lc_k)
         if cp_edited:
-            notes.append(f"Adjust corner truncations {cp_edited} toward nominal ~0.32*lp perturbation for wideband CP.")
+            notes.append(f"Adjust corner truncations {cp_edited} (lc1/lp1~0.38, lc2/lp2~0.29) for wideband dual-valley CP.")
+        if (
+            "ar_3db_fbw_pct" in failing
+            and isinstance(ar_min_db, (int, float))
+            and float(ar_min_db) <= 2.5
+            and (ar_saddle is None or float(ar_saddle) <= 1.5)
+        ):
+            us_notes: list[str] = []
+            if (
+                "lc1_mm" in editable
+                and isinstance(active_params.get("lp1_mm"), (int, float))
+                and isinstance(active_params.get("lc1_mm"), (int, float))
+            ):
+                lp1_ref = float(overrides.get("lp1_mm", active_params["lp1_mm"]))
+                cur_lc1 = float(active_params["lc1_mm"])
+                if cur_lc1 / max(lp1_ref, 1.0) < 0.36:
+                    step_lc1 = min(3.0, max(0.0, 0.38 * lp1_ref - cur_lc1))
+                    new_lc1 = _snap_bounded_param(cur_lc1 + step_lc1, var_meta.get("lc1_mm"), effective_grid)
+                    if abs(new_lc1 - cur_lc1) > 1e-9:
+                        overrides["lc1_mm"] = new_lc1
+                        us_notes.append(f"lc1_mm {cur_lc1}->{new_lc1} mm")
+            if (
+                "lc2_mm" in editable
+                and isinstance(active_params.get("lp2_mm"), (int, float))
+                and isinstance(active_params.get("lc2_mm"), (int, float))
+            ):
+                lp2_ref = float(overrides.get("lp2_mm", active_params["lp2_mm"]))
+                cur_lc2 = float(active_params["lc2_mm"])
+                r2 = cur_lc2 / max(lp2_ref, 1.0)
+                if r2 < 0.26 or r2 > 0.34:
+                    tgt_lc2 = 0.29 * lp2_ref
+                    step_lc2 = math.copysign(min(2.5, abs(tgt_lc2 - cur_lc2)), tgt_lc2 - cur_lc2)
+                    new_lc2 = _snap_bounded_param(cur_lc2 + step_lc2, var_meta.get("lc2_mm"), effective_grid)
+                    if abs(new_lc2 - cur_lc2) > 1e-9:
+                        overrides["lc2_mm"] = new_lc2
+                        us_notes.append(f"lc2_mm {cur_lc2}->{new_lc2} mm")
+            if (
+                "hb_mm" in editable
+                and isinstance(active_params.get("hb_mm"), (int, float))
+                and float(active_params["hb_mm"]) > 13.5
+                and "hb_mm" not in overrides
+            ):
+                cur_hb_us = float(active_params["hb_mm"])
+                hb_drop = 1.0 if cur_hb_us >= 15.0 else 0.5
+                new_hb_us = _snap_bounded_param(max(13.5, cur_hb_us - hb_drop), var_meta.get("hb_mm"), effective_grid)
+                if abs(new_hb_us - cur_hb_us) > 1e-9:
+                    overrides["hb_mm"] = new_hb_us
+                    us_notes.append(f"hb_mm {cur_hb_us}->{new_hb_us} mm")
+            if us_notes:
+                notes.append(
+                    f"Single/under-split AR valley (ar_min={ar_min_db} dB, saddle={ar_saddle} dB <= 1.5 dB, AR<=3 dB FBW < 16%): "
+                    f"tighten stacked-patch coupling & strengthen CP corner cuts ({', '.join(us_notes)}) to spread dual AR valleys."
+                )
 
     if not overrides:
         return None

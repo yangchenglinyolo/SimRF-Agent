@@ -39,6 +39,15 @@ def _now():
     return datetime.now(timezone.utc).isoformat()
 
 
+def _current_agent_version() -> str:
+    ver_file = builder.ROOT / "rf_agent" / "VERSION"
+    if ver_file.is_file():
+        txt = ver_file.read_text(encoding="utf-8").strip()
+        if txt:
+            return txt
+    return "unknown"
+
+
 @contextmanager
 def _db(base):
     base.mkdir(parents=True, exist_ok=True)
@@ -49,7 +58,10 @@ def _db(base):
             conn.execute("""CREATE TABLE IF NOT EXISTS jobs (
                 id TEXT PRIMARY KEY, kind TEXT NOT NULL, payload TEXT NOT NULL, timeout_s INTEGER NOT NULL,
                 state TEXT NOT NULL, submitted TEXT NOT NULL, started TEXT, finished TEXT,
-                previous_job TEXT, exit_code INTEGER, message TEXT, result_sha256 TEXT)""")
+                previous_job TEXT, exit_code INTEGER, message TEXT, result_sha256 TEXT, agent_version TEXT)""")
+            cols = {r[1] for r in conn.execute("PRAGMA table_info(jobs)").fetchall()}
+            if "agent_version" not in cols:
+                conn.execute("ALTER TABLE jobs ADD COLUMN agent_version TEXT")
             yield conn
     finally:
         conn.close()
@@ -61,7 +73,7 @@ def _validate(kind, payload, timeout_s):
               **dict.fromkeys(NATIVE_DEVICE_JOBS, {"ir", "baseline_run_id", "max_repairs"}),
               "m4_reproduce": {"device_id", "archive_scope", "force_resolve"},
               "m4_audit_3d": {"device_id", "archive_scope", "archive_dir", "output_dir", "blind_sandbox_env"},
-              "m4_trial": {"device_id", "base_archive_dir", "trial_name", "parameter_overrides", "archive_scope", "blind_sandbox_env"},
+              "m4_trial": {"device_id", "base_archive_dir", "trial_name", "parameter_overrides", "archive_scope", "blind_sandbox_env", "structural_change", "change_rationale"},
               "a_short_match": {"stub_length_mm"},
               "planar_candidate": {"candidate", "rules", "case_id"},
               "model_audit": {"baseline_run_id"},
@@ -139,6 +151,14 @@ def _validate(kind, payload, timeout_s):
             tname = payload.get("trial_name")
             if not isinstance(tname, str) or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]{0,47}", tname):
                 raise ValueError("Invalid M4 trial_name")
+            if "structural_change" in payload and payload["structural_change"] is not None:
+                sc = payload["structural_change"]
+                items = [sc] if isinstance(sc, str) else (list(sc) if isinstance(sc, list) else None)
+                if items is None or any(not isinstance(x, str) or not x.strip() for x in items):
+                    raise ValueError("structural_change must be a non-empty string or list of non-empty strings")
+            if "change_rationale" in payload and payload["change_rationale"] is not None:
+                if not isinstance(payload["change_rationale"], str) or not payload["change_rationale"].strip():
+                    raise ValueError("change_rationale must be a non-empty string")
             validate_m4_trial_params(payload["device_id"], payload.get("base_archive_dir", ""), payload.get("parameter_overrides"))
     if kind == "planar_candidate":
         from .planar_candidate import validate_payload
@@ -220,8 +240,8 @@ def submit_job(kind, payload, timeout_s=1800, *, autostart=True, base=BASE,
                     raise BudgetExceeded("Requested solves exceed the remaining tool budget")
                 db.execute("INSERT INTO tool_submissions VALUES(?,?,?,?)", (scope, request_id, job_id, solves))
         if new_job:
-            db.execute("INSERT INTO jobs(id,kind,payload,timeout_s,state,submitted,previous_job) VALUES(?,?,?,?,?,?,?)",
-                       (job_id, kind, json.dumps(payload, allow_nan=False), timeout_s, "queued", _now(), previous_job))
+            db.execute("INSERT INTO jobs(id,kind,payload,timeout_s,state,submitted,previous_job,agent_version) VALUES(?,?,?,?,?,?,?,?)",
+                       (job_id, kind, json.dumps(payload, allow_nan=False), timeout_s, "queued", _now(), previous_job, _current_agent_version()))
     if autostart:
         try:
             cflags = subprocess.CREATE_NO_WINDOW | getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0)
@@ -398,6 +418,96 @@ def prune_hfss_solver_caches(
     return {"enabled": True, "pruned_dirs": pruned}
 
 
+_PRUNABLE_SOLVER_KINDS = frozenset({
+    "m4_trial",
+    "m4_audit_3d",
+    "m4_reproduce",
+    "planar_candidate",
+    "a_short_match",
+    "build",
+    "repair",
+    "standalone",
+    *NATIVE_DEVICE_JOBS,
+})
+
+
+def _prune_job_caches(
+    row_kind: str,
+    job_id: str,
+    opts: dict[str, Any] | None = None,
+    result: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Prune solver .aedtresults and temporary staging dirs across all HFSS job kinds."""
+    opts = opts if isinstance(opts, dict) else {}
+    bsx = opts.get("blind_sandbox_env") if isinstance(opts.get("blind_sandbox_env"), dict) else {}
+    enabled_env = os.environ.get("RF_AUTO_PRUNE_AEDTRESULTS", "").strip() == "1"
+    enabled_bsx = str(bsx.get("RF_AUTO_PRUNE_AEDTRESULTS", "") or "").strip() == "1"
+    if not (enabled_env or enabled_bsx):
+        return {"enabled": False, "pruned_dirs": []}
+
+    work_base = str(
+        bsx.get("RF_SOLVER_WORK_DIR") or os.environ.get("RF_SOLVER_WORK_DIR") or ""
+    ).strip()
+    if not work_base:
+        from .m1_m4_tools import DEFAULT_M4_WORK_DIR
+        work_base = DEFAULT_M4_WORK_DIR
+
+    archive_dirs: list[Path] = []
+    if isinstance(result, dict):
+        if result.get("archive_dir"):
+            archive_dirs.append(Path(str(result["archive_dir"])))
+        if result.get("model"):
+            archive_dirs.append(Path(str(result["model"])).parent)
+        for att in result.get("attempts") or []:
+            if isinstance(att, dict):
+                art_model = ((att.get("artifacts") or {}).get("model") or {}).get("path")
+                if art_model:
+                    archive_dirs.append(Path(str(art_model)).parent)
+        if result.get("current_run"):
+            archive_dirs.append(builder.ARCHIVE / str(result["current_run"]))
+
+    staging_dirs: list[Path] = []
+    work_root = Path(work_base)
+    if row_kind == "m4_trial" and opts.get("trial_name"):
+        staging_dirs.append(work_root / str(opts["trial_name"]))
+    elif row_kind == "m4_audit_3d" and opts.get("device_id"):
+        staging_dirs.append(work_root / f"_3d_{str(opts['device_id'])[:12]}")
+    elif row_kind in ("planar_candidate", "a_short_match", "build", "repair", "standalone", *NATIVE_DEVICE_JOBS):
+        if work_root.is_dir():
+            for cand in work_root.glob(f"{job_id}*"):
+                if cand.is_dir():
+                    staging_dirs.append(cand)
+
+    prev_prune = os.environ.get("RF_AUTO_PRUNE_AEDTRESULTS")
+    prev_work = os.environ.get("RF_SOLVER_WORK_DIR")
+    pruned: list[str] = []
+    try:
+        os.environ["RF_AUTO_PRUNE_AEDTRESULTS"] = "1"
+        os.environ["RF_SOLVER_WORK_DIR"] = work_base
+        seen_arch: set[Path] = set()
+        for ad in archive_dirs:
+            rp = ad.resolve()
+            if rp not in seen_arch:
+                seen_arch.add(rp)
+                pruned.extend(prune_hfss_solver_caches(archive_dir=ad)["pruned_dirs"])
+        seen_st: set[Path] = set()
+        for sd in staging_dirs:
+            rp = sd.resolve()
+            if rp not in seen_st:
+                seen_st.add(rp)
+                pruned.extend(prune_hfss_solver_caches(staging_dir=sd)["pruned_dirs"])
+    finally:
+        if prev_prune is None:
+            os.environ.pop("RF_AUTO_PRUNE_AEDTRESULTS", None)
+        else:
+            os.environ["RF_AUTO_PRUNE_AEDTRESULTS"] = prev_prune
+        if prev_work is None:
+            os.environ.pop("RF_SOLVER_WORK_DIR", None)
+        else:
+            os.environ["RF_SOLVER_WORK_DIR"] = prev_work
+    return {"enabled": True, "pruned_dirs": sorted(set(pruned))}
+
+
 def _latest_tree_mtime(watch_roots: list[Path]) -> float:
     """Return the latest file/directory mtime across watch_roots up to depth 6."""
     best = 0.0
@@ -529,6 +639,72 @@ def _sync_job_blind_env(opts: dict) -> None:
                 os.environ[key] = val
 
 
+def _record_m4_trial_changelog(job_id: str, opts: dict[str, Any], result: dict[str, Any]) -> None:
+    """Append a versioned structural/parameter trial log into the M4 trial scope directory."""
+    try:
+        arch_raw = result.get("archive_dir")
+        if not arch_raw:
+            return
+        scope_dir = Path(arch_raw).resolve().parent
+        scope_dir.mkdir(parents=True, exist_ok=True)
+        jsonl_path = scope_dir / "design_changelog.jsonl"
+        md_path = scope_dir / "DESIGN_CHANGELOG.md"
+        existing: list[dict[str, Any]] = []
+        if jsonl_path.is_file():
+            for line in jsonl_path.read_text(encoding="utf-8").splitlines():
+                line = line.strip()
+                if line:
+                    existing.append(json.loads(line))
+        sc_raw = opts.get("structural_change")
+        if isinstance(sc_raw, str):
+            sc_list = [sc_raw.strip()] if sc_raw.strip() else []
+        elif isinstance(sc_raw, list):
+            sc_list = [str(x).strip() for x in sc_raw if str(x).strip()]
+        else:
+            sc_list = []
+        entry: dict[str, Any] = {
+            "schema": "rfdesignbench.m4_trial_change.v1",
+            "version": f"v{len(existing) + 1}",
+            "timestamp": _now(),
+            "agent_version": _current_agent_version(),
+            "job_id": job_id,
+            "device_id": opts.get("device_id"),
+            "trial_name": opts.get("trial_name"),
+            "base_archive_dir": opts.get("base_archive_dir"),
+            "parameter_overrides": dict(opts.get("parameter_overrides") or {}),
+            "structural_changes": sc_list,
+            "rationale": str(opts.get("change_rationale") or "").strip(),
+            "status": result.get("status"),
+            "model": result.get("model_path"),
+            "touchstone": result.get("touchstone_path"),
+        }
+        existing.append(entry)
+        jsonl_path.write_text(
+            "".join(json.dumps(e, ensure_ascii=False, allow_nan=False) + "\n" for e in existing),
+            encoding="utf-8",
+        )
+        lines = [
+            f"# M4 Trial Change Log (`{scope_dir.name}`)",
+            "",
+            "| 版本 | Agent | 器件 | 试算名 | 参数覆盖 | 结构修改说明 | 修改依据 | HFSS 证据 |",
+            "|---|---|---|---|---|---|---|---|",
+        ]
+        for e in existing:
+            ov = json.dumps(e.get("parameter_overrides") or {}, ensure_ascii=False).replace("|", "/")
+            sc_txt = "; ".join(e.get("structural_changes") or []) or "—"
+            rat = (e.get("rationale") or "—").replace("|", "/").replace("\n", " ")
+            ev_parts = [Path(str(e[k])).name for k in ("model", "touchstone") if e.get(k)]
+            ev_txt = f"{e.get('status') or 'recorded'}" + (f" ({', '.join(ev_parts)})" if ev_parts else "")
+            lines.append(
+                f"| {e.get('version')} | `{e.get('agent_version', '—')}` | `{e.get('device_id')}` | "
+                f"`{e.get('trial_name')}` | `{ov}` | {sc_txt.replace('|', '/')} | {rat} | {ev_txt} |"
+            )
+        lines.append("")
+        md_path.write_text("\n".join(lines), encoding="utf-8")
+    except Exception:
+        pass
+
+
 def _execute(base, job_id):
     with _db(base) as db:
         row = db.execute("SELECT * FROM jobs WHERE id=? AND state='running'", (job_id,)).fetchone()
@@ -584,6 +760,7 @@ def _execute(base, job_id):
             parameter_overrides=opts["parameter_overrides"],
             archive_scope=opts.get("archive_scope"),
         )
+        _record_m4_trial_changelog(job_id, opts, result)
     elif row["kind"] == "model_audit":
         from .model_audit import audit_model
         result = audit_model(opts["baseline_run_id"])
@@ -626,20 +803,9 @@ def _execute(base, job_id):
     tmp = folder / "result.tmp"
     tmp.write_text(json.dumps(result, ensure_ascii=False, indent=2, allow_nan=False) + "\n", encoding="utf-8")
     tmp.replace(folder / "result.json")
-    if row["kind"] in ("m4_trial", "m4_audit_3d") and (
-        result.get("status") in ("SOLVED", "completed")
-        or (row["kind"] == "m4_audit_3d" and result.get("status") in ("PASS", "FAIL"))
-    ):
+    if row["kind"] in _PRUNABLE_SOLVER_KINDS:
         try:
-            work_base = os.environ.get("RF_SOLVER_WORK_DIR", "").strip()
-            if not work_base:
-                from .m1_m4_tools import DEFAULT_M4_WORK_DIR
-                work_base = DEFAULT_M4_WORK_DIR
-            stage_name = opts["trial_name"] if row["kind"] == "m4_trial" else f"_3d_{opts['device_id'][:12]}"
-            prune_hfss_solver_caches(
-                archive_dir=result.get("archive_dir"),
-                staging_dir=Path(work_base) / stage_name,
-            )
+            _prune_job_caches(row["kind"], job_id, opts, result)
         except Exception:
             pass
     if result.get("status") not in ("SOLVED", "completed") and not (
@@ -678,8 +844,18 @@ def _drain(base):
                 digest = hashlib.sha256((folder / "result.json").read_bytes()).hexdigest()
             else:
                 msg = f"Deadline exceeded ({row['timeout_s']} s)" if state == "timed_out" else "See stderr.log"
+                if row["kind"] in _PRUNABLE_SOLVER_KINDS:
+                    try:
+                        _prune_job_caches(row["kind"], row["id"], json.loads(row["payload"]), result=None)
+                    except Exception:
+                        pass
         except Exception as exc:
             state, msg = "failed", f"{type(exc).__name__}: {exc}"
+            if row["kind"] in _PRUNABLE_SOLVER_KINDS:
+                try:
+                    _prune_job_caches(row["kind"], row["id"], json.loads(row["payload"]), result=None)
+                except Exception:
+                    pass
         with _db(base) as db:
             db.execute("UPDATE jobs SET state=?,exit_code=?,finished=?,message=?,result_sha256=? WHERE id=?",
                        (state, rc, _now(), msg, digest, row["id"]))

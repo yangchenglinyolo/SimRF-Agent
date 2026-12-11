@@ -13,7 +13,8 @@ import numpy as np
 
 C0_MM_GHZ = 299.792458  # speed of light in mm * GHz
 CHECKS = {"reflection_db", "transmission_db", "isolation_db", "imbalance_db", "phase_difference_deg",
-          "excess_loss_db", "line_z0_ohm", "line_eps_eff", "multiline_eps_eff"}
+          "excess_loss_db", "line_z0_ohm", "line_eps_eff", "multiline_eps_eff",
+          "mutual_coupling_db", "active_reflection_db"}
 
 
 def _db(value) -> np.ndarray:
@@ -141,6 +142,48 @@ def evaluate_gate(ts: dict[str, Any], gate: dict[str, Any],
         elif kind == "isolation_db":
             i, j = (port(p) for p in check["ports"])
             values = np.maximum(_db(s[:, i, j]), _db(s[:, j, i]))
+        elif kind == "mutual_coupling_db":
+            if "max" not in check:
+                raise ValueError("mutual_coupling_db requires a max threshold in dB")
+            if "pairs" in check and check["pairs"] is not None:
+                raw_pairs = check["pairs"]
+                if not isinstance(raw_pairs, list) or not raw_pairs:
+                    raise ValueError("mutual_coupling_db pairs must be a non-empty list of [port_i, port_j]")
+                pair_idx = []
+                for pair in raw_pairs:
+                    if not isinstance(pair, (list, tuple)) or len(pair) != 2 or pair[0] == pair[1]:
+                        raise ValueError(f"Invalid mutual_coupling_db pair: {pair!r}")
+                    pair_idx.append((port(pair[0]), port(pair[1])))
+            else:
+                raw_ports = list(check.get("ports") or range(1, n + 1))
+                idx_ports = [port(p) for p in raw_ports]
+                if len(set(idx_ports)) < 2 or len(set(idx_ports)) != len(idx_ports):
+                    raise ValueError("mutual_coupling_db requires at least two distinct ports")
+                pair_idx = [(idx_ports[a], idx_ports[b]) for a in range(len(idx_ports)) for b in range(a + 1, len(idx_ports))]
+            values = np.max(np.stack([np.maximum(_db(s[:, i, j]), _db(s[:, j, i])) for i, j in pair_idx]), axis=0)
+        elif kind == "active_reflection_db":
+            if "max" not in check:
+                raise ValueError("active_reflection_db requires a max threshold in dB")
+            raw_ports = list(check.get("ports") or range(1, n + 1))
+            idx_ports = [port(p) for p in raw_ports]
+            if len(idx_ports) < 2 or len(set(idx_ports)) != len(idx_ports):
+                raise ValueError("active_reflection_db requires at least two distinct ports")
+            raw_phases = check.get("phases_deg")
+            if raw_phases is None:
+                phases = np.zeros(len(idx_ports), dtype=float)
+            else:
+                if not isinstance(raw_phases, list) or len(raw_phases) != len(idx_ports):
+                    raise ValueError("active_reflection_db phases_deg must match ports length")
+                phases = np.asarray(raw_phases, dtype=float)
+            exc = np.exp(1j * np.radians(phases))
+            gammas = []
+            for m_idx, pi in enumerate(idx_ports):
+                active_gamma = np.zeros(len(f), dtype=complex)
+                for k_idx, pk in enumerate(idx_ports):
+                    active_gamma = active_gamma + s[:, pi, pk] * exc[k_idx]
+                active_gamma = active_gamma / exc[m_idx]
+                gammas.append(_db(active_gamma))
+            values = np.max(np.stack(gammas), axis=0)
         elif kind in ("imbalance_db", "phase_difference_deg", "excess_loss_db"):
             src = port(check["from"])
             outs = [s[:, port(p), src] for p in check["outputs"]]
@@ -196,7 +239,7 @@ def evaluate_gate(ts: dict[str, Any], gate: dict[str, Any],
         out.append({"metric": kind, "value": float(values[k]), "frequency_ghz": float(f_used[k]),
                     "limit": float(limit), "sense": "max" if "max" in check else "min", "passed": bool(ok),
                     "samples": int(len(values)),
-                    **{key: check[key] for key in ("ports", "to", "from", "outputs", "target") if key in check}})
+                    **{key: check[key] for key in ("ports", "pairs", "phases_deg", "to", "from", "outputs", "target") if key in check}})
     if not out:
         raise ValueError("A gate needs at least one check")
     # The two-length value is free of launch parasitics, so it takes precedence for the wavelength.

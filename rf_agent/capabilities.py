@@ -82,6 +82,8 @@ class Tool:
 def _job_output(job, *, include_result=True):
     output = {k: job[k] for k in ("id", "kind", "state", "submitted", "started", "finished", "message",
                                   "job_dir", "result_path", "result_sha256")}
+    if job.get("agent_version") is not None:
+        output["agent_version"] = job["agent_version"]
     if job["state"] in jobs.FAILURES:
         code = {"failed": "JOB_FAILED", "timed_out": "JOB_TIMED_OUT", "interrupted": "JOB_INTERRUPTED"}[job["state"]]
         output["job_error"] = ToolError(code, "The RF job did not complete. See the job log.").error
@@ -456,7 +458,8 @@ def _stage_status(policy, plan_id):
     return _stage_call(staged_build.status, plan_id)
 
 
-def _stage_submit(policy, plan_id, stage_id, request_id, geometry=None, candidate=None, rules=None):
+def _stage_submit(policy, plan_id, stage_id, request_id, geometry=None, candidate=None, rules=None,
+                  structural_change=None, change_rationale=None, derived_from=None):
     from . import staged_build
     if (geometry is None) == (candidate is None) or (candidate is None) != (rules is None):
         raise _fail("INVALID_INPUT", "Pass either a native device geometry, or a planar candidate together with its rules")
@@ -467,10 +470,21 @@ def _stage_submit(policy, plan_id, stage_id, request_id, geometry=None, candidat
             raise _fail("INVALID_INPUT", "Staged solves support the native divider, ring and transformer builders", "geometry")
     else:
         kind, payload = "planar_candidate", {"candidate": candidate, "rules": rules, "case_id": stage_id}
-    out = _stage_call(staged_build.submit_stage, plan_id, stage_id, kind, payload, request_id,
-                      queue_budget=(policy.queue_scope, policy.solve_budget))
+    out = _stage_call(
+        staged_build.submit_stage,
+        plan_id,
+        stage_id,
+        kind,
+        payload,
+        request_id,
+        queue_budget=(policy.queue_scope, policy.solve_budget),
+        structural_change=structural_change,
+        change_rationale=change_rationale,
+        derived_from=derived_from,
+    )
     job = jobs.get_job(out["job_id"], tool_scope=policy.queue_scope)
     return {"id": job["id"], "state": job["state"], "stage": stage_id, "stale_downstream": out["stale_downstream"],
+            "version": out.get("version"),
             "next_action": f"rf_job_status until completed, then rf_stage_settle for {stage_id}"}
 
 
@@ -479,14 +493,89 @@ def _stage_settle(policy, plan_id, stage_id):
     return _stage_call(staged_build.settle_stage, plan_id, stage_id)
 
 
-def _stage_register_external(policy, plan_id, stage_id, model, touchstone, convergence_file):
+def _stage_register_external(policy, plan_id, stage_id, model, touchstone, convergence_file,
+                             structural_change=None, change_rationale=None, derived_from=None):
     from . import staged_build
-    return _stage_call(staged_build.register_external, plan_id, stage_id, model, touchstone, convergence_file)
+    return _stage_call(
+        staged_build.register_external,
+        plan_id,
+        stage_id,
+        model,
+        touchstone,
+        convergence_file,
+        structural_change=structural_change,
+        change_rationale=change_rationale,
+        derived_from=derived_from,
+    )
+
+
+def _stage_gate_template(policy, template, band_ghz, *, center_ghz=None, length_mm=None, er=None,
+                         target_ohm=50.0, return_loss_db=None, insertion_loss_db=None,
+                         isolation_db=15.0, imbalance_db=0.3, phase_deg=5.0, excess_loss_db=0.5,
+                         z0_tolerance_pct=5.0, ports=None, mutual_coupling_db=15.0,
+                         active_reflection_db=10.0):
+    from . import staged_build
+    if not isinstance(band_ghz, list) or len(band_ghz) != 2 or float(band_ghz[0]) >= float(band_ghz[1]):
+        raise _fail("INVALID_INPUT", "band_ghz must be [low_ghz, high_ghz] with low < high", "band_ghz")
+    band = [float(band_ghz[0]), float(band_ghz[1])]
+    if template == "line":
+        if center_ghz is None or length_mm is None or er is None:
+            raise _fail("INVALID_INPUT", "template='line' requires center_ghz, length_mm, and er", "template")
+        gate = staged_build.line_gate(
+            band, float(center_ghz), float(length_mm), float(er),
+            target_ohm=float(target_ohm),
+            return_loss_db=float(20.0 if return_loss_db is None else return_loss_db),
+            z0_tolerance_pct=float(z0_tolerance_pct),
+        )
+        notes = "Required for 'line' stages; passes guided_wavelength_mm and z0_ohm_median to downstream handoff."
+    elif template == "through":
+        gate = staged_build.through_gate(
+            band,
+            return_loss_db=float(15.0 if return_loss_db is None else return_loss_db),
+            insertion_loss_db=float(0.8 if insertion_loss_db is None else insertion_loss_db),
+        )
+        notes = "Recommended for 'sma_launch' and 'transition' stages."
+    elif template == "divider":
+        gate = staged_build.divider_gate(
+            band,
+            return_loss_db=float(15.0 if return_loss_db is None else return_loss_db),
+            isolation_db=float(isolation_db),
+            imbalance_db=float(imbalance_db),
+            phase_deg=float(phase_deg),
+            excess_loss_db=float(excess_loss_db),
+        )
+        notes = "Default gate for three-port equal in-phase divider 'unit'/'device' stages (P1 in, P2/P3 out)."
+    elif template == "antenna_unit":
+        gate = staged_build.antenna_unit_gate(
+            band,
+            return_loss_db=float(10.0 if return_loss_db is None else return_loss_db),
+        )
+        notes = "Default gate for single-port 'antenna_unit' or 'antenna_unit_mod' stages."
+    elif template == "antenna_array":
+        arr_ports = list(ports) if ports is not None else [1, 2]
+        if len(arr_ports) < 2 or len(set(arr_ports)) != len(arr_ports):
+            raise _fail("INVALID_INPUT", "template='antenna_array' requires at least 2 distinct port indices in ports", "ports")
+        gate = staged_build.antenna_array_gate(
+            band,
+            [int(p) for p in arr_ports],
+            return_loss_db=float(10.0 if return_loss_db is None else return_loss_db),
+            mutual_coupling_db=float(mutual_coupling_db),
+            active_reflection_db=float(active_reflection_db),
+        )
+        notes = "Default multi-port gate for 'antenna_array' stages (reflection_db + mutual_coupling_db + active_reflection_db)."
+    else:
+        raise _fail("INVALID_INPUT", f"Unsupported gate template: {template}", "template")
+    return {"template": template, "gate": gate, "notes": notes}
 
 
 def _stage_handoff(policy, plan_id, stage_id):
     from . import staged_build
     return _stage_call(staged_build.handoff, plan_id, stage_id)
+
+
+def _stage_workflow_audit(policy, plan_id, require_structural_log=True):
+    from . import staged_build
+    return _stage_call(staged_build.audit_workflow, plan_id, require_structural_log=bool(require_structural_log))
 
 
 _TERMINAL_JOB_STATES = ("completed", "failed", "timed_out", "interrupted", "canceled", "rejected")
@@ -1397,7 +1486,7 @@ def _blind_bare_active() -> bool:
     return _blind_sandbox_active() and os.environ.get("RF_BLIND_BARE") == "1"
 
 
-def _resolve_m4_archive_arg(policy, archive_dir, *, allow_blind_default: bool = False):
+def _resolve_m4_archive_arg(policy, archive_dir, *, allow_blind_default: bool = False, allow_runs_root: bool = False):
     if archive_dir is None:
         if _blind_sandbox_active():
             if allow_blind_default:
@@ -1409,6 +1498,14 @@ def _resolve_m4_archive_arg(policy, archive_dir, *, allow_blind_default: bool = 
                         raise _fail("INVALID_INPUT", str(exc), "archive_dir") from exc
             raise _fail("INVALID_INPUT", "archive_dir is required in blind sandbox mode", "archive_dir")
         return None
+    if allow_runs_root and not _blind_sandbox_active():
+        p = Path(archive_dir)
+        if not p.is_absolute():
+            p = m1_m4_tools.ROOT / p
+        resolved = p.resolve()
+        if not resolved.is_relative_to((m1_m4_tools.ROOT / "runs").resolve()):
+            raise _fail("INVALID_INPUT", "archive_dir must reside under runs/", "archive_dir")
+        return resolved
     try:
         return m1_m4_tools.validate_archive_dir_in_runs(archive_dir)
     except ValueError as exc:
@@ -1421,14 +1518,128 @@ def _resolve_m4_trial_archives(policy, trial_archive_dirs):
     return [str(_resolve_m4_archive_arg(policy, d)) for d in trial_archive_dirs]
 
 
-def _m1_validity_gate(policy, device_id, archive_dir=None, max_delta_s=0.02, knowledge_notes=None):
-    resolved = _resolve_m4_archive_arg(policy, archive_dir, allow_blind_default=False)
-    return m1_m4_tools.m1_validity_gate(
-        device_id=device_id,
-        archive_dir=resolved,
-        max_delta_s=float(max_delta_s),
-        knowledge_notes=knowledge_notes,
-    )
+def _m1_validity_gate(policy, device_id=None, archive_dir=None, max_delta_s=0.02, knowledge_notes=None,
+                      custom_spec=None, require_3d_audit=True):
+    resolved = _resolve_m4_archive_arg(policy, archive_dir, allow_blind_default=False, allow_runs_root=(device_id is None))
+    if device_id is None and resolved is None:
+        raise _fail("INVALID_INPUT", "Provide device_id or archive_dir", "device_id")
+    try:
+        return m1_m4_tools.m1_validity_gate(
+            device_id=device_id,
+            archive_dir=resolved,
+            max_delta_s=float(max_delta_s),
+            knowledge_notes=knowledge_notes,
+            require_3d_audit=bool(require_3d_audit),
+            custom_spec=custom_spec,
+        )
+    except ValueError as exc:
+        raise _fail("INVALID_INPUT", str(exc)[:240], "custom_spec" if custom_spec is not None else "archive_dir") from exc
+
+
+def _trial_digest(policy, job_id=None, archive_dir=None, device_id=None, custom_spec=None, require_3d_audit=None):
+    if job_id is None and archive_dir is None:
+        raise _fail("INVALID_INPUT", "Provide at least one of job_id or archive_dir", "job_id")
+    scope = policy.queue_scope if policy.readable_runs is not None else None
+    job_raw = None
+    job_summary = None
+    if job_id is not None:
+        job_raw = jobs.get_job(job_id, tool_scope=scope)
+        job_summary = _job_status(policy, job_id, wait_seconds=0)
+        if device_id is None and isinstance((job_raw or {}).get("payload"), dict):
+            cand_dev = job_raw["payload"].get("device_id")
+            if cand_dev in m1_m4_tools.M4_NON_ARRAY_DEVICES:
+                device_id = cand_dev
+        if job_summary["state"] != "completed":
+            return {
+                "job_id": job_id,
+                "job_state": job_summary["state"],
+                "agent_version": job_summary.get("agent_version"),
+                "device_id": device_id,
+                "archive_dir": archive_dir,
+                "gate_verdict": None,
+                "ready_for_acceptance": False,
+                "layers": None,
+                "failing_metrics": [],
+                "tightest_metric": None,
+                "artifacts": None,
+                "next_action": (
+                    f"Call rf_job_status(job_id='{job_id}', wait_seconds=30) until completed."
+                    if job_summary["state"] in ("queued", "running")
+                    else f"Job {job_id} ended with state={job_summary['state']}; inspect {job_summary.get('job_dir')} stderr.log."
+                ),
+            }
+        if archive_dir is None:
+            if isinstance(job_summary.get("archive_dir"), str):
+                archive_dir = job_summary["archive_dir"]
+            elif isinstance(job_summary.get("touchstone_path"), str):
+                archive_dir = str(Path(job_summary["touchstone_path"]).resolve().parent)
+            elif isinstance(job_summary.get("touchstone"), str):
+                archive_dir = str(Path(job_summary["touchstone"]).resolve().parent)
+            elif isinstance((job_summary.get("evidence") or {}).get("touchstone_path"), str):
+                archive_dir = str(Path(job_summary["evidence"]["touchstone_path"]).resolve().parent)
+            elif isinstance(job_summary.get("attempts"), list) and job_summary["attempts"]:
+                ts_att = (((job_summary["attempts"][-1] or {}).get("artifacts") or {}).get("touchstone") or {}).get("path")
+                if isinstance(ts_att, str):
+                    archive_dir = str(Path(ts_att).resolve().parent)
+            if archive_dir is None:
+                archive_dir = job_summary.get("job_dir")
+
+    resolved = _resolve_m4_archive_arg(policy, archive_dir, allow_blind_default=False, allow_runs_root=True)
+    if device_id is None and resolved is None:
+        raise _fail("INVALID_INPUT", "Could not infer archive_dir from job result; pass archive_dir explicitly", "archive_dir")
+    eff_req_3d = bool(require_3d_audit) if require_3d_audit is not None else bool(device_id)
+    try:
+        m1 = m1_m4_tools.m1_validity_gate(
+            device_id=device_id,
+            archive_dir=resolved,
+            require_3d_audit=eff_req_3d,
+            custom_spec=custom_spec,
+        )
+    except ValueError as exc:
+        raise _fail("INVALID_INPUT", str(exc)[:240], "custom_spec" if custom_spec is not None else "archive_dir") from exc
+
+    sc = m1.get("spec_compliance") or {}
+    mv = m1.get("model_validity") or {}
+    pc = m1.get("physical_consistency") or {}
+    diag = m1.get("engineering_diagnostics") or {}
+    arts = m1.get("artifacts") or {}
+    verdict = m1.get("gate_verdict")
+    if verdict == "VALID_PASS":
+        next_act = "All 3 M1 layers passed; proceed to delivery or rf_m4_submit_audit_3d if not yet audited."
+    elif verdict == "VALID_PASS_UNAUDITED":
+        next_act = "M1 pass (3D audit skipped); run 3D audit before final delivery if required."
+    elif verdict == "VALID_FAIL" or verdict == "VALID_FAIL_UNAUDITED":
+        next_act = f"Fix failing metrics {sc.get('failing_metrics') or []} (tightest={diag.get('tightest_metric')})."
+    elif verdict == "VALID_SPEC_UNKNOWN":
+        next_act = "Physical & model checks passed, but spec_compliance is UNKNOWN; supply device_id or custom_spec."
+    else:
+        next_act = f"Gate blocked ({verdict}): inspect model_validity={mv.get('checks')} and physical_consistency."
+    return {
+        "job_id": job_id,
+        "job_state": job_summary["state"] if job_summary else None,
+        "agent_version": (job_summary or {}).get("agent_version"),
+        "device_id": device_id,
+        "archive_dir": m1.get("archive_dir"),
+        "gate_verdict": verdict,
+        "ready_for_acceptance": bool(m1.get("ready_for_acceptance")),
+        "layers": {
+            "model_validity": mv.get("status"),
+            "physical_consistency": pc.get("status"),
+            "spec_compliance": sc.get("status"),
+        },
+        "pvs": sc.get("pvs"),
+        "all_constraints_passed": sc.get("all_constraints_passed"),
+        "failing_metrics": list(sc.get("failing_metrics") or []),
+        "tightest_metric": diag.get("tightest_metric"),
+        "derived": sc.get("derived"),
+        "artifacts": {
+            "model_path": arts.get("model_path"),
+            "touchstone_path": arts.get("touchstone_path"),
+            "model_sha256": arts.get("model_sha256"),
+            "touchstone_sha256": arts.get("touchstone_sha256"),
+        },
+        "next_action": next_act,
+    }
 
 
 def _m1_physics_reduce(policy, device_id=None, archive_dir=None, array_archive_dir=None, eps_eff=2.5, s11_limit_db=None):
@@ -1631,7 +1842,8 @@ def _submit_m4_audit_3d(policy, device_id, request_id=None, archive_scope=None, 
     return "m4_audit_3d", payload
 
 
-def _submit_m4_trial(policy, device_id, trial_name, parameter_overrides, base_archive_dir=None, archive_dir=None, request_id=None):
+def _submit_m4_trial(policy, device_id, trial_name, parameter_overrides, base_archive_dir=None, archive_dir=None,
+                     request_id=None, structural_change=None, change_rationale=None):
     raw_base = base_archive_dir if base_archive_dir is not None else archive_dir
     base_arch = _resolve_m4_archive_arg(policy, raw_base, allow_blind_default=True)
     if base_arch is None:
@@ -1651,6 +1863,12 @@ def _submit_m4_trial(policy, device_id, trial_name, parameter_overrides, base_ar
         "trial_name": safe_trial,
         "parameter_overrides": {str(k): float(v) for k, v in parameter_overrides.items()},
     }
+    if structural_change is not None:
+        cleaned_sc = [str(x).strip() for x in structural_change if str(x).strip()]
+        if cleaned_sc:
+            payload["structural_change"] = cleaned_sc
+    if isinstance(change_rationale, str) and change_rationale.strip():
+        payload["change_rationale"] = change_rationale.strip()
     if policy.scope:
         import re as _re
         safe_scope = _re.sub(r"[^A-Za-z0-9_-]", "_", str(policy.scope))[:24]
@@ -1670,19 +1888,42 @@ _TOOLS = {
         {"module": {"type": "string"}, "total_devices": {"type": "integer"}, "devices": {"type": "array"}, "excluded_array_devices": {"type": "array"}},
     ),
     "rf_m1_validity_gate": Tool(
-        "M1 Three-Layer Failure Understanding Gate: strictly separates model_validity, physical_consistency, and spec_compliance with fact_id anchors and interpretive-only knowledge notes.",
+        "M1 Three-Layer Failure Understanding Gate: strictly separates model_validity, physical_consistency, and spec_compliance with fact_id anchors and interpretive-only knowledge notes. Supports generic/staged archives via archive_dir + optional custom_spec (no device_id required).",
         _object({
             "device_id": _M4_DEVICE,
             "archive_dir": {"type": "string", "minLength": 1, "maxLength": 240},
             "max_delta_s": {"type": "number", "exclusiveMinimum": 0, "maximum": 0.2},
             "knowledge_notes": {"type": "array", "maxItems": 20, "items": _MESSAGE},
-        }, ("device_id",)),
+            "custom_spec": {
+                "type": "object",
+                "description": "Optional stage_gates-compatible spec {band_ghz, center_ghz, checks: [...]} when device_id is omitted.",
+            },
+            "require_3d_audit": {"type": "boolean"},
+        }, ()),
         _m1_validity_gate,
         {
-            "module": {"type": "string"}, "device_id": {"type": "string"},
+            "module": {"type": "string"}, "device_id": {"type": ["string", "null"]},
             "gate_verdict": {"type": "string"}, "ready_for_acceptance": {"type": "boolean"},
             "model_validity": {"type": "object"}, "physical_consistency": {"type": "object"},
             "spec_compliance": {"type": "object"}, "evidence_facts": {"type": "array"},
+        },
+    ),
+    "rf_trial_digest": Tool(
+        "One-shot read-only post-solve digest: merges rf_job_status + rf_m1_validity_gate (with optional custom_spec) into a compact <3KB verdict, tightest metric, SHA-256 artifacts, and next_action.",
+        _object({
+            "job_id": {"type": "string", "pattern": r"^j_[0-9a-f]{18}$(?![\s\S])"},
+            "archive_dir": {"type": "string", "minLength": 1, "maxLength": 240},
+            "device_id": _M4_DEVICE,
+            "custom_spec": {"type": "object"},
+            "require_3d_audit": {"type": "boolean"},
+        }, ()),
+        _trial_digest,
+        {
+            "gate_verdict": {"type": ["string", "null"]},
+            "ready_for_acceptance": {"type": "boolean"},
+            "layers": {"type": ["object", "null"]},
+            "failing_metrics": {"type": "array"},
+            "next_action": {"type": "string"},
         },
     ),
     "rf_m2_diagnose": Tool(
@@ -1957,6 +2198,8 @@ _TOOLS = {
                     "description": "Positive finite value (mm <= 200; ohm <= 2000).",
                 },
             },
+            "structural_change": {"type": "array", "items": {"type": "string", "minLength": 1, "maxLength": 240}, "maxItems": 12},
+            "change_rationale": {"type": "string", "minLength": 1, "maxLength": 400},
             "request_id": _KEY,
         }, ("device_id", "trial_name", "parameter_overrides")),
         _submit_m4_trial, _JOB, ("queue", "solver", "archive"), lambda args: 1,
@@ -2120,15 +2363,15 @@ _TOOLS = {
                 ("archive_dir", "target_center_ghz", "parameters", "locked")),
         _frequency_scaling, {"status": {"type": "string"}}),
     "rf_stage_plan_create": Tool(
-        "Freeze a staged build plan: line -> unit -> device, with sma_launch and transition stages verified on "
-        "their own before a device_with_sma or stacked_device. Each stage has a gate (band_ghz plus checks on "
-        "reflection_db, transmission_db, isolation_db, imbalance_db, phase_difference_deg, excess_loss_db, "
-        "line_z0_ohm, line_eps_eff). A stage opens only after the stages it requires pass on HFSS evidence.",
+        "Freeze a bottom-up staged build plan: line -> unit -> device (dividers/couplers) or antenna_unit -> "
+        "antenna_unit_mod -> antenna_array (antennas), with sma_launch and transition stages verified on their own "
+        "before a device_with_sma or stacked_device. Each stage has a gate and opens only after prerequisites pass on HFSS.",
         _object({"plan_id": _STAGE_ID, "title": {"type": "string", "maxLength": 120},
                  "solve_budget": {"type": "integer", "minimum": 1, "maximum": 50},
                  "stages": {"type": "array", "minItems": 1, "maxItems": 16, "items": _object({
                      "id": _STAGE_ID, "kind": {"enum": ["line", "unit", "device", "sma_launch", "transition",
-                                                        "device_with_sma", "stacked_device"]},
+                                                        "device_with_sma", "stacked_device",
+                                                        "antenna_unit", "antenna_unit_mod", "antenna_array"]},
                      "requires": {"type": "array", "items": _STAGE_ID, "uniqueItems": True},
                      "gate": {"type": "object"}, "note": {"type": "string", "maxLength": 240}},
                      ("id", "kind", "gate"))}},
@@ -2137,10 +2380,19 @@ _TOOLS = {
     "rf_stage_status": Tool("Read a staged plan: state of every stage, what blocks it, solves used, and the next action.",
                             _object({"plan_id": _STAGE_ID}, ("plan_id",)), _stage_status, _STAGE_STATUS),
     "rf_stage_submit": Tool(
-        "Queue one HFSS solve for an open stage. Pass a native device geometry, or a planar trace candidate with "
-        "its frozen rules (preflighted before queuing). Refused with STAGE_LOCKED while a required stage has not passed.",
+        "Queue one HFSS solve for an open stage and append a versioned design/structural changelog entry. "
+        "Pass a native device geometry, or a planar trace candidate with its frozen rules. Refused with STAGE_LOCKED while prerequisites fail.",
         _object({"plan_id": _STAGE_ID, "stage_id": _STAGE_ID, "request_id": _KEY, "geometry": _BUILD_GEOMETRY,
-                 "candidate": {"type": "object"}, "rules": {"type": "object"}}, ("plan_id", "stage_id", "request_id")),
+                 "candidate": {"type": "object"}, "rules": {"type": "object"},
+                 "structural_change": {"type": "array", "items": {"type": "string", "minLength": 1, "maxLength": 240}, "maxItems": 12},
+                 "change_rationale": {"type": "string", "maxLength": 400},
+                 "derived_from": {"type": "array", "maxItems": 12, "items": _object({
+                     "stage": _STAGE_ID,
+                     "key": {"type": "string", "minLength": 1, "maxLength": 64},
+                     "value_used": {"type": "number"},
+                     "tol_pct": {"type": "number", "minimum": 0, "maximum": 100},
+                 }, ("stage", "key", "value_used"))}},
+                ("plan_id", "stage_id", "request_id")),
         _stage_submit, {**_JOB, "stage": {"type": "string"}, "next_action": {"type": "string"}},
         ("queue", "solver", "staged"), lambda args: 1, self_submitting=True),
     "rf_stage_settle": Tool(
@@ -2149,16 +2401,55 @@ _TOOLS = {
         _object({"plan_id": _STAGE_ID, "stage_id": _STAGE_ID}, ("plan_id", "stage_id")),
         _stage_settle, _STAGE_REPORT, ("staged",), lambda args: 0, self_submitting=True),
     "rf_stage_register_external": Tool(
-        "Gate an open stage on a project solved outside the queue, such as an SMA launch or a layer transition. "
-        "Paths are repository-relative: the .aedt, its .sNp, and the HFSS convergence export.",
+        "Gate an open stage on an external project (SMA launch, antenna unit, modified element, array, transition) "
+        "and log its versioned structural change entry.",
         _object({"plan_id": _STAGE_ID, "stage_id": _STAGE_ID, "model": _REPO_PATH, "touchstone": _REPO_PATH,
-                 "convergence_file": _REPO_PATH}, ("plan_id", "stage_id", "model", "touchstone", "convergence_file")),
+                 "convergence_file": _REPO_PATH,
+                 "structural_change": {"type": "array", "items": {"type": "string", "minLength": 1, "maxLength": 240}, "maxItems": 12},
+                 "change_rationale": {"type": "string", "maxLength": 400},
+                 "derived_from": {"type": "array", "maxItems": 12, "items": _object({
+                     "stage": _STAGE_ID,
+                     "key": {"type": "string", "minLength": 1, "maxLength": 64},
+                     "value_used": {"type": "number"},
+                     "tol_pct": {"type": "number", "minimum": 0, "maximum": 100},
+                 }, ("stage", "key", "value_used"))}},
+                ("plan_id", "stage_id", "model", "touchstone", "convergence_file")),
         _stage_register_external, _STAGE_REPORT, ("staged",), lambda args: 0, self_submitting=True),
+    "rf_stage_gate_template": Tool(
+        "Return a ready-to-use stage gate JSON template for 'line', 'through', 'divider', 'antenna_unit', or 'antenna_array'.",
+        _object({
+            "template": {"type": "string", "enum": ["line", "through", "divider", "antenna_unit", "antenna_array"]},
+            "band_ghz": {"type": "array", "minItems": 2, "maxItems": 2, "items": _POSITIVE},
+            "center_ghz": _POSITIVE,
+            "length_mm": _POSITIVE,
+            "er": {"type": "number", "minimum": 1},
+            "target_ohm": _POSITIVE,
+            "return_loss_db": _POSITIVE,
+            "insertion_loss_db": _POSITIVE,
+            "isolation_db": _POSITIVE,
+            "imbalance_db": _POSITIVE,
+            "phase_deg": _POSITIVE,
+            "excess_loss_db": _POSITIVE,
+            "z0_tolerance_pct": _POSITIVE,
+            "ports": {"type": "array", "minItems": 2, "maxItems": 64, "items": {"type": "integer", "minimum": 1}},
+            "mutual_coupling_db": _POSITIVE,
+            "active_reflection_db": _POSITIVE,
+        }, ("template", "band_ghz")),
+        _stage_gate_template,
+        {"template": {"type": "string"}, "gate": {"type": "object"}, "notes": {"type": "string"}},
+    ),
     "rf_stage_handoff": Tool(
         "Quantities a passed stage hands on, e.g. the extracted Z0, effective permittivity and guided wavelength of a "
         "verified line, with the model and Touchstone they came from.",
         _object({"plan_id": _STAGE_ID, "stage_id": _STAGE_ID}, ("plan_id", "stage_id")),
         _stage_handoff, {"stage": {"type": "string"}, "derived": {"type": "object"}}),
+    "rf_stage_workflow_audit": Tool(
+        "Audit a staged design plan for bottom-up prerequisite ordering, no premature downstream submissions, "
+        "complete version/structural change logs (design_changelog.jsonl / DESIGN_CHANGELOG.md), and HFSS evidence.",
+        _object({"plan_id": _STAGE_ID, "require_structural_log": {"type": "boolean"}}, ("plan_id",)),
+        _stage_workflow_audit,
+        {"plan_id": {"type": "string"}, "passed": {"type": "boolean"}, "checks": {"type": "array"},
+         "failed_checks": {"type": "array"}, "changelog_count": {"type": "integer"}}),
     "rf_job_status": Tool(
         "Read a job without changing its state. Pass wait_seconds (e.g. 30, max 45) to wait for a running HFSS solve/audit instead of empty polling. A completed job may fail RF constraints.",
         _object({

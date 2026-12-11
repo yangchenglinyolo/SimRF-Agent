@@ -17,15 +17,24 @@
 
 把「模型本身有没有算对」、「结果符不符合基本物理定律」和「电性能指标过没过」拆成三层独立结论，每条结论都带编号锚点 `fact_id`；外部传入的知识笔记只放在解释字段里，不能篡改物理判据。
 
-- 必填入参：`device_id`
-- 可选入参：`archive_dir`、`max_delta_s`、`knowledge_notes`
+`v0.5.0` 起不再强制要求 `device_id`：未登记的新拓扑或自底向上分阶段归档（如 `runs/archives/staged/...`）可直接传 `archive_dir` + `custom_spec` 做通用三层门禁；如果未传 `device_id` 与 `custom_spec` 且目录无 `metrics.json`，第三层严格保持 `UNKNOWN`（不会误判通过）。
+
+- 可选入参：`device_id`、`archive_dir`、`custom_spec`、`max_delta_s`、`knowledge_notes`
 - 主要返回：`gate_verdict`、`ready_for_acceptance`、`model_validity`、`physical_consistency`、`spec_compliance`、`evidence_facts`
 
 ```powershell
 '{"device_id":"mmw_28g_siw_bpf_v4","archive_dir":"<归档目录路径>"}' | .\RF-Agent.cmd tools call rf_m1_validity_gate
 ```
 
-### 2. `rf_m1_physics_reduce`
+### 2. `rf_trial_digest`（v0.5.0 新增）
+
+一次调用聚合 `rf_job_status` 与 `rf_m1_validity_gate`：等待或读取作业结果并立刻完成三层门禁核查，返回 `< 3 KB` 紧凑摘要、`tightest_metric`、SHA-256 证据路径、绑定 `agent_version` 与 `next_action`。
+
+- 必填入参：`job_id`
+- 可选入参：`wait_seconds`、`device_id`、`custom_spec`、`max_delta_s`
+- 主要返回：`job_state`、`gate_verdict`、`tightest_metric`、`evidence_paths`、`next_action`
+
+### 2. `rf_m1_physics_reduce`（M1 物理降维）
 
 对 Touchstone 数据和几何参数做零成本第一性原理降维分析，涵盖耗散矩阵 D-matrix SVD、C4/U2 特征模、群时延色散、Bode-Fano 匹配界限、阻抗象限与陷波斜率、TDR IFFT、特征模（CMA）、Vector Fitting、耦合矩阵提取、有源 TARC、Kramers-Kronig 以及 Rollett K 稳定性因子。
 
@@ -101,15 +110,16 @@
 
 - **`rf_m4_list_devices`** / **`rf_list_devices`**：分别列出参数化复杂/毫米波/论文器件模板目录与基础原生微带器件族（端口定义、支持操作与频带）。
 - **`rf_size_device`** / **`rf_validate_geometry`**：计算候选几何尺寸（支持传入自然语言 `task` 或显式频率/介电常数/板厚参数），并在提交前静态校验 Geometry IR。
-- **`rf_stage_status`** / **`rf_stage_handoff`**：查看自底向上分阶段设计进度、阻塞条件与已通过阶段交接给下游的提取物理量（如实测校准的 `Z0`、`εeff`、`λg`）。
-- **`rf_job_status`** / **`rf_get_run`**：无副作用查询异步队列作业状态（可传 `wait_seconds` 最多阻塞等待 45 秒），作业完成后用 `rf_get_run` 读取 `.aedt`、`.sNp` 和全频带指标判定。
+- **`rf_stage_status`** / **`rf_stage_handoff`** / **`rf_stage_gate_template`** / **`rf_stage_workflow_audit`**：查看自底向上分阶段设计进度与阻塞条件；从已通过阶段提取向下游交接的实测提取量（`Z0`、`εeff`、`λg` 等）；获取 `line` / `through` / `divider` / `antenna_unit` / `antenna_array` 标准门禁模板（阵列模板包含 `mutual_coupling_db` 与 `active_reflection_db`）；审计完整分阶段与 `derived_from` 溯源台账。
+- **`rf_job_status`** / **`rf_get_run`**：无副作用查询异步队列作业状态（可传 `wait_seconds` 最多阻塞等待 45 秒，返回附带 `agent_version`），作业完成后用 `rf_get_run` 读取 `.aedt`、`.sNp` 和全频带指标判定。
 
 ### 2. 写权限提交工具（需开启 `RF_TOOL_WRITE_SCOPE` 与 `RF_TOOL_SOLVE_BUDGET`）
 
 - **`rf_m4_submit_reproduce`**：对 `rf_m4_list_devices` 中的参数化器件发起原生 HFSS 2026.1 复现求解并生成 M1 证据归档（必传 `device_id`、`request_id`）。
-- **`rf_m4_submit_trial`**：从已有基线归档出发，按 `parameter_overrides` 覆写参数、做 Shapely 几何预检并排队提交 1 次真实 HFSS 求解（必传 `device_id`、`trial_name`、`parameter_overrides`）。
+- **`rf_m4_submit_trial`**：从已有基线归档出发，按 `parameter_overrides` 覆写参数、做 Shapely 几何预检并排队提交 1 次真实 HFSS 求解（必传 `device_id`、`trial_name`、`parameter_overrides`；可选传 `structural_change` 与 `change_rationale` 记录进 `design_changelog.jsonl` / `DESIGN_CHANGELOG.md`）。
 - **`rf_m4_submit_audit_3d`**：在不消耗新求解的前提下，拉起独立 HFSS 实例打开已归档工程检查 3D 几何、铜体 `solve_inside=False`、材料、变量绑定与网格重叠，并导出三视图截图。
-- **基础原生器件提交**：`rf_submit_design`（综合或按指定 `geometry` 闭环建模与修正）、`rf_submit_build`（单次建模板求解）、`rf_submit_repair`（从已验证归档定向修正）、`rf_submit_model_audit`（原生几何独立审计）。
+- **分阶段流程控制**：`rf_stage_plan_create`（创建分阶段计划）、`rf_stage_submit`（提交阶段试算，支持 `derived_from` 上游交接溯源校验）、`rf_stage_settle`（结算门禁结果）、`rf_stage_register_external`（登记外部仿真结果并核验 `derived_from`）。
+- **基础原生器件提交**：`rf_submit_design`（综合或按指定 `geometry` 闭环建模与修正）、`rf_submit_build`（单次建模板求解）、`rf_submit_repair`（从已验证归档定向修正）、`rf_submit_model_audit`（原生几何独立审计）、`rf_submit_a_short_match`（短桩匹配单次求解）。
 
 ---
 

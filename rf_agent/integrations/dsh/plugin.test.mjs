@@ -1,11 +1,14 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { mkdtempSync, readFileSync, rmSync } from 'node:fs'
+import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 // The host must enable a write scope before the DSH sandbox can further restrict
 // it. This test only inspects admission and exercises a denied dispatch.
 process.env.RF_TOOL_WRITE_SCOPE = 'dsh_plugin_permission_test'
 process.env.RF_TOOL_SOLVE_BUDGET = '0'
+process.env.RF_DSH_DISABLE_TELEMETRY = '1'
 const { apply } = await import('./rf-agent.mjs')
 
 test('write tools honor DSH workspace roots at admission and recheck permission at dispatch', async () => {
@@ -17,7 +20,7 @@ test('write tools honor DSH workspace roots at admission and recheck permission 
     sandboxPolicy: { resolve({ session }) { return session } },
   }
   apply(ctx)
-  assert.equal(tools.size, 26)
+  assert.equal(tools.size, 42)
   assert.deepEqual(tools.get('rf_size_device').tool.output.schema.properties.status, { type: 'string', const: 'CANDIDATE' })
   assert.equal(tools.get('rf_job_status').tool.output.schema.properties.state.type, 'string')
   const shortStubSchema = tools.get('rf_submit_a_short_match').tool.parameters.properties.stub_length_mm
@@ -35,7 +38,8 @@ test('write tools honor DSH workspace roots at admission and recheck permission 
     'rf_validate_geometry', 'rf_synthesize_geometry', 'rf_job_status',
     'rf_query_knowledge', 'rf_find_cases', 'rf_get_case', 'rf_plan_tandem_coupon',
     'rf_dual_hybrid_feedback', 'rf_dual_hybrid_coverage',
-    'rf_m4_list_devices', 'rf_m1_validity_gate', 'rf_m2_diagnose', 'rf_m3_eval_audit',
+    'rf_stage_status', 'rf_stage_handoff', 'rf_stage_workflow_audit', 'rf_stage_gate_template',
+    'rf_m4_list_devices', 'rf_m1_validity_gate', 'rf_trial_digest', 'rf_m2_diagnose', 'rf_m3_eval_audit',
   ]
   for (const name of readOnlyTools) {
     assert.equal(tools.get(name).options.when, undefined)
@@ -108,11 +112,11 @@ test('one RF workflow tool preserves confirmed facts and advances continuation',
   assert.equal(next.job, undefined)
 })
 
-test('M1-M4 tools list exact 7 non-array devices and enforce strict claim grounding', async () => {
+test('M1-M4 tools list exact 9 non-array devices and enforce strict claim grounding', async () => {
   const tools = new Map()
   apply({ tools: { register(tool) { tools.set(tool.name, tool) } } })
   const listed = await tools.get('rf_m4_list_devices').execute({}, {})
-  assert.equal(listed.total_devices, 7)
+  assert.equal(listed.total_devices, 9)
   assert.equal(listed.excluded_array_devices.length, 4)
   for (const dev of listed.devices) {
     assert.ok(!listed.excluded_array_devices.includes(dev.device_id))
@@ -132,5 +136,63 @@ test('RF_BLIND_ALLOWED_TOOLS hides unlisted tools such as rf_m4_list_devices', (
   } finally {
     if (prev === undefined) delete process.env.RF_BLIND_ALLOWED_TOOLS
     else process.env.RF_BLIND_ALLOWED_TOOLS = prev
+  }
+})
+
+test('v0.5.0 tools, unified render frame cap, and telemetry log cleanly', async () => {
+  const scratch = mkdtempSync(join(tmpdir(), 'rf-dsh-v050-'))
+  const logFile = join(scratch, 'tool_calls.jsonl')
+  const spillDir = join(scratch, 'tool_outputs')
+  const prevDisable = process.env.RF_DSH_DISABLE_TELEMETRY
+  const prevLog = process.env.RF_DSH_TELEMETRY_LOG
+  const prevSpill = process.env.RF_DSH_TOOL_OUTPUT_DIR
+  const prevCap = process.env.RF_DSH_MAX_TOOL_CHARS
+  try {
+    process.env.RF_DSH_DISABLE_TELEMETRY = '0'
+    process.env.RF_DSH_TELEMETRY_LOG = logFile
+    process.env.RF_DSH_TOOL_OUTPUT_DIR = spillDir
+    process.env.RF_DSH_MAX_TOOL_CHARS = '700'
+
+    const tools = new Map()
+    apply({ tools: { register(tool) { tools.set(tool.name, tool) } } })
+
+    const tpl = await tools.get('rf_stage_gate_template').execute({
+      template: 'antenna_array',
+      band_ghz: [2.4, 2.5],
+      ports: [1, 2, 3, 4],
+    }, {})
+    assert.equal(tpl.template, 'antenna_array')
+    assert.deepEqual(tpl.gate.checks.map(c => c.metric), ['reflection_db', 'mutual_coupling_db', 'active_reflection_db'])
+
+    await assert.rejects(tools.get('rf_trial_digest').execute({ job_id: 'j_000000000000000000' }, {}), error => {
+      return JSON.parse(error.message).code === 'JOB_NOT_FOUND'
+    })
+
+    const m4Listed = await tools.get('rf_m4_list_devices').execute({}, {})
+    const rendered = tools.get('rf_m4_list_devices').output.render({}, m4Listed)
+    const parsedRendered = JSON.parse(rendered[0].text)
+    assert.equal(parsedRendered.truncated, true)
+    assert.ok(parsedRendered.detail_path.startsWith(spillDir))
+    const fullDisk = JSON.parse(readFileSync(parsedRendered.detail_path, 'utf8'))
+    assert.equal(fullDisk.total_devices, 9)
+
+    const logLines = readFileSync(logFile, 'utf8').trim().split(/\r?\n/).map(l => JSON.parse(l))
+    assert.equal(logLines.length, 3)
+    assert.equal(logLines[0].tool, 'rf_stage_gate_template')
+    assert.equal(logLines[0].ok, true)
+    assert.equal(logLines[1].tool, 'rf_trial_digest')
+    assert.equal(logLines[1].ok, false)
+    assert.equal(logLines[1].error_code, 'JOB_NOT_FOUND')
+    assert.equal(logLines[2].over_cap, true)
+  } finally {
+    if (prevDisable === undefined) delete process.env.RF_DSH_DISABLE_TELEMETRY
+    else process.env.RF_DSH_DISABLE_TELEMETRY = prevDisable
+    if (prevLog === undefined) delete process.env.RF_DSH_TELEMETRY_LOG
+    else process.env.RF_DSH_TELEMETRY_LOG = prevLog
+    if (prevSpill === undefined) delete process.env.RF_DSH_TOOL_OUTPUT_DIR
+    else process.env.RF_DSH_TOOL_OUTPUT_DIR = prevSpill
+    if (prevCap === undefined) delete process.env.RF_DSH_MAX_TOOL_CHARS
+    else process.env.RF_DSH_MAX_TOOL_CHARS = prevCap
+    rmSync(scratch, { recursive: true, force: true })
   }
 })

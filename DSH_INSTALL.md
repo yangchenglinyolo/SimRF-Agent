@@ -69,13 +69,19 @@ pnpm --dir C:\dsh run dsh headless --patch "$rfPatch" --permission-mode workspac
 
 部分 Windows 环境下 `--permission-mode workspace-write` 会因为 ACL 限制报错（`Windows ACL confinement does not support additional writable directories`），受信任本地任务可以改用 `--permission-mode danger-full-access --approval-policy never`。
 
-### 工具白名单过滤（RF_BLIND_ALLOWED_TOOLS）
+### 工具白名单过滤与 DSH 运行保护（v0.5.0）
 
 评测或盲测场景可通过逗号分隔的 `RF_BLIND_ALLOWED_TOOLS` 限制模型可见工具，[rf-agent.mjs](rf_agent/integrations/dsh/rf-agent.mjs) 会在注册阶段直接过滤未列入的工具：
 
 ```powershell
 $env:RF_BLIND_ALLOWED_TOOLS = "rf_m1_validity_gate,rf_m1_physics_reduce,rf_m2_diagnose,rf_m3_eval_audit,rf_m4_submit_trial,rf_m4_submit_audit_3d,rf_job_status"
 ```
+
+DSH 插件还内置了防单帧截断、遥测与超时错误区分（可通过环境变量调整）：
+
+- `RF_DSH_MAX_TOOL_CHARS`（默认 `12000`）：单次工具输出超过该字符上限时，完整 JSON 自动转存至 `runs/rf_sessions/tool_outputs/*.json`，并向模型返回紧凑摘要与 `detail_path`。
+- `RF_DSH_DISABLE_TELEMETRY`：默认向 `runs/rf_sessions/tool_calls.jsonl` 记录工具耗时、输入/输出字节、`error_code` 与 `agent_version`，设为 `1` 可关闭。
+- 超时错误码：后端工具超时时返回明确的 `RF_BACKEND_TIMEOUT`（与 `RF_BACKEND_UNAVAILABLE` 区分）。
 
 ### 内置 Web 模式
 
@@ -104,6 +110,6 @@ $env:RF_BLIND_ALLOWED_TOOLS = "rf_m1_validity_gate,rf_m1_physics_reduce,rf_m2_di
 
 ```powershell
 pytest -q
-node --test --test-name-pattern RF_BLIND_ALLOWED_TOOLS rf_agent/integrations/dsh/plugin.test.mjs
+node --test rf_agent/integrations/dsh/plugin.test.mjs
 .\RF-Agent.cmd tools list
 ```

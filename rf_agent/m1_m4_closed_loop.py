@@ -509,6 +509,10 @@ def _trim_packet(packet: dict[str, Any], budget_bytes: int = _MAX_BRIEF_BYTES) -
     if isinstance(m2.get("m4_routing"), dict):
         for drop_k in ("notice", "rationale", "advisory_only", "causality_warning"):
             m2["m4_routing"].pop(drop_k, None)
+        nrt = m2["m4_routing"].get("next_recommended_trial")
+        if isinstance(nrt, dict):
+            nrt.pop("recommended_base_archive_dir", None)
+            nrt.pop("rationale", None)
     if isinstance(m2.get("discriminating_test_selection"), dict):
         m2["discriminating_test_selection"].pop("reason", None)
     if isinstance(m2.get("plan_loop"), dict):

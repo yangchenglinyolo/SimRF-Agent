@@ -265,6 +265,91 @@ class JobTests(unittest.TestCase):
             self.assertEqual(state2, "completed")
             self.assertEqual(rc2, 0)
 
+    def test_prune_job_caches_covers_planar_wilkinson_and_failed_m4(self):
+        import os
+
+        prev_prune = os.environ.get("RF_AUTO_PRUNE_AEDTRESULTS")
+        prev_work = os.environ.get("RF_SOLVER_WORK_DIR")
+        with tempfile.TemporaryDirectory() as tmp:
+            troot = Path(tmp)
+            work_dir = troot / "work_ascii"
+            work_dir.mkdir(parents=True, exist_ok=True)
+            try:
+                # 1. planar_candidate result + job-scoped staging dir
+                os.environ["RF_AUTO_PRUNE_AEDTRESULTS"] = "1"
+                os.environ["RF_SOLVER_WORK_DIR"] = str(work_dir)
+                p_arch = troot / "planar" / "j_111_line50"
+                p_cache = p_arch / "j_111_line50.aedtresults"
+                p_cache.mkdir(parents=True, exist_ok=True)
+                (p_cache / "mesh.bin").write_text("x", encoding="utf-8")
+                (p_arch / "j_111_line50.aedt").write_text("$begin", encoding="utf-8")
+                (p_arch / "native.s2p").write_text("# GHz", encoding="utf-8")
+                p_stage = work_dir / "j_111_line50"
+                p_stage.mkdir(parents=True, exist_ok=True)
+                (p_stage / "tmp.aedt").write_text("$begin", encoding="utf-8")
+
+                out1 = jobs._prune_job_caches(
+                    "planar_candidate",
+                    "j_111",
+                    {},
+                    {"model": str(p_arch / "j_111_line50.aedt")},
+                )
+                self.assertTrue(out1["enabled"])
+                self.assertFalse(p_cache.exists())
+                self.assertFalse(p_stage.exists())
+                self.assertTrue((p_arch / "j_111_line50.aedt").is_file())
+                self.assertTrue((p_arch / "native.s2p").is_file())
+
+                # 2. wilkinson result (attempts[-1].artifacts.model.path)
+                w_arch = troot / "wilkinson" / "j_222_seed"
+                w_cache = w_arch / "divider.aedtresults"
+                w_cache.mkdir(parents=True, exist_ok=True)
+                (w_cache / "pass1.dat").write_text("y", encoding="utf-8")
+                (w_arch / "divider.aedt").write_text("$begin", encoding="utf-8")
+                (w_arch / "divider.s3p").write_text("# GHz", encoding="utf-8")
+                out2 = jobs._prune_job_caches(
+                    "wilkinson",
+                    "j_222",
+                    {},
+                    {"attempts": [{"artifacts": {"model": {"path": str(w_arch / "divider.aedt")}}}]},
+                )
+                self.assertTrue(out2["enabled"])
+                self.assertFalse(w_cache.exists())
+                self.assertTrue((w_arch / "divider.aedt").is_file())
+                self.assertTrue((w_arch / "divider.s3p").is_file())
+
+                # 3. Failed/timed-out m4_trial with blind_sandbox_env while os.environ unset
+                os.environ.pop("RF_AUTO_PRUNE_AEDTRESULTS", None)
+                os.environ.pop("RF_SOLVER_WORK_DIR", None)
+                m4_stage = work_dir / "T_timeout_trial"
+                (m4_stage / "sub.aedtresults").mkdir(parents=True, exist_ok=True)
+                (m4_stage / "sub.aedtresults" / "m.bin").write_text("z", encoding="utf-8")
+                out3 = jobs._prune_job_caches(
+                    "m4_trial",
+                    "j_333",
+                    {
+                        "trial_name": "T_timeout_trial",
+                        "blind_sandbox_env": {
+                            "RF_AUTO_PRUNE_AEDTRESULTS": "1",
+                            "RF_SOLVER_WORK_DIR": str(work_dir),
+                        },
+                    },
+                    result=None,
+                )
+                self.assertTrue(out3["enabled"])
+                self.assertFalse(m4_stage.exists())
+                self.assertIsNone(os.environ.get("RF_AUTO_PRUNE_AEDTRESULTS"))
+                self.assertIsNone(os.environ.get("RF_SOLVER_WORK_DIR"))
+            finally:
+                if prev_prune is None:
+                    os.environ.pop("RF_AUTO_PRUNE_AEDTRESULTS", None)
+                else:
+                    os.environ["RF_AUTO_PRUNE_AEDTRESULTS"] = prev_prune
+                if prev_work is None:
+                    os.environ.pop("RF_SOLVER_WORK_DIR", None)
+                else:
+                    os.environ["RF_SOLVER_WORK_DIR"] = prev_work
+
 
 if __name__ == "__main__":
     unittest.main()
