@@ -98,7 +98,7 @@ $env:RF_BLIND_ALLOWED_TOOLS = "rf_m1_validity_gate,rf_m1_physics_reduce,rf_m2_di
 } | ConvertTo-Json -Depth 6
 ```
 
-在 MCP 宿主环境变量中配置 `RF_TOOL_WRITE_SCOPE` 与 `RF_TOOL_SOLVE_BUDGET` 后即可提交求解并查询作业状态。
+在 MCP 客户端环境变量中配置 `RF_TOOL_WRITE_SCOPE` 与 `RF_TOOL_SOLVE_BUDGET` 后即可提交求解并查询作业状态。
 
 ## 安装后自检
 
