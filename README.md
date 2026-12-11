@@ -60,7 +60,7 @@ SimRF-Agent 是一组给大模型调用的射频工程和 HFSS 仿真工具。�
 
 ## 结构
 
-![SimRF-Agent 三层架构](docs/assets/architecture.svg)
+![SimRF-Agent 架构](docs/assets/architecture.png)
 
 工具按 M1 到 M4 分层，大致对应一个射频工程师调设计时的顺序：
 

@@ -1,0 +1,64 @@
+<mxfile host="drawio">
+  <diagram id="v10" name="SimRF-Agent">
+    <mxGraphModel dx="930" dy="290" grid="0" gridSize="10" guides="1" page="1" pageWidth="930" pageHeight="290" background="#FFFFFF" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <mxCell id="bandA" value="&lt;b&gt;诊断&lt;/b&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#F4F7FB;strokeColor=none;align=left;verticalAlign=top;spacingLeft=14;spacingTop=6;fontSize=14;fontColor=#4C72B0;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="150" y="30" width="620" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="bandB" value="&lt;b&gt;仿真求解&lt;/b&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FCF6F0;strokeColor=none;align=left;verticalAlign=top;spacingLeft=14;spacingTop=6;fontSize=14;fontColor=#C0652E;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="150" y="150" width="620" height="100" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="m1" value="&lt;b&gt;M1&lt;/b&gt;&lt;br&gt;门禁降维" style="rounded=1;arcSize=22;shadow=1;strokeWidth=1.5;gradientDirection=south;gradientColor=#FFFFFF;whiteSpace=wrap;html=1;fillColor=#DCE8F6;strokeColor=#4C72B0;fontSize=13;fontColor=#1B2430;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="250" y="54" width="120" height="52" as="geometry"/>
+        </mxCell>
+        <mxCell id="m2" value="&lt;b&gt;M2&lt;/b&gt;&lt;br&gt;因果诊断" style="rounded=1;arcSize=22;shadow=1;strokeWidth=1.5;gradientDirection=south;gradientColor=#FFFFFF;whiteSpace=wrap;html=1;fillColor=#DCE8F6;strokeColor=#4C72B0;fontSize=13;fontColor=#1B2430;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="420" y="54" width="120" height="52" as="geometry"/>
+        </mxCell>
+        <mxCell id="m3" value="&lt;b&gt;M3&lt;/b&gt;&lt;br&gt;审计预检" style="rounded=1;arcSize=22;shadow=1;strokeWidth=1.5;gradientDirection=south;gradientColor=#FFFFFF;whiteSpace=wrap;html=1;fillColor=#DCE8F6;strokeColor=#4C72B0;fontSize=13;fontColor=#1B2430;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="590" y="54" width="120" height="52" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="m4" value="&lt;b&gt;M4&lt;/b&gt;&lt;br&gt;求解提交" style="rounded=1;arcSize=22;shadow=1;strokeWidth=1.5;gradientDirection=south;gradientColor=#FFFFFF;whiteSpace=wrap;html=1;fillColor=#FBE3CF;strokeColor=#DD8452;fontSize=13;fontColor=#1B2430;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="590" y="174" width="120" height="52" as="geometry"/>
+        </mxCell>
+        <mxCell id="hf" value="&lt;b&gt;HFSS 仿真求解&lt;/b&gt;&lt;br&gt;独立 3D 审计" style="rounded=1;arcSize=22;shadow=1;strokeWidth=1.5;gradientDirection=south;gradientColor=#FFFFFF;whiteSpace=wrap;html=1;fillColor=#FBE3CF;strokeColor=#DD8452;fontSize=13;fontColor=#1B2430;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="420" y="174" width="120" height="52" as="geometry"/>
+        </mxCell>
+        <mxCell id="ar" value="&lt;b&gt;收敛归档&lt;/b&gt;&lt;br&gt;.aedt / .sNp" style="rounded=1;arcSize=22;shadow=1;strokeWidth=1.5;gradientDirection=south;gradientColor=#FFFFFF;whiteSpace=wrap;html=1;fillColor=#FBE3CF;strokeColor=#DD8452;fontSize=13;fontColor=#1B2430;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="250" y="174" width="120" height="52" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="in" value="&lt;b&gt;设计任务&lt;/b&gt;&lt;br&gt;指标 + 失谐基线" style="rounded=1;arcSize=22;shadow=1;strokeWidth=1.5;gradientDirection=south;gradientColor=#FFFFFF;whiteSpace=wrap;html=1;fillColor=#F1F2F4;strokeColor=#8A929C;fontSize=13;fontColor=#1B2430;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="10" y="54" width="115" height="52" as="geometry"/>
+        </mxCell>
+        <mxCell id="ag" value="LLM Agent 调用&lt;br&gt;DSH · MCP · CLI" style="text;html=1;align=center;verticalAlign=top;fontSize=11;fontColor=#4A5563;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="10" y="112" width="115" height="34" as="geometry"/>
+        </mxCell>
+        <mxCell id="out" value="&lt;b&gt;全带达标&lt;/b&gt;&lt;br&gt;PVS = 1.000" style="rounded=1;arcSize=22;shadow=1;strokeWidth=1.5;gradientDirection=south;gradientColor=#FFFFFF;whiteSpace=wrap;html=1;fillColor=#DDF0E3;strokeColor=#55A868;fontSize=13;fontColor=#1B2430;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="800" y="54" width="115" height="52" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e_in" style="endArrow=block;endSize=6;html=1;strokeColor=#3A4350;strokeWidth=1.3;" edge="1" parent="1" source="in" target="m1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e12" style="endArrow=block;endSize=6;html=1;strokeColor=#3A4350;strokeWidth=1.3;" edge="1" parent="1" source="m1" target="m2"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e23" style="endArrow=block;endSize=6;html=1;strokeColor=#3A4350;strokeWidth=1.3;" edge="1" parent="1" source="m2" target="m3"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e_out" value="通过" style="endArrow=block;endSize=6;html=1;strokeColor=#3A4350;strokeWidth=1.3;fontSize=11;fontColor=#4A5563;fontFamily=Microsoft YaHei;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="m3" target="out"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e34" value="提交求解" style="endArrow=block;endSize=6;html=1;strokeColor=#3A4350;strokeWidth=1.3;fontSize=11;fontColor=#C0652E;fontFamily=Microsoft YaHei;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="m3" target="m4"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e4h" style="endArrow=block;endSize=6;html=1;strokeColor=#3A4350;strokeWidth=1.3;" edge="1" parent="1" source="m4" target="hf"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="eha" style="endArrow=block;endSize=6;html=1;strokeColor=#3A4350;strokeWidth=1.3;" edge="1" parent="1" source="hf" target="ar"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e_truth" value="真值回流" style="endArrow=block;endSize=6;html=1;strokeColor=#3A4350;strokeWidth=1.3;dashed=1;dashPattern=5 4;fontSize=11;fontColor=#4A5563;fontFamily=Microsoft YaHei;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="ar" target="m1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e_retry" value="重试" style="endArrow=block;endSize=6;html=1;strokeColor=#3A4350;strokeWidth=1.1;dashed=1;dashPattern=5 4;edgeStyle=orthogonalEdgeStyle;rounded=1;fontSize=11;fontColor=#4A5563;fontFamily=Microsoft YaHei;labelBackgroundColor=#F4F7FB;exitX=0.5;exitY=0;entryX=0.5;entryY=0;" edge="1" parent="1" source="m3" target="m1">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="650" y="40"/><mxPoint x="310" y="40"/></Array></mxGeometry>
+        </mxCell>
+
+        <mxCell id="lg1" style="endArrow=block;endSize=5;html=1;strokeColor=#3A4350;strokeWidth=1.3;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="805" y="190" as="sourcePoint"/><mxPoint x="833" y="190" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="lg1t" value="数据流" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontColor=#4A5563;fontFamily=Microsoft YaHei;" vertex="1" parent="1"><mxGeometry x="840" y="180" width="80" height="20" as="geometry"/></mxCell>
+        <mxCell id="lg2" style="endArrow=block;endSize=5;html=1;strokeColor=#3A4350;strokeWidth=1.1;dashed=1;dashPattern=5 4;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="805" y="214" as="sourcePoint"/><mxPoint x="833" y="214" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="lg2t" value="回流 / 重试" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontColor=#4A5563;fontFamily=Microsoft YaHei;" vertex="1" parent="1"><mxGeometry x="840" y="204" width="80" height="20" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
