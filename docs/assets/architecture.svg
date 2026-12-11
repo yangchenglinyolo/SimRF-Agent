@@ -1,72 +1,112 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 320" width="100%" role="img" aria-label="SimRF-Agent Block Diagram">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 356" width="100%" role="img" aria-label="SimRF-Agent Architecture">
   <defs>
     <style>
       .t { font-family: system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif; }
+      .m { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
     </style>
-    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#222222"/>
+    <marker id="arrDark" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9.5 5 L 0 8.5 z" fill="#475569"/>
     </marker>
-    <marker id="arrGray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#666666"/>
+    <marker id="arrSlate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9.5 5 L 0 8.5 z" fill="#4A6B8A"/>
     </marker>
   </defs>
 
-  <!-- Plain white background (no outer frame, no shadows) -->
-  <rect x="0" y="0" width="880" height="320" fill="#FFFFFF"/>
+  <!-- Clean white background -->
+  <rect x="0" y="0" width="960" height="356" fill="#FFFFFF"/>
 
-  <!-- Top host bar -->
-  <rect x="190" y="14" width="500" height="34" rx="2" fill="#FFFFFF" stroke="#222222" stroke-width="1.2"/>
-  <text x="440" y="35" text-anchor="middle" class="t" font-size="12.5" fill="#111827">Agent 宿主：DSH Desktop  |  DSH CLI  |  stdio MCP  |  独立 CLI</text>
+  <!-- Top feedback loop return path: Right HFSS -> M1 -->
+  <path d="M 853 40 L 853 16 L 198 16 L 198 118 L 238 118" fill="none" stroke="#4A6B8A" stroke-width="1.4" marker-end="url(#arrSlate)"/>
+  <rect x="444" y="6" width="194" height="19" fill="#FFFFFF"/>
+  <text x="541" y="19.5" text-anchor="middle" class="t" font-size="11.5" font-weight="600" fill="#3B5B78">全波数据回流（唯一性能判据）</text>
 
-  <!-- Vertical wire down into RF-Agent group -->
-  <line x1="440" y1="48" x2="440" y2="86" stroke="#222222" stroke-width="1.2" marker-end="url(#arr)"/>
-  <text x="450" y="72" class="t" font-size="11" fill="#4B5563">27 tools（作用域与求解预算限制）</text>
+  <!-- Left Column: Agent Host -->
+  <rect x="16" y="40" width="160" height="292" rx="6" fill="#F6F5F0" stroke="#D0CCC2" stroke-width="1.1"/>
+  <text x="96" y="66" text-anchor="middle" class="t" font-size="13" font-weight="700" fill="#1F2328">Agent 宿主</text>
 
-  <!-- Dashed grouping box: RF-Agent -->
-  <rect x="24" y="88" width="654" height="114" rx="2" fill="#FAFAFA" stroke="#9CA3AF" stroke-width="1" stroke-dasharray="5 3"/>
-  <text x="34" y="105" class="t" font-size="11" font-weight="600" fill="#4B5563">RF-Agent 闭环工具层</text>
+  <rect x="30" y="84" width="132" height="44" rx="4" fill="#FFFFFF" stroke="#C8C4BA" stroke-width="1"/>
+  <text x="96" y="110" text-anchor="middle" class="t" font-size="12" font-weight="600" fill="#1F2328">DSH Desktop</text>
 
-  <!-- M1 -->
-  <rect x="38" y="118" width="136" height="64" rx="2" fill="#FFFFFF" stroke="#222222" stroke-width="1.2"/>
-  <text x="106" y="144" text-anchor="middle" class="t" font-size="12.5" font-weight="600" fill="#111827">M1 门禁与降维</text>
-  <text x="106" y="165" text-anchor="middle" class="t" font-size="11" fill="#4B5563">S 参数 · 物理特征</text>
+  <rect x="30" y="140" width="132" height="44" rx="4" fill="#FFFFFF" stroke="#C8C4BA" stroke-width="1"/>
+  <text x="96" y="166" text-anchor="middle" class="t" font-size="12" font-weight="600" fill="#1F2328">DSH CLI</text>
 
-  <!-- M2 -->
-  <rect x="200" y="118" width="136" height="64" rx="2" fill="#FFFFFF" stroke="#222222" stroke-width="1.2"/>
-  <text x="268" y="144" text-anchor="middle" class="t" font-size="12.5" font-weight="600" fill="#111827">M2 因果诊断</text>
-  <text x="268" y="165" text-anchor="middle" class="t" font-size="11" fill="#4B5563">假设与证伪</text>
+  <rect x="30" y="196" width="132" height="44" rx="4" fill="#FFFFFF" stroke="#C8C4BA" stroke-width="1"/>
+  <text x="96" y="222" text-anchor="middle" class="t" font-size="12" font-weight="600" fill="#1F2328">stdio MCP</text>
 
-  <!-- M3 -->
-  <rect x="362" y="118" width="136" height="64" rx="2" fill="#FFFFFF" stroke="#222222" stroke-width="1.2"/>
-  <text x="430" y="144" text-anchor="middle" class="t" font-size="12.5" font-weight="600" fill="#111827">M3 审计预检</text>
-  <text x="430" y="165" text-anchor="middle" class="t" font-size="11" fill="#4B5563">溯源校验</text>
+  <rect x="30" y="252" width="132" height="44" rx="4" fill="#FFFFFF" stroke="#C8C4BA" stroke-width="1"/>
+  <text x="96" y="278" text-anchor="middle" class="t" font-size="12" font-weight="600" fill="#1F2328">独立 CLI</text>
 
-  <!-- M4 -->
-  <rect x="524" y="118" width="136" height="64" rx="2" fill="#FFFFFF" stroke="#222222" stroke-width="1.2"/>
-  <text x="592" y="144" text-anchor="middle" class="t" font-size="12.5" font-weight="600" fill="#111827">M4 建模与队列</text>
-  <text x="592" y="165" text-anchor="middle" class="t" font-size="11" fill="#4B5563">参数化 · 分阶段</text>
+  <!-- Left <-> Center connectors (below y=118 return wire) -->
+  <line x1="176" y1="168" x2="222" y2="168" stroke="#475569" stroke-width="1.3" marker-end="url(#arrDark)"/>
+  <text x="199" y="160" text-anchor="middle" class="t" font-size="10.5" fill="#57606A">调用</text>
 
-  <!-- M1 -> M2 -> M3 -> M4 orthogonal arrows -->
-  <line x1="174" y1="150" x2="198" y2="150" stroke="#222222" stroke-width="1.2" marker-end="url(#arr)"/>
-  <line x1="336" y1="150" x2="360" y2="150" stroke="#222222" stroke-width="1.2" marker-end="url(#arr)"/>
-  <line x1="498" y1="150" x2="522" y2="150" stroke="#222222" stroke-width="1.2" marker-end="url(#arr)"/>
+  <line x1="224" y1="218" x2="178" y2="218" stroke="#475569" stroke-width="1.3" marker-end="url(#arrDark)"/>
+  <text x="199" y="234" text-anchor="middle" class="t" font-size="10.5" fill="#57606A">证据</text>
 
-  <!-- Right auxiliary block: Knowledge Base -->
-  <rect x="720" y="118" width="136" height="64" rx="2" fill="#FFFFFF" stroke="#666666" stroke-width="1.1"/>
-  <text x="788" y="144" text-anchor="middle" class="t" font-size="12.5" font-weight="600" fill="#111827">知识库 (L1–L4)</text>
-  <text x="788" y="165" text-anchor="middle" class="t" font-size="11" fill="#4B5563">只读参考</text>
-  <line x1="720" y1="150" x2="680" y2="150" stroke="#666666" stroke-width="1.1" stroke-dasharray="4 3" marker-end="url(#arrGray)"/>
+  <!-- Center Column: SimRF-Agent Tool Layer -->
+  <rect x="224" y="40" width="486" height="292" rx="6" fill="#FAF9F6" stroke="#D0CCC2" stroke-width="1.1"/>
+  <text x="467" y="65" text-anchor="middle" class="t" font-size="13" font-weight="700" fill="#1F2328">SimRF-Agent 工具层（27 Tools · 作用域与预算隔离）</text>
 
-  <!-- M4 down to Solver -->
-  <line x1="592" y1="182" x2="592" y2="232" stroke="#222222" stroke-width="1.2" marker-end="url(#arr)"/>
-  <text x="602" y="218" class="t" font-size="11" fill="#4B5563">Geometry IR</text>
+  <!-- Upper Read-Only Cards: M1, M2, M3 -->
+  <rect x="240" y="80" width="142" height="78" rx="4" fill="#FFFFFF" stroke="#C8C4BA" stroke-width="1.1"/>
+  <text x="311" y="106" text-anchor="middle" class="t" font-size="12.5" font-weight="700" fill="#1F2328">M1 门禁与降维</text>
+  <text x="311" y="127" text-anchor="middle" class="t" font-size="11" fill="#57606A">三层门禁 · SVD / TDR</text>
+  <text x="311" y="145" text-anchor="middle" class="t" font-size="10" fill="#6E7781">零求解成本</text>
 
-  <!-- Solver block (sole light neutral fill) -->
-  <rect x="466" y="234" width="252" height="54" rx="2" fill="#F1F3F5" stroke="#222222" stroke-width="1.4"/>
-  <text x="592" y="257" text-anchor="middle" class="t" font-size="12.5" font-weight="600" fill="#111827">Ansys HFSS / PyAEDT</text>
-  <text x="592" y="276" text-anchor="middle" class="t" font-size="11" fill="#4B5563">ASCII 短路径 · 3D 审计</text>
+  <rect x="396" y="80" width="142" height="78" rx="4" fill="#FFFFFF" stroke="#C8C4BA" stroke-width="1.1"/>
+  <text x="467" y="106" text-anchor="middle" class="t" font-size="12.5" font-weight="700" fill="#1F2328">M2 因果诊断</text>
+  <text x="467" y="127" text-anchor="middle" class="t" font-size="11" fill="#57606A">假设登记 · 证伪对比</text>
+  <text x="467" y="145" text-anchor="middle" class="t" font-size="10" fill="#6E7781">预算规划</text>
 
-  <!-- Orthogonal return wire from Solver back to M1 -->
-  <polyline points="466,261 106,261 106,184" fill="none" stroke="#222222" stroke-width="1.3" marker-end="url(#arr)"/>
-  <text x="286" y="253" text-anchor="middle" class="t" font-size="11" fill="#111827">.aedt / .sNp / 收敛数据回流（唯一性能判据）</text>
+  <rect x="552" y="80" width="142" height="78" rx="4" fill="#FFFFFF" stroke="#C8C4BA" stroke-width="1.1"/>
+  <text x="623" y="106" text-anchor="middle" class="t" font-size="12.5" font-weight="700" fill="#1F2328">M3 审计与预检</text>
+  <text x="623" y="127" text-anchor="middle" class="t" font-size="11" fill="#57606A">溯源核验 · 协同建议</text>
+  <text x="623" y="145" text-anchor="middle" class="t" font-size="10" fill="#6E7781">求解前门禁</text>
+
+  <!-- M1 -> M2 -> M3 arrows -->
+  <line x1="382" y1="119" x2="394" y2="119" stroke="#475569" stroke-width="1.2" marker-end="url(#arrDark)"/>
+  <line x1="538" y1="119" x2="550" y2="119" stroke="#475569" stroke-width="1.2" marker-end="url(#arrDark)"/>
+
+  <!-- Slim Knowledge Base shelf -->
+  <rect x="240" y="172" width="454" height="32" rx="4" fill="#F2F0EA" stroke="#D0CCC2" stroke-width="1"/>
+  <text x="467" y="192" text-anchor="middle" class="t" font-size="11" fill="#57606A">L1–L4 离线物理知识库与案例检索（只读参考，不替代全波证据）</text>
+
+  <!-- Connector down to M4 -->
+  <line x1="467" y1="204" x2="467" y2="226" stroke="#475569" stroke-width="1.3" marker-end="url(#arrDark)"/>
+
+  <!-- Lower Band: M4 Modeling & Queue -->
+  <rect x="240" y="228" width="454" height="84" rx="4" fill="#EDF3F8" stroke="#7A99B8" stroke-width="1.2"/>
+  <text x="467" y="256" text-anchor="middle" class="t" font-size="13" font-weight="700" fill="#1F2328">M4 参数化建模与异步队列</text>
+  <text x="467" y="278" text-anchor="middle" class="t" font-size="11.5" fill="#3B5B78">候选尺寸综合 · Geometry IR 校验 · 分阶段交接 · 独立 3D 审计</text>
+  <text x="467" y="297" text-anchor="middle" class="t" font-size="10.5" fill="#57606A">写操作受 RF_TOOL_WRITE_SCOPE 与 RF_TOOL_SOLVE_BUDGET 约束</text>
+
+  <!-- Center (M4) -> Right (HFSS) -->
+  <line x1="694" y1="270" x2="760" y2="270" stroke="#4A6B8A" stroke-width="1.4" marker-end="url(#arrSlate)"/>
+  <text x="735" y="261" text-anchor="middle" class="t" font-size="10.5" fill="#3B5B78">IR 提交</text>
+
+  <!-- Right Column: Full-Wave EM Ground Truth -->
+  <rect x="762" y="40" width="182" height="292" rx="6" fill="#EDF3F8" stroke="#4A6B8A" stroke-width="1.3"/>
+  <text x="853" y="66" text-anchor="middle" class="t" font-size="13" font-weight="700" fill="#1F2328">Ansys HFSS / PyAEDT</text>
+  <text x="853" y="84" text-anchor="middle" class="t" font-size="11" fill="#3B5B78">全波仿真真值（唯一判据）</text>
+
+  <!-- Clean minimalist S-parameter vector plot -->
+  <rect x="778" y="98" width="150" height="122" rx="4" fill="#FFFFFF" stroke="#B6CBE0" stroke-width="1"/>
+  <!-- Plot grid & axes -->
+  <line x1="794" y1="116" x2="794" y2="202" stroke="#94A3B8" stroke-width="1"/>
+  <line x1="794" y1="202" x2="914" y2="202" stroke="#94A3B8" stroke-width="1"/>
+  <line x1="794" y1="145" x2="914" y2="145" stroke="#E2E8F0" stroke-width="0.8" stroke-dasharray="3 2"/>
+  <line x1="794" y1="173" x2="914" y2="173" stroke="#E2E8F0" stroke-width="0.8" stroke-dasharray="3 2"/>
+  <!-- S21 transmission curve -->
+  <path d="M 796 144 C 818 136, 834 123, 854 123 C 874 123, 890 136, 912 146" fill="none" stroke="#8A9BA8" stroke-width="1.5"/>
+  <!-- S11 resonant return loss dip -->
+  <path d="M 796 125 C 824 128, 838 156, 854 195 C 870 156, 884 129, 912 126" fill="none" stroke="#3B5B78" stroke-width="1.8"/>
+  <text x="802" y="114" class="m" font-size="9.5" fill="#3B5B78">S11</text>
+  <text x="892" y="114" class="m" font-size="9.5" fill="#64748B">S21</text>
+  <text x="854" y="214" text-anchor="middle" class="t" font-size="9.5" fill="#64748B">Freq (GHz)</text>
+
+  <!-- Artifacts box -->
+  <rect x="778" y="234" width="150" height="78" rx="4" fill="#FFFFFF" stroke="#B6CBE0" stroke-width="1"/>
+  <text x="853" y="258" text-anchor="middle" class="t" font-size="12" font-weight="700" fill="#1F2328">实测交付归档</text>
+  <text x="853" y="278" text-anchor="middle" class="m" font-size="11" fill="#3B5B78">.aedt · .sNp</text>
+  <text x="853" y="297" text-anchor="middle" class="t" font-size="10.5" fill="#57606A">收敛报告 · 3D 几何审计</text>
 </svg>

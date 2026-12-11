@@ -144,7 +144,7 @@ pnpm --dir C:\dsh run dsh headless --patch "$rfPatch" --permission-mode workspac
 
 ## 工具和器件
 
-工具集一共导出 27 个函数，大致分成四块：
+工具集一共导出 27 个函数，其中 M1–M4 的详细参数、返回字段和串联调用示例单独整理在 [docs/M1_M4_TOOLS.md](docs/M1_M4_TOOLS.md)，这里只做简要分工说明：
 
 - M1 门禁与降维（`rf_m1_validity_gate`, `rf_m1_physics_reduce`, `rf_tier1_card`, `rf_radiation_brief`, `rf_frequency_scaling`）：检查模型有效性和物理一致性，用 SVD、特征模、群时延等工具找问题，不消耗 HFSS 求解次数。
 - M2/M3 诊断与审计（`rf_m2_diagnose`, `rf_task_decompose_plan_loop`, `rf_m3_eval_audit`, `rf_m3_coopt_propose`, `rf_m4_realizability_gate`）：要求先登记物理假设和预期变化符号再做试验，提交前检查几何可实现性并核对 `.aedt` / `.sNp` 溯源。
