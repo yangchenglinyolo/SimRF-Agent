@@ -47,7 +47,7 @@
   <text x="764" y="582" font-size="21" fill="#142235" font-weight="600">.aedt 与 .sNp 原档</text>
   <text x="974" y="582" font-size="21" fill="#142235" font-weight="600">独立 3D 几何审计</text>
 
-  <text x="366" y="632" font-size="18.5" fill="#5A6677">HFSS 收敛结果与 Touchstone 是唯一性能判据，实测数据自动回流至 M1 复核。</text>
+  <text x="366" y="632" font-size="18.5" fill="#5A6677">HFSS 收敛结果与 Touchstone 是唯一性能判据，求解数据自动回流至 M1 复核。</text>
 
   <!-- Footer -->
   <text x="44" y="708" font-size="18" fill="#5A6677">全流程采用纯 ASCII 短路径工作目录（RF_SOLVER_WORK_DIR）与异步幂等作业队列（request_id）。</text>
