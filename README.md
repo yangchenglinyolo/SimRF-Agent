@@ -148,7 +148,7 @@ pnpm --dir C:\dsh run dsh headless --patch "$rfPatch" --permission-mode workspac
 
 - M1 门禁与降维（`rf_m1_validity_gate`, `rf_m1_physics_reduce`, `rf_tier1_card`, `rf_radiation_brief`, `rf_frequency_scaling`）：检查模型有效性和物理一致性，用 SVD、特征模、群时延等工具找问题，不消耗 HFSS 求解次数。
 - M2/M3 诊断与审计（`rf_m2_diagnose`, `rf_task_decompose_plan_loop`, `rf_m3_eval_audit`, `rf_m3_coopt_propose`, `rf_m4_realizability_gate`）：要求先登记物理假设和预期变化符号再做试验，提交前检查几何可实现性并核对 `.aedt` / `.sNp` 溯源。
-- M4 建模、分阶段与队列（`rf_size_device`, `rf_synthesize_geometry`, `rf_validate_geometry`, `rf_stage_status`, `rf_stage_handoff`, `rf_job_status` 等）：候选尺寸估算、0.1 mm 栅格校验、分阶段交接以及异步 HFSS 作业状态查询。
+- M4 建模、分阶段与队列（`rf_size_device`, `rf_synthesize_geometry`, `rf_validate_geometry`, `rf_stage_status`, `rf_stage_handoff`, `rf_job_status` 等）：候选尺寸估算、几何静态校验、分阶段交接以及异步 HFSS 作业状态查询。
 - 知识库与耦合辅助（`rf_query_knowledge`, `rf_find_cases`, `rf_get_case`, `rf_dual_hybrid_coverage`, `rf_dual_hybrid_feedback`, `rf_plan_tandem_coupon`）：离线检索 L1–L4 方法卡片和历史案例（只作解释参考，不能替代仿真）。
 
 <details>
@@ -172,7 +172,7 @@ node --test --test-name-pattern RF_BLIND_ALLOWED_TOOLS rf_agent/integrations/dsh
 
 ## 工程约定和目前局限
 
-- 解析公式、传输线估算和代理模型的结果只能算候选（会标记「未经 HFSS 验证」），不能直接当成最终性能结论；所有可优化尺寸按 `0.1 mm` 栅格取整，取整后需用 HFSS 重新求解确认（更多约定见 [AGENTS.md](AGENTS.md)）。
+- 解析公式、传输线估算和代理模型的结果只能算候选（会标记「未经 HFSS 验证」），不能直接当成最终性能结论（更多约定见 [AGENTS.md](AGENTS.md)）。
 - 目前主要在 Windows + Ansys HFSS 2026.1 下验证，Linux 和开源 EM 求解器还没有适配；参数化模板和部分文档也还在持续整理中。
 
 ## License
