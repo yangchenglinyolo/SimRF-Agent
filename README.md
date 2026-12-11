@@ -25,22 +25,122 @@ pip install -e ".[dev,engineering]"
 
 ## 使用
 
-支持四种方式（详细环境变量和 DSH 接入见 [DSH_INSTALL.md](DSH_INSTALL.md)）：
+### 1. 环境变量（涉及 HFSS 求解时先配好）
 
-- DSH Desktop：运行 `python -m rf_agent.integrations.dsh.pack_desktop` 安装插件后，双击 `RF-Agent-UI.cmd` 打开桌面端，在新建会话时选「RF 设计」预设。
-- DSH CLI（Headless）：用 `rf_agent/integrations/dsh/rf-agent.patch.yml` 挂载工具，盲测时可通过 `RF_BLIND_ALLOWED_TOOLS` 限制暴露的工具列表。
-- 标准 stdio MCP：调用根目录 `RF-Agent-MCP.cmd`，客户端 `mcpServers` 配置可直接用下面这条命令生成：
-  ```powershell
-  @{mcpServers=@{rf=@{command='cmd.exe';args=@('/d','/c','call',(Resolve-Path '.\RF-Agent-MCP.cmd').Path)}}} | ConvertTo-Json -Depth 6
-  ```
-- 独立命令行：
-  ```powershell
-  .\RF-Agent.cmd tools list
-  .\RF-Agent.cmd devices
-  .\RF-Agent.cmd size --device wilkinson
-  ```
+只做本地尺寸估算、S 参数门禁或物理降维不需要额外环境变量；如果需要让工具调用本机 HFSS，请先在当前终端或宿主进程里配好下面几项：
 
-Windows 下调用 HFSS 求解时，建议把 `RF_SOLVER_WORK_DIR` 设成纯英文短路径（例如 `C:\hfss_work\rfa`），避免 Windows 260 字符或中文路径导致 AEDT 写不出网格。写操作和求解默认关闭，需要通过 `RF_TOOL_WRITE_SCOPE` 和 `RF_TOOL_SOLVE_BUDGET` 显式开启并限制求解次数。
+| 变量名 | 说明 | 示例值 |
+| --- | --- | --- |
+| `RF_BACKEND_PYTHON` | 实际安装好依赖（含 `pyaedt`）的 Python 路径 | `.venv\Scripts\python.exe` |
+| `RF_SOLVER_WORK_DIR` | HFSS 临时工程目录，必须是**纯英文短路径**，避开 Windows 260 字符限制 | `C:\hfss_work\rfa` |
+| `RF_TOOL_WRITE_SCOPE` | 开启求解与写权限的作用域名称（任意合法标识，默认只读） | `study-01` |
+| `RF_TOOL_SOLVE_BUDGET` | 当前作用域最多允许发起的 HFSS 求解次数 | `6` |
+| `RF_AUTO_PRUNE_AEDTRESULTS` | 归档完核心数据后自动清理重型网格缓存 | `1` |
+| `RF_BLIND_ALLOWED_TOOLS` | 评测或受限模式下暴露给模型的工具白名单（逗号分隔） | 见 [DSH_INSTALL.md](DSH_INSTALL.md) |
+
+### 2. 独立命令行（不接大模型直接用）
+
+仓库根目录的 `RF-Agent.cmd` 可以直接运行尺寸估算、工具调用和独立闭环求解：
+
+```powershell
+# 1) 查看当前注册的器件族、端口定义以及全部 27 项工具 Schema
+.\RF-Agent.cmd devices
+.\RF-Agent.cmd tools list
+
+# 2) 纯离线计算候选尺寸（不启动 HFSS，输出会标注「电路级预测，未经 HFSS 验证」）
+.\RF-Agent.cmd size --device wilkinson --f0-ghz 3.5 --er 3.66 --height-mm 0.762 --json
+.\RF-Agent.cmd size --device quarter_wave_transformer --f0-ghz 2.4 --reference-ohm 50 --load-ohm 100
+.\RF-Agent.cmd size --task "计算 3.5 GHz 三端口同相等分功分器尺寸，两个输出之间有隔离电阻"
+
+# 3) 直接按工具名传 JSON 参数调用（stdin 传参）
+'{"device":"wilkinson"}' | .\RF-Agent.cmd tools call rf_size_device
+.\RF-Agent.cmd tools call rf_m4_list_devices
+
+# 4) 独立 HFSS 闭环建模与预算内自动修正（需本机安装 HFSS 2026.1 与 pyaedt==1.9.0）
+$env:RF_SOLVER_WORK_DIR = "C:\hfss_work\rfa"
+.\RF-Agent.cmd standalone --device wilkinson --max-repairs 2
+
+# 5) 后台排队运行与进度查询（standalone 退出码：0=全带通过，2=已求解但未达标，1=执行出错）
+.\RF-Agent.cmd standalone --device branchline --max-repairs 4 --background
+.\RF-Agent.cmd jobs list
+.\RF-Agent.cmd jobs status <job_id>
+```
+
+### 3. DSH Desktop（图形界面交互）
+
+在装有 Dataelem DSH Desktop 的环境下，先打包注册插件，再启动桌面端：
+
+```powershell
+$env:RF_BACKEND_PYTHON = (Resolve-Path ".\.venv\Scripts\python.exe").Path
+python -m rf_agent.integrations.dsh.pack_desktop
+.\RF-Agent.cmd ui   # 或者直接双击根目录 RF-Agent-UI.cmd
+```
+
+首次启动如果没看到「RF 设计」预设，关掉桌面端重新打开一次即可。新建会话后选择「RF 设计」，会加载「RF 建模审核与物理反馈」面板，对话可以直接按工程流程提需求：
+
+1. 先问：“我想做一个 3.5 GHz 的三端口同相等分 Wilkinson 功分器，输出之间接隔离电阻。”（工具会给出候选几何预览并标注未经 HFSS 验证）
+2. 调整参数：“把两条四分之一波长支路宽度改成 1.0 mm，其他保持不变。”
+3. 确认求解：“按当前尺寸提交 HFSS 求解，最多修正 2 次。”
+
+也可以改用内置网页界面启动（自带临时访问地址）：
+
+```powershell
+.\RF-Agent.cmd ui --web --port 8892 --write-scope bridge-study-01 --solve-budget 6
+```
+
+### 4. DSH CLI（Headless 命令行）
+
+用源码版 DSH 挂载 [rf-agent.patch.yml](rf_agent/integrations/dsh/rf-agent.patch.yml) 即可在命令行无界面运行：
+
+```powershell
+$rfProject = (Get-Location).Path
+$rfPatch = Join-Path $rfProject "rf_agent/integrations/dsh/rf-agent.patch.yml"
+$env:RF_BACKEND_PYTHON = (Resolve-Path ".\.venv\Scripts\python.exe").Path
+
+# 只读模式（不消耗求解次数，适合尺寸估算与 S 参数体检）
+pnpm --dir C:\dsh run dsh headless --patch "$rfPatch" --permission-mode read-only `
+  "用 rf_list_devices 列出可用器件，再用 rf_size_device 计算 3.5 GHz Wilkinson 候选尺寸。"
+
+# 开启 HFSS 求解与写权限（需先设置作用域、预算和短路径）
+$env:RF_TOOL_WRITE_SCOPE = "rf_study_01"
+$env:RF_TOOL_SOLVE_BUDGET = "6"
+$env:RF_SOLVER_WORK_DIR = "C:\hfss_work\rfa"
+pnpm --dir C:\dsh run dsh headless --patch "$rfPatch" --permission-mode workspace-write `
+  --add-dir "$rfProject\runs\rf_jobs" --add-dir "$rfProject\runs\rf_agent" `
+  --add-dir "$rfProject\runs\rf_model_audits" --add-dir "$rfProject\hub\rag" `
+  --add-dir "C:\hfss_work\rfa" "检查允许的 RF 工具并开始仿真。"
+```
+
+复用 DSH Desktop 本地凭据、Windows ACL 报错回退方式以及 `RF_BLIND_ALLOWED_TOOLS` 白名单过滤细节，见 [DSH_INSTALL.md](DSH_INSTALL.md)。
+
+### 5. 标准 stdio MCP 接入（其他 Agent 客户端）
+
+任何支持标准 stdio MCP 的客户端都可以直接拉起根目录的 [RF-Agent-MCP.cmd](RF-Agent-MCP.cmd)。在项目根目录运行下面这句 PowerShell 会输出包含绝对路径的 `mcpServers` 配置：
+
+```powershell
+@{mcpServers=@{rf=@{command='cmd.exe';args=@('/d','/c','call',(Resolve-Path '.\RF-Agent-MCP.cmd').Path)}}} | ConvertTo-Json -Depth 6
+```
+
+如果需要允许外部 MCP 客户端发起 HFSS 求解，可以在客户端配置里一并传入环境变量（只读调用时去掉 `RF_TOOL_WRITE_SCOPE` 和 `RF_TOOL_SOLVE_BUDGET` 即可）：
+
+```json
+{
+  "mcpServers": {
+    "rf": {
+      "command": "cmd.exe",
+      "args": ["/d", "/c", "call", "<你的仓库路径>\\RF-Agent-MCP.cmd"],
+      "env": {
+        "RF_BACKEND_PYTHON": "<你的仓库路径>\\.venv\\Scripts\\python.exe",
+        "RF_SOLVER_WORK_DIR": "C:\\hfss_work\\rfa",
+        "RF_TOOL_WRITE_SCOPE": "mcp-study-01",
+        "RF_TOOL_SOLVE_BUDGET": "6"
+      }
+    }
+  }
+}
+```
+
+接入后典型的工具调用顺序是：`rf_list_devices` / `rf_size_device`（看端口和估算几何） → `rf_validate_geometry`（静态校验 IR） → `rf_submit_design`（带唯一 `request_id` 提交异步求解） → `rf_job_status`（查询作业完成状态） → `rf_get_run` / `rf_m1_validity_gate`（读取实测 `.aedt` / `.sNp` 与门禁结果）。
 
 ## 工具和器件
 
