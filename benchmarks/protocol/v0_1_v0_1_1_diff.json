@@ -1,0 +1,386 @@
+{
+  "from_version": "0.1",
+  "to_version": "0.1.1-r2-candidate",
+  "generated_for": "HFSS 评测前口径复核",
+  "numeric_threshold_changes": [],
+  "metric_definition_corrections": [
+    {
+      "metric": "power_divider.split_ratio_error_db",
+      "initial_v0_1_1_formula": "|20*log10(|S21|/|S31|) - 10*log10(eta2/eta1)|",
+      "corrected_formula": "|20*log10(|S_out1|/|S_out2|) - 10*log10(eta_out1/eta_out2)|",
+      "reason": "eta1 对应第一输出端口（默认 S21），eta2 对应第二输出端口（默认 S31）。初稿公式把目标比值写反，会让 2:1 等分测试出现 6.02 dB 的虚假误差；数值阈值未变。",
+      "status": "fixed_in_code_and_spec_before_hfss"
+    }
+  ],
+  "summary": {
+    "unchanged_numeric_thresholds": 31,
+    "hard_role_unchanged": 24,
+    "reclassified_to_soft_or_record": 5,
+    "subtype_splits": 4,
+    "new_explicit_hard_metrics": 5,
+    "intentional_hard_constraint_changes": 4,
+    "unintended_changes_found_and_fixed": 1
+  },
+  "entries": [
+    {
+      "device": "filter",
+      "metric": "center_freq_error_pct",
+      "v0_1": {"limit": [3.0, 1.5, 0.5], "role": "constraint"},
+      "v0_1_1": {"limit": {"easy": 3.0, "medium": 1.5, "hard": 0.5}, "role": "hard"},
+      "change": "unchanged",
+      "hard_impact": "none"
+    },
+    {
+      "device": "filter",
+      "metric": "bw_3db_pct",
+      "v0_1": {"limit": ["5-10%", "10-20%", ">=20% or multi-band"], "role": "constraint"},
+      "v0_1_1": {"limit": {"easy": 5.0, "medium": 10.0, "hard": 20.0}, "role": "hard_for_single_band_soft_for_multi_band"},
+      "change": "subtype_split",
+      "hard_impact": "single_band 下界不变；multi_band 不再用 3 dB FBW 充当 Hard，改用 band_count>=3"
+    },
+    {
+      "device": "filter",
+      "metric": "passband_il_max_db",
+      "v0_1": {"limit": [2.0, 1.2, 0.7], "role": "constraint"},
+      "v0_1_1": {"limit": {"easy": 2.0, "medium": 1.2, "hard": 0.7}, "role": "hard"},
+      "change": "scope_clarified",
+      "hard_impact": "数值不变；只允许在 task_card.passband 内评价，不再与 3 dB 带宽共用区间"
+    },
+    {
+      "device": "filter",
+      "metric": "passband_rl_min_db",
+      "v0_1": {"limit": [10.0, 15.0, 20.0], "role": "constraint"},
+      "v0_1_1": {"limit": {"easy": 10.0, "medium": 15.0, "hard": 20.0}, "role": "hard"},
+      "change": "scope_clarified",
+      "hard_impact": "数值不变；S11/S22 与通带 IL 使用同一冻结通带"
+    },
+    {
+      "device": "filter",
+      "metric": "stopband_attenuation_min_db",
+      "v0_1": {"limit": [15.0, 20.0, 30.0], "role": "constraint"},
+      "v0_1_1": {"limit": {"easy": 15.0, "medium": 20.0, "hard": 30.0}, "role": "hard"},
+      "change": "scope_clarified",
+      "hard_impact": "数值不变；必须显式给出低频/高频阻带并分别取最差"
+    },
+    {
+      "device": "filter",
+      "metric": "passband_ripple_db",
+      "v0_1": {"limit": [1.0, 0.7, 0.5], "role": "constraint"},
+      "v0_1_1": {"limit": {"easy": 1.0, "medium": 0.7, "hard": 0.5}, "role": "soft"},
+      "change": "role_reclassified",
+      "hard_impact": "loosened：不再单独决定 Pass/Fail"
+    },
+    {
+      "device": "filter",
+      "metric": "group_delay_variation_ns",
+      "v0_1": {"limit": [2.0, 1.0, 0.7], "role": "constraint"},
+      "v0_1_1": {"limit": {"easy": 2.0, "medium": 1.0, "hard": 0.7}, "role": "record"},
+      "change": "role_reclassified",
+      "hard_impact": "loosened：只记录，不决定 Pass/Fail"
+    },
+    {
+      "device": "filter",
+      "metric": "band_count",
+      "v0_1": {"limit": null, "role": "implicit in 'or multi-band'"},
+      "v0_1_1": {"limit": {"easy": 1, "medium": 2, "hard": 3}, "role": "hard"},
+      "change": "new_explicit_metric",
+      "hard_impact": "multi_band 子类型的 Hard 由 band_count>=3 承担；single_band 固定为 1"
+    },
+    {
+      "device": "coupler",
+      "metric": "coupling_error_db",
+      "v0_1": {"limit": [1.0, 0.7, 0.5], "role": "constraint"},
+      "v0_1_1": {"limit": {"easy": 1.0, "medium": 0.7, "hard": 0.5}, "role": "hard"},
+      "change": "unchanged",
+      "hard_impact": "none"
+    },
+    {
+      "device": "coupler",
+      "metric": "return_loss_db",
+      "v0_1": {"limit": [10.0, 15.0, 20.0], "role": "constraint"},
+      "v0_1_1": {"limit": {"easy": 10.0, "medium": 15.0, "hard": 20.0}, "role": "hard"},
+      "change": "unchanged",
+      "hard_impact": "none"
+    },
+    {
+      "device": "coupler",
+      "metric": "isolation_db",
+      "v0_1": {"limit": [15.0, 20.0, 25.0], "role": "constraint"},
+      "v0_1_1": {"limit": {"easy": 15.0, "medium": 20.0, "hard": 25.0}, "role": "hard"},
+      "change": "unchanged",
+      "hard_impact": "none"
+    },
+    {
+      "device": "coupler",
+      "metric": "amplitude_imbalance_db",
+      "v0_1": {"limit": [1.0, 0.5, 0.3], "role": "constraint"},
+      "v0_1_1": {"limit": {"easy": 1.0, "medium": 0.5, "hard": 0.3}, "role": "hard"},
+      "change": "unchanged",
+      "hard_impact": "none"
+    },
+    {
+      "device": "coupler",
+      "metric": "phase_imbalance_deg",
+      "v0_1": {"limit": [10.0, 5.0, 3.0], "role": "constraint"},
+      "v0_1_1": {"limit": {"easy": 10.0, "medium": 5.0, "hard": 3.0}, "role": "hard"},
+      "change": "scope_clarified",
+      "hard_impact": "数值不变；先按频点 wrap_180，再与 phase_target 比较，不在 ±180° 附近做度数插值"
+    },
+    {
+      "device": "coupler",
+      "metric": "fbw_pct",
+      "v0_1": {"limit": [10.0, 20.0, ">=40% or tri-band"], "role": "constraint"},
+      "v0_1_1": {"limit": {"easy": 10.0, "medium": 20.0, "hard": 40.0}, "role": "hard_for_single_band_and_wideband_record_for_multi_band"},
+      "change": "subtype_split",
+      "hard_impact": "single_band/wideband 数值不变；multi_band 不再允许用 40% 带宽替代三频验收"
+    },
+    {
+      "device": "coupler",
+      "metric": "directivity_db",
+      "v0_1": {"limit": [15.0, 20.0, 25.0], "role": "constraint"},
+      "v0_1_1": {"limit": {"easy": 15.0, "medium": 20.0, "hard": 25.0}, "role": "record"},
+      "change": "role_reclassified",
+      "hard_impact": "loosened：只记录，不决定 Pass/Fail"
+    },
+    {
+      "device": "coupler",
+      "metric": "band_count",
+      "v0_1": {"limit": null, "role": "implicit in 'or tri-band'"},
+      "v0_1_1": {"limit": {"easy": 1, "medium": 2, "hard": 3}, "role": "hard"},
+      "change": "new_explicit_metric",
+      "hard_impact": "multi_band 子类型的 Hard 由 band_count>=3 承担"
+    },
+    {
+      "device": "coupler",
+      "metric": "single_band_subtype",
+      "v0_1": {"limit": "single-frequency 3 dB hybrid baseline", "role": "implicit"},
+      "v0_1_1": {"limit": "explicit subtype with FBW criterion", "role": "hard"},
+      "change": "subtype_added",
+      "hard_impact": "不新增数值门槛；把 v0.1 的单频基准显式化，避免与 wideband/multi_band 混用"
+    },
+    {
+      "device": "phase_shifter",
+      "metric": "phase_range_deg",
+      "v0_1": {"limit": [90.0, 180.0, 360.0], "role": "constraint"},
+      "v0_1_1": {"limit": {"easy": 90.0, "medium": 180.0, "hard": 360.0}, "role": "hard"},
+      "change": "scope_clarified",
+      "hard_impact": "数值不变；Medium 的 360° 也满足 >=180°，不再写成互斥二选一"
+    },
+    {
+      "device": "phase_shifter",
+      "metric": "resolution",
+      "v0_1": {"limit": ["analog or 2-3 states", ">=4 bit", ">=5 bit"], "role": "constraint"},
+      "v0_1_1": {
+        "limit": {
+          "digital": {"phase_bits_min": {"easy": 0, "medium": 4, "hard": 5}, "phase_states_min": {"easy": 2, "medium": 16, "hard": 32}},
+          "analog": {"phase_control_continuity": "true"}
+        },
+        "role": "hard"
+      },
+      "change": "split_digital_analog",
+      "hard_impact": "Easy 数字型下界对齐 v0.1 的 2 个状态；模拟型显式要求连续覆盖，不能再用 bit 数替代"
+    },
+    {
+      "device": "phase_shifter",
+      "metric": "rms_phase_error_deg",
+      "v0_1": {"limit": [10.0, 5.0, 3.0], "role": "constraint"},
+      "v0_1_1": {"limit": {"easy": 10.0, "medium": 5.0, "hard": 3.0}, "role": "hard"},
+      "change": "scope_clarified",
+      "hard_impact": "数值不变；参考态、同频比较、wrap_180、先状态 RMS 再频率最差都已显式化"
+    },
+    {
+      "device": "phase_shifter",
+      "metric": "mean_il_db",
+      "v0_1": {"limit": [3.0, 2.5, 2.0], "role": "constraint"},
+      "v0_1_1": {"limit": {"easy": 3.0, "medium": 2.5, "hard": 2.0}, "role": "hard"},
+      "change": "unchanged",
+      "hard_impact": "none"
+    },
+    {
+      "device": "phase_shifter",
+      "metric": "il_variation_db",
+      "v0_1": {"limit": [1.5, 1.0, 0.7], "role": "constraint"},
+      "v0_1_1": {"limit": {"easy": 1.5, "medium": 1.0, "hard": 0.7}, "role": "hard"},
+      "change": "unchanged",
+      "hard_impact": "none"
+    },
+    {
+      "device": "phase_shifter",
+      "metric": "return_loss_db",
+      "v0_1": {"limit": [10.0, 12.0, 15.0], "role": "constraint"},
+      "v0_1_1": {"limit": {"easy": 10.0, "medium": 12.0, "hard": 15.0}, "role": "hard"},
+      "change": "unchanged",
+      "hard_impact": "none"
+    },
+    {
+      "device": "phase_shifter",
+      "metric": "amplitude_imbalance_db",
+      "v0_1": {"limit": [0.7, 0.4, 0.2], "role": "constraint"},
+      "v0_1_1": {"limit": {"easy": 0.7, "medium": 0.4, "hard": 0.2}, "role": "record"},
+      "change": "role_reclassified",
+      "hard_impact": "loosened：状态间幅度极差只记录；双路径平衡未定义时由 il_variation_db 覆盖"
+    },
+    {
+      "device": "phase_shifter",
+      "metric": "fbw_pct",
+      "v0_1": {"limit": [20.0, 50.0, 60.0], "role": "constraint"},
+      "v0_1_1": {"limit": {"easy": 20.0, "medium": 50.0, "hard": 60.0}, "role": "hard"},
+      "change": "unchanged",
+      "hard_impact": "none；任务卡必须冻结 FBW 判据"
+    },
+    {
+      "device": "power_divider",
+      "metric": "excess_il_db",
+      "v0_1": {"limit": [1.0, 0.6, 0.4], "role": "constraint"},
+      "v0_1_1": {"limit": {"easy": 1.0, "medium": 0.6, "hard": 0.4}, "role": "hard"},
+      "change": "scope_clarified",
+      "hard_impact": "数值不变；公式改为 10log10(eta_k/|S_k1|^2)，不再用绝对 IL 近似"
+    },
+    {
+      "device": "power_divider",
+      "metric": "return_loss_db",
+      "v0_1": {"limit": [10.0, 15.0, 20.0], "role": "constraint"},
+      "v0_1_1": {"limit": {"easy": 10.0, "medium": 15.0, "hard": 20.0}, "role": "hard"},
+      "change": "unchanged",
+      "hard_impact": "none"
+    },
+    {
+      "device": "power_divider",
+      "metric": "isolation_db",
+      "v0_1": {"limit": [15.0, 20.0, 25.0], "role": "constraint"},
+      "v0_1_1": {"limit": {"easy": 15.0, "medium": 20.0, "hard": 25.0}, "role": "hard"},
+      "change": "unchanged",
+      "hard_impact": "none"
+    },
+    {
+      "device": "power_divider",
+      "metric": "split_ratio_error_db",
+      "v0_1": {"limit": [0.7, 0.4, 0.2], "role": "constraint", "name": "amplitude_imbalance_db"},
+      "v0_1_1": {"limit": {"easy": 0.7, "medium": 0.4, "hard": 0.2}, "role": "hard"},
+      "change": "renamed_semantics",
+      "hard_impact": "等分时与旧幅度不平衡等价；不等分时改为相对目标 eta 的偏差，避免绝对幅度差误判"
+    },
+    {
+      "device": "power_divider",
+      "metric": "phase_imbalance_deg",
+      "v0_1": {"limit": [5.0, 3.0, 2.0], "role": "constraint"},
+      "v0_1_1": {"limit": {"easy": 5.0, "medium": 3.0, "hard": 2.0}, "role": "soft"},
+      "change": "role_reclassified",
+      "hard_impact": "loosened：不再单独决定 Pass/Fail"
+    },
+    {
+      "device": "power_divider",
+      "metric": "fbw_pct",
+      "v0_1": {"limit": [10.0, 30.0, 50.0], "role": "constraint"},
+      "v0_1_1": {"limit": {"easy": 10.0, "medium": 30.0, "hard": 50.0}, "role": "hard"},
+      "change": "unchanged",
+      "hard_impact": "none；任务卡必须冻结 FBW 判据"
+    },
+    {
+      "device": "power_divider",
+      "metric": "harmonic_suppression_db",
+      "v0_1": {"limit": [null, 20.0, 25.0], "role": "constraint_optional"},
+      "v0_1_1": {"limit": {"easy": null, "medium": 20.0, "hard": 25.0}, "role": "record"},
+      "change": "role_reclassified",
+      "hard_impact": "optional 行为不变；不再进入 Pass/Fail"
+    }
+  ],
+  "hard_constraint_changes": [
+    {
+      "id": "filter_multi_band",
+      "device": "filter",
+      "change": "v0.1 的 Hard 允许 'FBW>=20% 或多频'；v0.1.1 的 multi_band Hard 要求 band_count>=3，FBW 降为 soft。",
+      "effect": "一个 2 频段、FBW=20% 的设计在旧口径可能过 Hard，新口径不过 Hard。",
+      "classification": "intentional_tightening",
+      "requires_acknowledgement": true,
+      "decision": "accepted_2026-10-26"
+    },
+    {
+      "id": "coupler_multi_band",
+      "device": "coupler",
+      "change": "v0.1 的 Hard 允许 'FBW>=40% 或三频'；v0.1.1 的 multi_band Hard 要求 band_count>=3，FBW 只记录。",
+      "effect": "一个 2 频段、FBW=40% 的设计在旧口径可能过 Hard，新口径不过 Hard。",
+      "classification": "intentional_tightening",
+      "requires_acknowledgement": true,
+      "decision": "accepted_2026-10-26"
+    },
+    {
+      "id": "phase_analog_continuity",
+      "device": "phase_shifter",
+      "change": "v0.1 的 '模拟型' 没有显式连续性判据；v0.1.1 要求 phase_control_continuity=true。",
+      "effect": "模拟型若有无法覆盖的相位空洞，旧口径可能只看状态数/bit 数而放过，新口径判 Hard 失败。",
+      "classification": "intentional_clarification",
+      "requires_acknowledgement": true,
+      "decision": "accepted_with_conditions_2026-10-26"
+    },
+    {
+      "id": "phase_easy_digital_states",
+      "device": "phase_shifter",
+      "change": "v0.1 写 '模拟或 2-3 状态'；v0.1.1 的 phase_states_min.easy 必须取 2，而不是 3。",
+      "effect": "取 3 会把只有 2 个状态的 Easy 数字设计误判失败；已修正为 2。",
+      "classification": "unintended_then_fixed",
+      "requires_acknowledgement": false
+    }
+  ],
+  "loosened_hard_constraints": [
+    {"device": "filter", "metric": "passband_ripple_db", "reason": "改为 soft"},
+    {"device": "filter", "metric": "group_delay_variation_ns", "reason": "改为 record"},
+    {"device": "coupler", "metric": "directivity_db", "reason": "改为 record"},
+    {"device": "phase_shifter", "metric": "amplitude_imbalance_db", "reason": "改为 record"},
+    {"device": "power_divider", "metric": "phase_imbalance_deg", "reason": "改为 soft"}
+  ],
+  "statistical_semantics_changes": [
+    {
+      "id": "task_vs_suite",
+      "change": "任务级独立 Pass/Fail；套件级只统计成功率。",
+      "effect": "不再允许因一个任务失败而把整个套件判失败；worst 只用于同一 task_id 的重复试验。"
+    },
+    {
+      "id": "invalid_vs_fail",
+      "change": "新增 INVALID：求解未收敛、端口/状态缺失、频率点不足、NaN、无 3 dB 交叉点等。",
+      "effect": "INVALID 不计入 Pass，也不折算成 FAIL；套件同时报告 success_rate 与 invalid_rate。"
+    }
+  ],
+  "unintended_changes_found_and_fixed": [
+    {
+      "metric": "phase_states_min.easy",
+      "initial_v0_1_1_value": 3,
+      "v0_1_value": "2-3 states",
+      "fixed_value": 2,
+      "reason": "v0.1 允许 2 个状态；初稿取 3 会无意收紧 Easy 数字型。"
+    }
+  ],
+  "acknowledgement": {
+    "required": true,
+    "items": [
+      "filter_multi_band：是否接受 2 频段 20% FBW 不再算 Hard？",
+      "coupler_multi_band：是否接受 2 频段 40% FBW 不再算 Hard？",
+      "phase_analog_continuity：是否接受模拟型必须证明连续覆盖？"
+    ],
+    "status": "accepted_with_conditions",
+    "decided_on": "2026-10-26",
+    "decisions": [
+      {
+        "id": "filter_multi_band",
+        "decision": "accepted",
+        "note": "multi_band 的 Hard 由 band_count>=3 承担；2 频段 20% FBW 不再算 Hard。"
+      },
+      {
+        "id": "coupler_multi_band",
+        "decision": "accepted",
+        "note": "multi_band 的 Hard 由 band_count>=3 承担；2 频段 40% FBW 不再算 Hard。"
+      },
+      {
+        "id": "phase_analog_continuity",
+        "decision": "accepted_with_conditions",
+        "conditions": {
+          "control_sampling": "任务卡必须声明 control_step_max_deg；排序后的相邻目标相位间隔不得超过该值。",
+          "max_phase_hole": "任务卡必须声明 max_phase_gap_deg；同一频率下实测相位排序后，任一相邻空洞不得超过该值。",
+          "coverage": "coverage_pct = 100 * sum(<= max_phase_gap_deg 的相邻间隔) / target_span；任务卡必须声明 coverage_min_pct，且 min_f coverage_pct 不得低于该值。",
+          "classification": "声明控制采样过粗 -> INVALID（证据不足）；实测出现超限空洞或覆盖率不足 -> Hard FAIL。"
+        }
+      }
+    ],
+    "note": "三项 Hard 变更已记录审批。v0.1.1 仍为候选协议，冻结与否取决于四份 HFSS 基准的模拟有效性复核，而不是等待此项审批。"
+  }
+}

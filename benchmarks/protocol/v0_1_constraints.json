@@ -1,0 +1,53 @@
+{
+  "version": "0.1",
+  "source": "hub/standards/RF_COMPONENT_SPECS.md v0.1",
+  "role_note": "v0.1 没有显式 hard/soft/record 字段；下表把 v0.1 的门槛行记为 constraint，仅用于对比，不表示当时已经有角色语义。",
+  "devices": {
+    "filter": {
+      "metrics": {
+        "center_freq_error_pct": {"limit": [3.0, 1.5, 0.5], "role": "constraint"},
+        "bw_3db_pct": {"limit": ["5-10%", "10-20%", ">=20% or multi-band"], "role": "constraint"},
+        "passband_il_max_db": {"limit": [2.0, 1.2, 0.7], "role": "constraint"},
+        "passband_rl_min_db": {"limit": [10.0, 15.0, 20.0], "role": "constraint"},
+        "stopband_attenuation_min_db": {"limit": [15.0, 20.0, 30.0], "role": "constraint"},
+        "passband_ripple_db": {"limit": [1.0, 0.7, 0.5], "role": "constraint"},
+        "group_delay_variation_ns": {"limit": [2.0, 1.0, 0.7], "role": "constraint"}
+      }
+    },
+    "coupler": {
+      "metrics": {
+        "coupling_error_db": {"limit": [1.0, 0.7, 0.5], "role": "constraint"},
+        "return_loss_db": {"limit": [10.0, 15.0, 20.0], "role": "constraint"},
+        "isolation_db": {"limit": [15.0, 20.0, 25.0], "role": "constraint"},
+        "amplitude_imbalance_db": {"limit": [1.0, 0.5, 0.3], "role": "constraint"},
+        "phase_imbalance_deg": {"limit": [10.0, 5.0, 3.0], "role": "constraint"},
+        "fbw_pct": {"limit": [10.0, 20.0, ">=40% or tri-band"], "role": "constraint"},
+        "directivity_db": {"limit": [15.0, 20.0, 25.0], "role": "constraint"}
+      }
+    },
+    "phase_shifter": {
+      "metrics": {
+        "phase_range_deg": {"limit": [90.0, 180.0, 360.0], "role": "constraint"},
+        "resolution": {"limit": ["analog or 2-3 states", ">=4 bit", ">=5 bit"], "role": "constraint"},
+        "rms_phase_error_deg": {"limit": [10.0, 5.0, 3.0], "role": "constraint"},
+        "mean_il_db": {"limit": [3.0, 2.5, 2.0], "role": "constraint"},
+        "il_variation_db": {"limit": [1.5, 1.0, 0.7], "role": "constraint"},
+        "return_loss_db": {"limit": [10.0, 12.0, 15.0], "role": "constraint"},
+        "amplitude_imbalance_db": {"limit": [0.7, 0.4, 0.2], "role": "constraint"},
+        "fbw_pct": {"limit": [20.0, 50.0, 60.0], "role": "constraint"}
+      }
+    },
+    "power_divider": {
+      "metrics": {
+        "split_ratio": {"limit": ["equal", "equal or 2:1", "arbitrary + multi-band"], "role": "constraint"},
+        "excess_il_db": {"limit": [1.0, 0.6, 0.4], "role": "constraint"},
+        "return_loss_db": {"limit": [10.0, 15.0, 20.0], "role": "constraint"},
+        "isolation_db": {"limit": [15.0, 20.0, 25.0], "role": "constraint"},
+        "amplitude_imbalance_db": {"limit": [0.7, 0.4, 0.2], "role": "constraint"},
+        "phase_imbalance_deg": {"limit": [5.0, 3.0, 2.0], "role": "constraint"},
+        "fbw_pct": {"limit": [10.0, 30.0, 50.0], "role": "constraint"},
+        "harmonic_suppression_db": {"limit": [null, 20.0, 25.0], "role": "constraint_optional"}
+      }
+    }
+  }
+}

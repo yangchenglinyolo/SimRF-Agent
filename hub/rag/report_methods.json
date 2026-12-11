@@ -1,0 +1,559 @@
+[
+  {
+    "id": "report-phscv-1",
+    "layer": "L1",
+    "kind": "rule",
+    "status": "published",
+    "title": "多端口耗散矩阵与无源性",
+    "summary": "由同频功率波 S 计算 I−SᴴS，检查最小特征值和激励向量上的未返回功率。",
+    "tags": "多端口耗散矩阵与无源性 物理链路 降维 RF PHSCV 工具 1",
+    "source": "hub/RF物理链路分析与降维约束深度推导报告_2026-11-25.docx",
+    "locator": "3.1 工具 1：多端口能量耗散矩阵特征分解（Passivity & Dissipation Eigenmodes），工具 1",
+    "details": {
+      "scope": "采用同一实参考阻抗。辐射、介质损耗和未观察端口的功率须另行区分。",
+      "topic": "rf_methods",
+      "workflow": "由同频功率波 S 计算 I−SᴴS，检查最小特征值和激励向量上的未返回功率。",
+      "maturity": "报告方法，适用条件与原文位置已核对",
+      "topic_catalog": "hub/rag/report_methods.json",
+      "related": [
+        "ch9-m1-m4-coupler"
+      ],
+      "related_scope": "相关器件或诊断主题，具体采用的方法以该案例调用记录为准。",
+      "implementation_reference": {
+        "path": "<HFSS_WORK_DIR>\\rf-v5\\phase2\\workbench\\rf-physics-feedback\\physics_reduction.py",
+        "function": "reduction",
+        "sha256": "54bf13a140bc5a01c9a96eecea30b0cfce28e4b6a62ae97dc10e8918e6a6cd4e",
+        "scope": "对应算子或部分实现。适用范围以函数及已登记调用为准。"
+      }
+    }
+  },
+  {
+    "id": "report-phscv-2",
+    "layer": "L1",
+    "kind": "rule",
+    "status": "published",
+    "title": "奇偶模与 C4 旋转模投影",
+    "summary": "按物理顺序把端口波变换到归一化对称基，在同一参考面比较所需模和泄漏模。",
+    "tags": "奇偶模与 C4 旋转模投影 物理链路 降维 RF PHSCV 工具 2",
+    "source": "hub/RF物理链路分析与降维约束深度推导报告_2026-11-25.docx",
+    "locator": "3.2 工具 2：对称群本征模分解（奇偶模 & C4 循环群 DFT 基底），工具 2",
+    "details": {
+      "scope": "双输出须定义差共模的方向。四输出旋转基另需明确物理旋序。",
+      "topic": "rf_methods",
+      "workflow": "按物理顺序把端口波变换到归一化对称基，在同一参考面比较所需模和泄漏模。",
+      "maturity": "报告方法，适用条件与原文位置已核对",
+      "topic_catalog": "hub/rag/report_methods.json",
+      "related": [
+        "ch9-m1-m4-balun"
+      ],
+      "related_scope": "相关器件或诊断主题，具体采用的方法以该案例调用记录为准。",
+      "implementation_reference": {
+        "path": "<HFSS_WORK_DIR>\\rf-v5\\phase2\\workbench\\rf-physics-feedback\\physics_reduction.py",
+        "function": "modes",
+        "sha256": "54bf13a140bc5a01c9a96eecea30b0cfce28e4b6a62ae97dc10e8918e6a6cd4e",
+        "scope": "对应算子或部分实现。适用范围以函数及已登记调用为准。"
+      }
+    }
+  },
+  {
+    "id": "report-phscv-3",
+    "layer": "L1",
+    "kind": "rule",
+    "status": "published",
+    "title": "精确多端口端接、反射相消与互耦",
+    "summary": "联立入射波、散射波和负载反射矩阵，在统一端口次序下求输入反射；比较直接波与返回波的复数和。",
+    "tags": "精确多端口端接、反射相消与互耦 物理链路 降维 RF PHSCV 工具 3",
+    "source": "hub/RF物理链路分析与降维约束深度推导报告_2026-11-25.docx",
+    "locator": "3.3 工具 3：SRF 系统级联、反射相消与互耦拉偏精确推导，工具 3",
+    "details": {
+      "scope": "源、负载与馈网参考面一致。保留 S12 和 S21 的方向性，检查反馈矩阵可逆性。",
+      "topic": "rf_methods",
+      "workflow": "联立入射波、散射波和负载反射矩阵，在统一端口次序下求输入反射；比较直接波与返回波的复数和。",
+      "maturity": "报告方法，适用条件与原文位置已核对",
+      "topic_catalog": "hub/rag/report_methods.json",
+      "related": [
+        "ch9-m1-m4-matching"
+      ],
+      "related_scope": "相关器件或诊断主题，具体采用的方法以该案例调用记录为准。"
+    }
+  },
+  {
+    "id": "report-phscv-4",
+    "layer": "L1",
+    "kind": "rule",
+    "status": "published",
+    "title": "相位与差分群时延",
+    "summary": "相位连续展开后按角频率求导，再对两条通道求时延差，并在低幅值点屏蔽不可靠相位。",
+    "tags": "相位与差分群时延 物理链路 降维 RF PHSCV 工具 4",
+    "source": "hub/RF物理链路分析与降维约束深度推导报告_2026-11-25.docx",
+    "locator": "3.4 工具 4：宽带相位-群时延色散分解与桥 T（Bridged-T）物理极限，工具 4",
+    "details": {
+      "scope": "导数受采样间距、带边和深零点影响，局部斜率只解释邻近频段。",
+      "topic": "rf_methods",
+      "workflow": "相位连续展开后按角频率求导，再对两条通道求时延差，并在低幅值点屏蔽不可靠相位。",
+      "maturity": "报告方法，适用条件与原文位置已核对",
+      "topic_catalog": "hub/rag/report_methods.json",
+      "implementation_reference": {
+        "path": "<HFSS_WORK_DIR>\\rf-v5\\phase2\\workbench\\rf-physics-feedback\\physics_reduction.py",
+        "function": "group_delay",
+        "sha256": "54bf13a140bc5a01c9a96eecea30b0cfce28e4b6a62ae97dc10e8918e6a6cd4e",
+        "scope": "对应算子或部分实现。适用范围以函数及已登记调用为准。"
+      },
+      "formula": "群时延 τg = −dφ/dω，φ 为展开后的弧度相位，ω = 2πf，时间约定 exp(+jωt)；差分群时延为两通道 τg 之差。"
+    }
+  },
+  {
+    "id": "report-phscv-5",
+    "layer": "L1",
+    "kind": "rule",
+    "status": "published",
+    "title": "Bode–Fano 匹配带宽界",
+    "summary": "先确定正实负载模型与适用的理论积分界，再将目标带宽、反射上限换算为必要条件。",
+    "tags": "Bode–Fano 匹配带宽界 物理链路 降维 RF PHSCV 工具 5",
+    "source": "hub/RF物理链路分析与降维约束深度推导报告_2026-11-25.docx",
+    "locator": "3.5 工具 5：Bode-Fano 宽带匹配理论极限（判定“调参无解”的红线），工具 5",
+    "details": {
+      "scope": "并联 RC 的界限只适用于相应负载和无损匹配假设。有限带拟合不能证明任意实际网络无解。",
+      "topic": "rf_methods",
+      "workflow": "先确定正实负载模型与适用的理论积分界，再将目标带宽、反射上限换算为必要条件。",
+      "maturity": "报告方法，适用条件与原文位置已核对",
+      "topic_catalog": "hub/rag/report_methods.json",
+      "formula": "并联 RC 负载、无损匹配网络：∫₀^∞ ln(1/|Γ(ω)|) dω ≤ π/(RC)。带宽 Δω（rad/s）内反射恒为 Γm、带外全反射时 Γm ≥ exp(−π/(Δω·R·C))。串联 RL 负载的界为 πR/L；串联 RC 与并联 RL 的积分核为 1/ω²，界分别为 πRC 与 πL/R。这是必要条件，不保证有限阶网络可达。"
+    }
+  },
+  {
+    "id": "report-phscv-6",
+    "layer": "L1",
+    "kind": "rule",
+    "status": "published",
+    "title": "归一化阻抗轨迹与反射零点",
+    "summary": "从已端接的复反射计算归一化阻抗，结合频率方向、零点邻域斜率与采样密度标记误差敏感区。",
+    "tags": "归一化阻抗轨迹与反射零点 物理链路 降维 RF PHSCV 工具 6",
+    "source": "hub/RF物理链路分析与降维约束深度推导报告_2026-11-25.docx",
+    "locator": "3.6 工具 6：归一化阻抗轨迹象限与深零点数值鲁棒性斜率标签，工具 6",
+    "details": {
+      "scope": "Γ 接近 1 时转换病态。单个深零点的 dB 或相位不能独立证明结构鲁棒性。",
+      "topic": "rf_methods",
+      "workflow": "从已端接的复反射计算归一化阻抗，结合频率方向、零点邻域斜率与采样密度标记误差敏感区。",
+      "maturity": "报告方法，适用条件与原文位置已核对",
+      "topic_catalog": "hub/rag/report_methods.json",
+      "related": [
+        "ch9-m1-m4-matching"
+      ],
+      "related_scope": "相关器件或诊断主题，具体采用的方法以该案例调用记录为准。",
+      "implementation_reference": {
+        "path": "<HFSS_WORK_DIR>\\rf-v5\\phase2\\workbench\\rf-physics-feedback\\physics_reduction.py",
+        "function": "reduction",
+        "sha256": "54bf13a140bc5a01c9a96eecea30b0cfce28e4b6a62ae97dc10e8918e6a6cd4e",
+        "scope": "对应算子或部分实现。适用范围以函数及已登记调用为准。"
+      }
+    }
+  },
+  {
+    "id": "report-phscv-7",
+    "layer": "L2",
+    "kind": "protocol",
+    "status": "published",
+    "title": "带限 IFFT 与 TDR 故障定位",
+    "summary": "核对频率间距与参考面，给复 S 加窗并做逆变换，记录时间分辨率和周期，再对照结构路径。",
+    "tags": "带限 IFFT 与 TDR 故障定位 物理链路 降维 RF PHSCV 工具 7",
+    "source": "hub/RF物理链路分析与降维约束深度推导报告_2026-11-25.docx",
+    "locator": "3.7 工具 7：时域反射计（TDR / IFFT 冲激响应）与空间故障定位，工具 7",
+    "details": {
+      "scope": "带通复包络缺少直流信息。换算反射距离还需传播速度及双程约定。",
+      "topic": "rf_methods",
+      "workflow": "核对频率间距与参考面，给复 S 加窗并做逆变换，记录时间分辨率和周期，再对照结构路径。",
+      "maturity": "报告方法，适用条件与原文位置已核对",
+      "topic_catalog": "hub/rag/report_methods.json",
+      "implementation_reference": {
+        "path": "<HFSS_WORK_DIR>\\rf-v5\\phase2\\workbench\\rf-physics-feedback\\physics_reduction.py",
+        "function": "reduction",
+        "sha256": "54bf13a140bc5a01c9a96eecea30b0cfce28e4b6a62ae97dc10e8918e6a6cd4e",
+        "scope": "对应算子或部分实现。适用范围以函数及已登记调用为准。"
+      }
+    }
+  },
+  {
+    "id": "report-phscv-8",
+    "layer": "L1",
+    "kind": "rule",
+    "status": "published",
+    "title": "馈电模态与轴比代理",
+    "summary": "在相同旋转阵元假设下比较目标与反向圆极化分量，得到馈电误差的轴比代理。",
+    "tags": "馈电模态与轴比代理 物理链路 降维 RF PHSCV 工具 8",
+    "source": "hub/RF物理链路分析与降维约束深度推导报告_2026-11-25.docx",
+    "locator": "3.8 工具 8：圆极化轴比（AR）与交叉极化鉴别度（XPD）的馈电误差解析上界，工具 8",
+    "details": {
+      "scope": "实际辐射轴比还需要嵌入方向图、观测方向和全波场。",
+      "topic": "rf_methods",
+      "workflow": "在相同旋转阵元假设下比较目标与反向圆极化分量，得到馈电误差的轴比代理。",
+      "maturity": "报告方法，适用条件与原文位置已核对",
+      "topic_catalog": "hub/rag/report_methods.json",
+      "implementation_reference": {
+        "path": "<HFSS_WORK_DIR>\\rf-v5\\phase2\\workbench\\rf-physics-feedback\\physics_reduction.py",
+        "function": "modes",
+        "sha256": "54bf13a140bc5a01c9a96eecea30b0cfce28e4b6a62ae97dc10e8918e6a6cd4e",
+        "scope": "对应算子或部分实现。适用范围以函数及已登记调用为准。"
+      }
+    }
+  },
+  {
+    "id": "report-phscv-9",
+    "layer": "L2",
+    "kind": "protocol",
+    "status": "published",
+    "title": "灵敏度雅可比的奇异值分解",
+    "summary": "在固定频率和状态定义下扰动各变量，归一化变量与指标后做 SVD，标出弱可辨识组合。",
+    "tags": "灵敏度雅可比的奇异值分解 物理链路 降维 RF PHSCV 工具 9",
+    "source": "hub/RF物理链路分析与降维约束深度推导报告_2026-11-25.docx",
+    "locator": "3.9 工具 9：参数灵敏度雅可比矩阵 SVD（耦合与零空间识别），工具 9",
+    "details": {
+      "scope": "扰动须大于数值噪声又处于局部线性区；奇异向量给出局部方向。",
+      "topic": "rf_methods",
+      "workflow": "在固定频率和状态定义下扰动各变量，归一化变量与指标后做 SVD，标出弱可辨识组合。",
+      "maturity": "报告方法，适用条件与原文位置已核对",
+      "topic_catalog": "hub/rag/report_methods.json"
+    }
+  },
+  {
+    "id": "report-phscv-10",
+    "layer": "L2",
+    "kind": "protocol",
+    "status": "published",
+    "title": "单位成本期望信息增益 EIG",
+    "summary": "登记竞争假设、可辨识结果、似然和求解成本，按期望信息增益与成本选择下一项鉴别试验。",
+    "tags": "单位成本期望信息增益 EIG 物理链路 降维 RF PHSCV 工具 10",
+    "source": "hub/RF物理链路分析与降维约束深度推导报告_2026-11-25.docx",
+    "locator": "4.2 工具 10：基于成本归一化信息增益（Cost-Normalized EIG）的最小分叉节点选择，工具 10",
+    "details": {
+      "scope": "候选动作必须可执行，先验和似然需有依据，零成本动作单独处理。",
+      "topic": "rf_methods",
+      "workflow": "登记竞争假设、可辨识结果、似然和求解成本，按期望信息增益与成本选择下一项鉴别试验。",
+      "maturity": "报告方法，适用条件与原文位置已核对",
+      "topic_catalog": "hub/rag/report_methods.json",
+      "related": [
+        "ch9-m1-m4-matching"
+      ],
+      "related_scope": "相关器件或诊断主题，具体采用的方法以该案例调用记录为准。",
+      "implementation_reference": {
+        "path": "<HFSS_WORK_DIR>\\rf-v5\\phase2\\workbench\\rf-physics-feedback\\evidence_action.py",
+        "function": "validate",
+        "sha256": "502b5ef81ceaf48fee7e6ec42d5c0225d6e82d60dbc266fb35fb1f12501104bd",
+        "scope": "对应算子或部分实现。适用范围以函数及已登记调用为准。"
+      }
+    }
+  },
+  {
+    "id": "report-phscv-11",
+    "layer": "L2",
+    "kind": "protocol",
+    "status": "published",
+    "title": "端口外网络与冻结全波模型协同优化",
+    "summary": "冻结端口内侧的全波多端口，扫描外部可实现网络，选定候选后写回物理工程复验。",
+    "tags": "端口外网络与冻结全波模型协同优化 物理链路 降维 RF PHSCV 工具 11",
+    "source": "hub/RF物理链路分析与降维约束深度推导报告_2026-11-25.docx",
+    "locator": "5.1 工具 11：全波冻结黑盒 + 端口外侧秒级电路级联寻优（Port-Extension Co-Optimization），工具 11",
+    "details": {
+      "scope": "端口参考面和端口内几何固定；外部元件改变原结构互耦时需要重新求解。",
+      "topic": "rf_methods",
+      "workflow": "冻结端口内侧的全波多端口，扫描外部可实现网络，选定候选后写回物理工程复验。",
+      "maturity": "报告方法，适用条件与原文位置已核对",
+      "topic_catalog": "hub/rag/report_methods.json",
+      "notice": "电路级预测，未经 HFSS 验证"
+    }
+  },
+  {
+    "id": "report-phscv-12",
+    "layer": "L2",
+    "kind": "protocol",
+    "status": "published",
+    "title": "空间映射与调谐空间映射",
+    "summary": "用全波锚点提取粗模型参数，通过局部映射和步幅限制提出细模型改动，再用独立求解更新误差。",
+    "tags": "空间映射与调谐空间映射 物理链路 降维 RF PHSCV 工具 12",
+    "source": "hub/RF物理链路分析与降维约束深度推导报告_2026-11-25.docx",
+    "locator": "5.2 工具 12：空间映射（Space Mapping, Bandler）与调谐空间映射（TSM），工具 12",
+    "details": {
+      "scope": "跨几何外推需独立验证。方向冲突或残差增大时退回检查模型假设。",
+      "topic": "rf_methods",
+      "workflow": "用全波锚点提取粗模型参数，通过局部映射和步幅限制提出细模型改动，再用独立求解更新误差。",
+      "maturity": "报告方法，适用条件与原文位置已核对",
+      "topic_catalog": "hub/rag/report_methods.json",
+      "related": [
+        "ch9-m1-m4-matching"
+      ],
+      "related_scope": "相关器件或诊断主题，具体采用的方法以该案例调用记录为准。",
+      "implementation_reference": {
+        "path": "<HFSS_WORK_DIR>\\rf-v5\\phase2\\workbench\\rf-physics-feedback\\circuit_coopt.py",
+        "function": "space_mapping_step",
+        "sha256": "25d9a61f7cc0a805563f4826a67afe4398d1a8f2c90db9158ded71b50bb929cf",
+        "scope": "对应算子或部分实现。适用范围以函数及已登记调用为准。"
+      },
+      "notice": "电路级预测，未经 HFSS 验证"
+    }
+  },
+  {
+    "id": "report-phscv-13",
+    "layer": "L2",
+    "kind": "protocol",
+    "status": "published",
+    "title": "内部端口分区与协同仿真",
+    "summary": "在校准参考面切分网络，提取各分区 S 矩阵并复接，在原结构的全波数据上核对复接误差。",
+    "tags": "内部端口分区与协同仿真 物理链路 降维 RF PHSCV 工具 13",
+    "source": "hub/RF物理链路分析与降维约束深度推导报告_2026-11-25.docx",
+    "locator": "5.3 工具 13：内部端口分区协同仿真（Internal / Co-Calibrated Port Partitioning），工具 13",
+    "details": {
+      "scope": "端口截面、方向、模数和去嵌约定一致；切面附近的倏逝模与跨区耦合会引入误差。",
+      "topic": "rf_methods",
+      "workflow": "在校准参考面切分网络，提取各分区 S 矩阵并复接，在原结构的全波数据上核对复接误差。",
+      "maturity": "报告方法，适用条件与原文位置已核对",
+      "topic_catalog": "hub/rag/report_methods.json",
+      "notice": "电路级预测，未经 HFSS 验证"
+    }
+  },
+  {
+    "id": "report-phscv-14",
+    "layer": "L2",
+    "kind": "protocol",
+    "status": "published",
+    "title": "简化实频匹配 SRFT",
+    "summary": "使用宽带复负载数据和可实现的匹配网络参数化筛选候选，检查无源性、元件范围及带内均衡，再全波复验。",
+    "tags": "简化实频匹配 SRFT 物理链路 降维 RF PHSCV 工具 14",
+    "source": "hub/RF物理链路分析与降维约束深度推导报告_2026-11-25.docx",
+    "locator": "5.4 工具 14：简化实频法（Simplified Real Frequency Technique, SRFT），工具 14",
+    "details": {
+      "scope": "有限阶梯形网络筛选与完整有理函数综合的能力范围应分别声明。",
+      "topic": "rf_methods",
+      "workflow": "使用宽带复负载数据和可实现的匹配网络参数化筛选候选，检查无源性、元件范围及带内均衡，再全波复验。",
+      "maturity": "报告方法，适用条件与原文位置已核对",
+      "topic_catalog": "hub/rag/report_methods.json",
+      "implementation_reference": {
+        "path": "<HFSS_WORK_DIR>\\rf-v5\\phase2\\workbench\\rf-physics-feedback\\circuit_coopt.py",
+        "function": "real_frequency_ladder",
+        "sha256": "25d9a61f7cc0a805563f4826a67afe4398d1a8f2c90db9158ded71b50bb929cf",
+        "scope": "对应算子或部分实现。适用范围以函数及已登记调用为准。"
+      },
+      "notice": "电路级预测，未经 HFSS 验证"
+    }
+  },
+  {
+    "id": "report-phscv-15",
+    "layer": "L2",
+    "kind": "protocol",
+    "status": "published",
+    "title": "特征模分析 CMA",
+    "summary": "由电磁算子求特征电流与模态显著度，再核对实际激励对目标模态的耦合。",
+    "tags": "特征模分析 CMA 物理链路 降维 RF PHSCV 工具 15",
+    "source": "hub/RF物理链路分析与降维约束深度推导报告_2026-11-25.docx",
+    "locator": "5.5 补充高级物理与数学工具（工具 15–18：辐射体、极点域与多保真度代理），工具 15",
+    "details": {
+      "scope": "需具备特征模求解所需电磁算子和边界；单凭端口 S 参数不足以恢复特征电流。",
+      "topic": "rf_methods",
+      "workflow": "由电磁算子求特征电流与模态显著度，再核对实际激励对目标模态的耦合。",
+      "maturity": "报告方法，适用条件与原文位置已核对",
+      "topic_catalog": "hub/rag/report_methods.json"
+    }
+  },
+  {
+    "id": "report-phscv-16",
+    "layer": "L2",
+    "kind": "protocol",
+    "status": "published",
+    "title": "向量拟合与极点留数",
+    "summary": "对宽带复响应拟合稳定有理函数，复查模型阶数、留出频点误差、共轭配对和无源性。",
+    "tags": "向量拟合与极点留数 物理链路 降维 RF PHSCV 工具 16",
+    "source": "hub/RF物理链路分析与降维约束深度推导报告_2026-11-25.docx",
+    "locator": "5.5 补充高级物理与数学工具（工具 15–18：辐射体、极点域与多保真度代理），工具 16",
+    "details": {
+      "scope": "有限带拟合中的极点可能为补偿项。物理谐振归属需结构或场证据。",
+      "topic": "rf_methods",
+      "workflow": "对宽带复响应拟合稳定有理函数，复查模型阶数、留出频点误差、共轭配对和无源性。",
+      "maturity": "报告方法，适用条件与原文位置已核对",
+      "topic_catalog": "hub/rag/report_methods.json"
+    }
+  },
+  {
+    "id": "report-phscv-17",
+    "layer": "L2",
+    "kind": "protocol",
+    "status": "published",
+    "title": "耦合矩阵综合与滤波器诊断",
+    "summary": "固定滤波拓扑和归一化方式，从复频响估计耦合与外部 Q，随后通过单变量几何对照检验归因。",
+    "tags": "耦合矩阵综合与滤波器诊断 物理链路 降维 RF PHSCV 工具 17",
+    "source": "hub/RF物理链路分析与降维约束深度推导报告_2026-11-25.docx",
+    "locator": "5.5 补充高级物理与数学工具（工具 15–18：辐射体、极点域与多保真度代理），工具 17",
+    "details": {
+      "scope": "耦合矩阵可有等价表示，应先约定拓扑、符号和可辨识参数。",
+      "topic": "rf_methods",
+      "workflow": "固定滤波拓扑和归一化方式，从复频响估计耦合与外部 Q，随后通过单变量几何对照检验归因。",
+      "maturity": "报告方法，适用条件与原文位置已核对",
+      "topic_catalog": "hub/rag/report_methods.json",
+      "related": [
+        "ch9-m1-m4-filter"
+      ],
+      "related_scope": "相关器件或诊断主题，具体采用的方法以该案例调用记录为准。"
+    }
+  },
+  {
+    "id": "report-phscv-18",
+    "layer": "L2",
+    "kind": "protocol",
+    "status": "published",
+    "title": "多保真协同克里金代理",
+    "summary": "对齐电路、粗网格及收敛全波样本，拟合层间偏差，用留出全波点核对预测与不确定度。",
+    "tags": "多保真协同克里金代理 物理链路 降维 RF PHSCV 工具 18",
+    "source": "hub/RF物理链路分析与降维约束深度推导报告_2026-11-25.docx",
+    "locator": "5.5 补充高级物理与数学工具（工具 15–18：辐射体、极点域与多保真度代理），工具 18",
+    "details": {
+      "scope": "各层口径及几何需可比。代理不确定度经校准后方可用于选择新样本。",
+      "topic": "rf_methods",
+      "workflow": "对齐电路、粗网格及收敛全波样本，拟合层间偏差，用留出全波点核对预测与不确定度。",
+      "maturity": "报告方法，适用条件与原文位置已核对",
+      "topic_catalog": "hub/rag/report_methods.json",
+      "notice": "电路级预测，未经 HFSS 验证"
+    }
+  },
+  {
+    "id": "report-phscv-19",
+    "layer": "L1",
+    "kind": "rule",
+    "status": "candidate",
+    "title": "扫描有源反射系数与 TARC",
+    "summary": "按规定的复激励向量计算各激励端口的有源反射与总有源反射系数。",
+    "tags": "扫描有源反射系数与 TARC 物理链路 降维 RF PHSCV 工具 19",
+    "source": "hub/RF物理链路分析与降维约束深度推导报告_2026-11-25.docx",
+    "locator": "八、通用 RF 平台扩展路线图（预留工具 19–22），工具 19",
+    "details": {
+      "scope": "报告第八章预留。输入功率归一并说明未激励端口的终端。",
+      "topic": "rf_methods",
+      "workflow": "按规定的复激励向量计算各激励端口的有源反射与总有源反射系数。",
+      "maturity": "报告预留，尚未在本轮案例验证",
+      "topic_catalog": "hub/rag/report_methods.json"
+    }
+  },
+  {
+    "id": "report-phscv-20",
+    "layer": "L2",
+    "kind": "protocol",
+    "status": "candidate",
+    "title": "Kramers–Kronig 因果性核对",
+    "summary": "在带宽、去延迟和外推约定明确时对频域实虚部进行 Hilbert 一致性检查。",
+    "tags": "Kramers–Kronig 因果性核对 物理链路 降维 RF PHSCV 工具 20",
+    "source": "hub/RF物理链路分析与降维约束深度推导报告_2026-11-25.docx",
+    "locator": "八、通用 RF 平台扩展路线图（预留工具 19–22），工具 20",
+    "details": {
+      "scope": "报告第八章预留。有限带边缘和噪声可产生伪残差。",
+      "topic": "rf_methods",
+      "workflow": "在带宽、去延迟和外推约定明确时对频域实虚部进行 Hilbert 一致性检查。",
+      "maturity": "报告预留，尚未在本轮案例验证",
+      "topic_catalog": "hub/rag/report_methods.json"
+    }
+  },
+  {
+    "id": "report-phscv-21",
+    "layer": "L2",
+    "kind": "protocol",
+    "status": "candidate",
+    "title": "TRL 与 L–2L 参考面去嵌",
+    "summary": "登记校准件和传播模态，移动参考面后用独立直通或已知负载复验。",
+    "tags": "TRL 与 L–2L 参考面去嵌 物理链路 降维 RF PHSCV 工具 21",
+    "source": "hub/RF物理链路分析与降维约束深度推导报告_2026-11-25.docx",
+    "locator": "八、通用 RF 平台扩展路线图（预留工具 19–22），工具 21",
+    "details": {
+      "scope": "报告第八章预留。校准件和相位分支必须可辨认。",
+      "topic": "rf_methods",
+      "workflow": "登记校准件和传播模态，移动参考面后用独立直通或已知负载复验。",
+      "maturity": "报告预留，尚未在本轮案例验证",
+      "topic_catalog": "hub/rag/report_methods.json"
+    }
+  },
+  {
+    "id": "report-phscv-22",
+    "layer": "L1",
+    "kind": "rule",
+    "status": "candidate",
+    "title": "Rollett 稳定因子与增益噪声圆",
+    "summary": "对有源小信号二端口分析 K、行列式及稳定区域；噪声圆另需噪声参数。",
+    "tags": "Rollett 稳定因子与增益噪声圆 物理链路 降维 RF PHSCV 工具 22",
+    "source": "hub/RF物理链路分析与降维约束深度推导报告_2026-11-25.docx",
+    "locator": "八、通用 RF 平台扩展路线图（预留工具 19–22），工具 22",
+    "details": {
+      "scope": "报告第八章预留。仅为有源二端口方法条目，本轮无源案例未验证。",
+      "topic": "rf_methods",
+      "workflow": "对有源小信号二端口分析 K、行列式及稳定区域；噪声圆另需噪声参数。",
+      "maturity": "报告预留，尚未在本轮案例验证",
+      "topic_catalog": "hub/rag/report_methods.json"
+    }
+  },
+  {
+    "id": "report-phscv-routing",
+    "layer": "L2",
+    "kind": "protocol",
+    "status": "published",
+    "title": "M4 放行、同会话读回与冲突回退",
+    "summary": "将提案和源数据指纹绑定到求解令牌，确认已保存的物理改动后求解，按实测方向更新路由。",
+    "tags": "M4 放行、同会话读回与冲突回退 物理链路 降维 RF PHSCV ",
+    "source": "hub/RF物理链路分析与降维约束深度推导报告_2026-11-25.docx",
+    "locator": "6.2 全链路打通的三大接口契约（防断层设计）",
+    "details": {
+      "scope": "记录筛选、冻结、放行、读回和回验各时点，区分读回失败与物理预测失败。",
+      "topic": "rf_methods",
+      "workflow": "将提案和源数据指纹绑定到求解令牌，确认已保存的物理改动后求解，按实测方向更新路由。",
+      "maturity": "报告方法，适用条件与原文位置已核对",
+      "topic_catalog": "hub/rag/report_methods.json",
+      "related": [
+        "ch9-m1-m4-matching"
+      ],
+      "related_scope": "相关器件或诊断主题，具体采用的方法以该案例调用记录为准。",
+      "implementation_reference": {
+        "path": "<HFSS_WORK_DIR>\\rf-v5\\phase2\\workbench\\rf-physics-feedback\\evidence_action.py",
+        "function": "validate",
+        "sha256": "502b5ef81ceaf48fee7e6ec42d5c0225d6e82d60dbc266fb35fb1f12501104bd",
+        "scope": "对应算子或部分实现。适用范围以函数及已登记调用为准。"
+      }
+    }
+  },
+  {
+    "id": "report-phscv-constraint",
+    "layer": "L2",
+    "kind": "protocol",
+    "status": "published",
+    "title": "参数化连接图与几何前置校验",
+    "summary": "按端口、导体和参考地定义连通关系；几何变化后核对面接触、完整支撑及辐射盒外表面。",
+    "tags": "参数化连接图与几何前置校验 物理链路 降维 RF PHSCV ",
+    "source": "hub/RF物理链路分析与降维约束深度推导报告_2026-11-25.docx",
+    "locator": "9.1 架构根治：用参数化拓扑图 (Constraint Graph) 取代绝对坐标",
+    "details": {
+      "scope": "几何身份可随重建改变，需以实体和实际接触面回验。",
+      "topic": "rf_methods",
+      "workflow": "按端口、导体和参考地定义连通关系；几何变化后核对面接触、完整支撑及辐射盒外表面。",
+      "maturity": "报告方法，适用条件与原文位置已核对",
+      "topic_catalog": "hub/rag/report_methods.json",
+      "related": [
+        "ch9-m1-m4-matching"
+      ],
+      "related_scope": "相关器件或诊断主题，具体采用的方法以该案例调用记录为准。"
+    }
+  },
+  {
+    "id": "report-phscv-currents",
+    "layer": "L2",
+    "kind": "protocol",
+    "status": "published",
+    "title": "同激励同色标的表面电流对照",
+    "summary": "固定频点、入射功率、端接和相位参考，比较复表面电流，沿相同截面核对回流。",
+    "tags": "同激励同色标的表面电流对照 物理链路 降维 RF PHSCV ",
+    "source": "hub/RF物理链路分析与降维约束深度推导报告_2026-11-25.docx",
+    "locator": "9.4.1　支节电流与地回流的截面读数",
+    "details": {
+      "scope": "低幅值处相位不稳定。单面截面积分漏掉其他表面和位移电流。",
+      "topic": "rf_methods",
+      "workflow": "固定频点、入射功率、端接和相位参考，比较复表面电流，沿相同截面核对回流。",
+      "maturity": "报告方法，适用条件与原文位置已核对",
+      "topic_catalog": "hub/rag/report_methods.json",
+      "related": [
+        "ch9-m1-m4-matching"
+      ],
+      "related_scope": "相关器件或诊断主题，具体采用的方法以该案例调用记录为准。"
+    }
+  }
+]

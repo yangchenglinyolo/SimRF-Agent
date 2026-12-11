@@ -1,0 +1,68 @@
+{
+  "schema_version": "pvda.design_contract.v0.1",
+  "status": "design_only_not_runtime_integrated",
+  "project": "RFDesignBench",
+  "system": "PVDA",
+  "date": "2026-10-28",
+  "design_document": "docs/PVDA_系统设计与研究方案.md",
+  "legacy_feedback_schema": "rf_feedback.v1",
+  "compatibility": "Add separate validity and performance fields; preserve legacy status semantics",
+  "check_statuses": ["PASS", "FAIL", "UNKNOWN", "NOT_APPLICABLE"],
+  "validity_statuses": ["PASS", "FAIL", "UNKNOWN"],
+  "layers": ["physical_consistency", "simulation_reliability", "engineering_feasibility"],
+  "aggregation": {
+    "hard_failure_overrides_score": true,
+    "missing_evidence": "UNKNOWN",
+    "unknown_applicability_blocks_pass": true,
+    "pass_requires": "all applicable required checks PASS and applicability resolved",
+    "partial_matrix_zero_fill_allowed": false,
+    "partial_power_test_can_certify_full_passivity": false,
+    "not_applicable_requires_reason": true
+  },
+  "score": {
+    "formula": "100 * exp(-sum(weight[k] * normalized_residual[k]))",
+    "calibration_status": "pending_development_set_calibration",
+    "calibration_version": null,
+    "weights": null,
+    "tolerances": null,
+    "scales": null,
+    "no_verified_checks": null,
+    "incomplete_required_evidence": "pvs=null; pvs_observed is descriptive only",
+    "coverage": "verified applicable required checks / applicable required checks; report unknown applicability separately"
+  },
+  "report_required_fields": [
+    "schema_version", "task_id", "design_hash", "solver_config_hash", "data_sha256",
+    "frequency_grid", "port_map", "wave_definition", "reference_impedance",
+    "validity", "performance", "checks", "coverage", "pvs", "pvs_observed", "calibration_version"
+  ],
+  "check_required_fields": [
+    "id", "layer", "applicable", "applicability_reason", "hard", "status",
+    "raw_residual", "tolerance", "scale", "normalized_residual", "signed_margin", "evidence_refs", "reason"
+  ],
+  "diagnosis": {
+    "cause_classes": ["physical", "numerical_or_data", "engineering", "performance"],
+    "graph_node_types": ["Constraint", "Symptom", "Hypothesis", "Evidence", "Intervention", "RepairAction"],
+    "graph_edge_types": ["violates", "supports", "contradicts", "tests", "targets", "verified_by"],
+    "hypothesis_states": ["untested", "supported", "contradicted", "inconclusive"],
+    "initial_rank_semantics": "auditable support score, not calibrated probability",
+    "intervention_required_fields": [
+      "hypothesis_ids", "competing_hypotheses", "baseline_revision", "controlled_variables",
+      "parameter", "delta", "predicted_response", "tolerance", "falsification_condition",
+      "solver_fidelity", "evidence_refs", "actual_response", "outcome", "budget_consumed"
+    ]
+  },
+  "action_types": ["acquire_evidence", "repair_solver", "repair_geometry", "propose_topology", "stop"],
+  "acceptance_requires": ["validity_PASS", "performance_PASS", "independent_high_fidelity_PASS", "required_gates_PASS"],
+  "budget_accounts_for": ["interventions", "failed_solver_calls", "final_validation", "ads_calls", "hfss_calls", "solver_time", "llm_tokens", "llm_cost", "wall_time"],
+  "benchmark": {
+    "mvp_families": ["wilkinson", "branchline_hybrid"],
+    "extension_families": ["sma_microstrip_transition", "triband_coupler"],
+    "failure_sources": ["injected", "agent_natural"],
+    "difficulty_axes": ["quantitative_reasoning", "robustness", "scale", "compositionality", "operation_precision", "instruction_ambiguity"],
+    "ground_truth_visibility": "evaluator_only",
+    "split_groups": ["topology_source", "design_seed", "failure_mechanism", "device_family"],
+    "baselines": ["CMA_ES_or_TPE", "single_agent_simulation", "agent_PVS", "agent_PVS_text", "full_PVDA"],
+    "primary_metrics": ["root_cause_accuracy", "false_acceptance_rate", "verified_repair_success_rate", "simulation_efficiency"],
+    "additional_metrics": ["multi_cause_set_precision_recall", "harmful_repair_rate", "counterfactual_discrimination", "prediction_agreement", "abstention_coverage"]
+  }
+}

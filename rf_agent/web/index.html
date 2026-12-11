@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142a32"><title>RF-Agent · 射频设计工作台</title>
+  <link rel="icon" href="data:,"><link rel="stylesheet" href="workstation.css"><link rel="stylesheet" href="conversation.css">
+  <script defer src="icons.js"></script><script defer src="plots.js"></script>
+  <script defer src="submission.js"></script><script defer src="secondary.js"></script><script defer src="conversation.js"></script><script defer src="dsh_monitor.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳至工作区</a>
+  <aside class="sidebar">
+    <a class="brand" href="#chat" aria-label="RF-Agent 首页"><span class="brand-symbol"><i data-icon="wave"></i></span><span><strong>RF<span class="brand-dash">-</span>Agent</strong><small>射频设计工作台</small></span></a>
+    <nav aria-label="主导航">
+      <p class="nav-caption">工作区</p>
+      <a href="#dsh" data-route="dsh"><i data-icon="terminal"></i><span>DSH 实时监控</span></a>
+      <a href="#chat" data-route="chat"><i data-icon="chat"></i><span>对话设计</span></a>
+      <a href="#overview" data-route="overview"><i data-icon="dashboard"></i><span>设计总览</span></a>
+      <a href="#feedback" data-route="feedback"><i data-icon="pulse"></i><span>物理反馈</span></a>
+      <a href="#jobs" data-route="jobs"><i data-icon="queue"></i><span>任务队列</span></a>
+      <p class="nav-caption resources">资料</p>
+      <a href="#knowledge" data-route="knowledge"><i data-icon="book"></i><span>射频知识库</span></a>
+    </nav>
+    <div class="sidebar-foot"><button type="button" id="help"><i data-icon="help"></i>使用说明</button><div class="workstation-id"><span class="terminal"><i data-icon="terminal"></i></span><div><strong>本地工作区</strong><small>RFDesignBench</small></div></div></div>
+  </aside>
+  <div class="shell"><header class="topbar"><div class="crumb"><i data-icon="panel"></i><span>工作空间</span><span class="slash">/</span><b id="crumb">设计总览</b></div><span id="connection" class="connection"><span></span>正在连接</span></header><main id="main" tabindex="-1" aria-busy="true"><div class="loading">正在读取本地工程…</div></main></div>
+  <dialog id="dialog"><div id="dialog-body"></div></dialog><div id="notice" role="status" aria-live="polite"></div>
+</body></html>

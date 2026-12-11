@@ -1,0 +1,170 @@
+{
+  "id": "ch9-m1-m4-balun",
+  "layer": "L3",
+  "kind": "reviewed_intervention",
+  "status": "published",
+  "title": "混合环巴伦的 M1–M4 单变量 HFSS 对照",
+  "summary": "环半径 12.4 → 12.8 mm。带载输入三项反射均下降，但中心差模相对于共模的优势缩小。",
+  "tags": "balun mode converter differential common mode 巴伦 模式转换器 和端 共模抑制 混合环 第九章 M1 M2 M3 M4 P2 100Ω 低频 中心 全带最差 HFSS 无源器件",
+  "source": "runs/rf_agent/ch9-passive/balun/result.json",
+  "locator": "候选 F 与 A0 的同会话读回和带载反射对照",
+  "details": {
+    "scope": "P1 入射归一，P2 接 100 Ω，其余端口匹配 50 Ω。评价带 3.325–3.675 GHz，中心 3.5 GHz。候选 F 的直接对照为 A0。",
+    "topic": "passive_rf",
+    "intervention": "环半径 12.4 → 12.8 mm",
+    "controlled_conditions": "P1 入射归一，P2 接 100 Ω，其余端口匹配 50 Ω。评价带 3.325–3.675 GHz，中心 3.5 GHz。候选 F 的直接对照为 A0。",
+    "project": "runs/rf_agent/ch9-passive/balun/F/balun_F.aedt",
+    "log": "runs/rf_agent/ch9-passive/balun/F/session.json",
+    "exports": [
+      "runs/rf_agent/ch9-passive/balun/A0/native.s4p",
+      "runs/rf_agent/ch9-passive/balun/A1/native.s4p",
+      "runs/rf_agent/ch9-passive/balun/A2/native.s4p",
+      "runs/rf_agent/ch9-passive/balun/A3/native.s4p",
+      "runs/rf_agent/ch9-passive/balun/F/native.s4p"
+    ],
+    "native_runs": [
+      {
+        "project": "runs/rf_agent/ch9-passive/balun/A0/balun_A0.aedt",
+        "export": "runs/rf_agent/ch9-passive/balun/A0/native.s4p",
+        "log": "runs/rf_agent/ch9-passive/balun/A0/session.json",
+        "convergence": "runs/rf_agent/ch9-passive/balun/A0/solve.conv",
+        "profile": "runs/rf_agent/ch9-passive/balun/A0/solve.prof",
+        "readback": "runs/rf_agent/ch9-passive/balun/A0/readback.json",
+        "arm": "A0",
+        "original_project": "<HFSS_WORK_DIR>/rf-v5/chapter9/family_loops/balun/A0/balun_A0.aedt",
+        "design": "RatRace"
+      },
+      {
+        "project": "runs/rf_agent/ch9-passive/balun/A1/balun_A1.aedt",
+        "export": "runs/rf_agent/ch9-passive/balun/A1/native.s4p",
+        "log": "runs/rf_agent/ch9-passive/balun/A1/session.json",
+        "convergence": "runs/rf_agent/ch9-passive/balun/A1/solve.conv",
+        "profile": "runs/rf_agent/ch9-passive/balun/A1/solve.prof",
+        "readback": "runs/rf_agent/ch9-passive/balun/A1/readback.json",
+        "arm": "A1",
+        "original_project": "<HFSS_WORK_DIR>/rf-v5/chapter9/family_loops/balun/A1/balun_A1.aedt",
+        "design": "RatRace"
+      },
+      {
+        "project": "runs/rf_agent/ch9-passive/balun/A2/balun_A2.aedt",
+        "export": "runs/rf_agent/ch9-passive/balun/A2/native.s4p",
+        "log": "runs/rf_agent/ch9-passive/balun/A2/session.json",
+        "convergence": "runs/rf_agent/ch9-passive/balun/A2/solve.conv",
+        "profile": "runs/rf_agent/ch9-passive/balun/A2/solve.prof",
+        "readback": "runs/rf_agent/ch9-passive/balun/A2/readback.json",
+        "arm": "A2",
+        "original_project": "<HFSS_WORK_DIR>/rf-v5/chapter9/family_loops/balun/A2/balun_A2.aedt",
+        "design": "RatRace"
+      },
+      {
+        "project": "runs/rf_agent/ch9-passive/balun/A3/balun_A3.aedt",
+        "export": "runs/rf_agent/ch9-passive/balun/A3/native.s4p",
+        "log": "runs/rf_agent/ch9-passive/balun/A3/session.json",
+        "convergence": "runs/rf_agent/ch9-passive/balun/A3/solve.conv",
+        "profile": "runs/rf_agent/ch9-passive/balun/A3/solve.prof",
+        "readback": "runs/rf_agent/ch9-passive/balun/A3/readback.json",
+        "arm": "A3",
+        "original_project": "<HFSS_WORK_DIR>/rf-v5/chapter9/family_loops/balun/A3/balun_A3.aedt",
+        "design": "RatRace"
+      },
+      {
+        "project": "runs/rf_agent/ch9-passive/balun/F/balun_F.aedt",
+        "export": "runs/rf_agent/ch9-passive/balun/F/native.s4p",
+        "log": "runs/rf_agent/ch9-passive/balun/F/session.json",
+        "convergence": "runs/rf_agent/ch9-passive/balun/F/solve.conv",
+        "profile": "runs/rf_agent/ch9-passive/balun/F/solve.prof",
+        "readback": "runs/rf_agent/ch9-passive/balun/F/readback.json",
+        "arm": "F",
+        "original_project": "<HFSS_WORK_DIR>/rf-v5/chapter9/family_loops/balun/F/balun_F.aedt",
+        "design": "RatRace"
+      }
+    ],
+    "files": [
+      "runs/rf_agent/ch9-passive/balun/A0/P1_P2.s2p",
+      "runs/rf_agent/ch9-passive/balun/A0/balun_A0.aedt",
+      "runs/rf_agent/ch9-passive/balun/A0/native.s4p",
+      "runs/rf_agent/ch9-passive/balun/A0/readback.json",
+      "runs/rf_agent/ch9-passive/balun/A0/session.json",
+      "runs/rf_agent/ch9-passive/balun/A0/solve.conv",
+      "runs/rf_agent/ch9-passive/balun/A0/solve.prof",
+      "runs/rf_agent/ch9-passive/balun/A1/P1_P2.s2p",
+      "runs/rf_agent/ch9-passive/balun/A1/balun_A1.aedt",
+      "runs/rf_agent/ch9-passive/balun/A1/native.s4p",
+      "runs/rf_agent/ch9-passive/balun/A1/readback.json",
+      "runs/rf_agent/ch9-passive/balun/A1/session.json",
+      "runs/rf_agent/ch9-passive/balun/A1/solve.conv",
+      "runs/rf_agent/ch9-passive/balun/A1/solve.prof",
+      "runs/rf_agent/ch9-passive/balun/A2/P1_P2.s2p",
+      "runs/rf_agent/ch9-passive/balun/A2/balun_A2.aedt",
+      "runs/rf_agent/ch9-passive/balun/A2/native.s4p",
+      "runs/rf_agent/ch9-passive/balun/A2/readback.json",
+      "runs/rf_agent/ch9-passive/balun/A2/session.json",
+      "runs/rf_agent/ch9-passive/balun/A2/solve.conv",
+      "runs/rf_agent/ch9-passive/balun/A2/solve.prof",
+      "runs/rf_agent/ch9-passive/balun/A3/P1_P2.s2p",
+      "runs/rf_agent/ch9-passive/balun/A3/balun_A3.aedt",
+      "runs/rf_agent/ch9-passive/balun/A3/native.s4p",
+      "runs/rf_agent/ch9-passive/balun/A3/readback.json",
+      "runs/rf_agent/ch9-passive/balun/A3/session.json",
+      "runs/rf_agent/ch9-passive/balun/A3/solve.conv",
+      "runs/rf_agent/ch9-passive/balun/A3/solve.prof",
+      "runs/rf_agent/ch9-passive/balun/F/P1_P2.s2p",
+      "runs/rf_agent/ch9-passive/balun/F/balun_F.aedt",
+      "runs/rf_agent/ch9-passive/balun/F/native.s4p",
+      "runs/rf_agent/ch9-passive/balun/F/readback.json",
+      "runs/rf_agent/ch9-passive/balun/F/session.json",
+      "runs/rf_agent/ch9-passive/balun/F/solve.conv",
+      "runs/rf_agent/ch9-passive/balun/F/solve.prof",
+      "runs/rf_agent/ch9-passive/balun/proposal.json",
+      "runs/rf_agent/ch9-passive/balun/release.json",
+      "runs/rf_agent/ch9-passive/balun/result.json",
+      "runs/rf_agent/ch9-passive/balun/study.json"
+    ],
+    "review_file": "runs/rf_agent/ch9-passive/balun/review.json",
+    "reflection_dB": {
+      "A0": {
+        "low_db": -12.428931762837138,
+        "center_db": -13.31958387888271,
+        "worst_db": -12.428931762837138,
+        "worst_at_GHz": 3.325
+      },
+      "A1": {
+        "low_db": -12.371336086514226,
+        "center_db": -12.400270281048538,
+        "worst_db": -12.329516648081304,
+        "worst_at_GHz": 3.4
+      },
+      "A2": {
+        "low_db": -12.274083741335977,
+        "center_db": -12.723145728287138,
+        "worst_db": -12.274083741335977,
+        "worst_at_GHz": 3.325
+      },
+      "A3": {
+        "low_db": -13.31259732433421,
+        "center_db": -15.728900074315552,
+        "worst_db": -13.31259732433421,
+        "worst_at_GHz": 3.325
+      },
+      "F": {
+        "low_db": -12.743576943691505,
+        "center_db": -14.226790402859537,
+        "worst_db": -12.743576943691505,
+        "worst_at_GHz": 3.325
+      }
+    },
+    "delta_dB": {
+      "low_db": -0.31464518085436666,
+      "center_db": -0.9072065239768268,
+      "worst_db": -0.31464518085436666
+    },
+    "band_GHz": [
+      3.325,
+      3.5,
+      3.675
+    ],
+    "route": "stop",
+    "interpretation": "带载输入三项反射均下降，但中心差模相对于共模的优势缩小。",
+    "baseline": "A0"
+  }
+}

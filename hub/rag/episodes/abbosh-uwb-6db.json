@@ -1,0 +1,47 @@
+{
+  "id": "abbosh-uwb-6db",
+  "layer": "L3",
+  "kind": "hfss_trace",
+  "status": "published",
+  "title": "Abbosh UWB 6 dB 超宽带耦合器 HFSS 案例",
+  "summary": "Abbosh 2007 6 dB 耦合器。3.10–10.60 GHz、151 个板边 50 Ω 插值样点：D2 4.82 mm 原设置 151/151（+0.007376 dB），同几何加严 135/151（6.90 GHz，−0.025266 dB），split-length-480 替代几何 151/151（6.90 GHz，+0.008448 dB），仍待同版离散复验。",
+  "tags": "Abbosh Bialkowski UWB 6dB 超宽带 耦合器 宽边耦合 开槽地 HFSS 论文复现",
+  "source": "runs/rf_agent/abbosh-uwb-2007/6dB/acceptance.json",
+  "locator": "metrics、thresholds、solver 和原始导出；论文 DOI 10.1109/TMTT.2006.889150 Table I",
+  "details": {
+    "scope": "三种记录各按其几何和求解设置解读，验收覆盖 151 个插值导出样点。替代几何的通过未验证连续频带、制造或实测。",
+    "project": "runs/rf_agent/abbosh-uwb-2007/hfss/verification/6db-split-length-480/6dB/abbosh.aedt",
+    "log": "runs/rf_agent/abbosh-uwb-2007/hfss/verification/6db-split-length-480/6dB/solve.log",
+    "exports": [
+      "runs/rf_agent/abbosh-uwb-2007/hfss/verification/6db-split-length-480/6dB/abbosh.s4p"
+    ],
+    "files": [
+      "runs/rf_agent/abbosh-uwb-2007/hfss/verification/6db-split-length-480/6dB/abbosh.aedt",
+      "runs/rf_agent/abbosh-uwb-2007/hfss/verification/6db-split-length-480/6dB/abbosh.s4p",
+      "runs/rf_agent/abbosh-uwb-2007/hfss/verification/6db-split-length-480/6dB/geometry.json",
+      "runs/rf_agent/abbosh-uwb-2007/hfss/verification/6db-split-length-480/6dB/run.json",
+      "runs/rf_agent/abbosh-uwb-2007/hfss/verification/6db-split-length-480/6dB/convergence.prop",
+      "runs/rf_agent/abbosh-uwb-2007/hfss/verification/6db-split-length-480/6dB/result.jpg",
+      "runs/rf_agent/abbosh-uwb-2007/hfss/verification/6db-split-length-480/6dB/views/top.jpg",
+      "runs/rf_agent/abbosh-uwb-2007/hfss/verification/6db-split-length-480/6dB/views/bottom.jpg",
+      "runs/rf_agent/abbosh-uwb-2007/hfss/verification/6db-split-length-480/6dB/views/right.jpg",
+      "runs/rf_agent/abbosh-uwb-2007/hfss/verification/6db-split-length-480/6dB/views/isometric.jpg",
+      "runs/rf_agent/abbosh-uwb-2007/hfss/verification/6db-split-length-480/6dB/views/section.jpg",
+      "runs/rf_agent/abbosh-uwb-2007/hfss/verification/6db-split-length-480/6dB/views/views.json",
+      "runs/rf_agent/abbosh-uwb-2007/6dB/table-i-baseline/abbosh.aedt",
+      "runs/rf_agent/abbosh-uwb-2007/6dB/table-i-baseline/abbosh.s4p",
+      "runs/rf_agent/abbosh-uwb-2007/6dB/table-i-baseline/geometry.json",
+      "runs/rf_agent/abbosh-uwb-2007/6dB/table-i-baseline/convergence.prop",
+      "runs/rf_agent/abbosh-uwb-2007/6dB/replay/acceptance-replay.json",
+      "runs/rf_agent/abbosh-uwb-2007/6dB/replay/L3-6DB-NOTE.md",
+      "runs/rf_agent/abbosh-uwb-2007/6dB/replay/original/abbosh.s4p",
+      "runs/rf_agent/abbosh-uwb-2007/6dB/replay/original/convergence.prop",
+      "runs/rf_agent/abbosh-uwb-2007/6dB/replay/original/geometry.json",
+      "runs/rf_agent/abbosh-uwb-2007/6dB/replay/tight/abbosh.s4p",
+      "runs/rf_agent/abbosh-uwb-2007/6dB/replay/tight/convergence.prop",
+      "runs/rf_agent/abbosh-uwb-2007/6dB/replay/tight/geometry.json",
+      "runs/rf_agent/abbosh-uwb-2007/model-evidence-v01/acceptance-replay.json",
+      "runs/rf_agent/abbosh-uwb-2007/model-evidence-v01/6dB/provenance.json"
+    ]
+  }
+}

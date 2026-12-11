@@ -1,0 +1,85 @@
+{
+  "task_id": "coupler_3p5_branchline",
+  "device": "coupler",
+  "difficulty": "easy",
+  "subtype": "single_band",
+  "ports": 4,
+  "frequency_plan": {
+    "center_GHz": 3.5,
+    "band_GHz": [3.325, 3.675],
+    "simulation_GHz": [2.5, 4.5],
+    "grid_points_min": 401
+  },
+  "port_roles": {
+    "input_port": 1,
+    "output_ports": [2, 3],
+    "isolation_ports": [4],
+    "isolation_pairs": [[1, 4], [2, 3]],
+    "note": "P1 输入、P2 through、P3 coupled、P4 isolated；隔离同时检查 S41 与 S23。"
+  },
+  "reference_state": null,
+  "target_metrics": {
+    "coupling_db": -3.0103,
+    "phase_target_deg": 90.0
+  },
+  "fbw_criterion": {
+    "metric": "return_loss_db",
+    "threshold_db": 10.0,
+    "ports": "all",
+    "note": "连续带宽按全端口 RL >= 10 dB 提取；任务卡冻结判定条件。"
+  },
+  "limits": {
+    "coupling_error_db": 1.0,
+    "return_loss_db": 10.0,
+    "isolation_db": 15.0,
+    "amplitude_imbalance_db": 1.0,
+    "phase_imbalance_deg": 10.0,
+    "fbw_pct": 10.0,
+    "directivity_db": 15.0
+  },
+  "roles": {
+    "coupling_error_db": "hard",
+    "return_loss_db": "hard",
+    "isolation_db": "hard",
+    "amplitude_imbalance_db": "hard",
+    "phase_imbalance_deg": "hard",
+    "fbw_pct": "hard",
+    "directivity_db": "record"
+  },
+  "expected_datasets": [
+    {"name": "expected_pass", "kind": "synthetic", "status": "defined_in_tests",
+     "test_ids": ["test_metrics.TestCouplerMetrics.test_expected_pass"]},
+    {"name": "expected_fail", "kind": "synthetic", "status": "defined_in_tests",
+     "test_ids": ["test_metrics.TestCouplerMetrics.test_amplitude_fail",
+                  "test_metrics.TestCouplerMetrics.test_phase_fail",
+                  "test_metrics.TestCouplerMetrics.test_isolation_fail"]},
+    {"name": "boundary", "kind": "synthetic", "status": "defined_in_tests",
+     "test_ids": ["test_metrics.TestCouplerMetrics.test_boundary_coupling_error_exactly_at_limit",
+                  "test_metrics.TestCouplerMetrics.test_fbw_criterion_interpolation"]},
+    {"name": "invalid", "kind": "synthetic", "status": "defined_in_tests",
+     "test_ids": ["test_metrics.TestCouplerMetrics.test_missing_port_is_invalid",
+                  "test_metrics.TestCouplerMetrics.test_fbw_edge_not_resolved_is_invalid"]},
+    {"name": "hfss_baseline", "kind": "hfss", "status": "pending"}
+  ],
+  "hfss_setup": {
+    "topology": "单节 3 dB 微带分支线电桥（50 ohm / 70.7 ohm 四分之一波长臂）",
+    "substrate": "Rogers RO4350B, h=0.762 mm, er=3.66, tanD=0.0037, Cu=35 um",
+    "frequency_sweep": "2.5-4.5 GHz, 401 points",
+    "solver": "Driven Modal, interpolating sweep, max delta S=0.02, 10 passes",
+    "reference_impedance_ohm": 50,
+    "port_mapping": "P1 input, P2 through, P3 coupled, P4 isolated",
+    "hfss_status": "pending",
+    "required_artifacts": [
+      "coupler_3p5_baseline.aedt",
+      "coupler_3p5_baseline.s4p",
+      "solver_log.txt",
+      "design_variables.json",
+      "touchstone_sha256.txt"
+    ]
+  },
+  "notes": [
+    "单频基准用 single_band 子类型；wideband 仍需显式声明并满足 FBW 门槛。",
+    "相位不平衡先对每个频点做 wrap_180，再与 90 度目标比较；相位不在 ±180 附近做度数插值。",
+    "directivity_db 只记录，不参与 Easy 的 Pass/Fail。"
+  ]
+}

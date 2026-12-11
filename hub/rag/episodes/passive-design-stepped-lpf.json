@@ -1,0 +1,69 @@
+{
+  "id": "passive-design-stepped-lpf",
+  "layer": "L3",
+  "kind": "hfss_trace",
+  "status": "published",
+  "title": "五节阶梯阻抗低通滤波器的原生 HFSS 设计",
+  "tags": "stepped impedance low pass filter 阶梯阻抗 低通 五阶 2.4 GHz RO4350B 无源微带 物理设计",
+  "summary": "1.2、2.4、4.8 GHz 的 S21 分别为 -0.12、-2.11、-14.74 dB。",
+  "source": "runs/rf_agent/passive-designs-20261126/stepped_lpf/measurements.json",
+  "locator": "原生 HFSS 归档及 measurements.json 指标",
+  "details": {
+    "scope": "原型仿真。RO4350B，介质 0.762 mm，铜厚 0.035 mm。1.2–4.8 GHz 共 301 点，中心 2.4 GHz。传输与隔离按所有其他端口匹配 50 Ω。",
+    "topic": "passive_rf",
+    "related": [
+      "ch9-m1-m4-filter"
+    ],
+    "project": "runs/rf_agent/passive-designs-20261126/stepped_lpf/stepped_lpf.aedt",
+    "log": "runs/rf_agent/passive-designs-20261126/stepped_lpf/session.json",
+    "exports": [
+      "runs/rf_agent/passive-designs-20261126/stepped_lpf/native.s2p"
+    ],
+    "native_runs": [
+      {
+        "project": "runs/rf_agent/passive-designs-20261126/stepped_lpf/stepped_lpf.aedt",
+        "export": "runs/rf_agent/passive-designs-20261126/stepped_lpf/native.s2p",
+        "log": "runs/rf_agent/passive-designs-20261126/stepped_lpf/session.json",
+        "readback": "runs/rf_agent/passive-designs-20261126/stepped_lpf/readback_review.json",
+        "convergence": "runs/rf_agent/passive-designs-20261126/stepped_lpf/solve.conv",
+        "profile": "runs/rf_agent/passive-designs-20261126/stepped_lpf/solve.prof",
+        "original_project": "<HFSS_WORK_DIR>/rf-v5/chapter9/passive_set/stepped_lpf/stepped_lpf.aedt",
+        "design": "stepped_lpf",
+        "arm": "stepped_lpf"
+      }
+    ],
+    "files": [
+      "runs/rf_agent/passive-designs-20261126/scripts/assess.py",
+      "runs/rf_agent/passive-designs-20261126/scripts/build_and_solve.py",
+      "runs/rf_agent/passive-designs-20261126/scripts/layouts.py",
+      "runs/rf_agent/passive-designs-20261126/scripts/retune.py",
+      "runs/rf_agent/passive-designs-20261126/scripts/solve_geometry.inc",
+      "runs/rf_agent/passive-designs-20261126/stepped_lpf/layout.json",
+      "runs/rf_agent/passive-designs-20261126/stepped_lpf/measurements.json",
+      "runs/rf_agent/passive-designs-20261126/stepped_lpf/native.s2p",
+      "runs/rf_agent/passive-designs-20261126/stepped_lpf/presolve.aedt",
+      "runs/rf_agent/passive-designs-20261126/stepped_lpf/readback_review.json",
+      "runs/rf_agent/passive-designs-20261126/stepped_lpf/session.json",
+      "runs/rf_agent/passive-designs-20261126/stepped_lpf/solve.conv",
+      "runs/rf_agent/passive-designs-20261126/stepped_lpf/solve.prof",
+      "runs/rf_agent/passive-designs-20261126/stepped_lpf/stepped_lpf.aedt"
+    ],
+    "metrics": {
+      "stepped_lpf": {
+        "S11_2p4": -4.501391421809813,
+        "S21_1p2": -0.12424138852748208,
+        "S21_2p4": -2.112388528864437,
+        "S21_4p8": -14.742070347252037,
+        "native_sweep_points": 301,
+        "center_GHz": 2.4,
+        "passivity": "pass",
+        "passes": 6,
+        "last_two_delta_s": [
+          0.0050839,
+          0.017687
+        ]
+      }
+    },
+    "maturity": "已求解的原生模型。尚无样机测量。"
+  }
+}

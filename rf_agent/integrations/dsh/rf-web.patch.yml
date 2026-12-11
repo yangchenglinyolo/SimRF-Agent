@@ -1,0 +1,16 @@
+- id: agent-preset-registry
+  config:
+    default: rf-designbench
+- id: sandbox-policy
+  config:
+    mode: !!js process.env.DSH_PERMISSION_MODE ?? 'read-only'
+    workspaceRoot: !!js process.cwd()
+    additionalWritableRoots: !!js JSON.parse(process.env.RF_DSH_WRITE_ROOTS ?? '[]')
+- insert:
+    - id: preset-rf-designbench
+      name: '@deepseek-ai/dsh-agent-preset'
+      config:
+        id: rf-designbench
+        order: 0
+        label: RFDesignBench
+        plugins: []

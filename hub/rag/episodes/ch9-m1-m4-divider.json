@@ -1,0 +1,175 @@
+{
+  "id": "ch9-m1-m4-divider",
+  "layer": "L3",
+  "kind": "reviewed_intervention",
+  "status": "published",
+  "title": "Wilkinson 功分器的 M1–M4 单变量 HFSS 对照",
+  "summary": "支路终端横坐标 19.0 → 19.7 mm。三个带载反射读数均下降，中心输出隔离改善。",
+  "tags": "Wilkinson power divider splitter combiner 功分器 合路器 隔离电阻 第九章 M1 M2 M3 M4 P2 100Ω 低频 中心 全带最差 HFSS 无源器件",
+  "source": "runs/rf_agent/ch9-passive/divider/result.json",
+  "locator": "候选 F 与 A0 的同会话读回和带载反射对照",
+  "details": {
+    "scope": "P1 入射归一，P2 接 100 Ω，其余端口匹配 50 Ω。评价带 3.325–3.675 GHz，中心 3.5 GHz。候选 F 的直接对照为 A0。",
+    "topic": "passive_rf",
+    "intervention": "支路终端横坐标 19.0 → 19.7 mm",
+    "controlled_conditions": "P1 入射归一，P2 接 100 Ω，其余端口匹配 50 Ω。评价带 3.325–3.675 GHz，中心 3.5 GHz。候选 F 的直接对照为 A0。",
+    "project": "runs/rf_agent/ch9-passive/divider/F/divider_F.aedt",
+    "log": "runs/rf_agent/ch9-passive/divider/F/session.json",
+    "exports": [
+      "runs/rf_agent/ch9-passive/divider/A0/native.s3p",
+      "runs/rf_agent/ch9-passive/divider/A1/native.s3p",
+      "runs/rf_agent/ch9-passive/divider/A2/native.s3p",
+      "runs/rf_agent/ch9-passive/divider/A3/native.s3p",
+      "runs/rf_agent/ch9-passive/divider/F/native.s3p"
+    ],
+    "native_runs": [
+      {
+        "project": "runs/rf_agent/ch9-passive/divider/A0/divider_A0.aedt",
+        "export": "runs/rf_agent/ch9-passive/divider/A0/native.s3p",
+        "log": "runs/rf_agent/ch9-passive/divider/A0/session.json",
+        "convergence": "runs/rf_agent/ch9-passive/divider/A0/solve.conv",
+        "profile": "runs/rf_agent/ch9-passive/divider/A0/solve.prof",
+        "readback": "runs/rf_agent/ch9-passive/divider/A0/readback.json",
+        "arm": "A0",
+        "original_project": "<HFSS_WORK_DIR>/rf-v5/chapter9/family_loops/divider/A0/divider_A0.aedt",
+        "design": "Wilkinson"
+      },
+      {
+        "project": "runs/rf_agent/ch9-passive/divider/A1/divider_A1.aedt",
+        "export": "runs/rf_agent/ch9-passive/divider/A1/native.s3p",
+        "log": "runs/rf_agent/ch9-passive/divider/A1/session.json",
+        "convergence": "runs/rf_agent/ch9-passive/divider/A1/solve.conv",
+        "profile": "runs/rf_agent/ch9-passive/divider/A1/solve.prof",
+        "readback": "runs/rf_agent/ch9-passive/divider/A1/readback.json",
+        "arm": "A1",
+        "original_project": "<HFSS_WORK_DIR>/rf-v5/chapter9/family_loops/divider/A1/divider_A1.aedt",
+        "design": "Wilkinson"
+      },
+      {
+        "project": "runs/rf_agent/ch9-passive/divider/A2/divider_A2.aedt",
+        "export": "runs/rf_agent/ch9-passive/divider/A2/native.s3p",
+        "log": "runs/rf_agent/ch9-passive/divider/A2/session.json",
+        "convergence": "runs/rf_agent/ch9-passive/divider/A2/solve.conv",
+        "profile": "runs/rf_agent/ch9-passive/divider/A2/solve.prof",
+        "readback": "runs/rf_agent/ch9-passive/divider/A2/readback.json",
+        "arm": "A2",
+        "original_project": "<HFSS_WORK_DIR>/rf-v5/chapter9/family_loops/divider/A2/divider_A2.aedt",
+        "design": "Wilkinson"
+      },
+      {
+        "project": "runs/rf_agent/ch9-passive/divider/A3/divider_A3.aedt",
+        "export": "runs/rf_agent/ch9-passive/divider/A3/native.s3p",
+        "log": "runs/rf_agent/ch9-passive/divider/A3/session.json",
+        "convergence": "runs/rf_agent/ch9-passive/divider/A3/solve.conv",
+        "profile": "runs/rf_agent/ch9-passive/divider/A3/solve.prof",
+        "readback": "runs/rf_agent/ch9-passive/divider/A3/readback.json",
+        "arm": "A3",
+        "original_project": "<HFSS_WORK_DIR>/rf-v5/chapter9/family_loops/divider/A3/divider_A3.aedt",
+        "design": "Wilkinson"
+      },
+      {
+        "project": "runs/rf_agent/ch9-passive/divider/F/divider_F.aedt",
+        "export": "runs/rf_agent/ch9-passive/divider/F/native.s3p",
+        "log": "runs/rf_agent/ch9-passive/divider/F/session.json",
+        "convergence": "runs/rf_agent/ch9-passive/divider/F/solve.conv",
+        "profile": "runs/rf_agent/ch9-passive/divider/F/solve.prof",
+        "readback": "runs/rf_agent/ch9-passive/divider/F/readback.json",
+        "arm": "F",
+        "original_project": "<HFSS_WORK_DIR>/rf-v5/chapter9/family_loops/divider/F/divider_F.aedt",
+        "design": "Wilkinson"
+      }
+    ],
+    "files": [
+      "runs/rf_agent/ch9-passive/divider/A0/P1_P2.s2p",
+      "runs/rf_agent/ch9-passive/divider/A0/divider_A0.aedt",
+      "runs/rf_agent/ch9-passive/divider/A0/native.s3p",
+      "runs/rf_agent/ch9-passive/divider/A0/readback.json",
+      "runs/rf_agent/ch9-passive/divider/A0/session.json",
+      "runs/rf_agent/ch9-passive/divider/A0/solve.conv",
+      "runs/rf_agent/ch9-passive/divider/A0/solve.prof",
+      "runs/rf_agent/ch9-passive/divider/A0/wideband.s3p",
+      "runs/rf_agent/ch9-passive/divider/A1/P1_P2.s2p",
+      "runs/rf_agent/ch9-passive/divider/A1/divider_A1.aedt",
+      "runs/rf_agent/ch9-passive/divider/A1/native.s3p",
+      "runs/rf_agent/ch9-passive/divider/A1/readback.json",
+      "runs/rf_agent/ch9-passive/divider/A1/session.json",
+      "runs/rf_agent/ch9-passive/divider/A1/solve.conv",
+      "runs/rf_agent/ch9-passive/divider/A1/solve.prof",
+      "runs/rf_agent/ch9-passive/divider/A1/wideband.s3p",
+      "runs/rf_agent/ch9-passive/divider/A2/P1_P2.s2p",
+      "runs/rf_agent/ch9-passive/divider/A2/divider_A2.aedt",
+      "runs/rf_agent/ch9-passive/divider/A2/native.s3p",
+      "runs/rf_agent/ch9-passive/divider/A2/readback.json",
+      "runs/rf_agent/ch9-passive/divider/A2/session.json",
+      "runs/rf_agent/ch9-passive/divider/A2/solve.conv",
+      "runs/rf_agent/ch9-passive/divider/A2/solve.prof",
+      "runs/rf_agent/ch9-passive/divider/A2/wideband.s3p",
+      "runs/rf_agent/ch9-passive/divider/A3/P1_P2.s2p",
+      "runs/rf_agent/ch9-passive/divider/A3/divider_A3.aedt",
+      "runs/rf_agent/ch9-passive/divider/A3/native.s3p",
+      "runs/rf_agent/ch9-passive/divider/A3/readback.json",
+      "runs/rf_agent/ch9-passive/divider/A3/session.json",
+      "runs/rf_agent/ch9-passive/divider/A3/solve.conv",
+      "runs/rf_agent/ch9-passive/divider/A3/solve.prof",
+      "runs/rf_agent/ch9-passive/divider/A3/wideband.s3p",
+      "runs/rf_agent/ch9-passive/divider/F/P1_P2.s2p",
+      "runs/rf_agent/ch9-passive/divider/F/divider_F.aedt",
+      "runs/rf_agent/ch9-passive/divider/F/native.s3p",
+      "runs/rf_agent/ch9-passive/divider/F/readback.json",
+      "runs/rf_agent/ch9-passive/divider/F/session.json",
+      "runs/rf_agent/ch9-passive/divider/F/solve.conv",
+      "runs/rf_agent/ch9-passive/divider/F/solve.prof",
+      "runs/rf_agent/ch9-passive/divider/F/wideband.s3p",
+      "runs/rf_agent/ch9-passive/divider/proposal.json",
+      "runs/rf_agent/ch9-passive/divider/release.json",
+      "runs/rf_agent/ch9-passive/divider/result.json",
+      "runs/rf_agent/ch9-passive/divider/study.json"
+    ],
+    "review_file": "runs/rf_agent/ch9-passive/divider/review.json",
+    "reflection_dB": {
+      "A0": {
+        "low_db": -12.141142691321981,
+        "center_db": -12.864108739002821,
+        "worst_db": -12.141142691321981,
+        "worst_at_GHz": 3.325
+      },
+      "A1": {
+        "low_db": -11.119841051524642,
+        "center_db": -12.20315431598574,
+        "worst_db": -11.119841051524642,
+        "worst_at_GHz": 3.325
+      },
+      "A2": {
+        "low_db": -11.690953186155221,
+        "center_db": -12.679386009932493,
+        "worst_db": -11.690953186155221,
+        "worst_at_GHz": 3.325
+      },
+      "A3": {
+        "low_db": -13.78093909087864,
+        "center_db": -14.142069026231066,
+        "worst_db": -13.753176562505555,
+        "worst_at_GHz": 3.675
+      },
+      "F": {
+        "low_db": -12.810808320969844,
+        "center_db": -13.418633921197367,
+        "worst_db": -12.810808320969844,
+        "worst_at_GHz": 3.325
+      }
+    },
+    "delta_dB": {
+      "low_db": -0.6696656296478629,
+      "center_db": -0.5545251821945456,
+      "worst_db": -0.6696656296478629
+    },
+    "band_GHz": [
+      3.325,
+      3.5,
+      3.675
+    ],
+    "route": "stop",
+    "interpretation": "三个带载反射读数均下降，中心输出隔离改善。",
+    "baseline": "A0"
+  }
+}

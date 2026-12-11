@@ -1,0 +1,71 @@
+{
+  "id": "passive-design-hairpin-bpf",
+  "layer": "L3",
+  "kind": "hfss_trace",
+  "status": "published",
+  "title": "发夹型双谐振器带通滤波器的原生 HFSS 设计",
+  "tags": "hairpin bandpass filter 发夹 U形 抽头 双谐振器 2.4 GHz RO4350B 无源微带 物理设计",
+  "summary": "采样传输峰位于 4.800 GHz，S21 为 -1.44 dB。2.4 GHz 的 S21 为 -13.63 dB。 4.800 GHz 是扫频上边界，传输最大值未被扫频包络，不能视为已定位的通带峰；该原型在设计中心 2.4 GHz 未形成通带，不可作为 2.4 GHz 带通基线复用。",
+  "source": "runs/rf_agent/passive-designs-20261126/hairpin_bpf/measurements.json",
+  "locator": "原生 HFSS 归档及 measurements.json 指标",
+  "details": {
+    "scope": "原型仿真。RO4350B，介质 0.762 mm，铜厚 0.035 mm。1.2–4.8 GHz 共 301 点，中心 2.4 GHz。传输与隔离按所有其他端口匹配 50 Ω。",
+    "topic": "passive_rf",
+    "related": [
+      "ch9-m1-m4-filter"
+    ],
+    "project": "runs/rf_agent/passive-designs-20261126/hairpin_bpf/hairpin_bpf.aedt",
+    "log": "runs/rf_agent/passive-designs-20261126/hairpin_bpf/session.json",
+    "exports": [
+      "runs/rf_agent/passive-designs-20261126/hairpin_bpf/native.s2p"
+    ],
+    "native_runs": [
+      {
+        "project": "runs/rf_agent/passive-designs-20261126/hairpin_bpf/hairpin_bpf.aedt",
+        "export": "runs/rf_agent/passive-designs-20261126/hairpin_bpf/native.s2p",
+        "log": "runs/rf_agent/passive-designs-20261126/hairpin_bpf/session.json",
+        "readback": "runs/rf_agent/passive-designs-20261126/hairpin_bpf/readback_review.json",
+        "convergence": "runs/rf_agent/passive-designs-20261126/hairpin_bpf/solve.conv",
+        "profile": "runs/rf_agent/passive-designs-20261126/hairpin_bpf/solve.prof",
+        "original_project": "<HFSS_WORK_DIR>/rf-v5/chapter9/passive_set/hairpin_bpf/hairpin_bpf.aedt",
+        "design": "hairpin_bpf",
+        "arm": "hairpin_bpf"
+      }
+    ],
+    "files": [
+      "runs/rf_agent/passive-designs-20261126/hairpin_bpf/hairpin_bpf.aedt",
+      "runs/rf_agent/passive-designs-20261126/hairpin_bpf/layout.json",
+      "runs/rf_agent/passive-designs-20261126/hairpin_bpf/measurements.json",
+      "runs/rf_agent/passive-designs-20261126/hairpin_bpf/native.s2p",
+      "runs/rf_agent/passive-designs-20261126/hairpin_bpf/presolve.aedt",
+      "runs/rf_agent/passive-designs-20261126/hairpin_bpf/readback_review.json",
+      "runs/rf_agent/passive-designs-20261126/hairpin_bpf/session.json",
+      "runs/rf_agent/passive-designs-20261126/hairpin_bpf/solve.conv",
+      "runs/rf_agent/passive-designs-20261126/hairpin_bpf/solve.prof",
+      "runs/rf_agent/passive-designs-20261126/scripts/assess.py",
+      "runs/rf_agent/passive-designs-20261126/scripts/build_and_solve.py",
+      "runs/rf_agent/passive-designs-20261126/scripts/layouts.py",
+      "runs/rf_agent/passive-designs-20261126/scripts/retune.py",
+      "runs/rf_agent/passive-designs-20261126/scripts/solve_geometry.inc"
+    ],
+    "metrics": {
+      "hairpin_bpf": {
+        "S11_2p4": -0.8631481250333571,
+        "S21_1p2": -19.561190027581226,
+        "S21_2p4": -13.630408796021083,
+        "S21_4p8": -1.4442797290671612,
+        "native_sweep_points": 301,
+        "center_GHz": 2.4,
+        "passivity": "pass",
+        "passes": 17,
+        "last_two_delta_s": [
+          0.014576,
+          0.012402
+        ],
+        "peak_GHz": 4.8,
+        "peak_dB": -1.4442797290671612
+      }
+    },
+    "maturity": "已求解的原生模型。尚无样机测量。"
+  }
+}

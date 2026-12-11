@@ -1,0 +1,497 @@
+{
+  "id": "ch9-stub-adaptive-loaded-field-power",
+  "layer": "L3",
+  "kind": "hfss_trace",
+  "status": "published",
+  "source": "runs/rf_agent/ch9-passive/stub_adaptive_field_power/radiation_result.json",
+  "title": "单支节地与基板延伸时的反射、辐射和回流",
+  "tags": "单支节 匹配 地延伸 基板延伸 辐射 损耗 回流 表面电流 100欧姆 2.4GHz",
+  "summary": "利用既有四组 2.4 GHz 自适应解，比较 P2 接 100 Ω 时各端口的功率、辐射、介质及铜损耗。D 以辐射为主要去向，E 以反射为主。",
+  "locator": "第六次 B 及其三组几何对照，各自的原生工程、扫频、LastAdaptive S2P、两种激励的天线功率报告和三种激励的表面电流。",
+  "details": {
+    "topic": "passive_rf",
+    "scope": "四组原单支节，2.4 GHz，P1 入射 1 W、P2 接 100 Ω。保留 50 Ω 输出的对照和独立积分误差。",
+    "project": "runs/rf_agent/ch9-passive/matching/B/stub_B_rebuild.aedt",
+    "exports": [
+      "runs/rf_agent/ch9-passive/matching/B/B.s2p",
+      "runs/rf_agent/ch9-passive/matching/C/C.s2p",
+      "runs/rf_agent/ch9-passive/matching/D/D.s2p",
+      "runs/rf_agent/ch9-passive/matching/E/E.s2p"
+    ],
+    "log": "runs/rf_agent/ch9-passive/matching/B/rebuild_log.json",
+    "native_runs": [
+      {
+        "project": "runs/rf_agent/ch9-passive/matching/B/stub_B_rebuild.aedt",
+        "export": "runs/rf_agent/ch9-passive/matching/B/B.s2p",
+        "log": "runs/rf_agent/ch9-passive/matching/B/rebuild_log.json",
+        "convergence": "runs/rf_agent/ch9-passive/matching/B/B.conv",
+        "profile": "runs/rf_agent/ch9-passive/matching/B/B.prof",
+        "readback": "runs/rf_agent/ch9-passive/matching/B/readback_compare.json",
+        "arm": "B",
+        "original_project": "<HFSS_WORK_DIR>/rf-v5/chapter9/clean-three-arm/arm_B_rebuild/run06/stub_B_rebuild.aedt",
+        "design": "Stub_2400MHz"
+      },
+      {
+        "project": "runs/rf_agent/ch9-passive/matching/C/stub_C_extension.aedt",
+        "export": "runs/rf_agent/ch9-passive/matching/C/C.s2p",
+        "log": "runs/rf_agent/ch9-passive/matching/C/session.json",
+        "convergence": "runs/rf_agent/ch9-passive/matching/C/C.conv",
+        "profile": "runs/rf_agent/ch9-passive/matching/C/C.prof",
+        "readback": "runs/rf_agent/ch9-passive/matching/C/readback.json",
+        "arm": "C",
+        "original_project": "<HFSS_WORK_DIR>/rf-v5/chapter9/clean-three-arm/arm_C_extension/run01/stub_C_extension.aedt",
+        "design": "Stub_2400MHz"
+      },
+      {
+        "project": "runs/rf_agent/ch9-passive/matching/D/stub_D_extension.aedt",
+        "export": "runs/rf_agent/ch9-passive/matching/D/D.s2p",
+        "log": "runs/rf_agent/ch9-passive/matching/D/session.json",
+        "convergence": "runs/rf_agent/ch9-passive/matching/D/D.conv",
+        "profile": "runs/rf_agent/ch9-passive/matching/D/D.prof",
+        "readback": "runs/rf_agent/ch9-passive/matching/D/readback.json",
+        "arm": "D",
+        "original_project": "<HFSS_WORK_DIR>/rf-v5/chapter9/clean-three-arm/arm_D_substrate/run01/stub_D_extension.aedt",
+        "design": "Stub_2400MHz"
+      },
+      {
+        "project": "runs/rf_agent/ch9-passive/matching/E/stub_E_extension.aedt",
+        "export": "runs/rf_agent/ch9-passive/matching/E/E.s2p",
+        "log": "runs/rf_agent/ch9-passive/matching/E/session.json",
+        "convergence": "runs/rf_agent/ch9-passive/matching/E/E.conv",
+        "profile": "runs/rf_agent/ch9-passive/matching/E/E.prof",
+        "readback": "runs/rf_agent/ch9-passive/matching/E/readback.json",
+        "arm": "E",
+        "original_project": "<HFSS_WORK_DIR>/rf-v5/chapter9/clean-three-arm/arm_E_ground/run02/stub_E_extension.aedt",
+        "design": "Stub_2400MHz"
+      }
+    ],
+    "loaded_field_power": {
+      "B": {
+        "project": "runs/rf_agent/ch9-passive/matching/B/stub_B_rebuild.aedt",
+        "export": "runs/rf_agent/ch9-passive/matching/B/B.s2p",
+        "adaptive_s2p": "runs/rf_agent/ch9-passive/loaded_port_delivery/B/field.s2p",
+        "field_export": "runs/rf_agent/ch9-passive/stub_adaptive_field_power/B/field_power.json",
+        "matched": {
+          "incident_W": 1.0,
+          "accepted_W": 0.2281318570923112,
+          "radiated_W": 0.21767978346569278,
+          "angular_change_W": 0.0,
+          "loss_W": {
+            "Substrate": 0.005237613552736603,
+            "Ground": 0.0016082521292818538,
+            "MainLine": 0.005537493919705568
+          },
+          "balance_gap_W": 0.0019312859751055844
+        },
+        "loaded": {
+          "incident_W": 1.0497089955916785,
+          "accepted_W": 0.2618194880909074,
+          "radiated_W": 0.25043019276213735,
+          "angular_change_W": 0.0,
+          "loss_W": {
+            "Substrate": 0.005341628487352145,
+            "Ground": 0.001847696215986918,
+            "MainLine": 0.006385688909610583
+          },
+          "balance_gap_W": 0.0021857182841796274
+        },
+        "port_balance": [
+          0.3405085471756644,
+          0.3976719647334282,
+          0.26181948809090744
+        ],
+        "superposition_rms": 1.5339709796174346e-06,
+        "cut_15_173_mm": {
+          "stub_lower_all": {
+            "real": -0.01723654512502051,
+            "imag": 0.026789743288605797,
+            "abs": 0.031855750396376906,
+            "deg": 122.7572657812713
+          },
+          "stub_upper_all": {
+            "real": -0.014330682083926956,
+            "imag": 0.022218566583577834,
+            "abs": 0.026439235049816903,
+            "deg": 122.82148182829503
+          },
+          "ground_upper_all": null,
+          "ground_upper_under": null,
+          "ground_lower_all": null,
+          "ground_lower_under": null,
+          "ground_both_all": null,
+          "ground_both_under": null,
+          "stub_both_all": {
+            "real": -0.03156722720894747,
+            "imag": 0.04900830987218363,
+            "abs": 0.05829497637180484,
+            "deg": 122.78639046721447
+          }
+        }
+      },
+      "C": {
+        "project": "runs/rf_agent/ch9-passive/matching/C/stub_C_extension.aedt",
+        "export": "runs/rf_agent/ch9-passive/matching/C/C.s2p",
+        "adaptive_s2p": "runs/rf_agent/ch9-passive/loaded_port_delivery/C/field.s2p",
+        "field_export": "runs/rf_agent/ch9-passive/stub_adaptive_field_power/C/field_power.json",
+        "matched": {
+          "incident_W": 1.0,
+          "accepted_W": 0.019471652367025305,
+          "radiated_W": 0.001495573008317621,
+          "angular_change_W": 0.0,
+          "loss_W": {
+            "Substrate": 0.011281402899852976,
+            "Ground": 0.0015224461728729748,
+            "MainLine": 0.005173089487430982
+          },
+          "balance_gap_W": 8.592014492485311e-07
+        },
+        "loaded": {
+          "incident_W": 1.1101105415032126,
+          "accepted_W": 0.025398952771523264,
+          "radiated_W": 0.001867395711235101,
+          "angular_change_W": 2.168404344971009e-19,
+          "loss_W": {
+            "Substrate": 0.014446881379136528,
+            "Ground": 0.0019580608584387196,
+            "MainLine": 0.007133627840271882
+          },
+          "balance_gap_W": 7.013017558964857e-06
+        },
+        "port_balance": [
+          0.09371671520277595,
+          0.8808843320257009,
+          0.025398952771523153
+        ],
+        "superposition_rms": 2.2238590478773103e-06,
+        "cut_15_173_mm": {
+          "stub_lower_all": {
+            "real": 0.0911860884673659,
+            "imag": 0.026703690467796797,
+            "abs": 0.09501573456316686,
+            "deg": 16.322579287858968
+          },
+          "stub_upper_all": {
+            "real": 0.04749857320418829,
+            "imag": 0.013901520546553739,
+            "abs": 0.04949107727600895,
+            "deg": 16.31329590594171
+          },
+          "ground_upper_all": {
+            "real": -0.21012333785595197,
+            "imag": -0.06068557936439317,
+            "abs": 0.21871112604190626,
+            "deg": -163.89078938654754
+          },
+          "ground_upper_under": {
+            "real": -0.1636249801570804,
+            "imag": -0.047884143312500224,
+            "abs": 0.17048761043599917,
+            "deg": -163.688113378695
+          },
+          "ground_lower_all": {
+            "real": -0.0010361486775067286,
+            "imag": -0.0005410550745502633,
+            "abs": 0.001168907470929814,
+            "deg": -152.42738212343147
+          },
+          "ground_lower_under": {
+            "real": -0.00018317365320190453,
+            "imag": -6.41136170403539e-05,
+            "abs": 0.0001940699438793363,
+            "deg": -160.7091628330744
+          },
+          "ground_both_all": {
+            "real": -0.2111594865334587,
+            "imag": -0.06122663443894343,
+            "abs": 0.21985683868780143,
+            "deg": -163.83024796183366
+          },
+          "ground_both_under": {
+            "real": -0.16380815381028233,
+            "imag": -0.04794825692954058,
+            "abs": 0.17068141843011017,
+            "deg": -163.68472774750154
+          },
+          "stub_both_all": {
+            "real": 0.1386846616715542,
+            "imag": 0.04060521101435054,
+            "abs": 0.14450681141203478,
+            "deg": 16.31939989053101
+          }
+        }
+      },
+      "D": {
+        "project": "runs/rf_agent/ch9-passive/matching/D/stub_D_extension.aedt",
+        "export": "runs/rf_agent/ch9-passive/matching/D/D.s2p",
+        "adaptive_s2p": "runs/rf_agent/ch9-passive/loaded_port_delivery/D/field.s2p",
+        "field_export": "runs/rf_agent/ch9-passive/stub_adaptive_field_power/D/field_power.json",
+        "matched": {
+          "incident_W": 1.0,
+          "accepted_W": 0.4991008111466769,
+          "radiated_W": 0.4871529811067161,
+          "angular_change_W": 5.551115123125783e-17,
+          "loss_W": {
+            "Substrate": 0.008747966248890541,
+            "Ground": 0.0014166826976167487,
+            "MainLine": 0.006324417648431996
+          },
+          "balance_gap_W": 0.004541236554978512
+        },
+        "loaded": {
+          "incident_W": 1.0264951960408197,
+          "accepted_W": 0.6087812245545526,
+          "radiated_W": 0.5967257486735419,
+          "angular_change_W": 0.0,
+          "loss_W": {
+            "Substrate": 0.009122273983680103,
+            "Ground": 0.0014964450765601492,
+            "MainLine": 0.007028094808781849
+          },
+          "balance_gap_W": 0.005591337988011369
+        },
+        "port_balance": [
+          0.17925720711888884,
+          0.2119615683265584,
+          0.6087812245545527
+        ],
+        "superposition_rms": 1.7506073518572565e-06,
+        "cut_15_173_mm": {
+          "stub_lower_all": {
+            "real": 0.007216254484050184,
+            "imag": 0.050176464431448506,
+            "abs": 0.050692720499288565,
+            "deg": 81.81598008102155
+          },
+          "stub_upper_all": {
+            "real": 0.007535581955363542,
+            "imag": 0.052951964151947715,
+            "abs": 0.05348547001714724,
+            "deg": 81.90063478693637
+          },
+          "ground_upper_all": null,
+          "ground_upper_under": null,
+          "ground_lower_all": null,
+          "ground_lower_under": null,
+          "ground_both_all": null,
+          "ground_both_under": null,
+          "stub_both_all": {
+            "real": 0.014751836439413725,
+            "imag": 0.10312842858339621,
+            "abs": 0.10417816210903257,
+            "deg": 81.85944212172373
+          }
+        }
+      },
+      "E": {
+        "project": "runs/rf_agent/ch9-passive/matching/E/stub_E_extension.aedt",
+        "export": "runs/rf_agent/ch9-passive/matching/E/E.s2p",
+        "adaptive_s2p": "runs/rf_agent/ch9-passive/loaded_port_delivery/E/field.s2p",
+        "field_export": "runs/rf_agent/ch9-passive/stub_adaptive_field_power/E/field_power.json",
+        "matched": {
+          "incident_W": 1.0,
+          "accepted_W": 0.0342118608489953,
+          "radiated_W": 0.005621757583827626,
+          "angular_change_W": 0.0,
+          "loss_W": {
+            "Substrate": 0.007887896479528667,
+            "Ground": 0.0043135616803560255,
+            "MainLine": 0.016447600167292544
+          },
+          "balance_gap_W": 5.8955062009556636e-05
+        },
+        "loaded": {
+          "incident_W": 1.0020846393683258,
+          "accepted_W": 0.033550661654656255,
+          "radiated_W": 0.005427557150288289,
+          "angular_change_W": -8.673617379884035e-19,
+          "loss_W": {
+            "Substrate": 0.007937949436005334,
+            "Ground": 0.004221068117296098,
+            "MainLine": 0.016019896457478488
+          },
+          "balance_gap_W": 5.580950641195098e-05
+        },
+        "port_balance": [
+          0.9497722233987367,
+          0.016677114946606987,
+          0.03355066165465633
+        ],
+        "superposition_rms": 2.758446498190359e-06,
+        "cut_15_173_mm": {
+          "stub_lower_all": {
+            "real": -0.03439479370756217,
+            "imag": 0.11513860315979253,
+            "abs": 0.12016613404688505,
+            "deg": 106.63220705985916
+          },
+          "stub_upper_all": {
+            "real": -0.025203571662777237,
+            "imag": 0.084235645580085,
+            "abs": 0.0879253320201547,
+            "deg": 106.65734941036662
+          },
+          "ground_upper_all": {
+            "real": 0.07418258516582887,
+            "imag": -0.24809343853717994,
+            "abs": 0.2589467323352178,
+            "deg": -73.35277400748966
+          },
+          "ground_upper_under": {
+            "real": 0.0574477414209994,
+            "imag": -0.19173821444646932,
+            "abs": 0.2001594011619096,
+            "deg": -73.32096900384579
+          },
+          "ground_lower_all": {
+            "real": 0.002161444413403347,
+            "imag": -0.001201795632136911,
+            "abs": 0.002473086066770806,
+            "deg": -29.074718220177875
+          },
+          "ground_lower_under": {
+            "real": 0.00022399111579571876,
+            "imag": -2.0919478857180038e-05,
+            "abs": 0.00022496587419221407,
+            "deg": -5.335618123988141
+          },
+          "ground_both_all": {
+            "real": 0.07634402957923223,
+            "imag": -0.24929523416931684,
+            "abs": 0.26072308035908365,
+            "deg": -72.97334652857778
+          },
+          "ground_both_under": {
+            "real": 0.05767173253679512,
+            "imag": -0.1917591339253265,
+            "abs": 0.2002438368030011,
+            "deg": -73.26129280148359
+          },
+          "stub_both_all": {
+            "real": -0.059598365370339405,
+            "imag": 0.19937424873987752,
+            "abs": 0.20809146117850924,
+            "deg": 106.64283051093848
+          }
+        }
+      }
+    },
+    "files": [
+      "runs/rf_agent/ch9-passive/loaded_port_delivery/B/field.s2p",
+      "runs/rf_agent/ch9-passive/loaded_port_delivery/B/native/basis1FieldJXImag.aedtplt",
+      "runs/rf_agent/ch9-passive/loaded_port_delivery/B/native/basis1FieldJXReal.aedtplt",
+      "runs/rf_agent/ch9-passive/loaded_port_delivery/B/native/basis1FieldJYImag.aedtplt",
+      "runs/rf_agent/ch9-passive/loaded_port_delivery/B/native/basis1FieldJYReal.aedtplt",
+      "runs/rf_agent/ch9-passive/loaded_port_delivery/B/native/basis2FieldJXImag.aedtplt",
+      "runs/rf_agent/ch9-passive/loaded_port_delivery/B/native/basis2FieldJXReal.aedtplt",
+      "runs/rf_agent/ch9-passive/loaded_port_delivery/B/native/basis2FieldJYImag.aedtplt",
+      "runs/rf_agent/ch9-passive/loaded_port_delivery/B/native/basis2FieldJYReal.aedtplt",
+      "runs/rf_agent/ch9-passive/loaded_port_delivery/B/native/export.json",
+      "runs/rf_agent/ch9-passive/loaded_port_delivery/B/native/loadedFieldJXImag.aedtplt",
+      "runs/rf_agent/ch9-passive/loaded_port_delivery/B/native/loadedFieldJXReal.aedtplt",
+      "runs/rf_agent/ch9-passive/loaded_port_delivery/B/native/loadedFieldJYImag.aedtplt",
+      "runs/rf_agent/ch9-passive/loaded_port_delivery/B/native/loadedFieldJYReal.aedtplt",
+      "runs/rf_agent/ch9-passive/loaded_port_delivery/B/original.json",
+      "runs/rf_agent/ch9-passive/loaded_port_delivery/C/field.s2p",
+      "runs/rf_agent/ch9-passive/loaded_port_delivery/C/native/basis1FieldJXImag.aedtplt",
+      "runs/rf_agent/ch9-passive/loaded_port_delivery/C/native/basis1FieldJXReal.aedtplt",
+      "runs/rf_agent/ch9-passive/loaded_port_delivery/C/native/basis1FieldJYImag.aedtplt",
+      "runs/rf_agent/ch9-passive/loaded_port_delivery/C/native/basis1FieldJYReal.aedtplt",
+      "runs/rf_agent/ch9-passive/loaded_port_delivery/C/native/basis2FieldJXImag.aedtplt",
+      "runs/rf_agent/ch9-passive/loaded_port_delivery/C/native/basis2FieldJXReal.aedtplt",
+      "runs/rf_agent/ch9-passive/loaded_port_delivery/C/native/basis2FieldJYImag.aedtplt",
+      "runs/rf_agent/ch9-passive/loaded_port_delivery/C/native/basis2FieldJYReal.aedtplt",
+      "runs/rf_agent/ch9-passive/loaded_port_delivery/C/native/export.json",
+      "runs/rf_agent/ch9-passive/loaded_port_delivery/C/native/loadedFieldJXImag.aedtplt",
+      "runs/rf_agent/ch9-passive/loaded_port_delivery/C/native/loadedFieldJXReal.aedtplt",
+      "runs/rf_agent/ch9-passive/loaded_port_delivery/C/native/loadedFieldJYImag.aedtplt",
+      "runs/rf_agent/ch9-passive/loaded_port_delivery/C/native/loadedFieldJYReal.aedtplt",
+      "runs/rf_agent/ch9-passive/loaded_port_delivery/C/original.json",
+      "runs/rf_agent/ch9-passive/loaded_port_delivery/D/field.s2p",
+      "runs/rf_agent/ch9-passive/loaded_port_delivery/D/native/basis1FieldJXImag.aedtplt",
+      "runs/rf_agent/ch9-passive/loaded_port_delivery/D/native/basis1FieldJXReal.aedtplt",
+      "runs/rf_agent/ch9-passive/loaded_port_delivery/D/native/basis1FieldJYImag.aedtplt",
+      "runs/rf_agent/ch9-passive/loaded_port_delivery/D/native/basis1FieldJYReal.aedtplt",
+      "runs/rf_agent/ch9-passive/loaded_port_delivery/D/native/basis2FieldJXImag.aedtplt",
+      "runs/rf_agent/ch9-passive/loaded_port_delivery/D/native/basis2FieldJXReal.aedtplt",
+      "runs/rf_agent/ch9-passive/loaded_port_delivery/D/native/basis2FieldJYImag.aedtplt",
+      "runs/rf_agent/ch9-passive/loaded_port_delivery/D/native/basis2FieldJYReal.aedtplt",
+      "runs/rf_agent/ch9-passive/loaded_port_delivery/D/native/export.json",
+      "runs/rf_agent/ch9-passive/loaded_port_delivery/D/native/loadedFieldJXImag.aedtplt",
+      "runs/rf_agent/ch9-passive/loaded_port_delivery/D/native/loadedFieldJXReal.aedtplt",
+      "runs/rf_agent/ch9-passive/loaded_port_delivery/D/native/loadedFieldJYImag.aedtplt",
+      "runs/rf_agent/ch9-passive/loaded_port_delivery/D/native/loadedFieldJYReal.aedtplt",
+      "runs/rf_agent/ch9-passive/loaded_port_delivery/D/original.json",
+      "runs/rf_agent/ch9-passive/loaded_port_delivery/E/field.s2p",
+      "runs/rf_agent/ch9-passive/loaded_port_delivery/E/native/basis1FieldJXImag.aedtplt",
+      "runs/rf_agent/ch9-passive/loaded_port_delivery/E/native/basis1FieldJXReal.aedtplt",
+      "runs/rf_agent/ch9-passive/loaded_port_delivery/E/native/basis1FieldJYImag.aedtplt",
+      "runs/rf_agent/ch9-passive/loaded_port_delivery/E/native/basis1FieldJYReal.aedtplt",
+      "runs/rf_agent/ch9-passive/loaded_port_delivery/E/native/basis2FieldJXImag.aedtplt",
+      "runs/rf_agent/ch9-passive/loaded_port_delivery/E/native/basis2FieldJXReal.aedtplt",
+      "runs/rf_agent/ch9-passive/loaded_port_delivery/E/native/basis2FieldJYImag.aedtplt",
+      "runs/rf_agent/ch9-passive/loaded_port_delivery/E/native/basis2FieldJYReal.aedtplt",
+      "runs/rf_agent/ch9-passive/loaded_port_delivery/E/native/export.json",
+      "runs/rf_agent/ch9-passive/loaded_port_delivery/E/native/loadedFieldJXImag.aedtplt",
+      "runs/rf_agent/ch9-passive/loaded_port_delivery/E/native/loadedFieldJXReal.aedtplt",
+      "runs/rf_agent/ch9-passive/loaded_port_delivery/E/native/loadedFieldJYImag.aedtplt",
+      "runs/rf_agent/ch9-passive/loaded_port_delivery/E/native/loadedFieldJYReal.aedtplt",
+      "runs/rf_agent/ch9-passive/loaded_port_delivery/E/original.json",
+      "runs/rf_agent/ch9-passive/loaded_port_delivery/field_result.json",
+      "runs/rf_agent/ch9-passive/matching/B/B.conv",
+      "runs/rf_agent/ch9-passive/matching/B/B.prof",
+      "runs/rf_agent/ch9-passive/matching/B/B.s2p",
+      "runs/rf_agent/ch9-passive/matching/B/readback_compare.json",
+      "runs/rf_agent/ch9-passive/matching/B/rebuild_log.json",
+      "runs/rf_agent/ch9-passive/matching/B/stub_B_rebuild.aedt",
+      "runs/rf_agent/ch9-passive/matching/C/C.conv",
+      "runs/rf_agent/ch9-passive/matching/C/C.prof",
+      "runs/rf_agent/ch9-passive/matching/C/C.s2p",
+      "runs/rf_agent/ch9-passive/matching/C/readback.json",
+      "runs/rf_agent/ch9-passive/matching/C/session.json",
+      "runs/rf_agent/ch9-passive/matching/C/stub_C_extension.aedt",
+      "runs/rf_agent/ch9-passive/matching/D/D.conv",
+      "runs/rf_agent/ch9-passive/matching/D/D.prof",
+      "runs/rf_agent/ch9-passive/matching/D/D.s2p",
+      "runs/rf_agent/ch9-passive/matching/D/readback.json",
+      "runs/rf_agent/ch9-passive/matching/D/session.json",
+      "runs/rf_agent/ch9-passive/matching/D/stub_D_extension.aedt",
+      "runs/rf_agent/ch9-passive/matching/E/E.conv",
+      "runs/rf_agent/ch9-passive/matching/E/E.prof",
+      "runs/rf_agent/ch9-passive/matching/E/E.s2p",
+      "runs/rf_agent/ch9-passive/matching/E/readback.json",
+      "runs/rf_agent/ch9-passive/matching/E/session.json",
+      "runs/rf_agent/ch9-passive/matching/E/stub_E_extension.aedt",
+      "runs/rf_agent/ch9-passive/stub_adaptive_field_power/B/basis1_Ground.fld",
+      "runs/rf_agent/ch9-passive/stub_adaptive_field_power/B/basis1_MainLine.fld",
+      "runs/rf_agent/ch9-passive/stub_adaptive_field_power/B/basis1_Substrate.fld",
+      "runs/rf_agent/ch9-passive/stub_adaptive_field_power/B/field_power.json",
+      "runs/rf_agent/ch9-passive/stub_adaptive_field_power/B/loaded_Ground.fld",
+      "runs/rf_agent/ch9-passive/stub_adaptive_field_power/B/loaded_MainLine.fld",
+      "runs/rf_agent/ch9-passive/stub_adaptive_field_power/B/loaded_Substrate.fld",
+      "runs/rf_agent/ch9-passive/stub_adaptive_field_power/C/basis1_Ground.fld",
+      "runs/rf_agent/ch9-passive/stub_adaptive_field_power/C/basis1_MainLine.fld",
+      "runs/rf_agent/ch9-passive/stub_adaptive_field_power/C/basis1_Substrate.fld",
+      "runs/rf_agent/ch9-passive/stub_adaptive_field_power/C/field_power.json",
+      "runs/rf_agent/ch9-passive/stub_adaptive_field_power/C/loaded_Ground.fld",
+      "runs/rf_agent/ch9-passive/stub_adaptive_field_power/C/loaded_MainLine.fld",
+      "runs/rf_agent/ch9-passive/stub_adaptive_field_power/C/loaded_Substrate.fld",
+      "runs/rf_agent/ch9-passive/stub_adaptive_field_power/D/basis1_Ground.fld",
+      "runs/rf_agent/ch9-passive/stub_adaptive_field_power/D/basis1_MainLine.fld",
+      "runs/rf_agent/ch9-passive/stub_adaptive_field_power/D/basis1_Substrate.fld",
+      "runs/rf_agent/ch9-passive/stub_adaptive_field_power/D/field_power.json",
+      "runs/rf_agent/ch9-passive/stub_adaptive_field_power/D/loaded_Ground.fld",
+      "runs/rf_agent/ch9-passive/stub_adaptive_field_power/D/loaded_MainLine.fld",
+      "runs/rf_agent/ch9-passive/stub_adaptive_field_power/D/loaded_Substrate.fld",
+      "runs/rf_agent/ch9-passive/stub_adaptive_field_power/E/basis1_Ground.fld",
+      "runs/rf_agent/ch9-passive/stub_adaptive_field_power/E/basis1_MainLine.fld",
+      "runs/rf_agent/ch9-passive/stub_adaptive_field_power/E/basis1_Substrate.fld",
+      "runs/rf_agent/ch9-passive/stub_adaptive_field_power/E/field_power.json",
+      "runs/rf_agent/ch9-passive/stub_adaptive_field_power/E/loaded_Ground.fld",
+      "runs/rf_agent/ch9-passive/stub_adaptive_field_power/E/loaded_MainLine.fld",
+      "runs/rf_agent/ch9-passive/stub_adaptive_field_power/E/loaded_Substrate.fld",
+      "runs/rf_agent/ch9-passive/stub_adaptive_field_power/family_stub_radiation.py",
+      "runs/rf_agent/ch9-passive/stub_adaptive_field_power/radiation_result.json",
+      "runs/rf_agent/ch9-passive/stub_adaptive_field_power/stub_loaded_power_fields.py"
+    ]
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "id": "ch9-m1-m4-coupler",
+  "layer": "L3",
+  "kind": "reviewed_intervention",
+  "status": "published",
+  "title": "分支线耦合器的 M1–M4 单变量 HFSS 对照",
+  "summary": "串联臂宽 2.8 → 3.0 mm。低频输入反射下降，中心反射略升，中心正交误差减小。",
+  "tags": "branch-line quadrature hybrid 耦合器 串联臂线宽 正交误差 第九章 M1 M2 M3 M4 P2 100Ω 低频 中心 全带最差 HFSS 无源器件",
+  "source": "runs/rf_agent/ch9-passive/coupler/result.json",
+  "locator": "候选 F 与 A0 的同会话读回和带载反射对照",
+  "details": {
+    "scope": "P1 入射归一，P2 接 100 Ω，其余端口匹配 50 Ω。评价带 3.1–3.9 GHz，中心 3.5 GHz。候选 F 的直接对照为 A0。",
+    "topic": "passive_rf",
+    "intervention": "串联臂宽 2.8 → 3.0 mm",
+    "controlled_conditions": "P1 入射归一，P2 接 100 Ω，其余端口匹配 50 Ω。评价带 3.1–3.9 GHz，中心 3.5 GHz。候选 F 的直接对照为 A0。",
+    "project": "runs/rf_agent/ch9-passive/coupler/F/coupler_F.aedt",
+    "log": "runs/rf_agent/ch9-passive/coupler/F/session.json",
+    "exports": [
+      "runs/rf_agent/ch9-passive/coupler/A0/native.s4p",
+      "runs/rf_agent/ch9-passive/coupler/A1/native.s4p",
+      "runs/rf_agent/ch9-passive/coupler/A2/native.s4p",
+      "runs/rf_agent/ch9-passive/coupler/A3/native.s4p",
+      "runs/rf_agent/ch9-passive/coupler/F/native.s4p"
+    ],
+    "native_runs": [
+      {
+        "project": "runs/rf_agent/ch9-passive/coupler/A0/coupler_A0.aedt",
+        "export": "runs/rf_agent/ch9-passive/coupler/A0/native.s4p",
+        "log": "runs/rf_agent/ch9-passive/coupler/A0/session.json",
+        "convergence": "runs/rf_agent/ch9-passive/coupler/A0/solve.conv",
+        "profile": "runs/rf_agent/ch9-passive/coupler/A0/solve.prof",
+        "readback": "runs/rf_agent/ch9-passive/coupler/A0/readback.json",
+        "arm": "A0",
+        "original_project": "<HFSS_WORK_DIR>/rf-v5/chapter9/family_loops/coupler/A0/coupler_A0.aedt",
+        "design": "Branchline"
+      },
+      {
+        "project": "runs/rf_agent/ch9-passive/coupler/A1/coupler_A1.aedt",
+        "export": "runs/rf_agent/ch9-passive/coupler/A1/native.s4p",
+        "log": "runs/rf_agent/ch9-passive/coupler/A1/session.json",
+        "convergence": "runs/rf_agent/ch9-passive/coupler/A1/solve.conv",
+        "profile": "runs/rf_agent/ch9-passive/coupler/A1/solve.prof",
+        "readback": "runs/rf_agent/ch9-passive/coupler/A1/readback.json",
+        "arm": "A1",
+        "original_project": "<HFSS_WORK_DIR>/rf-v5/chapter9/family_loops/coupler/A1/coupler_A1.aedt",
+        "design": "Branchline"
+      },
+      {
+        "project": "runs/rf_agent/ch9-passive/coupler/A2/coupler_A2.aedt",
+        "export": "runs/rf_agent/ch9-passive/coupler/A2/native.s4p",
+        "log": "runs/rf_agent/ch9-passive/coupler/A2/session.json",
+        "convergence": "runs/rf_agent/ch9-passive/coupler/A2/solve.conv",
+        "profile": "runs/rf_agent/ch9-passive/coupler/A2/solve.prof",
+        "readback": "runs/rf_agent/ch9-passive/coupler/A2/readback.json",
+        "arm": "A2",
+        "original_project": "<HFSS_WORK_DIR>/rf-v5/chapter9/family_loops/coupler/A2/coupler_A2.aedt",
+        "design": "Branchline"
+      },
+      {
+        "project": "runs/rf_agent/ch9-passive/coupler/A3/coupler_A3.aedt",
+        "export": "runs/rf_agent/ch9-passive/coupler/A3/native.s4p",
+        "log": "runs/rf_agent/ch9-passive/coupler/A3/session.json",
+        "convergence": "runs/rf_agent/ch9-passive/coupler/A3/solve.conv",
+        "profile": "runs/rf_agent/ch9-passive/coupler/A3/solve.prof",
+        "readback": "runs/rf_agent/ch9-passive/coupler/A3/readback.json",
+        "arm": "A3",
+        "original_project": "<HFSS_WORK_DIR>/rf-v5/chapter9/family_loops/coupler/A3/coupler_A3.aedt",
+        "design": "Branchline"
+      },
+      {
+        "project": "runs/rf_agent/ch9-passive/coupler/F/coupler_F.aedt",
+        "export": "runs/rf_agent/ch9-passive/coupler/F/native.s4p",
+        "log": "runs/rf_agent/ch9-passive/coupler/F/session.json",
+        "convergence": "runs/rf_agent/ch9-passive/coupler/F/solve.conv",
+        "profile": "runs/rf_agent/ch9-passive/coupler/F/solve.prof",
+        "readback": "runs/rf_agent/ch9-passive/coupler/F/readback.json",
+        "arm": "F",
+        "original_project": "<HFSS_WORK_DIR>/rf-v5/chapter9/family_loops/coupler/F/coupler_F.aedt",
+        "design": "Branchline"
+      }
+    ],
+    "files": [
+      "runs/rf_agent/ch9-passive/coupler/A0/P1_P2.s2p",
+      "runs/rf_agent/ch9-passive/coupler/A0/coupler_A0.aedt",
+      "runs/rf_agent/ch9-passive/coupler/A0/native.s4p",
+      "runs/rf_agent/ch9-passive/coupler/A0/readback.json",
+      "runs/rf_agent/ch9-passive/coupler/A0/session.json",
+      "runs/rf_agent/ch9-passive/coupler/A0/solve.conv",
+      "runs/rf_agent/ch9-passive/coupler/A0/solve.prof",
+      "runs/rf_agent/ch9-passive/coupler/A1/P1_P2.s2p",
+      "runs/rf_agent/ch9-passive/coupler/A1/coupler_A1.aedt",
+      "runs/rf_agent/ch9-passive/coupler/A1/native.s4p",
+      "runs/rf_agent/ch9-passive/coupler/A1/readback.json",
+      "runs/rf_agent/ch9-passive/coupler/A1/session.json",
+      "runs/rf_agent/ch9-passive/coupler/A1/solve.conv",
+      "runs/rf_agent/ch9-passive/coupler/A1/solve.prof",
+      "runs/rf_agent/ch9-passive/coupler/A2/P1_P2.s2p",
+      "runs/rf_agent/ch9-passive/coupler/A2/coupler_A2.aedt",
+      "runs/rf_agent/ch9-passive/coupler/A2/native.s4p",
+      "runs/rf_agent/ch9-passive/coupler/A2/readback.json",
+      "runs/rf_agent/ch9-passive/coupler/A2/session.json",
+      "runs/rf_agent/ch9-passive/coupler/A2/solve.conv",
+      "runs/rf_agent/ch9-passive/coupler/A2/solve.prof",
+      "runs/rf_agent/ch9-passive/coupler/A3/P1_P2.s2p",
+      "runs/rf_agent/ch9-passive/coupler/A3/coupler_A3.aedt",
+      "runs/rf_agent/ch9-passive/coupler/A3/native.s4p",
+      "runs/rf_agent/ch9-passive/coupler/A3/readback.json",
+      "runs/rf_agent/ch9-passive/coupler/A3/session.json",
+      "runs/rf_agent/ch9-passive/coupler/A3/solve.conv",
+      "runs/rf_agent/ch9-passive/coupler/A3/solve.prof",
+      "runs/rf_agent/ch9-passive/coupler/F/P1_P2.s2p",
+      "runs/rf_agent/ch9-passive/coupler/F/coupler_F.aedt",
+      "runs/rf_agent/ch9-passive/coupler/F/native.s4p",
+      "runs/rf_agent/ch9-passive/coupler/F/readback.json",
+      "runs/rf_agent/ch9-passive/coupler/F/session.json",
+      "runs/rf_agent/ch9-passive/coupler/F/solve.conv",
+      "runs/rf_agent/ch9-passive/coupler/F/solve.prof",
+      "runs/rf_agent/ch9-passive/coupler/proposal.json",
+      "runs/rf_agent/ch9-passive/coupler/release.json",
+      "runs/rf_agent/ch9-passive/coupler/result.json",
+      "runs/rf_agent/ch9-passive/coupler/study.json"
+    ],
+    "review_file": "runs/rf_agent/ch9-passive/coupler/review.json",
+    "reflection_dB": {
+      "A0": {
+        "low_db": -7.281971595525776,
+        "center_db": -11.067819769582975,
+        "worst_db": -7.281971595525776,
+        "worst_at_GHz": 3.1
+      },
+      "A1": {
+        "low_db": -7.0094742770073415,
+        "center_db": -11.000665577913471,
+        "worst_db": -7.0094742770073415,
+        "worst_at_GHz": 3.1
+      },
+      "A2": {
+        "low_db": -7.1654339823722655,
+        "center_db": -11.393414060450155,
+        "worst_db": -7.1654339823722655,
+        "worst_at_GHz": 3.1
+      },
+      "A3": {
+        "low_db": -7.508117602764177,
+        "center_db": -10.161948166479458,
+        "worst_db": -7.508117602764177,
+        "worst_at_GHz": 3.1
+      },
+      "F": {
+        "low_db": -7.501070311455308,
+        "center_db": -11.005172002556446,
+        "worst_db": -7.501070311455308,
+        "worst_at_GHz": 3.1
+      }
+    },
+    "delta_dB": {
+      "low_db": -0.21909871592953234,
+      "center_db": 0.06264776702652952,
+      "worst_db": -0.21909871592953234
+    },
+    "band_GHz": [
+      3.1,
+      3.5,
+      3.9
+    ],
+    "route": "stop",
+    "interpretation": "低频输入反射下降，中心反射略升，中心正交误差减小。",
+    "baseline": "A0"
+  }
+}

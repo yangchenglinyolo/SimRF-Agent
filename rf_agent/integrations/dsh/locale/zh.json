@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "RF 建模审核与物理反馈",
+    "description": "在 DSH 中预检射频几何，复核 HFSS 工程与同次 Touchstone，并追踪物理反馈。"
+  }
+}

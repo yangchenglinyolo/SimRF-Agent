@@ -1,0 +1,52 @@
+{
+  "id": "rf-case-branchline-j_bdb95dacafe4436db5",
+  "layer": "L3",
+  "kind": "verified_run",
+  "status": "published",
+  "title": "branchline HFSS 已验收案例 j_bdb95dacafe4436db5",
+  "summary": "branchline HFSS 工程 j_bdb95dacafe4436db5 通过原任务的样点验收和自适应收敛。",
+  "tags": "branchline j_bdb95dacafe4436db5 HFSS 设计案例 受控修正 ",
+  "source": "runs/rf_jobs/j_bdb95dacafe4436db5/result.json",
+  "locator": "最终通过的 Run ID、原始验收结果与修正记录",
+  "details": {
+    "scope": "按原任务的端口、频带、参考面和求解设置复用。历史修正需要在新任务中复验。",
+    "project": "runs/rf_agent/j_bdb95dacafe4436db5/coupler.aedt",
+    "exports": [
+      "runs/rf_agent/j_bdb95dacafe4436db5/coupler.s4p"
+    ],
+    "files": [
+      "runs/rf_agent/j_bdb95dacafe4436db5/coupler.aedt",
+      "runs/rf_agent/j_bdb95dacafe4436db5/coupler.s4p",
+      "runs/rf_agent/j_bdb95dacafe4436db5/convergence.prop",
+      "runs/rf_jobs/j_bdb95dacafe4436db5/result.json",
+      "runs/rf_agent/j_bdb95dacafe4436db5/evidence.json",
+      "runs/rf_agent/j_bdb95dacafe4436db5/geometry_ir.json",
+      "runs/rf_agent/j_bdb95dacafe4436db5/preflight.json",
+      "runs/rf_agent/j_bdb95dacafe4436db5/metrics.json",
+      "runs/rf_agent/j_bdb95dacafe4436db5/run_summary.json"
+    ],
+    "run_id": "j_bdb95dacafe4436db5",
+    "device": "branchline",
+    "job_id": "j_bdb95dacafe4436db5",
+    "convergence": {
+      "converged": true,
+      "passes": 12,
+      "delta_s": 0.015811,
+      "target": 0.02,
+      "consecutive": 2,
+      "required_consecutive": 2
+    },
+    "decisions": [],
+    "evidence_sha256": {
+      "runs/rf_agent/j_bdb95dacafe4436db5/coupler.aedt": "722fabfb3f77e033b447b5b962fb04ea4a222399854c076bcf18134375f9553f",
+      "runs/rf_agent/j_bdb95dacafe4436db5/coupler.s4p": "8addabfa3cf8cc804084b18b99c1225e821ca21c48a35879d13c64dedbce14b6",
+      "runs/rf_agent/j_bdb95dacafe4436db5/convergence.prop": "4381ee721a332b5cfff7a0feda99fc7692297aee2c14c7a2d89ca0cda94fde25",
+      "runs/rf_jobs/j_bdb95dacafe4436db5/result.json": "fcbfa7eeb1011c41ef0754619d1f2b34ffd0ce7b12a2c4d9d449a6cac5fd913b",
+      "runs/rf_agent/j_bdb95dacafe4436db5/evidence.json": "fcbfa7eeb1011c41ef0754619d1f2b34ffd0ce7b12a2c4d9d449a6cac5fd913b",
+      "runs/rf_agent/j_bdb95dacafe4436db5/geometry_ir.json": "471861917ae6441023a98374f11ef2e1221cf7507912335c19f01cf3d99bba3a",
+      "runs/rf_agent/j_bdb95dacafe4436db5/preflight.json": "d6bc8a8cf1120d51796211dc64637fae5722eb4dec96180d9ae980ff0053e441",
+      "runs/rf_agent/j_bdb95dacafe4436db5/metrics.json": "88bfd30f2d6e3e540f11ca6178333b17e94991b48222fc2d9e6bdbf9d86920f5",
+      "runs/rf_agent/j_bdb95dacafe4436db5/run_summary.json": "85f596a610975a809d248526a428cc8681544a901b3b7d57bb5e745a440cbc5b"
+    }
+  }
+}

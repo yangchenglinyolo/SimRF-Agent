@@ -1,0 +1,757 @@
+{
+  "reviewed_on": "2026-11-19",
+  "sources": {
+    "doi-electronics10151812": {
+      "title": "Dual-Band/Dual-Mode Rat-Race/Branch-Line Coupler Using Split Ring Resonators",
+      "url": "https://www.mdpi.com/2079-9292/10/15/1812"
+    },
+    "doi-mi15010142": {
+      "title": "A Novel Compact Broadband Quasi-Twisted Branch Line Coupler Based on a Double-Layered Microstrip Line",
+      "url": "https://www.mdpi.com/2072-666X/15/1/142"
+    },
+    "doi-electronics11050807": {
+      "title": "A Tunable Microstrip Bandpass Filter with Two Concurrently Tuned Transmission Zeros",
+      "url": "https://www.mdpi.com/2079-9292/11/5/807"
+    },
+    "doi-electronics13153037": {
+      "title": "Compact Absorptive Microstrip Bandpass Filter with Adjustable Bandwidth and Phase",
+      "url": "https://www.mdpi.com/2079-9292/13/15/3037"
+    },
+    "doi-electronics13245006": {
+      "title": "Constructing a Microstrip Phase Shifter with Low Phase Error Using a Y-Resonator",
+      "url": "https://www.mdpi.com/2079-9292/13/24/5006"
+    },
+    "doi-electronics10172168": {
+      "title": "Theory and Design of a Flexible Two-Stage Wideband Wilkinson Power Divider",
+      "url": "https://www.mdpi.com/2079-9292/10/17/2168"
+    },
+    "doi-electronics15091839": {
+      "title": "Broadband Stepped-Impedance Wilkinson Power Divider with Improved Performance",
+      "url": "https://www.mdpi.com/2079-9292/15/9/1839"
+    },
+    "maxwell": {
+      "title": "Steer II §1.5 · 麦克斯韦方程",
+      "url": "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electronics/Microwave_and_RF_Design_II_-_Transmission_Lines_%28Steer%29/01%3A_Introduction_to_Distributed_Microwave_Circuits/1.05%3A_Maxwell%27s_Equations"
+    },
+    "skin": {
+      "title": "Steer II §4.2 · 趋肤与电流聚集",
+      "url": "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electronics/Microwave_and_RF_Design_II_-_Transmission_Lines_%28Steer%29/04%3A_Extraordinary_Transmission_Line_Effects/4.02%3A_Frequency-Dependent_Characteristics"
+    },
+    "bal": {
+      "title": "Balanis 第四版 · Wiley 第 1 章样章",
+      "url": "https://catalogimages.wiley.com/images/db/pdf/9781118642061.excerpt.pdf"
+    },
+    "ans_field": {
+      "title": "Ansys HFSS 2026 R1 · 场量和单位",
+      "url": "https://ansyshelp.ansys.com/public/Views/Secured/Electronics/v261/en/Subsystems/HFSS/Content/HFSS/FieldQuantities.htm"
+    },
+    "ans_plot": {
+      "title": "Ansys HFSS · 场叠加图的解、几何选择与相位",
+      "url": "https://ansyshelp.ansys.com/public/views/secured/electronics/v252/en/Subsystems/HFSS/Content/ReportsandPostProc/PlottingFieldOverlays.htm"
+    },
+    "ans_calc": {
+      "title": "Ansys HFSS 2026 R1 · 场计算器的激励与解",
+      "url": "https://ansyshelp.ansys.com/public/Views/Secured/Electronics/v261/en/Subsystems/HFSS/Content/ReportsandPostProc/UsingtheFieldsCalculator.htm"
+    },
+    "power": {
+      "title": "Ellingson · 坡印廷矢量",
+      "url": "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electro-Optics/Book%3A_Electromagnetics_II_%28Ellingson%29/03%3A_Wave_Propagation_in_General_Media/3.02%3A_Poynting_Vector"
+    },
+    "smith": {
+      "title": "Steer III §6.9 · 圆图匹配拓扑",
+      "url": "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electronics/Microwave_and_RF_Design_III_-_Networks_%28Steer%29/06%3A_Chapter_6/6.9%3A_Matching_Options_Using_the_Smith_Chart"
+    },
+    "chart": {
+      "title": "Steer III §3.4 · 阻抗、导纳与 Smith 圆图",
+      "url": "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electronics/Microwave_and_RF_Design_III_-_Networks_%28Steer%29/03%3A_Chapter_3/3.04%3A_Section_4-"
+    },
+    "mixed": {
+      "title": "Steer II §5.10 · 差模、共模电压和电流",
+      "url": "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electronics/Microwave_and_RF_Design_II_-_Transmission_Lines_%28Steer%29/05%3A_Coupled_Lines_and_Applications/5.10%3A_Differential_and_Common_Modes"
+    },
+    "coupler": {
+      "title": "Steer II §5.8 · 四分之一波长定向耦合器",
+      "url": "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electronics/Microwave_and_RF_Design_II_-_Transmission_Lines_%28Steer%29/05%3A_Coupled_Lines_and_Applications/5.08%3A_Directional_Coupler"
+    },
+    "filter": {
+      "title": "Steer IV §2.14 · 成对谐振器的耦合",
+      "url": "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electronics/Microwave_and_RF_Design_IV%3A_Modules_%28Steer%29/02%3A_Filters/2.14%3A_Inter-resonator_Coupled_Bandpass_Filters"
+    },
+    "rl": {
+      "title": "Steer III §2.8 · 回波损耗定义",
+      "url": "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electronics/Microwave_and_RF_Design_III_-_Networks_%28Steer%29/02%3A_Chapter_2/2.8%3A_Return_Loss_Substitution_Loss_and_Insertion_Loss"
+    },
+    "ts": {
+      "title": "IBIS Open Forum · Touchstone 2.1 第 17–18 页，兼述 1.x 全矩阵",
+      "url": "https://ibis.org/touchstone_ver2.1/touchstone_ver2_1.pdf"
+    },
+    "ads": {
+      "title": "Keysight · RFPro Workshop 中的 Momentum 与 EM 协同仿真",
+      "url": "https://edadownload.software.keysight.com/eedl/ads/pdf/RFPro_Workshop_EMLink_Demo.pdf"
+    },
+    "vna": {
+      "title": "Steer III §4.3 · VNA 校准与误差模型",
+      "url": "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electronics/Microwave_and_RF_Design_III_-_Networks_%28Steer%29/04%3A_Chapter_4/4.03%3A_Section_3-"
+    },
+    "array": {
+      "title": "MathWorks Antenna Toolbox · 方向图乘积和互耦",
+      "url": "https://www.mathworks.com/help/antenna/ug/mutual-coupling.html"
+    },
+    "bal_toc": {
+      "title": "Wiley · Balanis 第四版章节目录",
+      "url": "https://www.wiley.com/en-ca/antenna-theory-analysis-and-design-4th-edition-p-9781118642061"
+    },
+    "po_toc": {
+      "title": "Wiley · Pozar 第四版章节目录",
+      "url": "https://www.wiley.com/en-us/-p-9780470631553"
+    }
+  },
+  "annotations": {
+    "paper-electronics10151812": [
+      "doi-electronics10151812"
+    ],
+    "paper-mi15010142": [
+      "doi-mi15010142"
+    ],
+    "paper-electronics11050807": [
+      "doi-electronics11050807"
+    ],
+    "paper-electronics13153037": [
+      "doi-electronics13153037"
+    ],
+    "paper-electronics13245006": [
+      "doi-electronics13245006"
+    ],
+    "paper-electronics10172168": [
+      "doi-electronics10172168"
+    ],
+    "paper-electronics15091839": [
+      "doi-electronics15091839"
+    ],
+    "family-linear_array": [
+      "array"
+    ],
+    "family-aperture_antenna": [
+      "bal_toc"
+    ],
+    "family-reflector_antenna": [
+      "bal_toc"
+    ],
+    "family-yagi_uda_antenna": [
+      "bal_toc"
+    ],
+    "family-noise_figure_amplifier": [
+      "po_toc"
+    ],
+    "family-power_amplifier": [
+      "po_toc"
+    ],
+    "em-boundary": [
+      "maxwell"
+    ],
+    "phase-reference": [
+      "chart"
+    ],
+    "matching-series_L": [
+      "smith"
+    ],
+    "matching-series_C": [
+      "smith"
+    ],
+    "matching-shunt_L": [
+      "smith"
+    ],
+    "matching-shunt_C": [
+      "smith"
+    ],
+    "even-odd": [
+      "mixed"
+    ]
+  },
+  "cards": [
+    {
+      "id": "maxwell-phasors",
+      "layer": "L1",
+      "kind": "rule",
+      "status": "published",
+      "title": "麦克斯韦方程的频域形式与符号",
+      "tags": "麦克斯韦 Maxwell 旋度 散度 安培 法拉第 Gauss 位移电流 散度 方程 电磁场",
+      "source": "hub/papers/book/Microwave Engineering (David M. Pozar) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+      "locator": "§1.2，印刷页 6–10，PDF 页 26–30，式 (1.14)",
+      "summary": "先选定相量时间约定，再解释电场、磁场、自由电流与电荷。跨间隙检查安培环路时必须计入位移电流。",
+      "details": {
+        "scope": "线性时谐场，采用 exp(+jωt)，无等效磁流源。J 表示未并入 D 的自由电流。",
+        "formula": "∇×E = −jωB；∇×H = J + jωD；∇·D = ρf；∇·B = 0。",
+        "probe": "对同一闭合回路选择两个张面，一个切过馈线，一个切过电容间隙。比较各自的传导电流与位移电流之和。",
+        "files": [
+          "hub/papers/book/Full (1).pdf"
+        ],
+        "related": [
+          "em-boundary"
+        ]
+      },
+      "web": [
+        "maxwell"
+      ]
+    },
+    {
+      "id": "continuity-current",
+      "layer": "L1",
+      "kind": "rule",
+      "status": "published",
+      "title": "用连续性方程检查导体和间隙的电流",
+      "tags": "电荷守恒 电流连续 回流 路径 位移电流 电容缝隙 电流分布 current continuity",
+      "source": "hub/papers/book/Full (1).pdf",
+      "locator": "§1.5.4–1.5.5，PDF 页 21–23；另见 Pozar §1.2",
+      "summary": "对包围焊盘或断缝一侧的控制体，向外的净自由电流必须对应内部自由电荷的减少。端部传导电流变小可以与电荷积累同时发生。",
+      "details": {
+        "scope": "谐波稳态、外法向固定；材料已用复介电常数计入的损耗须避免重复计入。",
+        "formula": "∮∂V J·n dA = −jω∫V ρf dV。",
+        "probe": "检查导体截面电流、间隙法向电通量和求解端口的相位基准。保存积分面、方向、单位和激励。",
+        "related": [
+          "maxwell-phasors"
+        ],
+        "files": [
+          "hub/papers/book/Microwave Engineering (David M. Pozar) (z-library.sk, 1lib.sk, z-lib.sk).pdf"
+        ]
+      },
+      "web": [
+        "maxwell"
+      ]
+    },
+    {
+      "id": "poynting-balance",
+      "layer": "L1",
+      "kind": "rule",
+      "status": "published",
+      "title": "用坡印廷矢量核对平均功率流",
+      "tags": "坡印廷 波印廷 Poynting 功率流 能量守恒 复共轭 损耗 辐射",
+      "source": "hub/papers/book/Microwave Engineering (David M. Pozar) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+      "locator": "§1.6，印刷页 25–27，PDF 页 45–47",
+      "summary": "用有向面的时间平均功率通量区分流入、流出与损耗。选定控制体后列清端口、开放边界和材料损耗，避免重复计算同一份功率。",
+      "details": {
+        "scope": "峰值复相量、周期稳态；改用 RMS 相量时去掉二分之一。",
+        "formula": "〈S〉 = ½ Re(E × H*)，Pout = ∫A 〈S〉·n dA。",
+        "probe": "统一外法向和单位 W，在同一激励下核对端口净输入、辐射与吸收。剩余量随网格和积分面变化时继续检查。"
+      },
+      "web": [
+        "power"
+      ]
+    },
+    {
+      "id": "surface-current-density",
+      "layer": "L1",
+      "kind": "rule",
+      "status": "published",
+      "title": "表面电流密度、体电流密度与总电流",
+      "tags": "表面电流密度 体电流密度 电流分布 K Jsurf Jvol A/m 电流积分 单位 PEC",
+      "source": "hub/papers/book/Microwave Engineering (David M. Pozar) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+      "locator": "§1.3，印刷页 12–15，PDF 页 32–35；HFSS Field Quantities",
+      "summary": "表面电流密度 K 的单位为 A/m，面内横切线上的法向分量积分得到穿过切线的电流。体电流密度 J 的单位为 A/m²，须跨截面积分。",
+      "details": {
+        "scope": "PEC 外表面、法向从金属指向外部时 K = n × H外；一般界面使用两侧 H 的跳变。薄片须明确两侧和等效面定义。",
+        "formula": "I = ∫C K·m dl 或 I = ∫A J·n dA。m 位于导体面内且垂直于切线。",
+        "probe": "保存切线方向并对复矢量分量积分，保留相位和正负号。积分幅值图会丢失反向分量。"
+      },
+      "web": [
+        "ans_field",
+        "maxwell"
+      ]
+    },
+    {
+      "id": "microstrip-current",
+      "layer": "L1",
+      "kind": "rule",
+      "status": "published",
+      "title": "微带电流分布中的趋肤效应和回流聚集",
+      "tags": "微带 电流分布 表面电流 回流 地平面 电流拥挤 趋肤深度 current crowding skin effect",
+      "source": "hub/papers/book/Full (1).pdf",
+      "locator": "§4.2.3–4.2.5，PDF 页 191–195；页 193 图 4.2.4–4.2.6，页 194 图 4.2.7",
+      "summary": "看金属厚度方向的衰减来识别趋肤效应，看导带宽度和地面横向分布来识别电流聚集。教材的各图按各自量程归一化，读图时应同时核对图注。",
+      "details": {
+        "scope": "连续地面的均匀微带提供基准。下式假设均匀良导体、局部平面及 σ ≫ ωε。",
+        "formula": "δ = √[2/(ωμσ)] 是良导体内场幅度衰减至 1/e 的深度。",
+        "probe": "在相同纵向位置提取导带与地面的横向剖面。比较开槽板时固定激励、频率、观察面和绝对色标。",
+        "related": [
+          "surface-current-density",
+          "hfss-current-map"
+        ]
+      },
+      "web": [
+        "skin"
+      ]
+    },
+    {
+      "id": "dipole-current",
+      "layer": "L1",
+      "kind": "rule",
+      "status": "published",
+      "title": "细线偶极子的电流波腹、波节与相位",
+      "tags": "偶极子 天线 电流分布 电流波腹 电流波节 半波振子 中心馈电 Balanis current distribution",
+      "source": "hub/papers/book/Antenna Theory Analysis and Design (Constantine A. Balanis) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+      "locator": "§1.4，印刷页 15–18，PDF 页 37–40，图 1.15–1.17；§4.5.1，PDF 页 186",
+      "summary": "对中心馈电、开路端的细直线偶极子，可用分段正弦电流作为判读基准。近半波时中心附近为波腹，两端趋近波节；更长振子的相邻电流瓣可能反相。",
+      "details": {
+        "scope": "理想细线、均匀介质、对称馈电；实际馈线、有限直径和近旁金属会改变分布。",
+        "formula": "I(z) ≈ Im sin[k(ℓ/2 − |z|)]，|z|≤ℓ/2；Im 为幅度系数。",
+        "probe": "沿振子轴提取纵向复电流，对照幅值和相位。幅值接近零处的相位不稳定，优先检查波节两侧。"
+      },
+      "web": [
+        "bal"
+      ]
+    },
+    {
+      "id": "hfss-current-map",
+      "layer": "L2",
+      "kind": "protocol",
+      "status": "published",
+      "title": "如何读取 HFSS 电流分布图并比较回流路径",
+      "tags": "HFSS 电流分布图 表面电流 热点 回流路径 Jsurf 相位动画 色标 高频 Jvol 电流方向",
+      "source": "hub/papers/book/Full (1).pdf",
+      "locator": "§4.2.3–4.2.5，PDF 页 191–195；操作约定见 Ansys Field Overlays / Field Quantities",
+      "summary": "选取有保存场解的频点和设计变体，固定输入端口、激励幅相、其余端口端接。先用复幅值找高电流区域，再看同相位矢量或相位序列判断流向。",
+      "details": {
+        "scope": "用于已求解模型的场诊断。导带和地的定量比较要使用同一单位、绝对色标与激励归一化。",
+        "workflow": "① 记录工程、设计、setup/sweep、频点、源和相位。② 在信号铜、参考地和连接处分别画 Jsurf；厚铜内部按需要看体量。③ 保存几何选择、色标和有向截线。④ 在基线和变体的同一位置比较复电流。",
+        "validation": "端口驱动或归一化改变时重做对照。尖角处单个网格峰值应随局部加密复核，并同时比较截线积分。场图支持机理假设，电性能仍按 HFSS 导出验收。",
+        "related": [
+          "surface-current-density",
+          "microstrip-current"
+        ]
+      },
+      "web": [
+        "ans_field",
+        "ans_plot",
+        "ans_calc",
+        "skin"
+      ]
+    },
+    {
+      "id": "smith-l-tuning",
+      "layer": "L2",
+      "kind": "method",
+      "status": "published",
+      "title": "史密斯圆图调匹配：从负载到源选择串并联元件",
+      "tags": "史密斯圆图调匹配 Smith chart 阻抗匹配 L型匹配 阻抗圆图 导纳圆图 串联 并联 实操",
+      "source": "hub/papers/book/Full.pdf",
+      "locator": "§3.4，PDF 页 78–86；§6.7、§6.9，PDF 页 218–222、227–231，图 6.9.3–4",
+      "summary": "在指定参考面取复负载并归一化。从负载向源增加元件，串联步在阻抗图读，随后并联步在导纳图读；也可尝试相反拓扑。",
+      "details": {
+        "scope": "单频无损初值、正实参考阻抗 Z0、exp(+jωt)。目标为共轭功率匹配时 Zin=ZS*，实源等于 Z0 时目标才是图心。",
+        "principle": "串联改变归一化电抗 x、保持 r；并联改变归一化电纳 b、保持 g。把同一物理点从阻抗网格改读导纳网格时，使用 y=1/z。",
+        "initialize": "从 Γ 得 z=(1+Γ)/(1−Γ)。在等 r 与目标等 g 圆的交点读 Δx、Δb，记录元件由负载向源的顺序。",
+        "geometry": "串联电抗 X=Z0Δx，并联电纳 B=Δb/Z0。X>0 选串 L，X<0 选串 C；B>0 选并 C，B<0 选并 L。把候选落实为器件、焊盘、回流过孔。",
+        "validation": "逐步复算复阻抗或导纳，并在中心与带边检查同一个实物方案。",
+        "repair": "没有可实现的交点时交换串并顺序；元件 Q、寄生或尺寸不合适时保留另一条轨迹。",
+        "notice": "电路级预测，未经 HFSS 验证",
+        "tool": "hub/knowledge_base/zhang2017_matching/verify_relations.py",
+        "related": [
+          "matching-series_L",
+          "matching-shunt_C",
+          "smith-shunt-stub"
+        ]
+      },
+      "web": [
+        "smith",
+        "chart"
+      ]
+    },
+    {
+      "id": "smith-shunt-stub",
+      "layer": "L2",
+      "kind": "method",
+      "status": "published",
+      "title": "单并联支节匹配：用圆图选择位置与开短路长度",
+      "tags": "单支节 单枝节 stub 开路支节 短路支节 并联枝节 史密斯 圆图 调匹配",
+      "source": "hub/papers/book/Microwave Engineering (David M. Pozar) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+      "locator": "§5.2，印刷页 234–237，PDF 页 254–257，图 5.4–5.5",
+      "summary": "先沿均匀主线从负载向源移动至归一化电导 g=1，再用并联支节消去剩余电纳。记录可行的两组交点和周期等价解。",
+      "details": {
+        "scope": "实数 Z0 的无损匹配主线；支节特性导纳为 Ys，θs 为支节电长度；存在可达交点时使用。",
+        "principle": "主线改变反射系数相位；支节在接点叠加电纳。",
+        "initialize": "接点若为 y=1+jb，支节需要 Bstub=−bY0。开路支节 B=Ys tan θs，短路支节 B=−Ys cot θs。",
+        "geometry": "把接点距离和支节电长度换成当前叠层线长；开路端记录边缘效应，短路端建过孔和回流。",
+        "validation": "用同一距离与长度复算输入导纳，按项目栅格建模后检查 HFSS 全带结果。",
+        "repair": "中心频率偏移时分开微扰支节长度与接点位置；跨越极点时重新选择物理解支。",
+        "files": [
+          "hub/papers/book/Full.pdf"
+        ],
+        "related": [
+          "smith-l-tuning",
+          "line-reflection"
+        ],
+        "notice": "电路级预测，未经 HFSS 验证"
+      },
+      "web": [
+        "smith",
+        "chart"
+      ]
+    },
+    {
+      "id": "open-point",
+      "layer": "L2",
+      "kind": "protocol",
+      "status": "published",
+      "title": "用复反射系数辨认滤波支路的开路点",
+      "tags": "开路点 Γ=+1 短路点 史密斯圆图 阻带 相位 三频移相器 滤波支路 嵌入",
+      "source": "三频移相器-仿真-潘选-202608.docx",
+      "locator": "段 92–93、583–592、605–609；Steer III §3.4，PDF 页 78–86",
+      "summary": "先把观测面移到支路接入点，注明其他端口端接，再看复反射系数接近 +1 的程度。强反射同时包含开路和短路的可能。",
+      "details": {
+        "scope": "单模、正实参考阻抗、其余端口按定义端接。由 Γ 换算阻抗在开路附近对误差敏感。",
+        "workflow": "在目标频率和两侧取复 Γ，记录 |1−Γ| 及相位，再独立检查传输通道。对照孤立支路和嵌入支路的参考面、延长线和端接。",
+        "validation": "判定阈值由任务给出。该方法用于检验笔记中的开路假设。",
+        "files": [
+          "hub/papers/book/Full.pdf"
+        ],
+        "related": [
+          "phase-reference",
+          "dms-method"
+        ]
+      },
+      "web": [
+        "chart"
+      ]
+    },
+    {
+      "id": "coupled-mode-map",
+      "layer": "L2",
+      "kind": "protocol",
+      "status": "published",
+      "title": "耦合线奇偶模与差共模阻抗的换算",
+      "tags": "奇偶模 共模 差模 偶模阻抗 奇模阻抗 Zdiff Zcommon 三频 耦合器 积分线 模式编号",
+      "source": "hub/papers/book/Full (1).pdf",
+      "locator": "§5.10，PDF 页 268 起；三频笔记段 270–282",
+      "summary": "从场的对称性和电压电流定义识别模态。差分电压是两线电压之差，共模电流是两线电流之和，在下述约定下才能使用二倍或二分之一换算。",
+      "details": {
+        "scope": "对称线对、单线奇偶模阻抗以该线电压除以该线电流定义。Vd=V1−V2，Id=(I1−I2)/2；Vc=(V1+V2)/2，Ic=I1+I2。",
+        "formula": "Zdiff=2 Zodd；Zcommon=Zeven/2。",
+        "workflow": "锁定端口极性和积分线，检查两线同相或反相，核对求解器给出的是单线模态阻抗还是端子组合阻抗，再换算。笔记段 282 的除法与等号右侧不一致，追溯原始导出后再用。",
+        "files": [
+          "三频移相器-仿真-潘选-202608.docx"
+        ],
+        "related": [
+          "even-odd"
+        ]
+      },
+      "web": [
+        "mixed"
+      ]
+    },
+    {
+      "id": "paired-resonators",
+      "layer": "L2",
+      "kind": "method",
+      "status": "published",
+      "title": "用成对谐振器区分本征频移与耦合分裂",
+      "tags": "耦合谐振器 双峰 劈裂 频率分裂 耦合带宽 通带滤波器 场型",
+      "source": "hub/papers/book/Full (2).pdf",
+      "locator": "§2.14，PDF 页 69–72，成对谐振器及频率分裂",
+      "summary": "先分别检查两个孤立谐振器，再以相同边界和弱激励组合两者。记录两个响应特征和对应场型，然后改变间隙观察其变化。",
+      "details": {
+        "scope": "目标模态相近、激励足以看到相关模、响应可分辨。失谐、多模或外部加载均可能产生相似曲线。",
+        "principle": "近同频谐振器的耦合可分裂模态；两特征频率的间距与整机半功率带宽各有定义。",
+        "initialize": "建立两个孤立基线和一个成对基线，锁定叠层、馈线、参考面和频率网格。",
+        "geometry": "保留两个谐振器的长度及相互间隙为独立参数，另设输入输出耦合参数。",
+        "validation": "对照相同模式的场分布和复响应，同时检查端口外部耦合是否改变。",
+        "repair": "先单扫本征长度，再单扫间隙；只有谱线移动而场型不对应时，保留其他机理。",
+        "related": [
+          "filter-method",
+          "hfss-current-map"
+        ]
+      },
+      "web": [
+        "filter"
+      ]
+    },
+    {
+      "id": "ads-handoff",
+      "layer": "L2",
+      "kind": "protocol",
+      "status": "published",
+      "title": "ADS 电路筛选、Momentum 版图对照与 HFSS 交接",
+      "tags": "ADS Momentum EM 电路 版图 端口映射 耦合器 候选 筛选 模型交接",
+      "source": "hub/ads-rf-design-skill-v0.1.zip",
+      "locator": "ads-rf-design/references/ads-backends.md、coupler.md、physics-diagnosis.md",
+      "summary": "用电路模型筛选拓扑和电长度，再用同一叠层、导体和物理端口映射建立版图对照。交接时保留单位、端接、去嵌和几何版本，使差异可定位。",
+      "details": {
+        "scope": "ADS 流程用于产生和诊断候选。软件接口和菜单须与安装版本核对。",
+        "workflow": "保存电路及参数表 → 明确版图端口/地和叠层 → 对照有无连接、弯角、过孔的结构 → HFSS 上独立求解并关联实际导出。",
+        "validation": "资料包的示例频段和 PASS 标志仅属于示例规程。项目内交付采用本项目 AGENTS.md。",
+        "related": [
+          "preflight",
+          "fixed-states"
+        ],
+        "notice": "电路级预测，未经 HFSS 验证"
+      },
+      "web": [
+        "ads"
+      ]
+    },
+    {
+      "id": "s4p-order",
+      "layer": "L2",
+      "kind": "protocol",
+      "status": "published",
+      "title": "四端口 S4P 的读取顺序与端口方向检查",
+      "tags": "S4P Touchstone S21 S12 端口映射 矩阵转置 ADS 读取 按行 非互易 数据审核",
+      "source": "hub/ads-rf-design-skill-v0.1.zip",
+      "locator": "ads-rf-design/scripts/analyze_touchstone.py 第 74–75 行；tests/test_analyze.py 的 write_s4p",
+      "summary": "IBIS 对 Touchstone 1.x 三端口及四端口全矩阵规定按行排列。Sij 表示从 j 激励到 i 响应。压缩包中的 parse_s4p 按列还原，非对称数据会交换传播方向。",
+      "details": {
+        "scope": "针对三、四端口 1.x 全矩阵。二端口 1.x 的传统排序另有定义；2.x 还要解析相应关键字。",
+        "workflow": "四端口每个频点先读 S11、S12、S13、S14，再读其余各行。用 S12 和 S21 不同的格式夹具检查读入矩阵和物理端口映射。",
+        "validation": "包内测试使用对称矩阵和同一种写序，无法检出转置。项目通用 read_touchstone 可用非对称夹具复查方向。RTPS 使用项目指定的后处理脚本；调用其 read4 前核对输入为该函数所读的 GHz、幅相及四行分组格式。",
+        "tool": "src/emdesignarena/touchstone.py",
+        "files": ["designs/20261030_ps_rtps_128/rtps_exact.py"],
+        "related": [
+          "preflight"
+        ]
+      },
+      "web": [
+        "ts"
+      ]
+    },
+    {
+      "id": "return-loss-sign",
+      "layer": "L1",
+      "kind": "rule",
+      "status": "published",
+      "title": "回波损耗 RL 与 S11 的 dB 符号",
+      "tags": "Return Loss 回损 回波损耗 S11 dB 正负号 ADS 反射 幅度",
+      "source": "hub/papers/book/Full.pdf",
+      "locator": "§2.8.1，PDF 页 57；ADS 包 references/coupler.md 和 analyze_touchstone.py 的 return_db",
+      "summary": "S11 的幅值 dB 与常用正值回波损耗的符号相反。审核约束时须同时保存指标名称、正负约定和比较方向。",
+      "details": {
+        "scope": "同一实参考阻抗、端口参考面和其他端口端接；Γ 是指定端口的复反射系数。",
+        "formula": "S11_dB=20 log10|Γ|；RL=−20 log10|Γ|。",
+        "probe": "导入标为 return_db 的字段时先读计算式。包内返回的是 S11_dB，应按上限比较；正值 RL 按下限比较。",
+        "files": [
+          "hub/ads-rf-design-skill-v0.1.zip"
+        ]
+      },
+      "web": [
+        "rl"
+      ]
+    },
+    {
+      "id": "vna-holdout",
+      "layer": "L4",
+      "kind": "protocol",
+      "status": "published",
+      "title": "样机校准后的参考面核对与留样复验",
+      "tags": "VNA 夹具 去嵌 SOLT TRL 留样 实测 校准 仿真偏差 留出",
+      "source": "hub/ads-rf-design-skill-v0.1.zip",
+      "locator": "ads-rf-design/references/measurement-loop.md；Steer III §4.3，PDF 页 112 起",
+      "summary": "将 VNA 校准面、夹具网络及样机端口写入同一记录。用一部分样品或状态估计修正量，再在预留样品或状态上评估残差。",
+      "details": {
+        "scope": "测量方法卡。需要原始复数据、校准标准、样机版本、环境和可追溯的仿真对照，才能生成实测校准结果。",
+        "workflow": "记录校准方法与频带，确认物理端口映射，必要时去嵌夹具、重归一化并统一频率网格；保存原始值、处理后的残差与留样方式。",
+        "files": [
+          "hub/papers/book/Full.pdf"
+        ],
+        "related": [
+          "vna-protocol"
+        ]
+      },
+      "web": [
+        "vna"
+      ]
+    },
+    {
+      "id": "triband-overlap",
+      "layer": "L3",
+      "kind": "hypothesis",
+      "status": "candidate",
+      "title": "三频笔记中的 DMS/DGS 横向与纵向重叠对照",
+      "tags": "DMS DGS 双阻带 双峰 重叠 X Y 电流分布 横向 纵向 偏移",
+      "source": "三频移相器-仿真-潘选-202608.docx",
+      "locator": "段 205、234–239；位于段 226 标为“废弃”的探索分支",
+      "summary": "笔记曾对横向、纵向重叠造成双峰的解释做过探索。可把它作为区分耦合变化和单槽自身失谐的待检假设。",
+      "details": {
+        "scope": "历史废弃分支中的实验线索。未配对此变体的工程与原始导出。",
+        "probe": "建仅 DMS、仅 DGS、同位置叠加三组基线，再分别改变两个方向的偏移。保持端口和总线长，逐频点比较槽两侧和地面的复电流与透射响应。",
+        "related": [
+          "paired-resonators",
+          "hfss-current-map"
+        ]
+      },
+      "web": [
+        "filter"
+      ]
+    },
+    {
+      "id": "coupler-modal-seed",
+      "layer": "L2",
+      "kind": "protocol",
+      "status": "published",
+      "title": "按偶奇模阻抗给定向耦合器选初值",
+      "tags": "耦合度 耦合系数 k 四分之一波长 Z0e Z0o 线间隙 ADS 耦合器 初值",
+      "source": "hub/ads-rf-design-skill-v0.1.zip",
+      "locator": "ads-rf-design/references/coupler.md 的 Core math；Steer II §5.8.1，PDF 页 253",
+      "summary": "用耦合端的线性波幅比 k 表示目标，再求偶模、奇模阻抗对。耦合度用正 dB 表示时，先换算 k，记录输入、直通、耦合和隔离端的物理位置。",
+      "details": {
+        "scope": "理想匹配、无损、对称、均匀、等相速的四分之一波长耦合段，0<k<1。",
+        "formula": "C_dB=−20 log10(k)；Z0e=Z0√[(1+k)/(1−k)]；Z0o=Z0√[(1−k)/(1+k)]。",
+        "workflow": "检查 Z0e·Z0o = Z0²；在指定叠层求线宽和间隙初值。若设计间隙不可制造，比较其他叠层或拓扑；取整后用 HFSS 验证。",
+        "related": [
+          "even-odd",
+          "coupled-mode-map"
+        ],
+        "files": [
+          "hub/papers/book/Full (1).pdf"
+        ],
+        "notice": "电路级预测，未经 HFSS 验证"
+      },
+      "web": [
+        "coupler"
+      ]
+    },
+    {
+      "id": "book-balanis",
+      "layer": "L1",
+      "kind": "theory_index",
+      "status": "published",
+      "title": "Balanis《天线理论》的章节与 PDF 页码",
+      "tags": "Balanis《天线理论》 教材 索引 目录 章节 页码 Antenna Theory Analysis and Design (Constantine A. Balanis) (z-library.sk, 1lib.sk, z-lib.sk)",
+      "source": "hub/papers/book/Antenna Theory Analysis and Design (Constantine A. Balanis) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+      "locator": "本地 PDF 书签与目录，列出各正文章首页",
+      "summary": "按Balanis《天线理论》的章次定位原书。页码采用本地 PDF 阅读器从 1 起计的页序。",
+      "details": {
+        "scope": "书目导航；目录层级核对，未逐章审定推导。网络链接提供出版社目录或作者对应主题页。",
+        "chapters": [
+          "第 1 章 天线概论（PDF 页 23）",
+          "第 2 章 天线参数（PDF 页 47）",
+          "第 3 章 辐射积分与辅助势（PDF 页 149）",
+          "第 4 章 线天线（PDF 页 167）",
+          "第 5 章 环天线（PDF 页 257）",
+          "第 6 章 阵列（PDF 页 307）",
+          "第 7 章 天线综合（PDF 页 407）",
+          "第 8 章 积分方程与矩量法（PDF 页 453）",
+          "第 9 章 宽带偶极子与匹配（PDF 页 507）",
+          "第 10 章 行波与宽带天线（PDF 页 555）",
+          "第 11 章 频率无关天线与小型化（PDF 页 613）",
+          "第 12 章 孔径天线（PDF 页 661）",
+          "第 13 章 喇叭天线（PDF 页 741）",
+          "第 14 章 微带与移动通信天线（PDF 页 805）",
+          "第 15 章 反射面天线（PDF 页 897）",
+          "第 16 章 智能天线（PDF 页 953）",
+          "第 17 章 天线测量（PDF 页 1003）"
+        ]
+      },
+      "web": [
+        "bal_toc"
+      ]
+    },
+    {
+      "id": "book-pozar",
+      "layer": "L1",
+      "kind": "theory_index",
+      "status": "published",
+      "title": "Pozar《微波工程》的章节与 PDF 页码",
+      "tags": "Pozar《微波工程》 教材 索引 目录 章节 页码 Microwave Engineering (David M. Pozar) (z-library.sk, 1lib.sk, z-lib.sk)",
+      "source": "hub/papers/book/Microwave Engineering (David M. Pozar) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+      "locator": "本地 PDF 书签与目录，列出各正文章首页",
+      "summary": "按Pozar《微波工程》的章次定位原书。页码采用本地 PDF 阅读器从 1 起计的页序。",
+      "details": {
+        "scope": "书目导航；目录层级核对，未逐章审定推导。网络链接提供出版社目录或作者对应主题页。",
+        "chapters": [
+          "第 1 章 电磁理论（PDF 页 21）",
+          "第 2 章 传输线理论（PDF 页 68）",
+          "第 3 章 传输线与波导（PDF 页 115）",
+          "第 4 章 微波网络（PDF 页 185）",
+          "第 5 章 匹配与调谐（PDF 页 248）",
+          "第 6 章 谐振器（PDF 页 292）",
+          "第 7 章 功分与定向耦合（PDF 页 337）",
+          "第 8 章 滤波器（PDF 页 400）",
+          "第 9 章 铁氧体器件（PDF 页 471）",
+          "第 10 章 噪声与失真（PDF 页 516）",
+          "第 11 章 有源器件（PDF 页 544）",
+          "第 12 章 放大器（PDF 页 578）",
+          "第 13 章 振荡器与混频器（PDF 页 624）",
+          "第 14 章 微波系统（PDF 页 678）"
+        ]
+      },
+      "web": [
+        "po_toc"
+      ]
+    },
+    {
+      "id": "book-steer-ii",
+      "layer": "L1",
+      "kind": "theory_index",
+      "status": "published",
+      "title": "Steer 卷 II《传输线》的章节与 PDF 页码",
+      "tags": "Steer 卷 II《传输线》 教材 索引 目录 章节 页码 Full (1)",
+      "source": "hub/papers/book/Full (1).pdf",
+      "locator": "本地 PDF 书签与目录，列出各正文章首页",
+      "summary": "按Steer 卷 II《传输线》的章次定位原书。页码采用本地 PDF 阅读器从 1 起计的页序。",
+      "details": {
+        "scope": "书目导航；目录层级核对，未逐章审定推导。网络链接提供出版社目录或作者对应主题页。",
+        "chapters": [
+          "第 1 章 分布电路与场方程（PDF 页 8）",
+          "第 2 章 传输线（PDF 页 60）",
+          "第 3 章 平面传输线（PDF 页 147）",
+          "第 4 章 频率相关效应（PDF 页 188）",
+          "第 5 章 耦合线与应用（PDF 页 226）",
+          "第 6 章 波导（PDF 页 279）"
+        ]
+      },
+      "web": [
+        "maxwell"
+      ]
+    },
+    {
+      "id": "book-steer-iii",
+      "layer": "L1",
+      "kind": "theory_index",
+      "status": "published",
+      "title": "Steer 卷 III《网络》的章节与 PDF 页码",
+      "tags": "Steer 卷 III《网络》 教材 索引 目录 章节 页码 Full",
+      "source": "hub/papers/book/Full.pdf",
+      "locator": "本地 PDF 书签与目录，列出各正文章首页",
+      "summary": "按Steer 卷 III《网络》的章次定位原书。页码采用本地 PDF 阅读器从 1 起计的页序。",
+      "details": {
+        "scope": "书目导航；目录层级核对，未逐章审定推导。网络链接提供出版社目录或作者对应主题页。",
+        "chapters": [
+          "第 1 章 网络概论（PDF 页 8）",
+          "第 2 章 网络分析（PDF 页 12）",
+          "第 3 章 图解网络分析（PDF 页 64）",
+          "第 4 章 微波测量（PDF 页 106）",
+          "第 5 章 无源器件（PDF 页 133）",
+          "第 6 章 阻抗匹配（PDF 页 183）",
+          "第 7 章 宽带匹配（PDF 页 234）"
+        ]
+      },
+      "web": [
+        "smith"
+      ]
+    },
+    {
+      "id": "book-steer-iv",
+      "layer": "L1",
+      "kind": "theory_index",
+      "status": "published",
+      "title": "Steer 卷 IV《模块》的章节与 PDF 页码",
+      "tags": "Steer 卷 IV《模块》 教材 索引 目录 章节 页码 Full (2)",
+      "source": "hub/papers/book/Full (2).pdf",
+      "locator": "本地 PDF 书签与目录，列出各正文章首页",
+      "summary": "按Steer 卷 IV《模块》的章次定位原书。页码采用本地 PDF 阅读器从 1 起计的页序。",
+      "details": {
+        "scope": "书目导航；目录层级核对，未逐章审定推导。网络链接提供出版社目录或作者对应主题页。",
+        "chapters": [
+          "第 1 章 模块概论（PDF 页 8）",
+          "第 2 章 滤波器（PDF 页 21）",
+          "第 3 章 平行耦合线滤波器（PDF 页 94）",
+          "第 4 章 噪声失真与动态范围（PDF 页 140）",
+          "第 5 章 无源模块（PDF 页 184）",
+          "第 6 章 混频器与信号源（PDF 页 208）",
+          "第 7 章 模块级联（PDF 页 248）"
+        ]
+      },
+      "web": [
+        "filter"
+      ]
+    }
+  ]
+}

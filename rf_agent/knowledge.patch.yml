@@ -1,0 +1,10 @@
+- id: tool-fs
+  disabled: true
+- id: system-prompt
+  config:
+    personaPrefix: "Use the single read-only RF retrieval tool for the supplied query. Preserve source citations and applicability."
+    includeHarnessIdentity: false
+    includeRuntimeContext: false
+- insert:
+    - id: rf-knowledge-read-only
+      name: ./knowledge.mjs

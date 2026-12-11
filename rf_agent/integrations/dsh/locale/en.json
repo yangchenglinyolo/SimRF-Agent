@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "RF model audit and physics feedback",
+    "description": "Check RF geometry, verify paired HFSS evidence, and review physics feedback in DSH."
+  }
+}

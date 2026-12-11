@@ -1,0 +1,112 @@
+{
+  "id": "rf-paper-p07",
+  "layer": "L3",
+  "kind": "verified_reproduction",
+  "status": "candidate",
+  "title": "Mohammadi-Asl 2017 紧凑顺序旋转 CP 阵规格复现",
+  "summary": "图 1–2 与两表核对 20 项尺寸。25.56 mm 对应对置 U 槽靠中心侧的间距，四个贴片中心各距原点约 24 mm。三阶段原生 HFSS 模型已回读，Step 3 匹配与离散远场设置已预检，待同版求解与验收。",
+  "tags": "圆极化 顺序旋转 U形槽 FR4 紧凑阵列 2x2 论文复现 设计步骤",
+  "source": "runs/rf_agent/paper-reproduction/P07_Sequential_Rotation_Array/FIGURE-GEOMETRY-CHECK.md",
+  "locator": "claims 与 misuse_warnings；证据文件经 SHA-256 锁定，可在原工作区复跑脚本核对",
+  "details": {
+    "scope": "论文规格、图示拓扑与三阶段具名几何核验，另附未求解 HFSS 候选。论文带宽、增益和机制归因待本项目同版仿真验证。",
+    "paper_doi": "10.1109/LAWP.2017.2767180",
+    "paper_sha256": "b73555a2b771fee0c19cb0e2288e00239acd5c0099b736de895a942c46b15094",
+    "workspace": "<HFSS_WORK_DIR>/paper-reproduction/P07_Sequential_Rotation_Array",
+    "claims": [
+      "实测阻抗带 5.1–8.9 GHz、轴比带 5.15–7.9 GHz、峰值增益 11.3 dBic",
+      "Step2 阶段轴比带为分段（5.5–6.1/6.75–7/8.5–9 GHz）且未全被阻抗带覆盖——局部达标整体不达标的现成样本",
+      "与 P06 成对：70 vs 75 mm、FR4 vs Teflon、带 5.1–8.9 vs 5.2–6.23 GHz",
+      "图 2 的 W3/L3 为对置 U 槽间标注，旧版把 25.56 mm 当作阵元栅距的归一化计算已撤回。",
+      "三版模型同材同端口，逐阶段读回 28 个几何检查点。",
+      "Step 3 包含匹配 381 点和离散远场 276 点的未求解设置。"
+    ],
+    "misuse_warnings": [
+      "论文同时称槽\"不激发新模式\"与\"激励更多谐振\"，表述歧义，须以极点数与场图区分",
+      "本地库同名文件曾为 P06 副本（文本重合 98.7%）已删除，未用于本卡",
+      "U 形槽位置坐标未列表，需按 Fig.2 反推",
+      "扇环内半径、槽量取基准、馈线交接和探针均采用记录中的重建假设。"
+    ],
+    "files": [
+      "runs/rf_agent/paper-reproduction/METHOD-CHECKS.json",
+      "runs/rf_agent/paper-reproduction/P07_Sequential_Rotation_Array/extracted_design_spec.json",
+      "runs/rf_agent/paper-reproduction/P07_Sequential_Rotation_Array/paper_analysis.md",
+      "runs/rf_agent/paper-reproduction/P07_Sequential_Rotation_Array/FIGURE-GEOMETRY-CHECK.md",
+      "runs/rf_agent/paper-reproduction/P07_Sequential_Rotation_Array/PLANAR-V01.md",
+      "runs/rf_agent/paper-reproduction/P07_Sequential_Rotation_Array/planar-v01.json",
+      "runs/rf_agent/paper-reproduction/P07_Sequential_Rotation_Array/build_planar.py",
+      "runs/rf_agent/paper-reproduction/P07_Sequential_Rotation_Array/build_hfss.py",
+      "runs/rf_agent/paper-reproduction/P07_Sequential_Rotation_Array/HFSS-GEOMETRY.md",
+      "runs/rf_agent/paper-reproduction/P07_Sequential_Rotation_Array/HFSS-ACCEPTANCE.md",
+      "runs/rf_agent/paper-reproduction/P07_Sequential_Rotation_Array/accept_array.py",
+      "runs/rf_agent/paper-reproduction/P07_Sequential_Rotation_Array/prepare_step3.py",
+      "runs/rf_agent/paper-reproduction/P07_Sequential_Rotation_Array/hfss-step1-v01/geometry.json",
+      "runs/rf_agent/paper-reproduction/P07_Sequential_Rotation_Array/hfss-step1-v01/P07_Step1.aedt",
+      "runs/rf_agent/paper-reproduction/P07_Sequential_Rotation_Array/hfss-step2-v01/geometry.json",
+      "runs/rf_agent/paper-reproduction/P07_Sequential_Rotation_Array/hfss-step2-v01/P07_Step2.aedt",
+      "runs/rf_agent/paper-reproduction/P07_Sequential_Rotation_Array/hfss-step3-v01/geometry.json",
+      "runs/rf_agent/paper-reproduction/P07_Sequential_Rotation_Array/hfss-step3-v01/P07_Step3.aedt",
+      "runs/rf_agent/paper-reproduction/hfss-preflight-v03/p07-step3/preflight.json",
+      "runs/rf_agent/paper-reproduction/hfss-preflight-v03/p07-step3/P07_Step3.aedt",
+      "runs/rf_agent/paper-reproduction/P07_Sequential_Rotation_Array/hfss-step3-v01/model-views/top.jpg",
+      "runs/rf_agent/paper-reproduction/P07_Sequential_Rotation_Array/hfss-step3-v01/model-views/bottom.jpg",
+      "runs/rf_agent/paper-reproduction/P07_Sequential_Rotation_Array/hfss-step3-v01/model-views/right.jpg",
+      "runs/rf_agent/paper-reproduction/P07_Sequential_Rotation_Array/hfss-step3-v01/model-views/isometric.jpg",
+      "runs/rf_agent/paper-reproduction/P07_Sequential_Rotation_Array/hfss-step3-v01/model-views/section.jpg",
+      "runs/rf_agent/paper-reproduction/P07_Sequential_Rotation_Array/hfss-step3-v01/model-views/views.json",
+      "runs/rf_agent/paper-reproduction/P07_Sequential_Rotation_Array/hfss-step3-v01/model-views/model-views.jpg"
+    ],
+    "evidence_sha256": {
+      "runs/rf_agent/paper-reproduction/METHOD-CHECKS.json": "f6a6cb2e4536589bd9c43464144519b3354d5456d7ab821b675f8111d0261f07",
+      "runs/rf_agent/paper-reproduction/P07_Sequential_Rotation_Array/extracted_design_spec.json": "7656ed6d2b74a332b46e1974c66356363a758a4c193955e87c54c3d66efaef23",
+      "runs/rf_agent/paper-reproduction/P07_Sequential_Rotation_Array/paper_analysis.md": "e4e1c8af46e639de43d0065eb4abf80610de9da54610317f82425565ca06ae7e",
+      "runs/rf_agent/paper-reproduction/P07_Sequential_Rotation_Array/FIGURE-GEOMETRY-CHECK.md": "a07b9a7f9f117d895d6af96772025370829bf344c2243c58979a14e0dbef0178",
+      "runs/rf_agent/paper-reproduction/P07_Sequential_Rotation_Array/PLANAR-V01.md": "8874c326da4a93817bb4ae72e0a4a94b42899e4642e012e2105dcf7015ed95f1",
+      "runs/rf_agent/paper-reproduction/P07_Sequential_Rotation_Array/planar-v01.json": "d0dd3aa11800137e1a29d1641fa19d53d5d3033d1c01c23468bc33376b7152b7",
+      "runs/rf_agent/paper-reproduction/P07_Sequential_Rotation_Array/build_planar.py": "c36419e45d951a48c9e57c8175e456aeb8a17dbd9830263dfb162d20774fcf51",
+      "runs/rf_agent/paper-reproduction/P07_Sequential_Rotation_Array/build_hfss.py": "b7cf0d74d96b00adff50bdd8abb843e29bcbb339536cfe1cb612e7cf22f34139",
+      "runs/rf_agent/paper-reproduction/P07_Sequential_Rotation_Array/HFSS-GEOMETRY.md": "ca387045c14c4f670f1cb0a59e15e2b46931d05f38110dae839ad1a7068c3753",
+      "runs/rf_agent/paper-reproduction/P07_Sequential_Rotation_Array/HFSS-ACCEPTANCE.md": "76b7104cb20c2c45760feb38582ff589a55eea0ee0de38d7031da1fb71ba5825",
+      "runs/rf_agent/paper-reproduction/P07_Sequential_Rotation_Array/accept_array.py": "14291430eac2d37d348c3a37ed7d0f226e871a0e3842e47dc8234c5fbfc84d1d",
+      "runs/rf_agent/paper-reproduction/P07_Sequential_Rotation_Array/prepare_step3.py": "694116bb782795cf1dd02c1e992848181c485e3030eeba4d553b846241d3c191",
+      "runs/rf_agent/paper-reproduction/P07_Sequential_Rotation_Array/hfss-step1-v01/geometry.json": "76f2f51965663f86ac1b4a97985a04497860e81d93ee7b9f7f1ca1d3c15ceaa3",
+      "runs/rf_agent/paper-reproduction/P07_Sequential_Rotation_Array/hfss-step1-v01/P07_Step1.aedt": "85a646f6a5054d2b2e4501580a0592d6e12d1f4d27d8c6649a0c7a207eeccab2",
+      "runs/rf_agent/paper-reproduction/P07_Sequential_Rotation_Array/hfss-step2-v01/geometry.json": "21117255f0cac7727fab2cfa906e4e531a8d80a43e3f9c202f532e5202c251ae",
+      "runs/rf_agent/paper-reproduction/P07_Sequential_Rotation_Array/hfss-step2-v01/P07_Step2.aedt": "d1bf5b1250475a15eb6575487438e51970f71ae0c4d1a4227ebb0aaf00461540",
+      "runs/rf_agent/paper-reproduction/P07_Sequential_Rotation_Array/hfss-step3-v01/geometry.json": "e43f31d1eb2a3fa369bed32e0a7399f81b25b440fb2fe8df80df62bc71baa533",
+      "runs/rf_agent/paper-reproduction/P07_Sequential_Rotation_Array/hfss-step3-v01/P07_Step3.aedt": "c2896d9acec08100888375d317a241f549475d75c84d91a49d491d186e15114c",
+      "runs/rf_agent/paper-reproduction/hfss-preflight-v03/p07-step3/preflight.json": "746e4cb8b88177958ced5edeb7c4146c7eb27683b8cbb9071a29f522c1438397",
+      "runs/rf_agent/paper-reproduction/hfss-preflight-v03/p07-step3/P07_Step3.aedt": "a93a761740cac8736a1f225d5137acae74a7591591924dc611db9f3bce693f46",
+      "runs/rf_agent/paper-reproduction/P07_Sequential_Rotation_Array/hfss-step3-v01/model-views/top.jpg": "2f2f028adab230600b02cdbe8152a398cd42f36051fd3e727a1fec09da7d33e2",
+      "runs/rf_agent/paper-reproduction/P07_Sequential_Rotation_Array/hfss-step3-v01/model-views/bottom.jpg": "c212f7c82dd99fd0291345420284514ba19cf5e3718413ab3aab5810880ba433",
+      "runs/rf_agent/paper-reproduction/P07_Sequential_Rotation_Array/hfss-step3-v01/model-views/right.jpg": "aea23437e799d459165ffaaaea003932fdea4fb6f515c6838fb4f0930a7a1951",
+      "runs/rf_agent/paper-reproduction/P07_Sequential_Rotation_Array/hfss-step3-v01/model-views/isometric.jpg": "8c0d5ae3d423fa74b2110f5022e31909f5f172acc7389bac83c04568ce71960d",
+      "runs/rf_agent/paper-reproduction/P07_Sequential_Rotation_Array/hfss-step3-v01/model-views/section.jpg": "efaad491145121fbac89dc06dc8166de0000601d8e3915f2a0f9ed33d391fd51",
+      "runs/rf_agent/paper-reproduction/P07_Sequential_Rotation_Array/hfss-step3-v01/model-views/views.json": "a68737fa614b25bac2d2e5f7f07655568fe40712dfe7dc76a01e47c64ce07a0a",
+      "runs/rf_agent/paper-reproduction/P07_Sequential_Rotation_Array/hfss-step3-v01/model-views/model-views.jpg": "eee15764963aaf9e221e207fbf8a5897246168338edc581495576230c561baf6"
+    },
+    "geometry_candidate": {
+      "projects": [
+        {
+          "stage": "step1",
+          "project": "runs/rf_agent/paper-reproduction/P07_Sequential_Rotation_Array/hfss-step1-v01/P07_Step1.aedt",
+          "receipt": "runs/rf_agent/paper-reproduction/P07_Sequential_Rotation_Array/hfss-step1-v01/geometry.json"
+        },
+        {
+          "stage": "step2",
+          "project": "runs/rf_agent/paper-reproduction/P07_Sequential_Rotation_Array/hfss-step2-v01/P07_Step2.aedt",
+          "receipt": "runs/rf_agent/paper-reproduction/P07_Sequential_Rotation_Array/hfss-step2-v01/geometry.json"
+        },
+        {
+          "stage": "step3",
+          "project": "runs/rf_agent/paper-reproduction/P07_Sequential_Rotation_Array/hfss-step3-v01/P07_Step3.aedt",
+          "receipt": "runs/rf_agent/paper-reproduction/P07_Sequential_Rotation_Array/hfss-step3-v01/geometry.json"
+        }
+      ],
+      "step3_preflight": "runs/rf_agent/paper-reproduction/hfss-preflight-v03/p07-step3/preflight.json",
+      "status": "settings_reopened_verified_unsolved"
+    },
+    "notice": "电路级预测，未经 HFSS 验证",
+    "publication_hold": "所附 HFSS 模型尚未求解或未通过验收；摘要中的电性能来自闭式或理想电路复算。求解并通过后再发布为 verified_reproduction。"
+  }
+}

@@ -1,0 +1,10 @@
+- id: tool-fs
+  disabled: true
+- id: system-prompt
+  config:
+    personaPrefix: "You are the assigned RF design specialist. Use your single role tool exactly once. Choose a listed action using the supplied evidence. After the tool returns, end the turn."
+    includeHarnessIdentity: false
+    includeRuntimeContext: false
+- insert:
+    - id: rf-design-role
+      name: ./design-role.mjs

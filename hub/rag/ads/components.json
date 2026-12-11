@@ -1,0 +1,276 @@
+{
+  "release": "ADS 2026",
+  "checked_on": "2026-11-19",
+  "components": [
+    {
+      "library": "ads_rflib",
+      "cell": "R",
+      "title": "电阻",
+      "summary": "串联损耗、阻尼或终端电阻。选型时记录阻值单位和连接的两端节点。",
+      "symbol": "oalibs/rf/ads_rflib/%R/symbol/symbol.oa",
+      "symbol_sha256": "d4c5b61ad7d583177088f569501d54d0ea70a07eed18181ffb8219db59e562ac",
+      "help": "doc/ads/Content/ads2026/ccsim/R_(Resistor).html",
+      "help_sha256": "b976fe0158ad5f4075bd328d2fa014bab8f48fb4f9d70ca5ab61688316918e2c"
+    },
+    {
+      "library": "ads_rflib",
+      "cell": "L",
+      "title": "电感",
+      "summary": "用电感量表示集总电抗。实际封装和寄生需要另外绑定器件模型。",
+      "symbol": "oalibs/rf/ads_rflib/%L/symbol/symbol.oa",
+      "symbol_sha256": "424a2466d61f5919384e692751456c22bbabe3021b52a4d5fe80e3ed5b83d48e",
+      "help": "doc/ads/Content/ads2026/ccsim/L_(Inductor).html",
+      "help_sha256": "43ae05d3670d7546d3ea40a6132d68f7c64e7ca85350197bdf0ddaec81d6e903"
+    },
+    {
+      "library": "ads_rflib",
+      "cell": "C",
+      "title": "电容",
+      "summary": "用电容量表示集总电抗。已将器件实测响应作为 S1P 接入时，先确认是否重复计入同一电容。",
+      "symbol": "oalibs/rf/ads_rflib/%C/symbol/symbol.oa",
+      "symbol_sha256": "d66d99b8f196c6edd8f26c11c6c41c8977dfea5120973545755320e7a79f5f0b",
+      "help": "doc/ads/Content/ads2026/ccsim/C_(Capacitor).html",
+      "help_sha256": "fea711902ced51186774d3da8d6b5310f7d5368658773c3f7669339fe95d2ae6"
+    },
+    {
+      "library": "ads_rflib",
+      "cell": "GROUND",
+      "title": "参考地",
+      "summary": "给原理图提供电路参考节点。跨到版图时还要定位实际参考导体与回流路径。",
+      "symbol": "oalibs/rf/ads_rflib/%G%R%O%U%N%D/symbol/symbol.oa",
+      "symbol_sha256": "846c69b6673282b5a36a470a23883ca987df802bd28519b86f4c160b047b4b99",
+      "help": "doc/ads/Content/ads2026/ccsim/Ground.html",
+      "help_sha256": "b3c63bd2d1743853683cf4d9f18396f7bba0db579f51dd92bd67d61a6ea6c9df"
+    },
+    {
+      "library": "ads_tlines",
+      "cell": "TLIN",
+      "title": "理想传输线",
+      "summary": "用 Z、E 和 F 指定特性阻抗、参考频率处的电长度和参考频率。适合建立候选拓扑的电长度初值。",
+      "symbol": "oalibs/rf/ads_tlines/%T%L%I%N/symbol/symbol.oa",
+      "symbol_sha256": "6a41919db7815b295d66a9d3aab6b7045c409420b8d33c85ec74dd408eb32d32",
+      "help": "doc/ads/Content/ads2026/ccdist/TLIN_(Ideal_2-Terminal_Transmission_Line).html",
+      "help_sha256": "bb3dbe5d9e9885e4b9dd039ac145092027b5cfa3cff1de05e19f783b0a653a74"
+    },
+    {
+      "library": "ads_tlines",
+      "cell": "CLIN",
+      "title": "理想耦合传输线",
+      "summary": "用 Ze、Zo、E、F 设定偶模与奇模阻抗、电长度和参考频率。连接时逐一核对四个引脚。",
+      "symbol": "oalibs/rf/ads_tlines/%C%L%I%N/symbol/symbol.oa",
+      "symbol_sha256": "d5204f11b0033f2a78e5e956b60057c0c20597966324ec12ec59f5fa4d2279fb",
+      "help": "doc/ads/Content/ads2026/ccdist/CLIN_(Ideal_Coupled_Transmission_Lines).html",
+      "help_sha256": "e19c13f29a1937691f3b72f59e76a01f4a5b5fcf9960f3f050033ffd19602bef"
+    },
+    {
+      "library": "ads_tlines",
+      "cell": "MSUB",
+      "title": "微带基板",
+      "summary": "为 MLIN、MCLIN 等指定公共微带基板。核对 H、Er、T、Cond、TanD 与实际叠层的含义和单位。",
+      "symbol": "oalibs/rf/ads_tlines/%M%S%U%B/symbol/symbol.oa",
+      "symbol_sha256": "fbc58230162eb6d56a8a2db44e4b19af9013bf6b8877a1b94f289a2a9a1290a6",
+      "help": "doc/ads/Content/ads2026/ccdist/MSUB_(Microstrip_Substrate).html",
+      "help_sha256": "0496d002c7accf2036507b8362f1a6a758825c246121f748dfdc347e83e7cbf8"
+    },
+    {
+      "library": "ads_tlines",
+      "cell": "MLIN",
+      "title": "微带直线",
+      "summary": "通过 Subst 引用微带基板，W 和 L 分别表示线宽及长度。线宽变化和拐角可分段建模。",
+      "symbol": "oalibs/rf/ads_tlines/%M%L%I%N/symbol/symbol.oa",
+      "symbol_sha256": "1f401a54e16d402680d74c8dfadab5d65b28c71654a6911476aebe22521a1faa",
+      "help": "doc/ads/Content/ads2026/ccdist/MLIN_(Microstrip_Line).html",
+      "help_sha256": "ffd99deaa90b881d4a2c71258a76e246747b7f1b6d2a7c9616989f6a15e2210d"
+    },
+    {
+      "library": "ads_tlines",
+      "cell": "MCLIN",
+      "title": "微带平行耦合线",
+      "summary": "用 Subst、W、S、L 描述同层对称耦合微带段。核对间隙和四个引脚的近端、远端归属。",
+      "symbol": "oalibs/rf/ads_tlines/%M%C%L%I%N/symbol/symbol.oa",
+      "symbol_sha256": "73c831fa7f39223fc375dc6a8936a0dedbcfec7e85f26c16c1f9cdb427824c8e",
+      "help": "doc/ads/Content/ads2026/ccdist/MCLIN_(Microstrip_Coupled_Lines).html",
+      "help_sha256": "22f46806f6d4308a55f1a9f79efbc0bb462b6ce29c8692e4b2c37b1d4a02b7cc"
+    },
+    {
+      "library": "ads_tlines",
+      "cell": "MTEE",
+      "title": "微带 T 结",
+      "summary": "在分叉处建立三端微带结，按实际各臂映射引脚和线宽。衔接直线时应核对长度的参考位置。",
+      "symbol": "oalibs/rf/ads_tlines/%M%T%E%E/symbol/symbol.oa",
+      "symbol_sha256": "9c333285ddedf3c7adf03d4f1f280900275ce953f70f4c021c177227479126e6",
+      "help": "doc/ads/Content/ads2026/ccdist/MTEE_(Microstrip_T-Junction).html",
+      "help_sha256": "c54ce698d920365676c75717e0b7a935c7cf6e481c7fccdd157a99b7b14978d2"
+    },
+    {
+      "library": "ads_tlines",
+      "cell": "MSTEP",
+      "title": "微带线宽阶跃",
+      "summary": "描述相邻不同宽度微带之间的突变。确认前后线宽、基板及台阶位置。",
+      "symbol": "oalibs/rf/ads_tlines/%M%S%T%E%P/symbol/symbol.oa",
+      "symbol_sha256": "c2896f87f9fca347402667b5158bb516140b209dc76ced1402553c149831cb4b",
+      "help": "doc/ads/Content/ads2026/ccdist/MSTEP_(Microstrip_Step_in_Width).html",
+      "help_sha256": "0dc3f07cad902b6e7e9bf51d31a1f4188acdef092e954990c50427cb0c0765a8"
+    },
+    {
+      "library": "ads_tlines",
+      "cell": "MBEND",
+      "title": "微带弯角与切角",
+      "summary": "按弯折角度和切角条件建模。用于估计拐角影响时要保留两端基准位置。",
+      "symbol": "oalibs/rf/ads_tlines/%M%B%E%N%D/symbol/symbol.oa",
+      "symbol_sha256": "bb7675055e9c349185376f1280482c9a678c64a8a7adc16ac3f97c2537cefa5f",
+      "help": "doc/ads/Content/ads2026/ccdist/MBEND_(Microstrip_Bend_(Arbitrary_Angle-Miter)).html",
+      "help_sha256": "7c9a4b797a82388ae0998debc7a3f4dcd43e5a2057d77339d06dead2b661fffe"
+    },
+    {
+      "library": "ads_tlines",
+      "cell": "MCURVE",
+      "title": "微带圆弧弯",
+      "summary": "根据实际圆弧、角度与线宽选择曲线弯模型。与连接直线共用同一基板。",
+      "symbol": "oalibs/rf/ads_tlines/%M%C%U%R%V%E/symbol/symbol.oa",
+      "symbol_sha256": "ff830acff95a376e59a5dbf2b3faffd81da58d27b9a83b049fc8720ead86e24b",
+      "help": "doc/ads/Content/ads2026/ccdist/MCURVE_(Microstrip_Curved_Bend).html",
+      "help_sha256": "438ceb2dc95f796f9e7a063dd1afbcfa682ece4b95555dd83fc73b438bbe08a8"
+    },
+    {
+      "library": "ads_tlines",
+      "cell": "MGAP",
+      "title": "微带缝隙",
+      "summary": "用于微带开口间隙不连续。建模前确认间隙处两段金属的端点和宽度。",
+      "symbol": "oalibs/rf/ads_tlines/%M%G%A%P/symbol/symbol.oa",
+      "symbol_sha256": "c3703024b329f3d1876bf8d66d9ce4756b8295971b6bad74f033f29d07bc3c7e",
+      "help": "doc/ads/Content/ads2026/ccdist/MGAP_(Microstrip_Gap).html",
+      "help_sha256": "55c4ce5d4c0356a3cc1c1042466df1a435e78fcf8903703ac6f61b7a3fc48205"
+    },
+    {
+      "library": "ads_tlines",
+      "cell": "MLOC",
+      "title": "微带开路支节",
+      "summary": "建模末端开路的微带支节。核对支节起点及开路端效应，防止额外重复计入末端修正。",
+      "symbol": "oalibs/rf/ads_tlines/%M%L%O%C/symbol/symbol.oa",
+      "symbol_sha256": "b800a273f691d607a502c3690de194fe422055e24c30815bfced02a9db0e7171",
+      "help": "doc/ads/Content/ads2026/ccdist/MLOC_(Microstrip_Open-Circuited_Stub).html",
+      "help_sha256": "01dc768f8cd3fa040501ef64b5634a7ae4e4da0f02d452274b421593feca0e3f"
+    },
+    {
+      "library": "ads_tlines",
+      "cell": "SSUB",
+      "title": "带状线基板",
+      "summary": "记录带状线的叠层和参考地配置。按所选传输线模型核对该基板的字段。",
+      "symbol": "oalibs/rf/ads_tlines/%S%S%U%B/symbol/symbol.oa",
+      "symbol_sha256": "d0fddd7fff054b903696496333aa885d02750f7f616d8627a168a218b53e1578",
+      "help": "doc/ads/Content/ads2026/ccdist/SSUB_(Stripline_Substrate).html",
+      "help_sha256": "f99f236011ab250d379b5187aae01f03b7f5559ca4f175eb59e7b0abe7f04dc5"
+    },
+    {
+      "library": "ads_tlines",
+      "cell": "SCLIN",
+      "title": "带状线边缘耦合",
+      "summary": "描述带状线的同层边缘耦合。先核对截面与所选模型一致，再映射端口。",
+      "symbol": "oalibs/rf/ads_tlines/%S%C%L%I%N/symbol/symbol.oa",
+      "symbol_sha256": "f96b641d570c18cbde620d89495984553fc915b6a8da82cc34a5bae8a2578716",
+      "help": "doc/ads/Content/ads2026/ccdist/SCLIN_(Edge-Coupled_Lines_in_Stripline).html",
+      "help_sha256": "b278374ba11a487d8935d3f27e129b560e801c0a9c25bc6f740d25a63c8a6b14"
+    },
+    {
+      "library": "ads_tlines",
+      "cell": "SBCLIN",
+      "title": "带状线宽边耦合",
+      "summary": "描述上下导体宽面相对的带状线段。检查上下层关系、参考地和两端四个引脚。",
+      "symbol": "oalibs/rf/ads_tlines/%S%B%C%L%I%N/symbol/symbol.oa",
+      "symbol_sha256": "0bb5abe7b2b7b31607b5b910310077babdf9e73602a2bce70f58b7b67eb0a86a",
+      "help": "doc/ads/Content/ads2026/ccdist/SBCLIN_(Broadside-Coupled_Lines_in_Stripline).html",
+      "help_sha256": "ca3a40867fa0cc62d66be10e2c4dc954511b97e88dfb90cabfb83460f5ef78b5"
+    },
+    {
+      "library": "ads_datacmps",
+      "cell": "S1P",
+      "title": "单端口文件器件",
+      "summary": "关联一个端口的响应文件。用于可调负载时保存状态号、测试参考面和终端节点。",
+      "symbol": "oalibs/rf/ads_datacmps/%S1%P/symbol/symbol.oa",
+      "symbol_sha256": "efd5d70735eaecd1ca413a9d4dd954dc237bd40d82d1f5946d3d482ba2d28bfc",
+      "help": "doc/ads/Content/ads2026/ccsim/S1P_(1-Port_S-parameter_File).html",
+      "help_sha256": "c3a534887eb4b9f815e00bf2728088413ba31c4c2626f96d2146b74e015d79f9"
+    },
+    {
+      "library": "ads_datacmps",
+      "cell": "S2P",
+      "title": "二端口文件器件",
+      "summary": "关联二端口器件或互连的文件。确认信号方向、参考节点以及原始文件频率范围。",
+      "symbol": "oalibs/rf/ads_datacmps/%S2%P/symbol/symbol.oa",
+      "symbol_sha256": "16ab069cfa2eb7c4b80049ce12644e2a9438c992fb34f5e8dde1bf8e922cc422",
+      "help": "doc/ads/Content/ads2026/ccsim/S2P_(2-Port_S-parameter_File).html",
+      "help_sha256": "b18f3036db81646a61a0846c6d1839428c276617eff848dbe087ec750a20260a"
+    },
+    {
+      "library": "ads_datacmps",
+      "cell": "S4P",
+      "title": "四端口文件器件",
+      "summary": "关联四端口电桥或耦合网络的数据。逐端口记录引脚号、物理位置、信号和参考节点。",
+      "symbol": "oalibs/rf/ads_datacmps/%S4%P/symbol/symbol.oa",
+      "symbol_sha256": "728e1706d6e21001e118aa9dcade0103ec72033bdf7686c8bcef506fe02a2020",
+      "help": "doc/ads/Content/ads2026/ccsim/S4P_(4-Port_S-parameter_File).html",
+      "help_sha256": "5adefae77b357426792771368cdab164cc80a884ca58444316b16687bd0bd975"
+    },
+    {
+      "library": "ads_datacmps",
+      "cell": "SnP",
+      "title": "多端口文件器件",
+      "summary": "按文件端口数和符号定义选取多端口数据模型。核对端口序号、参考阻抗和参考面。",
+      "symbol": "oalibs/rf/ads_datacmps/%Sn%P/symbol/symbol.oa",
+      "symbol_sha256": "6917f96a1186fdfed53e8888d4bf8fdc5f1019ad626eb9ecf5caf2da21f86fc2",
+      "help": "doc/ads/Content/ads2026/ccsim/SnP_(N-Port_S-parameter_File).html",
+      "help_sha256": "910d0aa0e75ba5681056a8b8b31313799029d3c3cf4de1bf700486dbad0ec93e"
+    },
+    {
+      "library": "ads_datacmps",
+      "cell": "VAR",
+      "title": "变量与方程",
+      "summary": "给线宽、间距、长度或状态等设计变量命名及赋单位，供元件和扫描控制器引用。",
+      "symbol": "oalibs/rf/ads_datacmps/%V%A%R/symbol/symbol.oa",
+      "symbol_sha256": "43e7f5fb76ea5bb63c57ccaa0c00c7893d0e9e72772930456890767836fa5b9f",
+      "help": "doc/ads/Content/ads2026/ccsim/VAR_(Variables_and_Equations_Component).html",
+      "help_sha256": "3bcb49754f8b64ea585607f9ed696fb0061e5527142f38252ee32c7d711674d5"
+    },
+    {
+      "library": "ads_simulation",
+      "cell": "Term",
+      "title": "显式参考端口终端",
+      "summary": "将端接接入指定的信号节点和参考节点，明确 Num 和 Z。适用于需要显式接参考端的原理图。",
+      "symbol": "oalibs/rf/ads_simulation/%Term/symbol/symbol.oa",
+      "symbol_sha256": "1a2ae7fc170fc420a081f5cb84f5961ebbf46ac8ee8d617e88c06dcf743cd4e2",
+      "help": "doc/ads/Content/ads2026/ccsim/Term_(Port_Termination_for_all_simulations).html",
+      "help_sha256": "717493cc8ccc08f7f2e632a346fb2fc43d5af5fc03975fcb14d1e5b7bf82dce3"
+    },
+    {
+      "library": "ads_simulation",
+      "cell": "TermG",
+      "title": "接地端口终端",
+      "summary": "具有接地参考的端接。逐一设置端口编号和参考阻抗，按原理图节点定义端口表。",
+      "symbol": "oalibs/rf/ads_simulation/%Term%G/symbol/symbol.oa",
+      "symbol_sha256": "f9d5209f33f7f5ed274e741b3248ddcc527b1c384422b9b1bb89a43d427ea57b",
+      "help": "doc/ads/Content/ads2026/ccsim/TermG_(Port_Termination_with_Ground).html",
+      "help_sha256": "dea915847fd00eb4a108bcc61d9ef55d1507b592c1f0ac249a49d0eac34ea601"
+    },
+    {
+      "library": "ads_simulation",
+      "cell": "S_Param",
+      "title": "小信号 S 参数控制器",
+      "summary": "建立线性网络扫频分析，以明确的频率范围和端口配置生成数据集。",
+      "symbol": "oalibs/rf/ads_simulation/%S_%Param/symbol/symbol.oa",
+      "symbol_sha256": "5a2658bf617546a3b59156eab42944000a18361827389ee9799ee8f0c15778d1",
+      "help": "doc/ads/Content/ads2026/cktsimsp/Performing_a_S-Parameter_Simulation.html",
+      "help_sha256": "00eeffa38531b923b1b8682a316fc606fef17d4ac0c3f5a658f0657029a902b3"
+    },
+    {
+      "library": "ads_simulation",
+      "cell": "ParamSweep",
+      "title": "参数扫描控制器",
+      "summary": "设定被扫描变量、取值及被调用的仿真实例。多维扫描需保留每个自变量和频率轴。",
+      "symbol": "oalibs/rf/ads_simulation/%Param%Sweep/symbol/symbol.oa",
+      "symbol_sha256": "e0c24a9de64dc632479ae1aeb2e967f056c324e874b91106d0862cf1253e190f",
+      "help": "doc/ads/Content/ads2026/cktsim/Parameter_Sweeps_and_Sweep_Plans.html",
+      "help_sha256": "752add2294b5d45546cb579dd0e7c42ca42a50551fa5e6acf2f15dc7175e0cb2"
+    }
+  ]
+}

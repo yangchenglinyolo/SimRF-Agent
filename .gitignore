@@ -1,0 +1,55 @@
+# Python / Node build & cache
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.venv/
+venv/
+node_modules/
+build/
+dist/
+*.egg-info/
+
+# EM solver projects, touchstone outputs & lock/log files
+*.lck
+*.lock
+*.aedtresults/
+*.aedt
+*.s1p
+*.s2p
+*.s3p
+*.s4p
+*.s5p
+*.ds
+*.npz
+*.zip
+*.log
+
+# Workspace runtime, large datasets & local scratch dirs
+runs/
+designs/
+closure_*/
+phase1/dsh/
+phase1/logs/
+hub/repos/
+hub/mcp/
+hub/skills/
+hub/papers/
+hub/rag/*.sqlite3
+tmp/
+_tmp_*/
+portable_exports/
+audit/
+server_bundle_*/
+
+# Secrets & credentials
+.env
+.env.*
+*.pem
+*.key
+*.credentials.yaml
+*.credentials.yml
+.credentials.yaml
+!rf_agent/integrations/dsh/rf-headless-credentials.patch.yml

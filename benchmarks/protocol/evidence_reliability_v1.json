@@ -1,0 +1,107 @@
+{
+  "schema_version": "rfdesignbench.evidence_reliability.v1",
+  "protocol_id": "RFDesignBench-EvidenceReliability-v1",
+  "status": "frozen",
+  "created_utc": "2026-11-30T04:40:00Z",
+  "description": "Freezes port definitions, reference planes, solver convergence, repeatability/sensitivity tolerances, deep-null comparison rules, and artifact provenance before causal attribution or formal LLM evaluation.",
+  "hard_rules": {
+    "hfss_only_electrical_claims": true,
+    "circuit_or_analytic_models_candidate_only": true,
+    "unconverged_or_invalid_blocks_causal_attribution": true,
+    "short_ascii_solve_path_max_chars": 90,
+    "archive_path_max_chars": 259
+  },
+  "port_and_reference_plane_invariance": {
+    "port_numbering_and_roles_must_match_device_protocol": true,
+    "lumped_port_requirements": {
+      "integration_line_required": true,
+      "renormalize_to_reference_ohm": 50.0,
+      "solid_copper_face_contact_required": true,
+      "edge_only_contact_forbidden": true,
+      "rebuild_integration_lines_on_geometry_edit": true
+    },
+    "reference_plane_rules": {
+      "do_deembed_consistent_across_interventions": true,
+      "terminal_plane_coordinates_must_remain_locked_unless_intervened": true,
+      "explicit_loaded_port_transform_recorded": true
+    },
+    "known_builder_sheet_conventions": {
+      "rf_agent_3p5ghz_builder": {
+        "applies_to": ["branchline", "wilkinson"],
+        "sheet_z_range_mm": [-0.797, 0.035],
+        "integration_line_z_mm": [-0.762, 0.0],
+        "note": "Crosses full ground-to-signal thickness; integration line spans substrate height [-h, 0]. Must remain invariant within family."
+      },
+      "passive_20261126_builder": {
+        "applies_to": ["open_match", "short_match", "two_section", "stepped_lpf", "coupled_bpf"],
+        "sheet_z_range_mm": [-0.762, 0.035],
+        "integration_line_z_mm": [-0.762, 0.035],
+        "note": "Sheet spans ground top (-h) to signal top (+t). Must remain invariant within family; never mix conventions in before/after comparisons."
+      }
+    }
+  },
+  "solver_and_convergence_gate": {
+    "solver": "HFSS 2026.1 DrivenModal",
+    "substrate": {
+      "name": "RO4350B",
+      "permittivity": 3.66,
+      "loss_tangent": 0.0037,
+      "height_mm": 0.762,
+      "copper_thickness_mm": 0.035,
+      "solve_inside_copper": false
+    },
+    "adaptive_convergence": {
+      "converged_flag_required": true,
+      "max_delta_s_limit": 0.02,
+      "min_consecutive_converged_passes": 2
+    },
+    "physical_consistency_checks": {
+      "passivity_max_singular_value_limit": 1.005,
+      "reciprocity_max_abs_diff_limit": 0.01,
+      "reciprocity_required_for_passive_reciprocal_networks": true,
+      "strictly_increasing_finite_frequencies": true
+    },
+    "invalid_evidence_semantics": "Any run failing preflight, convergence, passivity, or port-order checks is marked INVALID and excluded from supporting root-cause claims."
+  },
+  "repeatability_and_sensitivity_protocol": {
+    "identical_replay_check": "Compare archived solves sharing identical Geometry IR and builder SHA-256 to measure solver determinism.",
+    "adaptive_mesh_sensitivity": {
+      "baseline_max_delta_s": 0.02,
+      "tight_max_delta_s": 0.005,
+      "purpose": "Estimate numerical discretization error on all target metrics."
+    },
+    "sweep_type_sensitivity": {
+      "baseline_sweep": "Interpolating",
+      "reference_sweep": "Discrete",
+      "purpose": "Estimate frequency-sweep interpolation error on aligned common frequency points."
+    },
+    "empirical_tolerance_outputs": [
+      "metric_deltas",
+      "max_complex_s_diff",
+      "max_linear_magnitude_diff",
+      "deep_null_depth_and_shift"
+    ]
+  },
+  "deep_null_comparison_rule": {
+    "null_threshold_db": -20.0,
+    "forbid_raw_db_only_comparison_below_threshold": true,
+    "required_quantities": [
+      "max_linear_magnitude_diff",
+      "max_complex_diff",
+      "null_depth_diff_db_at_respective_minima",
+      "null_frequency_shift_ghz",
+      "max_db_diff_outside_null_region"
+    ],
+    "rationale": "Near deep reflection or isolation nulls (e.g., < -20 dB), small linear |S| perturbations amplify into multi-dB jumps; comparing linear magnitude, minimum depth, and null frequency shift avoids spurious sensitivity."
+  },
+  "provenance_requirements": {
+    "required_fields_per_evidence": [
+      "model_path",
+      "model_sha256",
+      "touchstone_path",
+      "touchstone_sha256",
+      "convergence",
+      "preflight_or_readback_status"
+    ]
+  }
+}

@@ -1,0 +1,215 @@
+{
+  "id": "rf-case-rat_race-j_dd100ab5e55c483580_r1",
+  "layer": "L3",
+  "kind": "verified_run",
+  "status": "published",
+  "title": "rat_race HFSS 已验收案例 j_dd100ab5e55c483580_r1",
+  "summary": "rat_race HFSS 工程 j_dd100ab5e55c483580_r1 通过原任务的样点验收和自适应收敛。存档修正对照：radius_mm 14.7→12.4 mm（accept）。",
+  "tags": "rat_race j_dd100ab5e55c483580_r1 HFSS 设计案例 受控修正 radius_mm 14.7→12.4 mm（accept）",
+  "source": "runs/rf_jobs/j_dd100ab5e55c483580/result.json",
+  "locator": "最终通过的 Run ID、原始验收结果与修正记录",
+  "details": {
+    "scope": "按原任务的端口、频带、参考面和求解设置复用。历史修正需要在新任务中复验。",
+    "project": "runs/rf_agent/rat_race/j_dd100ab5e55c483580_r1/rat_race.aedt",
+    "exports": [
+      "runs/rf_agent/rat_race/j_dd100ab5e55c483580_r1/rat_race.s4p"
+    ],
+    "files": [
+      "runs/rf_agent/rat_race/j_dd100ab5e55c483580_r1/rat_race.aedt",
+      "runs/rf_agent/rat_race/j_dd100ab5e55c483580_r1/rat_race.s4p",
+      "runs/rf_agent/rat_race/j_dd100ab5e55c483580_r1/convergence.prop",
+      "runs/rf_jobs/j_dd100ab5e55c483580/result.json",
+      "runs/rf_agent/rat_race/j_dd100ab5e55c483580_r1/evidence.json",
+      "runs/rf_agent/rat_race/j_dd100ab5e55c483580_r1/geometry_ir.json",
+      "runs/rf_agent/rat_race/j_dd100ab5e55c483580_r1/preflight.json",
+      "runs/rf_agent/rat_race/j_dd100ab5e55c483580_r1/protocol.json",
+      "runs/rf_agent/rat_race/j_dd100ab5e55c483580_r1/run_summary.json",
+      "runs/rf_jobs/j_dd100ab5e55c483580/rat_race_trajectory.json"
+    ],
+    "run_id": "j_dd100ab5e55c483580_r1",
+    "device": "rat_race",
+    "job_id": "j_dd100ab5e55c483580",
+    "convergence": {
+      "converged": true,
+      "passes": 7,
+      "delta_s": 0.010409,
+      "target": 0.02,
+      "consecutive": 2,
+      "required_consecutive": 2
+    },
+    "decisions": [
+      {
+        "parent_run": "rr35_radius_01_seed",
+        "candidate_run": "j_dd100ab5e55c483580_r1",
+        "proposal": {
+          "parameter": "radius_mm",
+          "old_mm": 14.7,
+          "new_mm": 12.4,
+          "reason": "retune ring electrical length using the measured isolation-minimum direction",
+          "evidence": {
+            "joint_isolation_min_frequency_ghz": 3.325,
+            "at_band_edge": true,
+            "definition": "argmin_f max(abs(S31),abs(S42)) at actual exported sample frequencies"
+          },
+          "status": "CANDIDATE",
+          "notice": "电路级预测，未经 HFSS 验证"
+        },
+        "before": {
+          "run_id": "rr35_radius_01_seed",
+          "model": "<WORKSPACE>\\runs\\rf_agent\\rat_race\\rr35_radius_01_seed\\rat_race.aedt",
+          "touchstone": "<WORKSPACE>\\runs\\rf_agent\\rat_race\\rr35_radius_01_seed\\rat_race.s4p",
+          "model_sha256": "4600521a658ce916711f40e8b7f02b3435ba63259a38d1f13ed7b10a4c98fc96",
+          "touchstone_sha256": "1f099ec314ea2c33891ed1f3c0211dd34559cf456875aed8670bf09d4400bde1",
+          "passed": false,
+          "score": [
+            1.4289830827086227,
+            5.0478025526367984
+          ],
+          "metrics": {
+            "reflection_db": {
+              "value": -13.84639515058227,
+              "limit": -10.0,
+              "frequency_ghz": 3.675,
+              "channel": "S22",
+              "passed": true
+            },
+            "isolation_db": {
+              "value": -14.953751521089426,
+              "limit": -15.0,
+              "frequency_ghz": 3.675,
+              "channel": "S24",
+              "passed": false
+            },
+            "difference_split_error_db": {
+              "value": 1.8122036461439106,
+              "limit": 1.0,
+              "frequency_ghz": 3.675,
+              "channel": "S21",
+              "passed": false
+            },
+            "difference_imbalance_db": {
+              "value": 2.4289830827086227,
+              "limit": 1.0,
+              "frequency_ghz": 3.675,
+              "channel": "S21/S41",
+              "passed": false
+            },
+            "difference_phase_error_deg": {
+              "value": 15.333908743513916,
+              "limit": 10.0,
+              "frequency_ghz": 3.675,
+              "channel": "S21/S41",
+              "passed": false
+            },
+            "sum_split_error_db": {
+              "value": 1.7925970761021959,
+              "limit": 1.0,
+              "frequency_ghz": 3.675,
+              "channel": "S43",
+              "passed": false
+            },
+            "sum_imbalance_db": {
+              "value": 2.314703749587107,
+              "limit": 1.0,
+              "frequency_ghz": 3.675,
+              "channel": "S23/S43",
+              "passed": false
+            },
+            "sum_phase_error_deg": {
+              "value": 11.628408918161995,
+              "limit": 10.0,
+              "frequency_ghz": 3.665,
+              "channel": "S23/S43",
+              "passed": false
+            }
+          }
+        },
+        "after": {
+          "run_id": "j_dd100ab5e55c483580_r1",
+          "model": "<WORKSPACE>\\runs\\rf_agent\\rat_race\\j_dd100ab5e55c483580_r1\\rat_race.aedt",
+          "touchstone": "<WORKSPACE>\\runs\\rf_agent\\rat_race\\j_dd100ab5e55c483580_r1\\rat_race.s4p",
+          "model_sha256": "2088398ca2a86c11d98ba5a5ef97fd69a3977a0dbe4123096ba6746ba2cdab07",
+          "touchstone_sha256": "4d0c4cf87425cb6b604eeb3364f35f45cc9e36003ec0dd14fe6e97be21dc50eb",
+          "passed": true,
+          "score": [
+            0.0,
+            0.0
+          ],
+          "metrics": {
+            "reflection_db": {
+              "value": -20.88814443133112,
+              "limit": -10.0,
+              "frequency_ghz": 3.4,
+              "channel": "S33",
+              "passed": true
+            },
+            "isolation_db": {
+              "value": -29.892502798954087,
+              "limit": -15.0,
+              "frequency_ghz": 3.325,
+              "channel": "S24",
+              "passed": true
+            },
+            "difference_split_error_db": {
+              "value": 0.19663000354025106,
+              "limit": 1.0,
+              "frequency_ghz": 3.535,
+              "channel": "S41",
+              "passed": true
+            },
+            "difference_imbalance_db": {
+              "value": 0.10560588803463045,
+              "limit": 1.0,
+              "frequency_ghz": 3.535,
+              "channel": "S21/S41",
+              "passed": true
+            },
+            "difference_phase_error_deg": {
+              "value": 3.3086995824421876,
+              "limit": 10.0,
+              "frequency_ghz": 3.325,
+              "channel": "S21/S41",
+              "passed": true
+            },
+            "sum_split_error_db": {
+              "value": 0.16170419095213884,
+              "limit": 1.0,
+              "frequency_ghz": 3.325,
+              "channel": "S43",
+              "passed": true
+            },
+            "sum_imbalance_db": {
+              "value": 0.0708546354116697,
+              "limit": 1.0,
+              "frequency_ghz": 3.325,
+              "channel": "S23/S43",
+              "passed": true
+            },
+            "sum_phase_error_deg": {
+              "value": 3.177434351023976,
+              "limit": 10.0,
+              "frequency_ghz": 3.325,
+              "channel": "S23/S43",
+              "passed": true
+            }
+          }
+        },
+        "decision": "accept",
+        "newly_failed_metrics": []
+      }
+    ],
+    "evidence_sha256": {
+      "runs/rf_agent/rat_race/j_dd100ab5e55c483580_r1/rat_race.aedt": "2088398ca2a86c11d98ba5a5ef97fd69a3977a0dbe4123096ba6746ba2cdab07",
+      "runs/rf_agent/rat_race/j_dd100ab5e55c483580_r1/rat_race.s4p": "4d0c4cf87425cb6b604eeb3364f35f45cc9e36003ec0dd14fe6e97be21dc50eb",
+      "runs/rf_agent/rat_race/j_dd100ab5e55c483580_r1/convergence.prop": "cd5d101147bd5e474073ebfd67759d21a37196a0a1ad70ef20b3d631db2b73d4",
+      "runs/rf_jobs/j_dd100ab5e55c483580/result.json": "29d6cfd2b1ce9fa076aa471dbf87e267d9d63e4c60f17c91c9ca7244a9f9ffcc",
+      "runs/rf_agent/rat_race/j_dd100ab5e55c483580_r1/evidence.json": "317aebed227b246fcd52c4da3715116e7557225c96cde826d49af94164bbc73f",
+      "runs/rf_agent/rat_race/j_dd100ab5e55c483580_r1/geometry_ir.json": "1e4da1541a3645806ab141273963c90f738a69c0fa60694f4422c43682de8f2c",
+      "runs/rf_agent/rat_race/j_dd100ab5e55c483580_r1/preflight.json": "376eb5ee7641cc14f38659ddfcd696f001997830c45f36cadcfaacd5c5507060",
+      "runs/rf_agent/rat_race/j_dd100ab5e55c483580_r1/protocol.json": "fcb9992f4b31ddf03a840724e9d21d696de904b3052e49835eaeef1d58bc1b2f",
+      "runs/rf_agent/rat_race/j_dd100ab5e55c483580_r1/run_summary.json": "4202c6bbb23b75dfc20e525f0afe05fbe43bdb290a7216114a4061e3acaae5d1",
+      "runs/rf_jobs/j_dd100ab5e55c483580/rat_race_trajectory.json": "29d6cfd2b1ce9fa076aa471dbf87e267d9d63e4c60f17c91c9ca7244a9f9ffcc"
+    },
+    "notice": "电路级预测，未经 HFSS 验证"
+  }
+}

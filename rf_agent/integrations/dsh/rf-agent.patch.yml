@@ -1,0 +1,3 @@
+- insert:
+    - id: rf-agent-tools
+      name: ./rf-agent.mjs

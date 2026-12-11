@@ -1,0 +1,109 @@
+{
+  "task_id": "phase_shifter_3p5_reflective",
+  "device": "phase_shifter",
+  "difficulty": "easy",
+  "subtype": "digital",
+  "ports": 2,
+  "frequency_plan": {
+    "center_GHz": 3.5,
+    "evaluation_band_GHz": [3.15, 3.85],
+    "simulation_GHz": [2.5, 4.5],
+    "grid_points_min": 401,
+    "note": "评价带 3.15-3.85 GHz 恰好是 20% 相对带宽，相移/RMS/IL/RL 只在此带内判定；2.5-4.5 GHz 的扫描范围在两侧留出 0.65 GHz 余量，仅用于提取连续 RL 带宽。"
+  },
+  "port_roles": {
+    "input_port": 1,
+    "output_port": 2,
+    "note": "P1 输入、P2 输出；反射式拓扑的环形器/耦合端口不在本任务端口角色内。"
+  },
+  "reference_state": "state_0",
+  "target_metrics": {
+    "states": ["state_0", "state_1", "state_2"],
+    "phase_target_deg": {
+      "state_0": 0.0,
+      "state_1": 45.0,
+      "state_2": 90.0
+    },
+    "phase_bits": 0,
+    "control_step_max_deg": 10.0,
+    "note": "Easy 数字型不强制 bit 数；3 个开关态承担 90 度相移范围，bit 指标下限为 0。"
+  },
+  "fbw_criterion": {
+    "metric": "return_loss_db",
+    "threshold_db": 10.0,
+    "ports": "all_states",
+    "extraction_band": "simulation_GHz",
+    "note": "连续带宽在完整 2.5-4.5 GHz 扫描上按所有状态、两个端口的最差 RL >= 10 dB 提取；评价带 3.15-3.85 GHz 不参与带宽外推。"
+  },
+  "limits": {
+    "phase_range_deg": 90.0,
+    "phase_bits_min": 0,
+    "phase_states_min": 2,
+    "rms_phase_error_deg": 10.0,
+    "mean_il_db": 3.0,
+    "il_variation_db": 1.5,
+    "return_loss_db": 10.0,
+    "amplitude_imbalance_db": 0.7,
+    "fbw_pct": 20.0
+  },
+  "roles": {
+    "phase_range_deg": "hard",
+    "phase_bits_min": "hard",
+    "phase_states_min": "hard",
+    "rms_phase_error_deg": "hard",
+    "mean_il_db": "hard",
+    "il_variation_db": "hard",
+    "return_loss_db": "hard",
+    "amplitude_imbalance_db": "record",
+    "fbw_pct": "hard"
+  },
+  "expected_datasets": [
+    {"name": "expected_pass", "kind": "synthetic", "status": "defined_in_tests",
+     "test_ids": ["test_metrics.TestPhaseShifterMetrics.test_expected_pass",
+                  "test_metrics.TestPhaseShifterMetrics.test_two_states_pass_easy_floor"]},
+    {"name": "expected_fail", "kind": "synthetic", "status": "defined_in_tests",
+     "test_ids": ["test_metrics.TestPhaseShifterMetrics.test_rms_fail",
+                  "test_metrics.TestPhaseShifterMetrics.test_il_variation_fail",
+                  "test_metrics.TestPhaseShifterMetrics.test_one_state_fails_states_min"]},
+    {"name": "boundary", "kind": "synthetic", "status": "defined_in_tests",
+     "test_ids": ["test_metrics.TestPhaseShifterMetrics.test_rms_boundary_exactly_at_limit",
+                  "test_metrics.TestPhaseShifterMetrics.test_phase_wrap_range",
+                  "test_metrics.TestPhaseShifterMetrics.test_rms_wrap_350_and_minus_10",
+                  "test_metrics.TestPhaseShifterMetrics.test_evaluation_band_excludes_sweep_margin"]},
+    {"name": "invalid", "kind": "synthetic", "status": "defined_in_tests",
+     "test_ids": ["test_metrics.TestPhaseShifterMetrics.test_missing_state_is_invalid",
+                  "test_metrics.TestPhaseShifterMetrics.test_state_frequency_grid_mismatch_is_invalid",
+                  "test_metrics.TestPhaseShifterMetrics.test_undeclared_reference_state_is_invalid",
+                  "test_metrics.TestPhaseShifterMetrics.test_missing_reference_state_field_is_invalid",
+                  "test_metrics.TestPhaseShifterMetrics.test_missing_reference_dataset_is_invalid",
+                  "test_metrics.TestPhaseShifterMetrics.test_missing_evaluation_band_is_invalid"]},
+    {"name": "hfss_baseline", "kind": "hfss", "status": "pending"}
+  ],
+  "hfss_setup": {
+    "topology": "固定拓扑反射式移相器，3 个开关负载态",
+    "substrate": "Rogers RO4350B, h=0.762 mm, er=3.66, tanD=0.0037, Cu=35 um",
+    "frequency_sweep": "2.5-4.5 GHz, 401 points per state",
+    "solver": "Driven Modal, interpolating sweep, max delta S=0.02, 10 passes",
+    "reference_impedance_ohm": 50,
+    "port_mapping": "P1 input, P2 output",
+    "states": ["state_0", "state_1", "state_2"],
+    "hfss_status": "pending",
+    "required_artifacts": [
+      "phase_shifter_3p5_baseline.aedt",
+      "phase_shifter_3p5_state_0.s2p",
+      "phase_shifter_3p5_state_1.s2p",
+      "phase_shifter_3p5_state_2.s2p",
+      "solver_log_state_0.txt",
+      "solver_log_state_1.txt",
+      "solver_log_state_2.txt",
+      "design_variables.json",
+      "touchstone_sha256.txt"
+    ]
+  },
+  "notes": [
+    "参考态冻结为 state_0；任务卡缺少 reference_state 或指向未声明状态时判 INVALID，评测阶段不得静默回退。",
+    "RMS 按 wrap_180 计算，再对状态取 RMS、对频率取最差；与相移范围分开评价。",
+    "相移/RMS/IL/RL 只在 evaluation_band_GHz=3.15-3.85 GHz（20% 相对带宽）内统计；2.5-4.5 GHz 扫描余量只用于带宽判据。",
+    "3 个状态是 Easy 的可用控制态，不代表 5 bit 或连续模拟覆盖。"
+  ]
+}

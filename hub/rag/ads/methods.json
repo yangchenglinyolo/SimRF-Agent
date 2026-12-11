@@ -1,0 +1,333 @@
+{
+  "reviewed_on": "2026-11-19",
+  "help_sha256": {
+    "doc/ads/Content/ads2026/dg/Introducing_the_Smith_Chart_Utility.html": "e9bf1eb285f60b432dc18d28521e9a36e28b96baa9e58e7efa7e5f7df00b64cc",
+    "doc/ads/Content/ads2026/em/Defining_Mesh_Settings_for_Momentum.html": "efde25835c3667c2b19cc9efd7cc9166b7633e45d756a0f0ffb2ae5edb973a1d",
+    "doc/ads/Content/ads2026/em/Defining_Substrates_for_EM.html": "678681f7235a10e5482a7396912ead9dda68ae0d733def16171ea28e3e387059",
+    "doc/ads/Content/ads2026/em/Ports_for_Momentum.html": "7ebf158188a31828c66c682ce8eaf5a9ed87b2b470b11f61b9cbc220c4d8ca87",
+    "doc/ads/Content/ads2026/em/Visualizing_Momentum_Simulations.html": "7bc4856cdd4c9248ac5f12fe717ca16c7a27efb0668aad3899e616fe66fbd547",
+    "doc/ads/Content/ads2026/linecalc/Using_LineCalc.html": "ccd86448406f8c15853bd7641f44c9909fd86f4fa641e1d2b13c172d5a2ecb19"
+  },
+  "include_existing": [
+    "ads-handoff",
+    "s4p-order",
+    "coupler-modal-seed"
+  ],
+  "sources": {
+    "linecalc": {
+      "title": "Keysight ADS LineCalc，Analysis 与 Synthesis",
+      "url": "https://edadownload.software.keysight.com/eedl/ads/2011/pdf/linecalc.pdf"
+    },
+    "smith": {
+      "title": "Keysight，Microwave Amplifier Design and Smith Chart Utility for Matching Networks",
+      "url": "https://www.keysight.com/us/en/assets/7018-05300/technical-overviews/5992-1635.pdf"
+    },
+    "em": {
+      "title": "Keysight ADS EM Simulation，Momentum 几何、端口、网格与结果显示",
+      "url": "https://edadownload.software.keysight.com/eedl/ads/2011/pdf/em.pdf"
+    },
+    "data": {
+      "title": "Keysight ADS 2023 Release Notes，Python 数据集与 DataFrame",
+      "url": "https://docs.keysight.com/spaces/flyingpdf/pdfpageexport.action?pageId=737363044"
+    },
+    "ts": {
+      "title": "IBIS Open Forum，Touchstone File Format Specification 2.1",
+      "url": "https://ibis.org/touchstone_ver2.1/touchstone_ver2_1.pdf"
+    }
+  },
+  "cards": [
+    {
+      "id": "ads-schematic-pins",
+      "layer": "L2",
+      "kind": "protocol",
+      "status": "published",
+      "title": "ADS 可编辑原理图的引脚接线与网表核对",
+      "summary": "原理图用库名、单元名和视图名实例化元件；按引脚号取实际吸附点接线。保存后生成网表，核对每个引脚落在哪个网络。",
+      "tags": "ADS 原理图连线 接不上 接错端口 悬空 断线 snap_point inst_pins generate_netlist library cell schematic",
+      "source": "designs/20261108_array2x2_cp_d42p8/srf4_ads_match_run.py",
+      "locator": "instance()、make_ideal()",
+      "details": {
+        "scope": "ADS 2026 项目原理图及 Python 的 Design Editing 接口。",
+        "workflow": "打开指定工作区和 cell，写入带单位的参数。按 term_number 排序，使用 snap_point 接线或贴同名网络标签，再调用 generate_netlist()。",
+        "validation": "按物理端口表逐项核对网表网络。开路端使用独立网名，只有确实相连的端点才共用标签。",
+        "related": [
+          "ads-component-clin",
+          "ads-component-termg"
+        ]
+      },
+      "web": []
+    },
+    {
+      "id": "ads-linecalc",
+      "layer": "L2",
+      "kind": "method",
+      "status": "published",
+      "title": "ADS LineCalc 从阻抗、电长度合成线宽和长度",
+      "summary": "先选与截面一致的传输线模型，再填入板材和参考频率，用 Synthesize 得到尺寸初值。尺寸落到制造栅格后，用 Analyze 回算。",
+      "tags": "ADS LineCalc 综合 反算线宽 长度 合成微带 W L Synthesize Analyze 电长度 阻抗 微带尺寸",
+      "source": "hub/rag/ads/methods.json",
+      "locator": "cards[id=ads-linecalc]；ADS 2026 帮助 Using LineCalc",
+      "details": {
+        "scope": "匀截面线的初值；色散、参考面及工艺叠层应与工程一致。",
+        "principle": "阻抗和电长度由截面、介质、频率和物理长度共同决定。",
+        "initialize": "为指定频率输入目标阻抗及电长度，加载实际介质厚度、介电常数、铜厚和损耗参数。",
+        "geometry": "用 MLIN 的 W、L 和 Subst 建模，耦合段另行核查线型。可优化尺寸在 0.1 mm 栅格取值。",
+        "validation": "回算取整后的电参数，在原理图扫频比较。最终几何应另作 HFSS 求解并关联其导出。",
+        "repair": "偏差较大时先核对角度参考频率、长度单位、基板和线型，再尝试相邻栅格。",
+        "files": [
+          "designs/20261108_array2x2_cp_d42p8/srf4_ads_microstrip_grid.py"
+        ],
+        "help_pages": [
+          "doc/ads/Content/ads2026/linecalc/Using_LineCalc.html"
+        ],
+        "related": [
+          "ads-component-mlin",
+          "ads-component-msub",
+          "ads-component-tlin"
+        ]
+      },
+      "web": [
+        "linecalc"
+      ]
+    },
+    {
+      "id": "ads-coupled-pins",
+      "layer": "L2",
+      "kind": "method",
+      "status": "published",
+      "title": "ADS CLIN 与 MCLIN 的端口、间隙和奇偶模建模",
+      "summary": "先用 CLIN 定义奇偶模目标和四个端点，再用共用基板的 MCLIN 把线宽、边缘间隙和耦合长度作为尺寸变量。",
+      "tags": "ADS CLIN MCLIN 耦合线引脚 顺序 近端 远端 开路端 Ze Zo 奇偶模 耦合间隙",
+      "source": "designs/20261108_array2x2_cp_d42p8/srf4_ads_physical_verify.py",
+      "locator": "make() 中 MATCH 的构建；srf4_ads_match_run.py 的 make_ideal()",
+      "details": {
+        "scope": "CLIN 是理想耦合段；本例的 MCLIN 对应同层对称微带。宽边叠层结构应按实际截面另选模型。",
+        "principle": "方向或端口接错会改变所代表的网络，应用近端、远端与两根导体标识四个端点。",
+        "initialize": "为 CLIN 指定 Ze、Zo、E、F，先画出端口与导体的对应关系。",
+        "geometry": "把映射转到 MCLIN，填入 Subst、W、S、L。记录每个末端的开路、负载或电连接。",
+        "validation": "将两份网表的端点逐一对照。宽边耦合可查 SBCLIN 的适用截面，再对照实际铜层和参考面。",
+        "repair": "返回符号引脚定义确认近端和远端，分开浮置网名，最后再调节几何量。",
+        "files": [
+          "designs/20261108_array2x2_cp_d42p8/srf4_ads_match_run.py",
+          "designs/20261108_array2x2_cp_d42p8/srf4_ads_microstrip_grid.py"
+        ],
+        "related": [
+          "ads-component-clin",
+          "ads-component-mclin",
+          "ads-component-sbclin",
+          "coupler-modal-seed"
+        ]
+      },
+      "web": [
+        "linecalc"
+      ]
+    },
+    {
+      "id": "ads-smith-utility",
+      "layer": "L2",
+      "kind": "method",
+      "status": "published",
+      "title": "ADS Smith Chart Utility 的负载匹配和原理图复查",
+      "summary": "在同一参考面取目标频率的复负载，输入参考阻抗，在圆图选择串联、并联或支节元件，把所得网络放回原理图扫频。",
+      "tags": "ADS Smith Chart Utility 匹配工具 史密斯圆图调匹配 串并联 负载点 目标点 tuning",
+      "source": "hub/rag/ads/methods.json",
+      "locator": "cards[id=ads-smith-utility]；ADS 2026 帮助 Introducing the Smith Chart Utility",
+      "details": {
+        "scope": "以实参考阻抗做单端口匹配。多个频点应分别检查整条轨迹。",
+        "principle": "串联元件在阻抗平面叠加，并联元件在导纳平面叠加；匹配路径依赖起始负载和网络方向。",
+        "initialize": "输入同一参考面与频率下的复阻抗，或由复 S11 和参考阻抗换算。记录设计频率及源、负载方向。",
+        "geometry": "将得到的拓扑放入原理图。替换为实际元件模型或含基板的线、支节和结点。",
+        "validation": "先检查设计频率标记，再看频带内反射轨迹；把串/并连接方向、参考阻抗、输入数据与频率轴随网络保存。",
+        "repair": "轨迹方向异常时查阻抗/导纳读图、负载一侧的观察方向及参考面；中心命中而带边偏移时复查器件模型和分布效应。",
+        "help_pages": [
+          "doc/ads/Content/ads2026/dg/Introducing_the_Smith_Chart_Utility.html"
+        ],
+        "related": [
+          "smith-l-tuning",
+          "smith-shunt-stub",
+          "ads-component-mloc"
+        ]
+      },
+      "web": [
+        "smith"
+      ]
+    },
+    {
+      "id": "ads-sp-sweep",
+      "layer": "L2",
+      "kind": "protocol",
+      "status": "published",
+      "title": "ADS S_Param、TermG 与端口扫频设置",
+      "summary": "端口编号、参考阻抗、信号节点和扫频范围一起定义 S 参数分析。保存 SweepPlan 和 OutputPlan，检查输出频率轴。",
+      "tags": "ADS SP S_Param SweepPlan OutputPlan Term TermG port Num Z 端口 扫频 步长 控制器",
+      "source": "designs/20261030_ps_rtps_128/ads_rtps_2stage/rtps_2stage_s63_63.net",
+      "locator": "Port:P1/P2、S_Param:SP1、SweepPlan 和 OutputPlan",
+      "details": {
+        "scope": "小信号网络分析。网表中的 Port 及计划名是本实例的生成表示。",
+        "workflow": "登记每个端口的 Num、Z、参考节点及位置，设置 SP 的 Start、Stop、Step 或明确的扫频计划。确认控制器引用的计划名称。",
+        "validation": "对照原始数据集中的采样点、端口数和源文件可用频段。保存本次运行目录及网表。",
+        "related": [
+          "ads-component-term",
+          "ads-component-termg",
+          "ads-component-s-param",
+          "ads-dataset"
+        ]
+      },
+      "web": []
+    },
+    {
+      "id": "ads-parameter-grid",
+      "layer": "L2",
+      "kind": "protocol",
+      "status": "published",
+      "title": "ADS VAR 与 ParamSweep 多维参数扫描",
+      "summary": "让元件参数引用命名变量，由内层控制器运行 SP，再用外层控制器扫另一维。读取时按完整参数组合筛选频率曲线。",
+      "tags": "ADS VAR ParamSweep 扫线宽 扫间距 参数扫描 嵌套扫参 两维 扫描维度 Wscan Gscan 单位",
+      "source": "designs/20261108_array2x2_cp_d42p8/srf4_ads_microstrip_grid.py",
+      "locator": "netlist() 的 Gap、Width 和 SweepPlan",
+      "details": {
+        "scope": "项目中的 MLIN、MCLIN 几何候选筛选；示例的单频探针用于初值。",
+        "workflow": "给 Wscan 和 Gscan 设长度单位。为每个 ParamSweep 指定独立 SweepVar 及被调用的 SimInstanceName，再对选出的几何执行全带扫频。",
+        "validation": "读取数据集时检查全部自变量。按参数元组和频率对齐，核对扫描组合的数量与重复项。",
+        "related": [
+          "ads-component-var",
+          "ads-component-paramsweep",
+          "ads-dataset"
+        ]
+      },
+      "web": []
+    },
+    {
+      "id": "ads-snp-embed",
+      "layer": "L2",
+      "kind": "protocol",
+      "status": "published",
+      "title": "ADS 把四端口电桥与 S1P 可调负载装入同一网表",
+      "summary": "依据电桥端口表连接 S4P，负载口各自接对应状态的单端口器件文件。生成后逐实例核对实际引用的文件、参考节点和数据频段。",
+      "tags": "ADS S_Port TSfile S4P S1P SnP 数据件 负载挂接 电桥 参考面 重复计入 可调电容",
+      "source": "designs/20261030_ps_rtps_128/ads_rtps_2stage/rtps_2stage_s63_63.net",
+      "locator": "BLK1、BLK2 与 D1a/D1b/D2a/D2b 的节点及 TSfile",
+      "details": {
+        "scope": "两级 RTPS 的四端口桥块与对地单端口负载组合。含理想级间线的总链路仅供候选筛选。",
+        "workflow": "逐桥记录输入、负载和输出物理端口。检查每个 TSfile 的实际位置、频率单位和参考阻抗，核对已包含的夹具或固定寄生。",
+        "validation": "从最终网表读取每个实例指向的文件与两级状态表比对。涉及级间互连的结论须用相应 HFSS 工程及导出并按项目精确终接流程处理。",
+        "related": [
+          "ads-state-files",
+          "s4p-order",
+          "mxd8262k02-vna",
+          "fixed-states"
+        ]
+      },
+      "web": [
+        "ts"
+      ]
+    },
+    {
+      "id": "ads-state-files",
+      "layer": "L2",
+      "kind": "protocol",
+      "status": "published",
+      "title": "ADS 两级混合状态文件名与实际 S1P 接线审核",
+      "summary": "历史 run_17_44.net 的 D1a、D1b、D2a、D2b 全部指向 idx17。其他三个不同状态组合也把第二级指向第一级，不能用这些归档网表代表文件名指定的混合状态。",
+      "tags": "ADS 两级混合状态 第二级错态 文件名不对 变容 状态映射 run_17_44 idx17 idx44 码本 缓存 S_Port TSfile 正则",
+      "source": "designs/20261030_ps_rtps_128/ads_rtps_2stage/run_17_44.net",
+      "locator": "逐实例检查 D1a/D1b/D2a/D2b；run_states.py 的 run_one() 和缓存逻辑",
+      "details": {
+        "scope": "具体涉及 run_00_01、run_12_13、run_17_44、run_32_07 四份历史 .net。此记录核查文件绑定，不判断器件电性能。",
+        "workflow": "从网表中按实例名读取 S_Port 的 TSfile，从 basename 解析 idx。按顺序要求 [b1,b1,b2,b2]。优先检查 b1 与 b2 不同的样本。",
+        "validation": "原脚本先全局替换为 b1，再以 S1P / File 语法匹配第二级；当前模板实际使用 S_Port / TSfile。旧 JSON 的 b1、b2 来源于调用参数。重新生成时在仿真前断言四个实例都符合，独立输出目录或按网表指纹检验缓存。",
+        "files": [
+          "designs/20261030_ps_rtps_128/ads_rtps_2stage/run_states.py",
+          "designs/20261030_ps_rtps_128/ads_rtps_2stage/rtps_2stage_s63_63.net",
+          "designs/20261030_ps_rtps_128/ads_rtps_2stage/run_00_01.net",
+          "designs/20261030_ps_rtps_128/ads_rtps_2stage/run_12_13.net",
+          "designs/20261030_ps_rtps_128/ads_rtps_2stage/run_32_07.net"
+        ],
+        "related": [
+          "ads-snp-embed",
+          "fixed-states"
+        ]
+      },
+      "web": []
+    },
+    {
+      "id": "ads-dataset",
+      "layer": "L2",
+      "kind": "protocol",
+      "status": "published",
+      "title": "ADS 数据集 .ds 与 Data Display 的复数 S 参数读取",
+      "summary": "从本次运行目录定位 .ds，按分析与扫描变量选择具体数据块，再读复数 S[i,j]。用相同数据集建立 Data Display 并核对曲线表达式。",
+      "tags": "ADS dataset .ds .dds Data Display varblocks to_dataframe SP1.SP S[2,1] 读数据集 导出 复数 相位 曲线",
+      "source": "designs/20261108_array2x2_cp_d42p8/srf4_ads_match_run.py",
+      "locator": "run() 与 display()",
+      "details": {
+        "scope": "本项目 ADS 2026 的 keysight.ads.dataset 与 keysight.ads.dds 用法。每次运行对应独立输出目录。",
+        "workflow": "枚举数据块并核对自变量和端口列；保留频率单位和实部、虚部。相位差保留输出顺序并由复数比计算，沿同一频率轨迹展开相位时应先检查幅值是否近零。",
+        "validation": "核对网表、.ds 与 .dds 绑定，检查矩阵尺寸、有限值及频率轴。在已知端口方向上逐点对照数据块与图的标记。",
+        "related": [
+          "s4p-order",
+          "return-loss-sign",
+          "ads-sp-sweep"
+        ]
+      },
+      "web": [
+        "data"
+      ]
+    },
+    {
+      "id": "ads-momentum-setup",
+      "layer": "L2",
+      "kind": "protocol",
+      "status": "published",
+      "title": "Momentum 的叠层、版图引脚、参考地和网格",
+      "summary": "在 EM Setup 中逐层对应介质、金属和通孔，给每个版图引脚确定端口和参考导体。预览几何，检查网格能否分辨窄缝和金属边缘。",
+      "tags": "ADS Momentum EM Setup substrate layout pin 叠层定义 接地 版图端口 网格收敛 窄缝 映射",
+      "source": "hub/rag/ads/methods.json",
+      "locator": "cards[id=ads-momentum-setup]；ADS 2026 帮助 Ports for Momentum、Defining Mesh Settings for Momentum",
+      "details": {
+        "scope": "层状平面版图的 EM 设置与诊断。工程性能发布遵循项目 HFSS 证据规则。",
+        "workflow": "在预览中逐层检查铜层、过孔起止层和导体连通，记录端口编号、激励与校准面。在相同扫频设置下局部细化网格，比较对应响应的变化。",
+        "validation": "保留叠层定义、网格配置、端口映射与版图版本。同名端口须落在相同物理位置，方便与 HFSS 独立求解对照。",
+        "help_pages": [
+          "doc/ads/Content/ads2026/em/Defining_Substrates_for_EM.html",
+          "doc/ads/Content/ads2026/em/Ports_for_Momentum.html",
+          "doc/ads/Content/ads2026/em/Defining_Mesh_Settings_for_Momentum.html"
+        ],
+        "related": [
+          "ads-handoff",
+          "ads-momentum-current"
+        ]
+      },
+      "web": [
+        "em"
+      ]
+    },
+    {
+      "id": "ads-momentum-current",
+      "layer": "L2",
+      "kind": "protocol",
+      "status": "published",
+      "title": "Momentum 表面电流图如何比较热点与回流",
+      "summary": "用同一幅相激励、图层和色标对照不同频点或版图；读取表面电流密度的单位与固定量程，再用矢量或指定相位检查回流方向。",
+      "tags": "ADS Momentum 电流图 Current Visualization surface current J A/m 两张图 都红了 色标 归一化 回流 热点 箭头 电流密度",
+      "source": "hub/rag/ads/methods.json",
+      "locator": "cards[id=ads-momentum-current]；ADS 2026 帮助 Visualizing Momentum Simulations",
+      "details": {
+        "scope": "Momentum 已有电流解时的后处理。强度、指定相位的矢量和积分电流分别解释。",
+        "workflow": "在 Solution Setup 选频率、激励端口和相位；在 Plot Properties 选所需图层、幅值或矢量及量程。将两图的激励归一化、色标范围和单位写入图注。",
+        "validation": "高电流密度可能只占很窄的区域。比较支路总电流时，采用同一取向的横截线，积分复表面电流的法向分量，并记录回流层与所选方向。",
+        "help_pages": [
+          "doc/ads/Content/ads2026/em/Visualizing_Momentum_Simulations.html"
+        ],
+        "related": [
+          "ads-momentum-setup",
+          "hfss-current-map",
+          "continuity-current"
+        ]
+      },
+      "web": [
+        "em"
+      ]
+    }
+  ]
+}

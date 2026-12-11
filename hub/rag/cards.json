@@ -1,0 +1,480 @@
+[
+  {
+    "id": "em-boundary",
+    "layer": "L1",
+    "kind": "rule",
+    "status": "published",
+    "title": "麦克斯韦边界条件与材料界面",
+    "summary": "检查材料分界面上的切向电场和磁场约束。理想导体表面的切向电场为零；导体表面电流可以引起磁场切向分量跳变。",
+    "tags": "Maxwell 电磁场 PEC 边界条件 理想导体 表面电流",
+    "source": "hub/papers/book/Microwave Engineering (David M. Pozar) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+    "locator": "§1.3，印刷页 13–15，PDF 页 33–35",
+    "details": {
+      "scope": "普通介质界面无面电流（电、磁均无）时切向 E 与切向 H 连续；存在电面电流 Js 时 n×(H2−H1) = Js。理想导体近似须与材料定义相符。",
+      "formula": "PEC 表面 n × E = 0。"
+    }
+  },
+  {
+    "id": "line-reflection",
+    "layer": "L1",
+    "kind": "rule",
+    "status": "published",
+    "title": "传输线负载与反射系数",
+    "summary": "把已知阻抗换算到同一参考面，再由复阻抗计算复反射系数，保留幅度和相位。",
+    "tags": "reflection coefficient gamma Γ 传输线 阻抗 反射 开路 短路",
+    "source": "hub/papers/book/Microwave Engineering (David M. Pozar) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+    "locator": "§2.3，印刷页 56–57，PDF 页 76–77",
+    "details": {
+      "scope": "均匀无损线，Z0 为正实数。",
+      "formula": "ΓL = (ZL − Z0)/(ZL + Z0)。",
+      "notice": "电路级预测，未经 HFSS 验证"
+    }
+  },
+  {
+    "id": "microstrip-stack",
+    "layer": "L1",
+    "kind": "rule",
+    "status": "published",
+    "title": "微带有效介电常数与导波波长",
+    "summary": "微带场同时分布于空气和介质。用有效介电常数估计电长度时，要记录频率、线宽和介质厚度。",
+    "tags": "微带 有效介电常数 导波波长 叠层 基板 材料 microstrip permittivity",
+    "source": "hub/papers/book/Microwave Engineering (David M. Pozar) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+    "locator": "§3.8，印刷页 147–148，PDF 页 167–168",
+    "details": {
+      "scope": "准 TEM 微带的候选初值，叠层和频率固定。εeff 介于 (εr+1)/2 与 εr 之间，随 W/h 增大而升高并随频率色散上升。λg 必须用该线宽、该频率的 εeff，不能用 εr 或另一线宽的值；闭式公式须注明其 W/h、εr 与 h/λ 适用范围。",
+      "formula": "λg ≈ c/(f√εeff)。",
+      "notice": "电路级预测，未经 HFSS 验证"
+    }
+  },
+  {
+    "id": "resonator-q",
+    "layer": "L1",
+    "kind": "rule",
+    "status": "published",
+    "title": "串联谐振器的谐振频率与品质因数",
+    "summary": "对单一串联 RLC 模式，电感和电容决定电抗抵消的位置，电阻参与决定品质因数。估算前先区分内部损耗与端口外部加载。",
+    "tags": "谐振频率 谐振器 Q值 品质因数 外部Q LC RLC 滤波器",
+    "source": "hub/papers/book/Microwave Engineering (David M. Pozar) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+    "locator": "§6.1，印刷页 272–273，PDF 页 292–293",
+    "details": {
+      "scope": "线性集总串联 RLC；R 代表模型中明确包含的串联损耗。",
+      "formula": "ω0 = 1/√(LC)，Q = ω0L/R。",
+      "notice": "电路级预测，未经 HFSS 验证"
+    }
+  },
+  {
+    "id": "even-odd",
+    "layer": "L1",
+    "kind": "rule",
+    "status": "published",
+    "title": "平行耦合线的奇偶模分解",
+    "summary": "对称耦合线可分别施加同相与反相激励，各自有相应的模态阻抗。提取前记录电压、电流和端口归一化约定。",
+    "tags": "奇偶模 差模 共模 even odd mode 耦合线 耦合器 偶模阻抗 奇模阻抗",
+    "source": "hub/papers/book/Microwave Engineering (David M. Pozar) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+    "locator": "§7.6，印刷页 347–348，PDF 页 367–368",
+    "details": {
+      "scope": "截面对称、模态定义一致。",
+      "formula": "偶模 V1 = V2；奇模 V1 = −V2。"
+    }
+  },
+  {
+    "id": "network-power",
+    "layer": "L1",
+    "kind": "rule",
+    "status": "published",
+    "title": "无源性、互易性与端口归一化",
+    "summary": "对实数正参考阻抗下的功率波，逐频点检查最大奇异值是否超过一。互易网络还应满足 S 与转置相等。先对齐端口、参考阻抗和波定义，再解释异常。",
+    "tags": "S参数 无源性 互易性 功率守恒 passivity reciprocity S矩阵",
+    "source": "hub/papers/book/Microwave Engineering (David M. Pozar) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+    "locator": "§4.3 散射矩阵；项目程序 network_compose.py 对输入网络检查最大奇异值",
+    "details": {
+      "formula": "I − SᴴS 半正定；互易时 S = Sᵀ。",
+      "scope": "线性无源网络，端口按相同约定归一化。数值容差应随求解协议记录。",
+      "tool": "src/emdesignarena/network_compose.py"
+    }
+  },
+  {
+    "id": "phase-reference",
+    "layer": "L1",
+    "kind": "rule",
+    "status": "published",
+    "title": "电长度、相位与端口参考面",
+    "summary": "均匀匹配线段的电长度为 βℓ。移动参考面会给相应传输路径引入传播因子。比较移相状态前先统一参考面、传播方向和相位展开顺序。",
+    "tags": "相位延迟 phase delay 电长度 transmission line",
+    "source": "hub/knowledge_base/zhang2017_matching/rules_v0_1.json",
+    "locator": "rules[id=line_phase]",
+    "details": {
+      "scope": "单模、均匀线段及已知传播常数。",
+      "formula": "无损均匀线且 Zc = Z0 时，Γin = ΓL exp(−2jβℓ)。",
+      "notice": "电路级预测，未经 HFSS 验证"
+    }
+  },
+  {
+    "id": "preflight",
+    "layer": "L2",
+    "kind": "protocol",
+    "status": "published",
+    "title": "HFSS 求解前的端口、材料与边界自检",
+    "summary": "检查辐射边界、空气盒、介质、铜厚、集总端口积分线和参考阻抗。逐个检查实体铜与端口片及 RLC 片的面接触。求解工作目录须使用 ASCII 短路径。",
+    "tags": "HFSS 空气盒 集总端口 积分线 铜厚 RLC 预检 网格 8秒 辐射边界",
+    "source": "AGENTS.md",
+    "locator": "§2、§4",
+    "details": {
+      "scope": "项目 HFSS 求解；工作结果全路径至多 260 字符。",
+      "validation": "可优化几何落到 0.1 mm 栅格，取整后重新求解。"
+    }
+  },
+  {
+    "id": "fixed-states",
+    "layer": "L2",
+    "kind": "protocol",
+    "status": "published",
+    "title": "两级 RTPS 的固定状态表与精确终接",
+    "summary": "在 3.5 GHz 一次选定 128 态，逐频沿用固定表，精确计算端口 2、3 的负载互作用。原两级 RTPS 设计带宽为 3.1–3.9 GHz。Dual_Hybrid_All 双电桥按 3.4–3.6 GHz 分别检查低档、高档和两档共同的有序相位覆盖，目标均为至少 380°。",
+    "tags": "移相器 反射式 RTPS 码表 中心频率 相位跨度 Γin 最大步进 级间连接线",
+    "source": "AGENTS.md",
+    "locator": "§3",
+    "details": {
+      "scope": "原两级 RTPS 容值范围取刚覆盖 370° 的最小区间，项目期望 380–400°。双电桥采用 2026-11-27、28 更新的目标，8° 为相邻步进的描述性参考，允许非均匀步进。",
+      "tools": [
+        "designs/20261030_ps_rtps_128/rtps_two_stage.py",
+        "designs/20261030_ps_rtps_128/rtps_exact.py"
+      ],
+      "validation": "采用固定表逐频点检查；保留级间线时使用其 HFSS 导出。假定负载或理想级联仅供候选筛选。",
+      "notice": "电路级预测，未经 HFSS 验证"
+    }
+  },
+  {
+    "id": "branchline-method",
+    "layer": "L2",
+    "kind": "method",
+    "status": "published",
+    "title": "分支线正交电桥的几何初始化",
+    "summary": "用中心频率和叠层确定四分之一导波波长的臂长初值，分开调整串联臂与并联臂。",
+    "tags": "branch line branchline hybrid 90度 电桥 正交 平衡 四分之一波长",
+    "source": "tools/hfss/build_branchline.py",
+    "locator": "_parameters、_derived_geometry、build",
+    "details": {
+      "scope": "窄带等功分微带四端口、已知叠层和端口顺序。",
+      "principle": "利用两条传播路径形成正交输出与隔离端。",
+      "initialize": "等功分 3 dB 设计：串联（主线）臂取 Z0/√2（50 Ω 系统为 35.36 Ω），并联（支线）臂取 Z0，四臂均为 λg/4。按这两个阻抗求两组臂宽，各自用对应线宽的有效介电常数估计臂长。",
+      "geometry": "模板参数为 series_arm_width_mm、shunt_arm_width_mm、quarter_wave_length_mm；输出为板、臂和端口几何。",
+      "validation": "全带检查匹配、隔离、幅度差、带符号相位差；保留 HFSS 工程与导出。",
+      "repair": "先核对输出端口映射，再分别扰动臂长与臂宽。",
+      "notice": "电路级预测，未经 HFSS 验证",
+      "related": [
+        "network-power",
+        "phase-reference",
+        "preflight"
+      ]
+    }
+  },
+  {
+    "id": "filter-method",
+    "layer": "L2",
+    "kind": "method",
+    "status": "published",
+    "title": "端耦合微带带通滤波器",
+    "summary": "分别调节外部耦合和谐振器间耦合，保存固定叠层与端口条件下的对照。",
+    "tags": "bandpass filter 耦合谐振器 带通滤波器 耦合间隙 外部Q",
+    "source": "tools/hfss/build_filter.py",
+    "locator": "_parameters、_derived_geometry、build",
+    "details": {
+      "scope": "端耦合微带带通拓扑。",
+      "principle": "谐振器电长度设定通带位置，端部和内部缝隙分别参与外部和级间耦合。",
+      "initialize": "先给出谐振长度，再初始化外部间隙和内部间隙。",
+      "geometry": "resonator_length_mm、external_gap_mm、internal_gap_mm 进入三阶几何模板。",
+      "validation": "按同一频率网格检查通带、带边与阻带并记录端口条件。",
+      "repair": "中心偏移先单扫长度，带宽异常分别扰动两类缝隙。",
+      "notice": "电路级预测，未经 HFSS 验证",
+      "related": [
+        "phase-reference",
+        "preflight"
+      ]
+    }
+  },
+  {
+    "id": "wilkinson-method",
+    "layer": "L2",
+    "kind": "method",
+    "status": "published",
+    "title": "Wilkinson 等分功分器与隔离电阻",
+    "summary": "按偶模初始化分支变换线，按奇模确定隔离支路，再把电阻焊盘和端口加入几何。",
+    "tags": "wilkinson divider 功分器 功率分配 等分 隔离电阻 偶模 奇模",
+    "source": "tools/hfss/build_wilkinson.py",
+    "locator": "prepare、build",
+    "details": {
+      "scope": "对称等分、同一实参考阻抗、中心频率设计。",
+      "principle": "偶模下隔离电阻两端等电位，奇模检验隔离支路。",
+      "initialize": "理想单节初值为支路阻抗 √2·Z0，跨输出电阻 2·Z0。",
+      "geometry": "prepare(parameters) 生成几何参数；build 使用实体铜、端口和电阻片。",
+      "validation": "三端口参考面一致，检查输入匹配、输出平衡与输出间隔离。",
+      "repair": "先核对支路对称和电阻片面接触，再扫臂长及支路宽度。",
+      "notice": "电路级预测，未经 HFSS 验证",
+      "related": [
+        "network-power",
+        "preflight"
+      ]
+    }
+  },
+  {
+    "id": "rtps-method",
+    "layer": "L2",
+    "kind": "method",
+    "status": "published",
+    "title": "反射式移相器的可调负载与级间连接",
+    "summary": "先检查四端口电桥和两负载参考面，再按任务选状态、终接和建模两级连接。",
+    "tags": "RTPS reflection phase shifter 移相器 变容管 负载 Γin 两级",
+    "source": "designs/20261030_ps_rtps_128/hfss/solve_rtps_2stage.py",
+    "locator": "模块说明及建模流程",
+    "details": {
+      "scope": "两级反射式移相器，已知电桥端口与负载状态。",
+      "principle": "两条反射路径在电桥输出合成。",
+      "initialize": "从已知电桥和器件状态开始；保留负载参考面及串联参数定义。",
+      "geometry": "按现有双电桥模板实例化连接段、接地与负载焊盘。",
+      "validation": "按 fixed-states 方法校准和复核，记录工程、端口、导出与状态表。",
+      "repair": "分开扰动连接线与负载，核查参考面和负载互耦。",
+      "notice": "电路级预测，未经 HFSS 验证",
+      "related": [
+        "fixed-states",
+        "phase-reference",
+        "preflight"
+      ]
+    }
+  },
+  {
+    "id": "dms-method",
+    "layer": "L2",
+    "kind": "method",
+    "status": "published",
+    "title": "三频移相器的 DMS/DGS 滤波结构嵌入流程",
+    "summary": "按普通耦合器、独立滤波线、单边嵌入和整机拼接分步建立对照。保留槽位置、端口延长线和耦合间隙的独立参数。",
+    "tags": "三频 移相器 DMS DGS U型槽 阻带 嵌入 开路点 耦合器 三频拼接",
+    "source": "三频移相器-仿真-潘选-202608.docx",
+    "locator": "段 19–42、374–405、583–611",
+    "details": {
+      "scope": "三频笔记的微带耦合器与滤波槽结构；须另行核实频点和叠层。",
+      "principle": "用带阻支路选择工作路径，开路条件取决于复反射系数及参考面。",
+      "initialize": "从基准线宽与槽结构开始，保留无槽对照。",
+      "geometry": "先建单根滤波传输线，再把槽嵌入耦合或延长段，最后组合各支路；附件提供流程图，尚无绑定的专用生成器。",
+      "validation": "逐步保存 HFSS 工程、端口、导出和加工栅格；比较同参考面的复数响应。",
+      "repair": "分别改变嵌入深度、相对位置和延长线长度，记录对照。",
+      "notice": "电路级预测，未经 HFSS 验证",
+      "related": [
+        "phase-reference",
+        "preflight"
+      ]
+    }
+  },
+  {
+    "id": "triband-port",
+    "layer": "L3",
+    "kind": "hypothesis",
+    "status": "candidate",
+    "title": "三频笔记中的端口延长线长度对照",
+    "summary": "笔记记录了改变端口馈线时出现响应变化，同时讨论了端口激励与参考面的影响。",
+    "tags": "馈线 端口 延长线 波端口 集总端口 参考面",
+    "source": "三频移相器-仿真-潘选-202608.docx",
+    "locator": "段 134–149、324–361、465–475",
+    "details": {
+      "scope": "历史附件中的诊断线索，未绑定同次求解工程与原始导出。",
+      "probe": "固定基板、网格和槽几何，只改均匀馈线长度，去嵌到同一参考面再比较。"
+    }
+  },
+  {
+    "id": "triband-slot",
+    "layer": "L3",
+    "kind": "hypothesis",
+    "status": "candidate",
+    "title": "三频笔记中的开路点与槽中心偏移",
+    "summary": "平行线嵌槽后开路点变化，笔记列出槽居中、两段线宽和切角等竞争解释。",
+    "tags": "DMS 开路点 槽中心 缝隙 偏移 平行线 切角",
+    "source": "三频移相器-仿真-潘选-202608.docx",
+    "locator": "段 583–611",
+    "details": {
+      "scope": "历史附件中的诊断线索，未绑定同次求解工程与原始导出。",
+      "probe": "固定延长线和线宽，只平移槽中心，与无槽和垂直走线对照。"
+    }
+  },
+  {
+    "id": "triband-stop",
+    "layer": "L3",
+    "kind": "hypothesis",
+    "status": "candidate",
+    "title": "嵌入陷波支路后的带边回损异常",
+    "summary": "笔记同时考虑了寄生阻带、馈线长度和滤波器嵌入深度。",
+    "tags": "DMS 三频 耦合器 寄生阻带 陷波 谐波 回损 S11 带边",
+    "source": "三频移相器-仿真-潘选-202608.docx",
+    "locator": "段 455–477",
+    "details": {
+      "scope": "历史附件中的诊断线索，未绑定同次求解工程与原始导出。",
+      "probe": "固定端口和馈线，分别移除或改变一支滤波器，保存各模型和原始 S4P。"
+    }
+  },
+  {
+    "id": "triband-stack",
+    "layer": "L3",
+    "kind": "hypothesis",
+    "status": "candidate",
+    "title": "三频拼接的隔离诊断记录",
+    "summary": "作者比较了电感组合和嵌入深度，并记录了隔离问题仍需追查。",
+    "tags": "三频移相器 拼接 幅度隔离 电感 负载 隔离度",
+    "source": "三频移相器-仿真-潘选-202608.docx",
+    "locator": "段 694–718",
+    "details": {
+      "scope": "历史附件中的诊断线索，未绑定同次求解工程与原始导出。",
+      "probe": "分别替换负载模型和单边结构，固定其余支路并比较端口参考面。"
+    }
+  },
+  {
+    "id": "vna-protocol",
+    "layer": "L4",
+    "kind": "protocol",
+    "status": "published",
+    "title": "PCB 样机与 VNA 测量的参考面对齐",
+    "summary": "以样机编号和版本关联板厂批次、叠层、实物尺寸、VNA 原始复数数据、校准方式、夹具及去嵌。比较前核对端口顺序、参考阻抗与频率网格。",
+    "tags": "PCB VNA SOLT TRL 去嵌 校准 实测 偏差 样机 制造 批次 不确定度",
+    "source": "hub/schemas/MeasurementResult.schema.json",
+    "locator": "prototype_id、instrument、calibration_method、reference_plane、deembedding、touchstone",
+    "details": {
+      "scope": "采集与配对规程。",
+      "workflow": "将原始测量绑定到样机和对应仿真，记录偏差及不确定度；用独立批次或保留状态验证修正参数。",
+      "reference": "agent开发.docx",
+      "reference_locator": "段 159–170，含图表"
+    }
+  },
+  {
+    "id": "rag-layers",
+    "layer": "L2",
+    "kind": "protocol",
+    "status": "published",
+    "title": "RF-Agent 四层知识的检索与经验入库",
+    "summary": "基础规则和设计方法为规划提供先验。执行轨迹经证据复核形成工程案例；实测偏差保留硬件版本和校准条件。",
+    "tags": "RAG L1 L2 L3 L4 经验固化 发布 证据审核 agent",
+    "source": "agent开发.docx",
+    "locator": "段 107–170，含分层与状态管理图表",
+    "details": {
+      "scope": "Agent 知识库架构。"
+    }
+  },
+  {
+    "id": "paper-reproduction-parameter-tuning",
+    "layer": "L2",
+    "kind": "protocol",
+    "status": "published",
+    "title": "论文复现：把论文参数当作初值，按工程证据调整",
+    "summary": "论文给出的参数可能有舍入、误记、未披露条件或平台差异。先保存照录版基线，经 Method Check 核对条件，再按复算、仿真或测量证据调整参数并同口径复验。",
+    "tags": "论文复现 论文参数 初始值 参数调整 调参 照录版 基线 自主优化 Abbosh Method Check reproduction parameter tuning",
+    "source": "hub/rag/paper-reproduction-parameter-tuning.md",
+    "locator": "全文，照录基线、参数调整与同口径复验三个步骤",
+    "details": {
+      "scope": "团队论文复现方法原则，适用于微波电路和天线等器件。实际性能需由同版证据核验。",
+      "workflow": "照录基线→核对条件→识别差异→声明固定及随动项→调整→同口径复验→分别归档。"
+    }
+  },
+  {
+    "id": "paper-electronics10151812",
+    "layer": "L2",
+    "kind": "literature",
+    "status": "published",
+    "title": "双频环形与分支线电桥的开口环谐振器",
+    "summary": "可按题名和摘要定位该拓扑的设计文献。",
+    "tags": "双频 rat race branch line split ring resonator 电桥 论文 文献",
+    "source": "hub/papers/couplers/10.3390_electronics10151812.pdf",
+    "locator": "PDF 第 1 页，题名与摘要",
+    "details": {
+      "scope": "本地文献定位。适用叠层、参数及验证条件须查正文。",
+      "doi": "10.3390/electronics10151812"
+    }
+  },
+  {
+    "id": "paper-mi15010142",
+    "layer": "L2",
+    "kind": "literature",
+    "status": "published",
+    "title": "双层微带的准扭转分支线电桥",
+    "summary": "可按题名和摘要定位该拓扑的设计文献。",
+    "tags": "宽带 双层 branch line 电桥 论文 文献",
+    "source": "hub/papers/couplers/10.3390_mi15010142.pdf",
+    "locator": "PDF 第 1 页，题名与摘要",
+    "details": {
+      "scope": "本地文献定位。适用叠层、参数及验证条件须查正文。",
+      "doi": "10.3390/mi15010142"
+    }
+  },
+  {
+    "id": "paper-electronics11050807",
+    "layer": "L2",
+    "kind": "literature",
+    "status": "published",
+    "title": "双传输零点可调微带带通滤波器",
+    "summary": "可按题名和摘要定位该拓扑的设计文献。",
+    "tags": "滤波器 传输零点 可调 带通 transmission zero 论文 文献",
+    "source": "hub/papers/filters/10.3390_electronics11050807.pdf",
+    "locator": "PDF 第 1 页，题名与摘要",
+    "details": {
+      "scope": "本地文献定位。适用叠层、参数及验证条件须查正文。",
+      "doi": "10.3390/electronics11050807"
+    }
+  },
+  {
+    "id": "paper-electronics13153037",
+    "layer": "L2",
+    "kind": "literature",
+    "status": "published",
+    "title": "可调带宽与相位的吸收式微带滤波器",
+    "summary": "可按题名和摘要定位该拓扑的设计文献。",
+    "tags": "滤波器 带通 吸收式 可调 带宽 论文 文献",
+    "source": "hub/papers/filters/10.3390_electronics13153037.pdf",
+    "locator": "PDF 第 1 页，题名与摘要",
+    "details": {
+      "scope": "本地文献定位。适用叠层、参数及验证条件须查正文。",
+      "doi": "10.3390/electronics13153037"
+    }
+  },
+  {
+    "id": "paper-electronics13245006",
+    "layer": "L2",
+    "kind": "literature",
+    "status": "published",
+    "title": "Y 形谐振器微带移相器",
+    "summary": "可按题名和摘要定位该拓扑的设计文献。",
+    "tags": "Y resonator 移相器 相位误差 论文 文献",
+    "source": "hub/papers/phase-shifters/10.3390_electronics13245006.pdf",
+    "locator": "PDF 第 1 页，题名与摘要",
+    "details": {
+      "scope": "本地文献定位。适用叠层、参数及验证条件须查正文。",
+      "doi": "10.3390/electronics13245006"
+    }
+  },
+  {
+    "id": "paper-electronics10172168",
+    "layer": "L2",
+    "kind": "literature",
+    "status": "published",
+    "title": "两级宽带 Wilkinson 功分器",
+    "summary": "可按题名和摘要定位该拓扑的设计文献。",
+    "tags": "Wilkinson 宽带 两级 功分器 论文 文献",
+    "source": "hub/papers/power-dividers/10.3390_electronics10172168.pdf",
+    "locator": "PDF 第 1 页，题名与摘要",
+    "details": {
+      "scope": "本地文献定位。适用叠层、参数及验证条件须查正文。",
+      "doi": "10.3390/electronics10172168"
+    }
+  },
+  {
+    "id": "paper-electronics15091839",
+    "layer": "L2",
+    "kind": "literature",
+    "status": "published",
+    "title": "阶跃阻抗宽带 Wilkinson 功分器",
+    "summary": "可按题名和摘要定位该拓扑的设计文献。",
+    "tags": "Wilkinson 阶跃阻抗 宽带 功分器 论文 文献",
+    "source": "hub/papers/power-dividers/10.3390_electronics15091839.pdf",
+    "locator": "PDF 第 1 页，题名与摘要",
+    "details": {
+      "scope": "本地文献定位。适用叠层、参数及验证条件须查正文。",
+      "doi": "10.3390/electronics15091839"
+    }
+  }
+]

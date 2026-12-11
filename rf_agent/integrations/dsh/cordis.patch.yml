@@ -1,0 +1,13 @@
+- insert:
+    - id: rf-design-workbench
+      name: '@rfdesignbench/dsh-rf-tools'
+    - id: preset-rfdesignbench
+      name: '@deepseek-ai/dsh-agent-preset'
+      config:
+        id: rfdesignbench
+        name: RF 设计
+        description: HFSS 建模审核与物理反馈
+        order: 25
+        plugins:
+          - id: rf-agent-tools
+            name: '@rfdesignbench/dsh-rf-tools/tools'

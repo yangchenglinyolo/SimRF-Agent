@@ -1,0 +1,276 @@
+{
+  "id": "ch9-method-termination-contrast",
+  "layer": "L2",
+  "kind": "method",
+  "status": "published",
+  "title": "负载改变时几何改动的反射方向与相干叠加",
+  "source": "runs/rf_agent/ch9-passive/termination_contrast/termination_contrast.py",
+  "tags": "七族无源器件 负载失配 端口反射 干涉项 端接反事实 反射方向 翻转 单支节 地回流",
+  "summary": "从原生 Touchstone 比较同一改动在两个负载下的反射方向，分解端口回波，并以每一对工程的末三轮自适应矩阵复核中心方向。",
+  "locator": "七个已登记的 L3 对照，含 19 个参与中心比较的工程及其 57 份原生轮次矩阵。",
+  "details": {
+    "topic": "passive_rf",
+    "scope": "P1 入射、P2 接 50 或 100 Ω，其余物理端口匹配，所有波使用原 50 Ω 基准。",
+    "principle": "把加载反射写作直接反射加上从 P2 返回的复波，在功率域保留交叉项。比较同一负载下候选减对照的变化。",
+    "initialize": "固定器件、比较组、频率与端口次序。相反方向的两个负载之间可二分求一个反射功率相等的位置。",
+    "geometry": "单支节同时核对地与基板的四组条件对照，保留全部既有几何和 HFSS 模型。",
+    "validation": "中心频率上每端三轮形成九组组合，复核两种负载下的变化符号，同时检查最后的自适应矩阵与扫频导出的差异。",
+    "repair": "负载切换使结论反向时，保留规格指定的负载，先核对负载回波和干涉项。电流路径归因需要另有场证据。",
+    "center_passes": {
+      "ch9-m1-m4-coupler": {
+        "A0": {
+          "matrices": [
+            "runs/rf_agent/ch9-passive/termination_contrast/coupler/A0/DV105_SOL41_M8_V0.sd",
+            "runs/rf_agent/ch9-passive/termination_contrast/coupler/A0/DV105_SOL41_M9_V0.sd",
+            "runs/rf_agent/ch9-passive/termination_contrast/coupler/A0/DV105_SOL41_M10_V0.sd"
+          ],
+          "project": "runs/rf_agent/ch9-passive/coupler/A0/coupler_A0.aedt",
+          "export": "runs/rf_agent/ch9-passive/coupler/A0/native.s4p"
+        },
+        "F": {
+          "matrices": [
+            "runs/rf_agent/ch9-passive/termination_contrast/coupler/F/DV106_SOL41_M7_V0.sd",
+            "runs/rf_agent/ch9-passive/termination_contrast/coupler/F/DV106_SOL41_M8_V0.sd",
+            "runs/rf_agent/ch9-passive/termination_contrast/coupler/F/DV106_SOL41_M9_V0.sd"
+          ],
+          "project": "runs/rf_agent/ch9-passive/coupler/F/coupler_F.aedt",
+          "export": "runs/rf_agent/ch9-passive/coupler/F/native.s4p"
+        }
+      },
+      "ch9-m1-m4-divider": {
+        "A0": {
+          "matrices": [
+            "runs/rf_agent/ch9-passive/termination_contrast/divider/A0/DV114_SOL37_M7_V0.sd",
+            "runs/rf_agent/ch9-passive/termination_contrast/divider/A0/DV114_SOL37_M8_V0.sd",
+            "runs/rf_agent/ch9-passive/termination_contrast/divider/A0/DV114_SOL37_M9_V0.sd"
+          ],
+          "project": "runs/rf_agent/ch9-passive/divider/A0/divider_A0.aedt",
+          "export": "runs/rf_agent/ch9-passive/divider/A0/native.s3p"
+        },
+        "F": {
+          "matrices": [
+            "runs/rf_agent/ch9-passive/termination_contrast/divider/F/DV115_SOL37_M7_V0.sd",
+            "runs/rf_agent/ch9-passive/termination_contrast/divider/F/DV115_SOL37_M8_V0.sd",
+            "runs/rf_agent/ch9-passive/termination_contrast/divider/F/DV115_SOL37_M9_V0.sd"
+          ],
+          "project": "runs/rf_agent/ch9-passive/divider/F/divider_F.aedt",
+          "export": "runs/rf_agent/ch9-passive/divider/F/native.s3p"
+        }
+      },
+      "ch9-m1-m4-filter": {
+        "A0": {
+          "matrices": [
+            "runs/rf_agent/ch9-passive/termination_contrast/filter/A0/DV1693_SOL1629_M8_V0.sd",
+            "runs/rf_agent/ch9-passive/termination_contrast/filter/A0/DV1693_SOL1629_M9_V0.sd",
+            "runs/rf_agent/ch9-passive/termination_contrast/filter/A0/DV1693_SOL1629_M10_V0.sd"
+          ],
+          "project": "runs/rf_agent/ch9-passive/filter/A0/filter_A0.aedt",
+          "export": "runs/rf_agent/ch9-passive/filter/A0/native.s2p"
+        },
+        "F": {
+          "matrices": [
+            "runs/rf_agent/ch9-passive/termination_contrast/filter/F/DV1693_SOL1629_M9_V0.sd",
+            "runs/rf_agent/ch9-passive/termination_contrast/filter/F/DV1693_SOL1629_M10_V0.sd",
+            "runs/rf_agent/ch9-passive/termination_contrast/filter/F/DV1693_SOL1629_M11_V0.sd"
+          ],
+          "project": "runs/rf_agent/ch9-passive/filter/F/filter_F.aedt",
+          "export": "runs/rf_agent/ch9-passive/filter/F/native.s2p"
+        }
+      },
+      "ch9-m1-m4-matching": {
+        "B": {
+          "matrices": [
+            "runs/rf_agent/ch9-passive/termination_contrast/matching/B/DV32_SOL30_M8_V0.sd",
+            "runs/rf_agent/ch9-passive/termination_contrast/matching/B/DV32_SOL30_M9_V0.sd",
+            "runs/rf_agent/ch9-passive/termination_contrast/matching/B/DV32_SOL30_M10_V0.sd"
+          ],
+          "project": "runs/rf_agent/ch9-passive/matching/B/stub_B_rebuild.aedt",
+          "export": "runs/rf_agent/ch9-passive/matching/B/B.s2p"
+        },
+        "C": {
+          "matrices": [
+            "runs/rf_agent/ch9-passive/termination_contrast/matching/C/DV32_SOL30_M10_V0.sd",
+            "runs/rf_agent/ch9-passive/termination_contrast/matching/C/DV32_SOL30_M11_V0.sd",
+            "runs/rf_agent/ch9-passive/termination_contrast/matching/C/DV32_SOL30_M12_V0.sd"
+          ],
+          "project": "runs/rf_agent/ch9-passive/matching/C/stub_C_extension.aedt",
+          "export": "runs/rf_agent/ch9-passive/matching/C/C.s2p"
+        },
+        "D": {
+          "matrices": [
+            "runs/rf_agent/ch9-passive/termination_contrast/matching/D/DV32_SOL30_M10_V0.sd",
+            "runs/rf_agent/ch9-passive/termination_contrast/matching/D/DV32_SOL30_M11_V0.sd",
+            "runs/rf_agent/ch9-passive/termination_contrast/matching/D/DV32_SOL30_M12_V0.sd"
+          ],
+          "project": "runs/rf_agent/ch9-passive/matching/D/stub_D_extension.aedt",
+          "export": "runs/rf_agent/ch9-passive/matching/D/D.s2p"
+        },
+        "E": {
+          "matrices": [
+            "runs/rf_agent/ch9-passive/termination_contrast/matching/E/DV32_SOL30_M11_V0.sd",
+            "runs/rf_agent/ch9-passive/termination_contrast/matching/E/DV32_SOL30_M12_V0.sd",
+            "runs/rf_agent/ch9-passive/termination_contrast/matching/E/DV32_SOL30_M13_V0.sd"
+          ],
+          "project": "runs/rf_agent/ch9-passive/matching/E/stub_E_extension.aedt",
+          "export": "runs/rf_agent/ch9-passive/matching/E/E.s2p"
+        },
+        "F": {
+          "matrices": [
+            "runs/rf_agent/ch9-passive/termination_contrast/matching/F/DV32_SOL30_M11_V0.sd",
+            "runs/rf_agent/ch9-passive/termination_contrast/matching/F/DV32_SOL30_M12_V0.sd",
+            "runs/rf_agent/ch9-passive/termination_contrast/matching/F/DV32_SOL30_M13_V0.sd"
+          ],
+          "project": "runs/rf_agent/ch9-passive/matching/F/stub_F.aedt",
+          "export": "runs/rf_agent/ch9-passive/matching/F/F.s2p"
+        },
+        "G": {
+          "matrices": [
+            "runs/rf_agent/ch9-passive/termination_contrast/matching/G/DV32_SOL30_M7_V0.sd",
+            "runs/rf_agent/ch9-passive/termination_contrast/matching/G/DV32_SOL30_M8_V0.sd",
+            "runs/rf_agent/ch9-passive/termination_contrast/matching/G/DV32_SOL30_M9_V0.sd"
+          ],
+          "project": "runs/rf_agent/ch9-passive/matching/G/stub_G.aedt",
+          "export": "runs/rf_agent/ch9-passive/matching/G/G.s2p"
+        },
+        "H": {
+          "matrices": [
+            "runs/rf_agent/ch9-passive/termination_contrast/matching/H/DV32_SOL30_M10_V0.sd",
+            "runs/rf_agent/ch9-passive/termination_contrast/matching/H/DV32_SOL30_M11_V0.sd",
+            "runs/rf_agent/ch9-passive/termination_contrast/matching/H/DV32_SOL30_M12_V0.sd"
+          ],
+          "project": "runs/rf_agent/ch9-passive/matching/H/stub_H.aedt",
+          "export": "runs/rf_agent/ch9-passive/matching/H/H.s2p"
+        }
+      },
+      "ch9-m1-m4-circulator": {
+        "A0": {
+          "matrices": [
+            "runs/rf_agent/ch9-passive/termination_contrast/circulator/A0/DV956_SOL1_M8_V913.sd",
+            "runs/rf_agent/ch9-passive/termination_contrast/circulator/A0/DV956_SOL1_M9_V913.sd",
+            "runs/rf_agent/ch9-passive/termination_contrast/circulator/A0/DV956_SOL1_M10_V913.sd"
+          ],
+          "project": "runs/rf_agent/ch9-passive/circulator/A0/circulator_A0.aedt",
+          "export": "runs/rf_agent/ch9-passive/circulator/A0/native.s3p"
+        },
+        "F": {
+          "matrices": [
+            "runs/rf_agent/ch9-passive/termination_contrast/circulator/F/DV956_SOL1_M8_V960.sd",
+            "runs/rf_agent/ch9-passive/termination_contrast/circulator/F/DV956_SOL1_M9_V960.sd",
+            "runs/rf_agent/ch9-passive/termination_contrast/circulator/F/DV956_SOL1_M10_V960.sd"
+          ],
+          "project": "runs/rf_agent/ch9-passive/circulator/F/circulator_F.aedt",
+          "export": "runs/rf_agent/ch9-passive/circulator/F/native.s3p"
+        }
+      },
+      "ch9-m1-m4-diplexer": {
+        "A0": {
+          "matrices": [
+            "runs/rf_agent/ch9-passive/termination_contrast/diplexer/A0/DV109_SOL47_M7_V0.sd",
+            "runs/rf_agent/ch9-passive/termination_contrast/diplexer/A0/DV109_SOL47_M8_V0.sd",
+            "runs/rf_agent/ch9-passive/termination_contrast/diplexer/A0/DV109_SOL47_M9_V0.sd"
+          ],
+          "project": "runs/rf_agent/ch9-passive/diplexer/A0/diplexer_A0.aedt",
+          "export": "runs/rf_agent/ch9-passive/diplexer/A0/native.s3p"
+        },
+        "F": {
+          "matrices": [
+            "runs/rf_agent/ch9-passive/termination_contrast/diplexer/F/DV110_SOL47_M8_V0.sd",
+            "runs/rf_agent/ch9-passive/termination_contrast/diplexer/F/DV110_SOL47_M9_V0.sd",
+            "runs/rf_agent/ch9-passive/termination_contrast/diplexer/F/DV110_SOL47_M10_V0.sd"
+          ],
+          "project": "runs/rf_agent/ch9-passive/diplexer/F/diplexer_F.aedt",
+          "export": "runs/rf_agent/ch9-passive/diplexer/F/native.s3p"
+        }
+      },
+      "ch9-m1-m4-balun": {
+        "A0": {
+          "matrices": [
+            "runs/rf_agent/ch9-passive/termination_contrast/balun/A0/DV119_SOL55_M5_V0.sd",
+            "runs/rf_agent/ch9-passive/termination_contrast/balun/A0/DV119_SOL55_M6_V0.sd",
+            "runs/rf_agent/ch9-passive/termination_contrast/balun/A0/DV119_SOL55_M7_V0.sd"
+          ],
+          "project": "runs/rf_agent/ch9-passive/balun/A0/balun_A0.aedt",
+          "export": "runs/rf_agent/ch9-passive/balun/A0/native.s4p"
+        },
+        "F": {
+          "matrices": [
+            "runs/rf_agent/ch9-passive/termination_contrast/balun/F/DV120_SOL55_M4_V0.sd",
+            "runs/rf_agent/ch9-passive/termination_contrast/balun/F/DV120_SOL55_M5_V0.sd",
+            "runs/rf_agent/ch9-passive/termination_contrast/balun/F/DV120_SOL55_M6_V0.sd"
+          ],
+          "project": "runs/rf_agent/ch9-passive/balun/F/balun_F.aedt",
+          "export": "runs/rf_agent/ch9-passive/balun/F/native.s4p"
+        }
+      }
+    },
+    "cases": [
+      "ch9-m1-m4-coupler",
+      "ch9-m1-m4-divider",
+      "ch9-m1-m4-filter",
+      "ch9-m1-m4-matching",
+      "ch9-m1-m4-circulator",
+      "ch9-m1-m4-diplexer",
+      "ch9-m1-m4-balun"
+    ],
+    "files": [
+      "runs/rf_agent/ch9-passive/termination_contrast/balun/A0/DV119_SOL55_M5_V0.sd",
+      "runs/rf_agent/ch9-passive/termination_contrast/balun/A0/DV119_SOL55_M6_V0.sd",
+      "runs/rf_agent/ch9-passive/termination_contrast/balun/A0/DV119_SOL55_M7_V0.sd",
+      "runs/rf_agent/ch9-passive/termination_contrast/balun/F/DV120_SOL55_M4_V0.sd",
+      "runs/rf_agent/ch9-passive/termination_contrast/balun/F/DV120_SOL55_M5_V0.sd",
+      "runs/rf_agent/ch9-passive/termination_contrast/balun/F/DV120_SOL55_M6_V0.sd",
+      "runs/rf_agent/ch9-passive/termination_contrast/circulator/A0/DV956_SOL1_M10_V913.sd",
+      "runs/rf_agent/ch9-passive/termination_contrast/circulator/A0/DV956_SOL1_M8_V913.sd",
+      "runs/rf_agent/ch9-passive/termination_contrast/circulator/A0/DV956_SOL1_M9_V913.sd",
+      "runs/rf_agent/ch9-passive/termination_contrast/circulator/F/DV956_SOL1_M10_V960.sd",
+      "runs/rf_agent/ch9-passive/termination_contrast/circulator/F/DV956_SOL1_M8_V960.sd",
+      "runs/rf_agent/ch9-passive/termination_contrast/circulator/F/DV956_SOL1_M9_V960.sd",
+      "runs/rf_agent/ch9-passive/termination_contrast/coupler/A0/DV105_SOL41_M10_V0.sd",
+      "runs/rf_agent/ch9-passive/termination_contrast/coupler/A0/DV105_SOL41_M8_V0.sd",
+      "runs/rf_agent/ch9-passive/termination_contrast/coupler/A0/DV105_SOL41_M9_V0.sd",
+      "runs/rf_agent/ch9-passive/termination_contrast/coupler/F/DV106_SOL41_M7_V0.sd",
+      "runs/rf_agent/ch9-passive/termination_contrast/coupler/F/DV106_SOL41_M8_V0.sd",
+      "runs/rf_agent/ch9-passive/termination_contrast/coupler/F/DV106_SOL41_M9_V0.sd",
+      "runs/rf_agent/ch9-passive/termination_contrast/diplexer/A0/DV109_SOL47_M7_V0.sd",
+      "runs/rf_agent/ch9-passive/termination_contrast/diplexer/A0/DV109_SOL47_M8_V0.sd",
+      "runs/rf_agent/ch9-passive/termination_contrast/diplexer/A0/DV109_SOL47_M9_V0.sd",
+      "runs/rf_agent/ch9-passive/termination_contrast/diplexer/F/DV110_SOL47_M10_V0.sd",
+      "runs/rf_agent/ch9-passive/termination_contrast/diplexer/F/DV110_SOL47_M8_V0.sd",
+      "runs/rf_agent/ch9-passive/termination_contrast/diplexer/F/DV110_SOL47_M9_V0.sd",
+      "runs/rf_agent/ch9-passive/termination_contrast/divider/A0/DV114_SOL37_M7_V0.sd",
+      "runs/rf_agent/ch9-passive/termination_contrast/divider/A0/DV114_SOL37_M8_V0.sd",
+      "runs/rf_agent/ch9-passive/termination_contrast/divider/A0/DV114_SOL37_M9_V0.sd",
+      "runs/rf_agent/ch9-passive/termination_contrast/divider/F/DV115_SOL37_M7_V0.sd",
+      "runs/rf_agent/ch9-passive/termination_contrast/divider/F/DV115_SOL37_M8_V0.sd",
+      "runs/rf_agent/ch9-passive/termination_contrast/divider/F/DV115_SOL37_M9_V0.sd",
+      "runs/rf_agent/ch9-passive/termination_contrast/filter/A0/DV1693_SOL1629_M10_V0.sd",
+      "runs/rf_agent/ch9-passive/termination_contrast/filter/A0/DV1693_SOL1629_M8_V0.sd",
+      "runs/rf_agent/ch9-passive/termination_contrast/filter/A0/DV1693_SOL1629_M9_V0.sd",
+      "runs/rf_agent/ch9-passive/termination_contrast/filter/F/DV1693_SOL1629_M10_V0.sd",
+      "runs/rf_agent/ch9-passive/termination_contrast/filter/F/DV1693_SOL1629_M11_V0.sd",
+      "runs/rf_agent/ch9-passive/termination_contrast/filter/F/DV1693_SOL1629_M9_V0.sd",
+      "runs/rf_agent/ch9-passive/termination_contrast/matching/B/DV32_SOL30_M10_V0.sd",
+      "runs/rf_agent/ch9-passive/termination_contrast/matching/B/DV32_SOL30_M8_V0.sd",
+      "runs/rf_agent/ch9-passive/termination_contrast/matching/B/DV32_SOL30_M9_V0.sd",
+      "runs/rf_agent/ch9-passive/termination_contrast/matching/C/DV32_SOL30_M10_V0.sd",
+      "runs/rf_agent/ch9-passive/termination_contrast/matching/C/DV32_SOL30_M11_V0.sd",
+      "runs/rf_agent/ch9-passive/termination_contrast/matching/C/DV32_SOL30_M12_V0.sd",
+      "runs/rf_agent/ch9-passive/termination_contrast/matching/D/DV32_SOL30_M10_V0.sd",
+      "runs/rf_agent/ch9-passive/termination_contrast/matching/D/DV32_SOL30_M11_V0.sd",
+      "runs/rf_agent/ch9-passive/termination_contrast/matching/D/DV32_SOL30_M12_V0.sd",
+      "runs/rf_agent/ch9-passive/termination_contrast/matching/E/DV32_SOL30_M11_V0.sd",
+      "runs/rf_agent/ch9-passive/termination_contrast/matching/E/DV32_SOL30_M12_V0.sd",
+      "runs/rf_agent/ch9-passive/termination_contrast/matching/E/DV32_SOL30_M13_V0.sd",
+      "runs/rf_agent/ch9-passive/termination_contrast/matching/F/DV32_SOL30_M11_V0.sd",
+      "runs/rf_agent/ch9-passive/termination_contrast/matching/F/DV32_SOL30_M12_V0.sd",
+      "runs/rf_agent/ch9-passive/termination_contrast/matching/F/DV32_SOL30_M13_V0.sd",
+      "runs/rf_agent/ch9-passive/termination_contrast/matching/G/DV32_SOL30_M7_V0.sd",
+      "runs/rf_agent/ch9-passive/termination_contrast/matching/G/DV32_SOL30_M8_V0.sd",
+      "runs/rf_agent/ch9-passive/termination_contrast/matching/G/DV32_SOL30_M9_V0.sd",
+      "runs/rf_agent/ch9-passive/termination_contrast/matching/H/DV32_SOL30_M10_V0.sd",
+      "runs/rf_agent/ch9-passive/termination_contrast/matching/H/DV32_SOL30_M11_V0.sd",
+      "runs/rf_agent/ch9-passive/termination_contrast/matching/H/DV32_SOL30_M12_V0.sd",
+      "runs/rf_agent/ch9-passive/termination_contrast/termination_contrast.py"
+    ]
+  }
+}

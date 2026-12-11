@@ -1,0 +1,73 @@
+{
+  "id": "passive-design-two-section",
+  "layer": "L3",
+  "kind": "hfss_trace",
+  "status": "published",
+  "title": "两节四分之一波阻抗变换器的原生 HFSS 设计",
+  "tags": "multisection quarter wave transformer 双节 四分之一波 变换器 宽带匹配 2.4 GHz RO4350B 无源微带 物理设计",
+  "summary": "P2 接 100 Ω 时，1.92、2.4 GHz 与带内最差反射分别为 -28.49、-25.88、-23.39 dB。",
+  "source": "runs/rf_agent/passive-designs-20261126/two_section/measurements.json",
+  "locator": "原生 HFSS 归档及 measurements.json 指标",
+  "details": {
+    "scope": "原型仿真。RO4350B，介质 0.762 mm，铜厚 0.035 mm。1.2–4.8 GHz 共 301 点，中心 2.4 GHz。匹配器评价采用 P2 接 100 Ω。",
+    "topic": "passive_rf",
+    "related": [
+      "ch9-m1-m4-matching"
+    ],
+    "project": "runs/rf_agent/passive-designs-20261126/two_section/two_section.aedt",
+    "log": "runs/rf_agent/passive-designs-20261126/two_section/session.json",
+    "exports": [
+      "runs/rf_agent/passive-designs-20261126/two_section/native.s2p"
+    ],
+    "native_runs": [
+      {
+        "project": "runs/rf_agent/passive-designs-20261126/two_section/two_section.aedt",
+        "export": "runs/rf_agent/passive-designs-20261126/two_section/native.s2p",
+        "log": "runs/rf_agent/passive-designs-20261126/two_section/session.json",
+        "readback": "runs/rf_agent/passive-designs-20261126/two_section/readback_review.json",
+        "convergence": "runs/rf_agent/passive-designs-20261126/two_section/solve.conv",
+        "profile": "runs/rf_agent/passive-designs-20261126/two_section/solve.prof",
+        "original_project": "<HFSS_WORK_DIR>/rf-v5/chapter9/passive_set/two_section/two_section.aedt",
+        "design": "two_section",
+        "arm": "two_section"
+      }
+    ],
+    "files": [
+      "runs/rf_agent/passive-designs-20261126/scripts/assess.py",
+      "runs/rf_agent/passive-designs-20261126/scripts/build_and_solve.py",
+      "runs/rf_agent/passive-designs-20261126/scripts/layouts.py",
+      "runs/rf_agent/passive-designs-20261126/scripts/retune.py",
+      "runs/rf_agent/passive-designs-20261126/scripts/solve_geometry.inc",
+      "runs/rf_agent/passive-designs-20261126/two_section/layout.json",
+      "runs/rf_agent/passive-designs-20261126/two_section/measurements.json",
+      "runs/rf_agent/passive-designs-20261126/two_section/native.s2p",
+      "runs/rf_agent/passive-designs-20261126/two_section/presolve.aedt",
+      "runs/rf_agent/passive-designs-20261126/two_section/readback_review.json",
+      "runs/rf_agent/passive-designs-20261126/two_section/session.json",
+      "runs/rf_agent/passive-designs-20261126/two_section/solve.conv",
+      "runs/rf_agent/passive-designs-20261126/two_section/solve.prof",
+      "runs/rf_agent/passive-designs-20261126/two_section/two_section.aedt"
+    ],
+    "metrics": {
+      "two_section": {
+        "S11_2p4": -11.059125649489058,
+        "S21_1p2": -0.4848995322594008,
+        "S21_2p4": -0.4779742542459928,
+        "S21_4p8": -0.34598312099648176,
+        "native_sweep_points": 301,
+        "center_GHz": 2.4,
+        "passivity": "pass",
+        "passes": 9,
+        "last_two_delta_s": [
+          0.0084862,
+          0.0069374
+        ],
+        "G100_1p92": -28.491250310328407,
+        "G100_2p4": -25.876656286917555,
+        "G100_worst": -23.391513462993036,
+        "G100_worst_at": 2.88
+      }
+    },
+    "maturity": "已求解的原生模型。尚无样机测量。"
+  }
+}

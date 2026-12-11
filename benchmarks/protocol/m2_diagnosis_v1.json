@@ -1,0 +1,106 @@
+{
+  "schema_version": "rfdesignbench.m2_diagnosis.v1",
+  "protocol_id": "RFDesignBench-M2-PredictThenTest-v1",
+  "status": "frozen",
+  "created_utc": "2026-11-30T04:40:00Z",
+  "description": "Six-module predict-then-test root-cause diagnosis loop inspired by Reiter model-based diagnosis and POPPER sequential falsification under a fixed HFSS simulation budget.",
+  "design_principles": {
+    "avoid_uncalibrated_llm_probabilities": true,
+    "avoid_formal_causal_graphs": true,
+    "deterministic_physics_verification": true,
+    "explicit_abstention_on_budget_exhaustion": true,
+    "first_closed_loop_pilot_family": "branchline"
+  },
+  "modules": {
+    "HypothesisGenerator": {
+      "role": "Propose a bounded set (2-5) of competing, component-specific physical hypotheses grounded in baseline M1 validity/consistency/spec facts.",
+      "input_schema": ["m1_report", "device_family", "baseline_geometry", "permitted_interventions"],
+      "output_fields": {
+        "hypothesis_id": "string (e.g. H1)",
+        "component": "string (component or parameter group)",
+        "suspected_parameters": ["string"],
+        "mechanism": "string",
+        "observable_signature": "string",
+        "status": "active"
+      }
+    },
+    "PredictionRegistry": {
+      "role": "Freeze directional predictions, assumptions, controlled variables, and numerical verification thresholds BEFORE executing or inspecting test evidence.",
+      "freeze_before_test_required": true,
+      "allowed_directions": [
+        "increase",
+        "decrease",
+        "shift_up",
+        "shift_down",
+        "no_change",
+        "move_toward_target"
+      ],
+      "output_fields": {
+        "prediction_id": "string",
+        "hypothesis_id": "string",
+        "experiment_id": "string",
+        "observable": "string",
+        "direction": "enum(allowed_directions)",
+        "assumptions": ["string"],
+        "controlled_variables": ["string"],
+        "tolerance_ref": "string (reference to evidence_reliability_v1 empirical tolerance)",
+        "decision_rule": "object (deterministic numeric comparison rule)",
+        "frozen_utc": "ISO-8601 timestamp",
+        "frozen_sha256": "SHA-256 of canonical prediction JSON prior to test execution"
+      }
+    },
+    "ExperimentDesigner": {
+      "role": "Generate candidate feasible single-variable experiments within the predeclared action space (and map to archived replay entries when in replay mode).",
+      "constraints": {
+        "single_variable_only": true,
+        "must_belong_to_permitted_interventions": true,
+        "must_not_repeat_executed_experiment": true
+      }
+    },
+    "ExperimentSelector": {
+      "role": "Select the feasible experiment within remaining budget whose frozen predictions maximize pairwise discrimination among active hypotheses.",
+      "selection_criterion": "Maximize count of active hypothesis pairs (Hi, Hj) receiving distinct frozen directional predictions across correlated observables, breaking ties by lower solve cost and cleaner single-parameter isolation."
+    },
+    "PhysicsVerifier": {
+      "role": "Acquire or replay HFSS evidence, enforce evidence_reliability_v1 validity gates, and deterministically evaluate every frozen prediction.",
+      "verdict_labels": ["matched", "contradicted", "not_tested", "indeterminate"],
+      "rules": {
+        "invalid_evidence_sets_all_predictions_to": "indeterminate",
+        "within_reliability_tolerance_classified_as": "no_change_or_indeterminate_per_rule",
+        "deep_null_observables_must_use_linear_mag_and_null_shift": true
+      }
+    },
+    "HypothesisManager": {
+      "role": "Update competing hypotheses after PhysicsVerifier outputs and govern loop termination.",
+      "hypothesis_states": [
+        "active",
+        "supported_consistent",
+        "contradicted_eliminated",
+        "inconclusive_unresolved"
+      ],
+      "transition_rules": {
+        "contradicted_prediction_eliminates_hypothesis": true,
+        "matched_prediction_alone_does_not_prove_uniqueness": true,
+        "propose_new_hypotheses_only_when_all_active_contradicted_and_budget_remains": true
+      },
+      "stopping_conditions": [
+        "single_surviving_consistent_hypothesis_with_verified_evidence",
+        "budget_exhausted_report_unresolved_competing_hypotheses",
+        "no_feasible_discriminating_experiment_remains"
+      ]
+    }
+  },
+  "loop_trace_required_fields": [
+    "task_id",
+    "budget_total",
+    "budget_spent",
+    "initial_m1_report",
+    "hypotheses_history",
+    "frozen_predictions",
+    "selected_experiments",
+    "verification_outcomes",
+    "final_diagnosis_status",
+    "surviving_hypotheses",
+    "abstained"
+  ]
+}

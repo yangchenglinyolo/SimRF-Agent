@@ -1,0 +1,56 @@
+{
+  "schema_version": "rfdesignbench.dual_loop.design.v0.1",
+  "status": "design_only_not_runtime_integrated",
+  "date": "2026-10-30",
+  "design_document": "docs/RFDesignBench_双闭环核心架构.md",
+  "research_title": "Physics-Grounded Dual-Loop RF Design Agents: Reliable Parametric Modeling and Evidence-Driven Electromagnetic Repair",
+  "shared_planning": ["architecture", "requirements_allocation", "interface_contracts", "dependency_graph", "resource_budget"],
+  "loops": {
+    "modeling": {
+      "question": "Can the exact candidate be built correctly?",
+      "stages": ["physics_precalculation", "template_selection", "geometry_compile", "native_build", "build_validation", "bounded_modeling_repair"],
+      "exit_gate": "BUILD_VERIFIED",
+      "failure_blocks_simulation": true
+    },
+    "physics_feedback": {
+      "question": "What evidence-supported intervention can satisfy the frozen RF requirements?",
+      "stages": ["solve_evidence_validation", "feature_extraction", "requirement_violation_analysis", "competing_hypotheses", "controlled_intervention", "bounded_repair", "before_after_evaluation"],
+      "repair_returns_to_modeling": true,
+      "performance_pass_is_separate_from_solve_verified": true
+    }
+  },
+  "candidate_status_fields": ["build_status", "solve_validity", "performance_status", "acceptance_status"],
+  "missing_required_evidence": "UNKNOWN",
+  "patch_required_fields": ["parent_candidate_id", "hypothesis_ids", "evidence_ids", "target_region", "allowed_changes", "bounds", "expected_response", "discriminating_observation", "cost_limit", "rollback_candidate_id"],
+  "candidate_identity_required": ["requirements_version", "allocation_version", "recipe", "stackup_source", "template_version", "builder_version", "solver_version", "solver_configuration", "port_reference_planes", "neighborhood", "evidence_hashes"],
+  "coordination_rules": {
+    "single_coordinator": true,
+    "independent_agent_platforms": false,
+    "changed_dependencies_invalidate_evidence": true,
+    "minimum_repair_scope": "smallest necessary region supported by evidence",
+    "best_valid_candidate_is_not_accepted_candidate": true,
+    "budget_exhaustion_is_not_success": true,
+    "frozen_thresholds_may_change_during_search": false,
+    "independent_acceptance_required": true
+  },
+  "budget_dimensions": ["modeling_attempts", "ads_solves", "hfss_solves", "solver_wall_time", "total_wall_time", "agent_calls", "independent_acceptance_cost"],
+  "knowledge": {
+    "types": ["modeling_experience", "physics_diagnosis_experience"],
+    "maturity": ["PROPOSED", "TESTED", "VERIFIED_IN_SCOPE"],
+    "agent_speculation_is_verified": false,
+    "promotion_requires_scoped_evidence": true
+  },
+  "mvp": [
+    {"id": "modeling_loop_v1", "status": "partial", "scope": ["microstrip", "wilkinson", "via_transition", "structured_modeling_repair"]},
+    {"id": "physics_feedback_loop_v1", "status": "pending_integration", "scope": ["real_touchstone", "s_parameters_and_impedance_features", "competing_hypotheses", "controlled_interventions"]},
+    {"id": "closed_loop_coordinator_v1", "status": "pending_integration", "scope": ["bounded_patches", "modeling_regating", "dependency_invalidation", "budget_and_rollback", "candidate_freeze", "independent_acceptance"]}
+  ],
+  "experiments": {
+    "rq1": ["free_code", "template_only", "physics_constrained_compilation"],
+    "rq2": ["random_search", "performance_feedback", "rule_diagnosis", "full_cl_pvda"],
+    "factorial_ablation": ["neither", "modeling_only", "physics_feedback_only", "both"],
+    "equal_total_resource_budget": true,
+    "disabled_loop_preserves_basic_validity_gates": true,
+    "unverified_natural_root_causes_are_ground_truth": false
+  }
+}

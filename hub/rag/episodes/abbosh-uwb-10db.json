@@ -1,0 +1,45 @@
+{
+  "id": "abbosh-uwb-10db",
+  "layer": "L3",
+  "kind": "hfss_trace",
+  "status": "published",
+  "title": "Abbosh UWB 10 dB 超宽带耦合器 HFSS 案例",
+  "summary": "Abbosh 2007 10 dB 宽边开槽耦合器。在 3.10–10.60 GHz 的 151 个 50 Ω 板边样点通过，耦合 8.531–11.469 dB，最小回损 23.94 dB、隔离 29.33 dB，最小余量 +0.03110 dB。更紧设置下离散关键点 9/9。较松设置下 150/151，3.10 GHz 耦合超限 0.024 dB。",
+  "tags": "Abbosh Bialkowski UWB 10dB 超宽带 耦合器 宽边耦合 开槽地 HFSS 论文复现",
+  "source": "runs/rf_agent/abbosh-uwb-2007/10dB/acceptance.json",
+  "locator": "metrics、thresholds、solver 和原始导出；论文 DOI 10.1109/TMTT.2006.889150 Table I",
+  "details": {
+    "scope": "仅适用于本案例板材、几何和 50 Ω 板边参考面，采用记录的 HFSS 设置。验收覆盖 151 个样点。制造公差、SMA 实装及实测待核。",
+    "project": "runs/rf_agent/abbosh-uwb-2007/hfss/sensitivity/10db-r3-aux102-p2470/10dB/abbosh.aedt",
+    "log": "runs/rf_agent/abbosh-uwb-2007/hfss/sensitivity/10db-r3-aux102-p2470/10dB/solve.log",
+    "exports": [
+      "runs/rf_agent/abbosh-uwb-2007/hfss/sensitivity/10db-r3-aux102-p2470/10dB/abbosh.s4p"
+    ],
+    "files": [
+      "runs/rf_agent/abbosh-uwb-2007/hfss/sensitivity/10db-r3-aux102-p2470/10dB/abbosh.aedt",
+      "runs/rf_agent/abbosh-uwb-2007/hfss/sensitivity/10db-r3-aux102-p2470/10dB/abbosh.s4p",
+      "runs/rf_agent/abbosh-uwb-2007/hfss/sensitivity/10db-r3-aux102-p2470/10dB/geometry.json",
+      "runs/rf_agent/abbosh-uwb-2007/hfss/sensitivity/10db-r3-aux102-p2470/10dB/run.json",
+      "runs/rf_agent/abbosh-uwb-2007/hfss/sensitivity/10db-r3-aux102-p2470/10dB/convergence.prop",
+      "runs/rf_agent/abbosh-uwb-2007/hfss/sensitivity/10db-r3-aux102-p2470/10dB/result.jpg",
+      "runs/rf_agent/abbosh-uwb-2007/hfss/sensitivity/10db-r3-aux102-p2470/10dB/views/top.jpg",
+      "runs/rf_agent/abbosh-uwb-2007/hfss/sensitivity/10db-r3-aux102-p2470/10dB/views/bottom.jpg",
+      "runs/rf_agent/abbosh-uwb-2007/hfss/sensitivity/10db-r3-aux102-p2470/10dB/views/right.jpg",
+      "runs/rf_agent/abbosh-uwb-2007/hfss/sensitivity/10db-r3-aux102-p2470/10dB/views/isometric.jpg",
+      "runs/rf_agent/abbosh-uwb-2007/hfss/sensitivity/10db-r3-aux102-p2470/10dB/views/section.jpg",
+      "runs/rf_agent/abbosh-uwb-2007/hfss/sensitivity/10db-r3-aux102-p2470/10dB/views/views.json",
+      "runs/rf_agent/abbosh-uwb-2007/10dB/discrete/abbosh.aedt",
+      "runs/rf_agent/abbosh-uwb-2007/10dB/discrete/source-geometry.json",
+      "runs/rf_agent/abbosh-uwb-2007/10dB/discrete/witness.s4p",
+      "runs/rf_agent/abbosh-uwb-2007/10dB/discrete/witness.json",
+      "runs/rf_agent/abbosh-uwb-2007/10dB/discrete/convergence.prop",
+      "runs/rf_agent/abbosh-uwb-2007/10dB/margin-verification.json",
+      "runs/rf_agent/abbosh-uwb-2007/10dB/table-i-baseline/abbosh.aedt",
+      "runs/rf_agent/abbosh-uwb-2007/10dB/table-i-baseline/abbosh.s4p",
+      "runs/rf_agent/abbosh-uwb-2007/10dB/table-i-baseline/geometry.json",
+      "runs/rf_agent/abbosh-uwb-2007/10dB/table-i-baseline/convergence.prop",
+      "runs/rf_agent/abbosh-uwb-2007/model-evidence-v01/acceptance-replay.json",
+      "runs/rf_agent/abbosh-uwb-2007/model-evidence-v01/10dB/provenance.json"
+    ]
+  }
+}

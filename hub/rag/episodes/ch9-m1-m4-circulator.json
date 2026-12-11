@@ -1,0 +1,175 @@
+{
+  "id": "ch9-m1-m4-circulator",
+  "layer": "L3",
+  "kind": "reviewed_intervention",
+  "status": "published",
+  "title": "铁氧体环行器的 M1–M4 单变量 HFSS 对照",
+  "summary": "内部偏置 39780 → 39700 A/m。低频变化未分辨。小幅读数下降且与预测方向冲突，M4 退回 L3，工程改善尚待更细网格复验。",
+  "tags": "ferrite circulator isolator 环行器 隔离器 非互易 磁偏置 未分辨 第九章 M1 M2 M3 M4 P2 100Ω 低频 中心 全带最差 HFSS 无源器件",
+  "source": "runs/rf_agent/ch9-passive/circulator/result.json",
+  "locator": "候选 F 与 A0 的同会话读回和带载反射对照",
+  "details": {
+    "scope": "P1 入射归一，P2 接 100 Ω，其余端口匹配 50 Ω。评价带 7.5–8.5 GHz，中心 8 GHz。候选 F 的直接对照为 A0。",
+    "topic": "passive_rf",
+    "intervention": "内部偏置 39780 → 39700 A/m",
+    "controlled_conditions": "P1 入射归一，P2 接 100 Ω，其余端口匹配 50 Ω。评价带 7.5–8.5 GHz，中心 8 GHz。候选 F 的直接对照为 A0。",
+    "project": "runs/rf_agent/ch9-passive/circulator/F/circulator_F.aedt",
+    "log": "runs/rf_agent/ch9-passive/circulator/F/session.json",
+    "exports": [
+      "runs/rf_agent/ch9-passive/circulator/A0/native.s3p",
+      "runs/rf_agent/ch9-passive/circulator/A1/native.s3p",
+      "runs/rf_agent/ch9-passive/circulator/A2/native.s3p",
+      "runs/rf_agent/ch9-passive/circulator/A3/native.s3p",
+      "runs/rf_agent/ch9-passive/circulator/F/native.s3p"
+    ],
+    "native_runs": [
+      {
+        "project": "runs/rf_agent/ch9-passive/circulator/A0/circulator_A0.aedt",
+        "export": "runs/rf_agent/ch9-passive/circulator/A0/native.s3p",
+        "log": "runs/rf_agent/ch9-passive/circulator/A0/session.json",
+        "convergence": "runs/rf_agent/ch9-passive/circulator/A0/solve.conv",
+        "profile": "runs/rf_agent/ch9-passive/circulator/A0/solve.prof",
+        "readback": "runs/rf_agent/ch9-passive/circulator/A0/readback.json",
+        "arm": "A0",
+        "original_project": "<HFSS_WORK_DIR>/rf-v5/chapter9/family_loops/circulator/A0/circulator_A0.aedt",
+        "design": "01_FC_uniform_500Gauss"
+      },
+      {
+        "project": "runs/rf_agent/ch9-passive/circulator/A1/circulator_A1.aedt",
+        "export": "runs/rf_agent/ch9-passive/circulator/A1/native.s3p",
+        "log": "runs/rf_agent/ch9-passive/circulator/A1/session.json",
+        "convergence": "runs/rf_agent/ch9-passive/circulator/A1/solve.conv",
+        "profile": "runs/rf_agent/ch9-passive/circulator/A1/solve.prof",
+        "readback": "runs/rf_agent/ch9-passive/circulator/A1/readback.json",
+        "arm": "A1",
+        "original_project": "<HFSS_WORK_DIR>/rf-v5/chapter9/family_loops/circulator/A1/circulator_A1.aedt",
+        "design": "01_FC_uniform_500Gauss"
+      },
+      {
+        "project": "runs/rf_agent/ch9-passive/circulator/A2/circulator_A2.aedt",
+        "export": "runs/rf_agent/ch9-passive/circulator/A2/native.s3p",
+        "log": "runs/rf_agent/ch9-passive/circulator/A2/session.json",
+        "convergence": "runs/rf_agent/ch9-passive/circulator/A2/solve.conv",
+        "profile": "runs/rf_agent/ch9-passive/circulator/A2/solve.prof",
+        "readback": "runs/rf_agent/ch9-passive/circulator/A2/readback.json",
+        "arm": "A2",
+        "original_project": "<HFSS_WORK_DIR>/rf-v5/chapter9/family_loops/circulator/A2/circulator_A2.aedt",
+        "design": "01_FC_uniform_500Gauss"
+      },
+      {
+        "project": "runs/rf_agent/ch9-passive/circulator/A3/circulator_A3.aedt",
+        "export": "runs/rf_agent/ch9-passive/circulator/A3/native.s3p",
+        "log": "runs/rf_agent/ch9-passive/circulator/A3/session.json",
+        "convergence": "runs/rf_agent/ch9-passive/circulator/A3/solve.conv",
+        "profile": "runs/rf_agent/ch9-passive/circulator/A3/solve.prof",
+        "readback": "runs/rf_agent/ch9-passive/circulator/A3/readback.json",
+        "arm": "A3",
+        "original_project": "<HFSS_WORK_DIR>/rf-v5/chapter9/family_loops/circulator/A3/circulator_A3.aedt",
+        "design": "01_FC_uniform_500Gauss"
+      },
+      {
+        "project": "runs/rf_agent/ch9-passive/circulator/F/circulator_F.aedt",
+        "export": "runs/rf_agent/ch9-passive/circulator/F/native.s3p",
+        "log": "runs/rf_agent/ch9-passive/circulator/F/session.json",
+        "convergence": "runs/rf_agent/ch9-passive/circulator/F/solve.conv",
+        "profile": "runs/rf_agent/ch9-passive/circulator/F/solve.prof",
+        "readback": "runs/rf_agent/ch9-passive/circulator/F/readback.json",
+        "arm": "F",
+        "original_project": "<HFSS_WORK_DIR>/rf-v5/chapter9/family_loops/circulator/F/circulator_F.aedt",
+        "design": "01_FC_uniform_500Gauss"
+      }
+    ],
+    "files": [
+      "runs/rf_agent/ch9-passive/circulator/A0/P1_P2.s2p",
+      "runs/rf_agent/ch9-passive/circulator/A0/circulator_A0.aedt",
+      "runs/rf_agent/ch9-passive/circulator/A0/native.s3p",
+      "runs/rf_agent/ch9-passive/circulator/A0/readback.json",
+      "runs/rf_agent/ch9-passive/circulator/A0/restored_files/pre0BCA8260017659580967.blk",
+      "runs/rf_agent/ch9-passive/circulator/A0/session.json",
+      "runs/rf_agent/ch9-passive/circulator/A0/solve.conv",
+      "runs/rf_agent/ch9-passive/circulator/A0/solve.prof",
+      "runs/rf_agent/ch9-passive/circulator/A1/P1_P2.s2p",
+      "runs/rf_agent/ch9-passive/circulator/A1/circulator_A1.aedt",
+      "runs/rf_agent/ch9-passive/circulator/A1/native.s3p",
+      "runs/rf_agent/ch9-passive/circulator/A1/readback.json",
+      "runs/rf_agent/ch9-passive/circulator/A1/restored_files/pre0BCA8260017659580967.blk",
+      "runs/rf_agent/ch9-passive/circulator/A1/session.json",
+      "runs/rf_agent/ch9-passive/circulator/A1/solve.conv",
+      "runs/rf_agent/ch9-passive/circulator/A1/solve.prof",
+      "runs/rf_agent/ch9-passive/circulator/A2/P1_P2.s2p",
+      "runs/rf_agent/ch9-passive/circulator/A2/circulator_A2.aedt",
+      "runs/rf_agent/ch9-passive/circulator/A2/native.s3p",
+      "runs/rf_agent/ch9-passive/circulator/A2/readback.json",
+      "runs/rf_agent/ch9-passive/circulator/A2/restored_files/pre0BCA8260017659580967.blk",
+      "runs/rf_agent/ch9-passive/circulator/A2/session.json",
+      "runs/rf_agent/ch9-passive/circulator/A2/solve.conv",
+      "runs/rf_agent/ch9-passive/circulator/A2/solve.prof",
+      "runs/rf_agent/ch9-passive/circulator/A3/P1_P2.s2p",
+      "runs/rf_agent/ch9-passive/circulator/A3/circulator_A3.aedt",
+      "runs/rf_agent/ch9-passive/circulator/A3/native.s3p",
+      "runs/rf_agent/ch9-passive/circulator/A3/readback.json",
+      "runs/rf_agent/ch9-passive/circulator/A3/restored_files/pre0BCA8260017659580967.blk",
+      "runs/rf_agent/ch9-passive/circulator/A3/session.json",
+      "runs/rf_agent/ch9-passive/circulator/A3/solve.conv",
+      "runs/rf_agent/ch9-passive/circulator/A3/solve.prof",
+      "runs/rf_agent/ch9-passive/circulator/F/P1_P2.s2p",
+      "runs/rf_agent/ch9-passive/circulator/F/circulator_F.aedt",
+      "runs/rf_agent/ch9-passive/circulator/F/native.s3p",
+      "runs/rf_agent/ch9-passive/circulator/F/readback.json",
+      "runs/rf_agent/ch9-passive/circulator/F/restored_files/pre0BCA8260017659580967.blk",
+      "runs/rf_agent/ch9-passive/circulator/F/session.json",
+      "runs/rf_agent/ch9-passive/circulator/F/solve.conv",
+      "runs/rf_agent/ch9-passive/circulator/F/solve.prof",
+      "runs/rf_agent/ch9-passive/circulator/proposal.json",
+      "runs/rf_agent/ch9-passive/circulator/release.json",
+      "runs/rf_agent/ch9-passive/circulator/result.json",
+      "runs/rf_agent/ch9-passive/circulator/study.json"
+    ],
+    "review_file": "runs/rf_agent/ch9-passive/circulator/review.json",
+    "reflection_dB": {
+      "A0": {
+        "low_db": -10.909902005395796,
+        "center_db": -14.1771220587517,
+        "worst_db": -10.909902005395796,
+        "worst_at_GHz": 7.5
+      },
+      "A1": {
+        "low_db": -11.14394140681544,
+        "center_db": -14.885670651133127,
+        "worst_db": -11.14394140681544,
+        "worst_at_GHz": 7.5
+      },
+      "A2": {
+        "low_db": -10.75097169291735,
+        "center_db": -14.169973515083257,
+        "worst_db": -10.75097169291735,
+        "worst_at_GHz": 7.5
+      },
+      "A3": {
+        "low_db": -10.7237571446816,
+        "center_db": -13.774004126695347,
+        "worst_db": -10.7237571446816,
+        "worst_at_GHz": 7.5
+      },
+      "F": {
+        "low_db": -10.912326852158849,
+        "center_db": -14.18339390881912,
+        "worst_db": -10.912326852158849,
+        "worst_at_GHz": 7.5
+      }
+    },
+    "delta_dB": {
+      "low_db": -0.002424846763052102,
+      "center_db": -0.006271850067420814,
+      "worst_db": -0.002424846763052102
+    },
+    "band_GHz": [
+      7.5,
+      8.0,
+      8.5
+    ],
+    "route": "review_L3",
+    "interpretation": "低频变化未分辨。小幅读数下降且与预测方向冲突，M4 退回 L3，工程改善尚待更细网格复验。",
+    "baseline": "A0"
+  }
+}

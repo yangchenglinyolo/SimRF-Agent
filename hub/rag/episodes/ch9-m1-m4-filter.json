@@ -1,0 +1,175 @@
+{
+  "id": "ch9-m1-m4-filter",
+  "layer": "L3",
+  "kind": "reviewed_intervention",
+  "status": "published",
+  "title": "交指带通滤波器的 M1–M4 单变量 HFSS 对照",
+  "summary": "腔体高度 15.9 → 16.5 mm。登记评价带内三项反射读数下降，原生宽扫频同时覆盖两侧阻带。",
+  "tags": "interdigital bandpass filter BPF 交指带通 腔高 谐振 第九章 M1 M2 M3 M4 P2 100Ω 低频 中心 全带最差 HFSS 无源器件",
+  "source": "runs/rf_agent/ch9-passive/filter/result.json",
+  "locator": "候选 F 与 A0 的同会话读回和带载反射对照",
+  "details": {
+    "scope": "P1 入射归一，P2 接 100 Ω，其余端口匹配 50 Ω。评价带 1–2 GHz，中心 1.5 GHz。候选 F 的直接对照为 A0。",
+    "topic": "passive_rf",
+    "intervention": "腔体高度 15.9 → 16.5 mm",
+    "controlled_conditions": "P1 入射归一，P2 接 100 Ω，其余端口匹配 50 Ω。评价带 1–2 GHz，中心 1.5 GHz。候选 F 的直接对照为 A0。",
+    "project": "runs/rf_agent/ch9-passive/filter/F/filter_F.aedt",
+    "log": "runs/rf_agent/ch9-passive/filter/F/session.json",
+    "exports": [
+      "runs/rf_agent/ch9-passive/filter/A0/native.s2p",
+      "runs/rf_agent/ch9-passive/filter/A1/native.s2p",
+      "runs/rf_agent/ch9-passive/filter/A2/native.s2p",
+      "runs/rf_agent/ch9-passive/filter/A3/native.s2p",
+      "runs/rf_agent/ch9-passive/filter/F/native.s2p"
+    ],
+    "native_runs": [
+      {
+        "project": "runs/rf_agent/ch9-passive/filter/A0/filter_A0.aedt",
+        "export": "runs/rf_agent/ch9-passive/filter/A0/native.s2p",
+        "log": "runs/rf_agent/ch9-passive/filter/A0/session.json",
+        "convergence": "runs/rf_agent/ch9-passive/filter/A0/solve.conv",
+        "profile": "runs/rf_agent/ch9-passive/filter/A0/solve.prof",
+        "readback": "runs/rf_agent/ch9-passive/filter/A0/readback.json",
+        "arm": "A0",
+        "original_project": "<HFSS_WORK_DIR>/rf-v5/chapter9/family_loops/filter/A0/filter_A0.aedt",
+        "design": "HFSSDesign1"
+      },
+      {
+        "project": "runs/rf_agent/ch9-passive/filter/A1/filter_A1.aedt",
+        "export": "runs/rf_agent/ch9-passive/filter/A1/native.s2p",
+        "log": "runs/rf_agent/ch9-passive/filter/A1/session.json",
+        "convergence": "runs/rf_agent/ch9-passive/filter/A1/solve.conv",
+        "profile": "runs/rf_agent/ch9-passive/filter/A1/solve.prof",
+        "readback": "runs/rf_agent/ch9-passive/filter/A1/readback.json",
+        "arm": "A1",
+        "original_project": "<HFSS_WORK_DIR>/rf-v5/chapter9/family_loops/filter/A1/filter_A1.aedt",
+        "design": "HFSSDesign1"
+      },
+      {
+        "project": "runs/rf_agent/ch9-passive/filter/A2/filter_A2.aedt",
+        "export": "runs/rf_agent/ch9-passive/filter/A2/native.s2p",
+        "log": "runs/rf_agent/ch9-passive/filter/A2/session.json",
+        "convergence": "runs/rf_agent/ch9-passive/filter/A2/solve.conv",
+        "profile": "runs/rf_agent/ch9-passive/filter/A2/solve.prof",
+        "readback": "runs/rf_agent/ch9-passive/filter/A2/readback.json",
+        "arm": "A2",
+        "original_project": "<HFSS_WORK_DIR>/rf-v5/chapter9/family_loops/filter/A2/filter_A2.aedt",
+        "design": "HFSSDesign1"
+      },
+      {
+        "project": "runs/rf_agent/ch9-passive/filter/A3/filter_A3.aedt",
+        "export": "runs/rf_agent/ch9-passive/filter/A3/native.s2p",
+        "log": "runs/rf_agent/ch9-passive/filter/A3/session.json",
+        "convergence": "runs/rf_agent/ch9-passive/filter/A3/solve.conv",
+        "profile": "runs/rf_agent/ch9-passive/filter/A3/solve.prof",
+        "readback": "runs/rf_agent/ch9-passive/filter/A3/readback.json",
+        "arm": "A3",
+        "original_project": "<HFSS_WORK_DIR>/rf-v5/chapter9/family_loops/filter/A3/filter_A3.aedt",
+        "design": "HFSSDesign1"
+      },
+      {
+        "project": "runs/rf_agent/ch9-passive/filter/F/filter_F.aedt",
+        "export": "runs/rf_agent/ch9-passive/filter/F/native.s2p",
+        "log": "runs/rf_agent/ch9-passive/filter/F/session.json",
+        "convergence": "runs/rf_agent/ch9-passive/filter/F/solve.conv",
+        "profile": "runs/rf_agent/ch9-passive/filter/F/solve.prof",
+        "readback": "runs/rf_agent/ch9-passive/filter/F/readback.json",
+        "arm": "F",
+        "original_project": "<HFSS_WORK_DIR>/rf-v5/chapter9/family_loops/filter/F/filter_F.aedt",
+        "design": "HFSSDesign1"
+      }
+    ],
+    "files": [
+      "runs/rf_agent/ch9-passive/filter/A0/P1_P2.s2p",
+      "runs/rf_agent/ch9-passive/filter/A0/filter_A0.aedt",
+      "runs/rf_agent/ch9-passive/filter/A0/native.s2p",
+      "runs/rf_agent/ch9-passive/filter/A0/readback.json",
+      "runs/rf_agent/ch9-passive/filter/A0/restored_files/pre04EA3607217659575575.blk",
+      "runs/rf_agent/ch9-passive/filter/A0/session.json",
+      "runs/rf_agent/ch9-passive/filter/A0/solve.conv",
+      "runs/rf_agent/ch9-passive/filter/A0/solve.prof",
+      "runs/rf_agent/ch9-passive/filter/A1/P1_P2.s2p",
+      "runs/rf_agent/ch9-passive/filter/A1/filter_A1.aedt",
+      "runs/rf_agent/ch9-passive/filter/A1/native.s2p",
+      "runs/rf_agent/ch9-passive/filter/A1/readback.json",
+      "runs/rf_agent/ch9-passive/filter/A1/restored_files/pre04EA3607217659575575.blk",
+      "runs/rf_agent/ch9-passive/filter/A1/session.json",
+      "runs/rf_agent/ch9-passive/filter/A1/solve.conv",
+      "runs/rf_agent/ch9-passive/filter/A1/solve.prof",
+      "runs/rf_agent/ch9-passive/filter/A2/P1_P2.s2p",
+      "runs/rf_agent/ch9-passive/filter/A2/filter_A2.aedt",
+      "runs/rf_agent/ch9-passive/filter/A2/native.s2p",
+      "runs/rf_agent/ch9-passive/filter/A2/readback.json",
+      "runs/rf_agent/ch9-passive/filter/A2/restored_files/pre04EA3607217659575575.blk",
+      "runs/rf_agent/ch9-passive/filter/A2/session.json",
+      "runs/rf_agent/ch9-passive/filter/A2/solve.conv",
+      "runs/rf_agent/ch9-passive/filter/A2/solve.prof",
+      "runs/rf_agent/ch9-passive/filter/A3/P1_P2.s2p",
+      "runs/rf_agent/ch9-passive/filter/A3/filter_A3.aedt",
+      "runs/rf_agent/ch9-passive/filter/A3/native.s2p",
+      "runs/rf_agent/ch9-passive/filter/A3/readback.json",
+      "runs/rf_agent/ch9-passive/filter/A3/restored_files/pre04EA3607217659575575.blk",
+      "runs/rf_agent/ch9-passive/filter/A3/session.json",
+      "runs/rf_agent/ch9-passive/filter/A3/solve.conv",
+      "runs/rf_agent/ch9-passive/filter/A3/solve.prof",
+      "runs/rf_agent/ch9-passive/filter/F/P1_P2.s2p",
+      "runs/rf_agent/ch9-passive/filter/F/filter_F.aedt",
+      "runs/rf_agent/ch9-passive/filter/F/native.s2p",
+      "runs/rf_agent/ch9-passive/filter/F/readback.json",
+      "runs/rf_agent/ch9-passive/filter/F/restored_files/pre04EA3607217659575575.blk",
+      "runs/rf_agent/ch9-passive/filter/F/session.json",
+      "runs/rf_agent/ch9-passive/filter/F/solve.conv",
+      "runs/rf_agent/ch9-passive/filter/F/solve.prof",
+      "runs/rf_agent/ch9-passive/filter/proposal.json",
+      "runs/rf_agent/ch9-passive/filter/release.json",
+      "runs/rf_agent/ch9-passive/filter/result.json",
+      "runs/rf_agent/ch9-passive/filter/study.json"
+    ],
+    "review_file": "runs/rf_agent/ch9-passive/filter/review.json",
+    "reflection_dB": {
+      "A0": {
+        "low_db": -0.11460767517337286,
+        "center_db": -10.506876251407276,
+        "worst_db": -0.11460767517337286,
+        "worst_at_GHz": 1.0
+      },
+      "A1": {
+        "low_db": -0.035902465177809775,
+        "center_db": -9.815338830770518,
+        "worst_db": -0.035902465177809775,
+        "worst_at_GHz": 1.0
+      },
+      "A2": {
+        "low_db": -0.06367070687004671,
+        "center_db": -10.296508355285578,
+        "worst_db": -0.06367070687004671,
+        "worst_at_GHz": 1.0
+      },
+      "A3": {
+        "low_db": -0.8301411328105123,
+        "center_db": -10.958526799818415,
+        "worst_db": -0.8301411328105123,
+        "worst_at_GHz": 1.0
+      },
+      "F": {
+        "low_db": -0.255915054563842,
+        "center_db": -10.771659618562895,
+        "worst_db": -0.255915054563842,
+        "worst_at_GHz": 1.0
+      }
+    },
+    "delta_dB": {
+      "low_db": -0.14130737939046914,
+      "center_db": -0.26478336715561923,
+      "worst_db": -0.14130737939046914
+    },
+    "band_GHz": [
+      1.0,
+      1.5,
+      2.0
+    ],
+    "route": "stop",
+    "interpretation": "登记评价带内三项反射读数下降，原生宽扫频同时覆盖两侧阻带。",
+    "baseline": "A0"
+  }
+}

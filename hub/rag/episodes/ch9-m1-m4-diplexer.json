@@ -1,0 +1,170 @@
+{
+  "id": "ch9-m1-m4-diplexer",
+  "layer": "L3",
+  "kind": "reviewed_intervention",
+  "status": "published",
+  "title": "LC 双工器的 M1–M4 单变量 HFSS 对照",
+  "summary": "高通电容 1.3 → 1.5 pF。低频反射下降、中心反射升高，低频输出支路的交付功率优势缩小。",
+  "tags": "diplexer duplexer multiplexer 双工器 分波器 多工器 高通支路 电容 第九章 M1 M2 M3 M4 P2 100Ω 低频 中心 全带最差 HFSS 无源器件",
+  "source": "runs/rf_agent/ch9-passive/diplexer/result.json",
+  "locator": "候选 F 与 A0 的同会话读回和带载反射对照",
+  "details": {
+    "scope": "P1 入射归一，P2 接 100 Ω，其余端口匹配 50 Ω。评价带 1.6–3.2 GHz，中心 2.4 GHz。候选 F 的直接对照为 A0。",
+    "topic": "passive_rf",
+    "intervention": "高通电容 1.3 → 1.5 pF",
+    "controlled_conditions": "P1 入射归一，P2 接 100 Ω，其余端口匹配 50 Ω。评价带 1.6–3.2 GHz，中心 2.4 GHz。候选 F 的直接对照为 A0。",
+    "project": "runs/rf_agent/ch9-passive/diplexer/F/diplexer_F.aedt",
+    "log": "runs/rf_agent/ch9-passive/diplexer/F/session.json",
+    "exports": [
+      "runs/rf_agent/ch9-passive/diplexer/A0/native.s3p",
+      "runs/rf_agent/ch9-passive/diplexer/A1/native.s3p",
+      "runs/rf_agent/ch9-passive/diplexer/A2/native.s3p",
+      "runs/rf_agent/ch9-passive/diplexer/A3/native.s3p",
+      "runs/rf_agent/ch9-passive/diplexer/F/native.s3p"
+    ],
+    "native_runs": [
+      {
+        "project": "runs/rf_agent/ch9-passive/diplexer/A0/diplexer_A0.aedt",
+        "export": "runs/rf_agent/ch9-passive/diplexer/A0/native.s3p",
+        "log": "runs/rf_agent/ch9-passive/diplexer/A0/session.json",
+        "convergence": "runs/rf_agent/ch9-passive/diplexer/A0/solve.conv",
+        "profile": "runs/rf_agent/ch9-passive/diplexer/A0/solve.prof",
+        "readback": "runs/rf_agent/ch9-passive/diplexer/A0/readback.json",
+        "arm": "A0",
+        "original_project": "<HFSS_WORK_DIR>/rf-v5/chapter9/family_loops/diplexer/A0/diplexer_A0.aedt",
+        "design": "Diplexer"
+      },
+      {
+        "project": "runs/rf_agent/ch9-passive/diplexer/A1/diplexer_A1.aedt",
+        "export": "runs/rf_agent/ch9-passive/diplexer/A1/native.s3p",
+        "log": "runs/rf_agent/ch9-passive/diplexer/A1/session.json",
+        "convergence": "runs/rf_agent/ch9-passive/diplexer/A1/solve.conv",
+        "profile": "runs/rf_agent/ch9-passive/diplexer/A1/solve.prof",
+        "readback": "runs/rf_agent/ch9-passive/diplexer/A1/readback.json",
+        "arm": "A1",
+        "original_project": "<HFSS_WORK_DIR>/rf-v5/chapter9/family_loops/diplexer/A1/diplexer_A1.aedt",
+        "design": "Diplexer"
+      },
+      {
+        "project": "runs/rf_agent/ch9-passive/diplexer/A2/diplexer_A2.aedt",
+        "export": "runs/rf_agent/ch9-passive/diplexer/A2/native.s3p",
+        "log": "runs/rf_agent/ch9-passive/diplexer/A2/session.json",
+        "convergence": "runs/rf_agent/ch9-passive/diplexer/A2/solve.conv",
+        "profile": "runs/rf_agent/ch9-passive/diplexer/A2/solve.prof",
+        "readback": "runs/rf_agent/ch9-passive/diplexer/A2/readback.json",
+        "arm": "A2",
+        "original_project": "<HFSS_WORK_DIR>/rf-v5/chapter9/family_loops/diplexer/A2/diplexer_A2.aedt",
+        "design": "Diplexer"
+      },
+      {
+        "project": "runs/rf_agent/ch9-passive/diplexer/A3/diplexer_A3.aedt",
+        "export": "runs/rf_agent/ch9-passive/diplexer/A3/native.s3p",
+        "log": "runs/rf_agent/ch9-passive/diplexer/A3/session.json",
+        "convergence": "runs/rf_agent/ch9-passive/diplexer/A3/solve.conv",
+        "profile": "runs/rf_agent/ch9-passive/diplexer/A3/solve.prof",
+        "readback": "runs/rf_agent/ch9-passive/diplexer/A3/readback.json",
+        "arm": "A3",
+        "original_project": "<HFSS_WORK_DIR>/rf-v5/chapter9/family_loops/diplexer/A3/diplexer_A3.aedt",
+        "design": "Diplexer"
+      },
+      {
+        "project": "runs/rf_agent/ch9-passive/diplexer/F/diplexer_F.aedt",
+        "export": "runs/rf_agent/ch9-passive/diplexer/F/native.s3p",
+        "log": "runs/rf_agent/ch9-passive/diplexer/F/session.json",
+        "convergence": "runs/rf_agent/ch9-passive/diplexer/F/solve.conv",
+        "profile": "runs/rf_agent/ch9-passive/diplexer/F/solve.prof",
+        "readback": "runs/rf_agent/ch9-passive/diplexer/F/readback.json",
+        "arm": "F",
+        "original_project": "<HFSS_WORK_DIR>/rf-v5/chapter9/family_loops/diplexer/F/diplexer_F.aedt",
+        "design": "Diplexer"
+      }
+    ],
+    "files": [
+      "runs/rf_agent/ch9-passive/diplexer/A0/P1_P2.s2p",
+      "runs/rf_agent/ch9-passive/diplexer/A0/diplexer_A0.aedt",
+      "runs/rf_agent/ch9-passive/diplexer/A0/native.s3p",
+      "runs/rf_agent/ch9-passive/diplexer/A0/readback.json",
+      "runs/rf_agent/ch9-passive/diplexer/A0/session.json",
+      "runs/rf_agent/ch9-passive/diplexer/A0/solve.conv",
+      "runs/rf_agent/ch9-passive/diplexer/A0/solve.prof",
+      "runs/rf_agent/ch9-passive/diplexer/A1/P1_P2.s2p",
+      "runs/rf_agent/ch9-passive/diplexer/A1/diplexer_A1.aedt",
+      "runs/rf_agent/ch9-passive/diplexer/A1/native.s3p",
+      "runs/rf_agent/ch9-passive/diplexer/A1/readback.json",
+      "runs/rf_agent/ch9-passive/diplexer/A1/session.json",
+      "runs/rf_agent/ch9-passive/diplexer/A1/solve.conv",
+      "runs/rf_agent/ch9-passive/diplexer/A1/solve.prof",
+      "runs/rf_agent/ch9-passive/diplexer/A2/P1_P2.s2p",
+      "runs/rf_agent/ch9-passive/diplexer/A2/diplexer_A2.aedt",
+      "runs/rf_agent/ch9-passive/diplexer/A2/native.s3p",
+      "runs/rf_agent/ch9-passive/diplexer/A2/readback.json",
+      "runs/rf_agent/ch9-passive/diplexer/A2/session.json",
+      "runs/rf_agent/ch9-passive/diplexer/A2/solve.conv",
+      "runs/rf_agent/ch9-passive/diplexer/A2/solve.prof",
+      "runs/rf_agent/ch9-passive/diplexer/A3/P1_P2.s2p",
+      "runs/rf_agent/ch9-passive/diplexer/A3/diplexer_A3.aedt",
+      "runs/rf_agent/ch9-passive/diplexer/A3/native.s3p",
+      "runs/rf_agent/ch9-passive/diplexer/A3/readback.json",
+      "runs/rf_agent/ch9-passive/diplexer/A3/session.json",
+      "runs/rf_agent/ch9-passive/diplexer/A3/solve.conv",
+      "runs/rf_agent/ch9-passive/diplexer/A3/solve.prof",
+      "runs/rf_agent/ch9-passive/diplexer/F/P1_P2.s2p",
+      "runs/rf_agent/ch9-passive/diplexer/F/diplexer_F.aedt",
+      "runs/rf_agent/ch9-passive/diplexer/F/native.s3p",
+      "runs/rf_agent/ch9-passive/diplexer/F/readback.json",
+      "runs/rf_agent/ch9-passive/diplexer/F/session.json",
+      "runs/rf_agent/ch9-passive/diplexer/F/solve.conv",
+      "runs/rf_agent/ch9-passive/diplexer/F/solve.prof",
+      "runs/rf_agent/ch9-passive/diplexer/proposal.json",
+      "runs/rf_agent/ch9-passive/diplexer/release.json",
+      "runs/rf_agent/ch9-passive/diplexer/result.json",
+      "runs/rf_agent/ch9-passive/diplexer/study.json"
+    ],
+    "review_file": "runs/rf_agent/ch9-passive/diplexer/review.json",
+    "reflection_dB": {
+      "A0": {
+        "low_db": -8.022871829835994,
+        "center_db": -8.620292266635092,
+        "worst_db": -8.022639939962781,
+        "worst_at_GHz": 1.616
+      },
+      "A1": {
+        "low_db": -7.893243862026611,
+        "center_db": -8.937284826091162,
+        "worst_db": -7.893243862026611,
+        "worst_at_GHz": 1.6
+      },
+      "A2": {
+        "low_db": -7.70817571516058,
+        "center_db": -8.584601325113507,
+        "worst_db": -7.70817571516058,
+        "worst_at_GHz": 1.6
+      },
+      "A3": {
+        "low_db": -8.142985677408962,
+        "center_db": -8.69154556460559,
+        "worst_db": -8.141941708144513,
+        "worst_at_GHz": 1.64
+      },
+      "F": {
+        "low_db": -8.208280385521263,
+        "center_db": -8.506990135142562,
+        "worst_db": -8.181344143977919,
+        "worst_at_GHz": 1.792
+      }
+    },
+    "delta_dB": {
+      "low_db": -0.18540855568526915,
+      "center_db": 0.11330213149252977,
+      "worst_db": -0.1587042040151374
+    },
+    "band_GHz": [
+      1.6,
+      2.4,
+      3.2
+    ],
+    "route": "stop",
+    "interpretation": "低频反射下降、中心反射升高，低频输出支路的交付功率优势缩小。",
+    "baseline": "A0"
+  }
+}

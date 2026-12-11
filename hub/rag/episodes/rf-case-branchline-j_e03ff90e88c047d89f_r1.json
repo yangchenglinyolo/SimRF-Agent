@@ -1,0 +1,73 @@
+{
+  "id": "rf-case-branchline-j_e03ff90e88c047d89f_r1",
+  "layer": "L3",
+  "kind": "verified_run",
+  "status": "published",
+  "title": "branchline HFSS 已验收案例 j_e03ff90e88c047d89f_r1",
+  "summary": "branchline HFSS 工程 j_e03ff90e88c047d89f_r1 通过原任务的样点验收和自适应收敛。存档修正对照：feed_length_mm 24.6→26.0 mm（accept）。",
+  "tags": "branchline j_e03ff90e88c047d89f_r1 HFSS 设计案例 受控修正 feed_length_mm 24.6→26.0 mm（accept）",
+  "source": "runs/rf_jobs/j_e03ff90e88c047d89f/result.json",
+  "locator": "最终通过的 Run ID、原始验收结果与修正记录",
+  "details": {
+    "scope": "按原任务的端口、频带、参考面和求解设置复用。历史修正需要在新任务中复验。",
+    "project": "runs/rf_agent/j_e03ff90e88c047d89f_r1/coupler.aedt",
+    "exports": [
+      "runs/rf_agent/j_e03ff90e88c047d89f_r1/coupler.s4p"
+    ],
+    "files": [
+      "runs/rf_agent/j_e03ff90e88c047d89f_r1/coupler.aedt",
+      "runs/rf_agent/j_e03ff90e88c047d89f_r1/coupler.s4p",
+      "runs/rf_agent/j_e03ff90e88c047d89f_r1/convergence.prop",
+      "runs/rf_jobs/j_e03ff90e88c047d89f/result.json",
+      "runs/rf_agent/j_e03ff90e88c047d89f_r1/evidence.json",
+      "runs/rf_agent/j_e03ff90e88c047d89f_r1/geometry_ir.json",
+      "runs/rf_agent/j_e03ff90e88c047d89f_r1/preflight.json",
+      "runs/rf_agent/j_e03ff90e88c047d89f_r1/metrics.json",
+      "runs/rf_agent/j_e03ff90e88c047d89f_r1/run_summary.json",
+      "runs/rf_model_audits/j_e03ff90e88c047d89f_r1/637346456a8b/audit.json",
+      "runs/rf_agent/feedback/j_e03ff90e88c047d89f/trajectory.json"
+    ],
+    "run_id": "j_e03ff90e88c047d89f_r1",
+    "device": "branchline",
+    "job_id": "j_e03ff90e88c047d89f",
+    "convergence": {
+      "converged": true,
+      "passes": 12,
+      "delta_s": 0.015811,
+      "target": 0.02,
+      "consecutive": 2,
+      "required_consecutive": 2
+    },
+    "decisions": [
+      {
+        "parent_run": "j_e03ff90e88c047d89f_seed",
+        "candidate_run": "j_e03ff90e88c047d89f_r1",
+        "proposal": {
+          "parameter": "feed_length_mm",
+          "old_mm": 24.6,
+          "new_mm": 26.0
+        },
+        "decision": "accept",
+        "candidate_evidence": {
+          "model_path": "<WORKSPACE>\\runs\\rf_agent\\j_e03ff90e88c047d89f_r1\\coupler.aedt",
+          "model_sha256": "a40eaf4b0eb2406791af1e7f16a27167dd7ce1ad000be417f9d10772e2a10f48",
+          "touchstone_path": "<WORKSPACE>\\runs\\rf_agent\\j_e03ff90e88c047d89f_r1\\coupler.s4p",
+          "touchstone_sha256": "b26a741f1bbfe0f574856f114f667e3de423c75ee2f9f23f425701d9c9221a84"
+        }
+      }
+    ],
+    "evidence_sha256": {
+      "runs/rf_agent/j_e03ff90e88c047d89f_r1/coupler.aedt": "a40eaf4b0eb2406791af1e7f16a27167dd7ce1ad000be417f9d10772e2a10f48",
+      "runs/rf_agent/j_e03ff90e88c047d89f_r1/coupler.s4p": "b26a741f1bbfe0f574856f114f667e3de423c75ee2f9f23f425701d9c9221a84",
+      "runs/rf_agent/j_e03ff90e88c047d89f_r1/convergence.prop": "4381ee721a332b5cfff7a0feda99fc7692297aee2c14c7a2d89ca0cda94fde25",
+      "runs/rf_jobs/j_e03ff90e88c047d89f/result.json": "f3637ec360ca42ed35abdf368ec297ce8a911300d9363367145c3bc7640385d2",
+      "runs/rf_agent/j_e03ff90e88c047d89f_r1/evidence.json": "f6b3f9c71cb7dda111c9680b742b5105cbc5f627fb3cf38b85f292f5e5e8a80c",
+      "runs/rf_agent/j_e03ff90e88c047d89f_r1/geometry_ir.json": "b4031592a2749a05fba5b69be2678b0402ee17910923b819001d0ee89d4f67fc",
+      "runs/rf_agent/j_e03ff90e88c047d89f_r1/preflight.json": "8691004cff2c25653ffd4c6f4fc399b0cc9963d5e928fcdf200cb43c87a6d39e",
+      "runs/rf_agent/j_e03ff90e88c047d89f_r1/metrics.json": "903023a5fbc8b278f331a285530e113c21650df6ad7e2007f8d1cf1b4062cb78",
+      "runs/rf_agent/j_e03ff90e88c047d89f_r1/run_summary.json": "27cc84782d4aadfffef00b5495d11006e8d6e3f3d561a691c1826591579f6de1",
+      "runs/rf_model_audits/j_e03ff90e88c047d89f_r1/637346456a8b/audit.json": "70c39d7b7eab578de8e35250026e6d36a71340530ce2793c7c7a002b18cf1a5e",
+      "runs/rf_agent/feedback/j_e03ff90e88c047d89f/trajectory.json": "aaedab27fa8eb583d60e57001e7448a8023f3e947c19f69dd5a057b468fe0244"
+    }
+  }
+}

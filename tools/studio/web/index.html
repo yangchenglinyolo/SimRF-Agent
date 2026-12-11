@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>RF Studio · 射频多智能体设计工作台</title>
+  <link rel="icon" href="/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/workspace.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/" aria-label="RF Studio 首页"><img src="/mark.svg" alt=""><span>RF<span class="brand-light">Studio</span><small>SIMULATION-GROUNDED DESIGN</small></span></a>
+  <div class="breadcrumb">工作空间 <span>/</span> <strong id="project-name">Wilkinson 设计探索</strong></div>
+  <span class="local-pill"><i></i> 本地工作台</span>
+  <button class="button" id="settings-button"><span data-icon="settings"></span> API 设置</button>
+  <button class="button" id="cancel-button" hidden>取消任务</button>
+  <button class="button primary" id="run-button"><span data-icon="play"></span> 运行仿真</button>
+</header>
+<div class="app-layout">
+  <nav class="rail" aria-label="工作空间导航">
+    <button class="rail-button selected" id="home-button" title="设计工作台" aria-label="设计工作台"><span data-icon="layers"></span></button>
+    <button class="rail-button" id="history-button" title="会话历史" aria-label="会话历史"><span data-icon="history"></span></button>
+    <button class="rail-button" id="files-shortcut" title="设计产物" aria-label="设计产物"><span data-icon="folder"></span></button>
+    <div class="rail-bottom"><span class="avatar">RF</span><span>LOCAL</span></div>
+  </nav>
+  <aside class="conversation">
+    <div class="panel-title"><div><span class="eyebrow">DESIGN COPILOT</span><h2>与设计团队对话</h2></div><button class="icon-button" id="new-session" aria-label="新建会话" title="新建会话"><span data-icon="plus"></span></button></div>
+    <div class="team-strip"><span class="team-dot analyst">A</span><span class="team-dot designer">D</span><span class="team-dot reviewer">R</span><span class="team-dot coordinator">C</span><div>多智能体协作<small id="team-state">分析 · 设计 · 审核 · 总控</small></div></div>
+    <div id="messages" class="messages" aria-live="polite"></div>
+    <div id="activity" class="activity" hidden><i></i><span>团队正在思考…</span></div>
+    <div class="composer-wrap">
+      <div class="suggestions" id="suggestions"><button data-prompt="请解释当前初步设计方案，列出建模假设和需要验证的指标。">解释初步方案</button><button data-prompt="请审核当前参数，提出更合理的初始建模参数，并说明依据。">检查初始参数</button></div>
+      <form id="chat-form"><label class="sr-only" for="message-input">描述设计需求</label><textarea id="message-input" rows="3" placeholder="描述你的设计想法，或继续讨论当前模型…"></textarea><div class="composer-footer"><span><i id="api-dot"></i><span id="api-label">配置你的模型 API</span></span><button class="send-button" id="send-button" type="submit" aria-label="发送消息"><span data-icon="arrow"></span></button></div></form>
+      <p class="composer-note">Enter 发送 · Shift + Enter 换行</p>
+    </div>
+  </aside>
+  <main class="workspace">
+    <section class="workspace-heading"><div><div class="eyebrow">RF ENGINEERING WORKSPACE</div><h1>设计工作台</h1><p>探索方案、审阅模型、验证结果。</p></div><button class="button" id="export-button"><span data-icon="download"></span> 导出设计</button></section>
+    <section class="design-summary">
+      <div class="design-symbol"><span data-icon="circuit"></span></div><div class="design-identity"><span class="eyebrow">CURRENT DESIGN</span><h2>Wilkinson 等分功分器</h2><span id="design-source">项目初始方案 · 尚未仿真</span></div>
+      <div class="summary-value"><small>中心频率</small><strong>3.5 <em>GHz</em></strong></div><div class="summary-value"><small>端口 / 基板</small><strong>3 <em>/ RO4350B</em></strong></div><div class="summary-value revision"><small>当前版本</small><strong id="revision-label">r1</strong></div>
+    </section>
+    <div id="scope-notice" class="notice" hidden></div>
+    <nav id="tabs" class="tabs" aria-label="设计视图">
+      <button data-tab="model" class="active"><span data-icon="cube"></span> 三维模型</button><button data-tab="plan">设计方案</button><button data-tab="layout">结构版图</button><button data-tab="circuit">电路图</button><button data-tab="stackup">层叠剖面</button><button data-tab="metrics">仿真结果</button><button data-tab="dfm">制造检查</button><button data-tab="files">全部产物</button><button data-tab="agents">协作记录</button>
+    </nav>
+    <div class="workbench">
+      <section class="viewer-card">
+        <div class="viewer-toolbar"><div><span class="small-dot"></span><strong id="view-title">参数化三维模型</strong><span class="source-tag" id="source-tag">CONCEPT MODEL</span></div><div class="viewer-actions"><button class="panel-toggle" id="panel-toggle" aria-label="收起参数面板" aria-expanded="true" title="收起参数面板"><span data-icon="settings"></span><span>参数</span></button><button class="icon-button" id="expand-button" title="放大视图" aria-label="放大视图"><span data-icon="expand"></span></button></div></div>
+        <div id="model-view" class="model-view"><canvas id="model-canvas" aria-label="可拖动旋转和滚轮缩放的参数化三维模型"></canvas><div class="canvas-label"><span>WILKINSON / MICROSTRIP</span><strong>初步几何模型</strong><small>尺寸来自当前 DesignSpec · mm</small></div><div class="canvas-legend"><span><i class="copper"></i> 铜走线</span><span><i class="substrate"></i> RO4350B</span><span><i class="resistor"></i> 隔离电阻</span></div><div class="canvas-controls"><button id="view-iso" title="等轴测">等轴测</button><button id="view-top" title="俯视">俯视</button><button id="view-explode">分层</button><button id="view-reset" title="重置视角"><span data-icon="reset"></span></button></div><div class="canvas-help">拖动旋转 <span>·</span> 滚轮缩放</div></div>
+        <div id="other-view" class="other-view" hidden></div>
+        <div class="viewer-footer"><span id="geometry-label">参数模型 · 非 HFSS 导出 · 尚未求解</span><span id="hash-label">—</span></div>
+      </section>
+      <aside class="inspector">
+        <div class="inspector-title"><h3>设计参数</h3><span class="tiny-tag">mm / Ω</span></div><p class="inspector-note">编辑参数后，所有初步视图同步更新。</p>
+        <form id="params-form"><div id="parameter-fields"></div><button class="button full" type="submit" id="apply-params">应用参数</button></form>
+        <div class="inspector-divider"></div><h3>材料与层叠</h3><dl class="material-list"><div><dt>介质</dt><dd>RO4350B</dd></div><div><dt>介质厚度</dt><dd>0.762 mm</dd></div><div><dt>设计 Dk</dt><dd>3.66</dd></div><div><dt>铜厚</dt><dd>35 µm</dd></div><div><dt>参考阻抗</dt><dd>50 Ω</dd></div></dl>
+        <div class="scope-card"><span data-icon="info"></span><div>预览与证据分开记录<small>三维图、版图、电路图共用参数。真实求解结果会出现在仿真与产物面板。</small></div></div>
+      </aside>
+    </div>
+    <section class="bottom-panels"><div class="status-card"><span class="status-icon" data-icon="activity"></span><div><h3>仿真状态 <span id="solver-status" class="status-badge">未运行</span></h3><p id="solver-detail">确认初步设计后，启动 ADS，或运行 ADS → HFSS → ADS 闭环。</p></div></div><button class="artifact-card" id="artifact-card"><span data-icon="folder"></span><div><strong>设计产物库 <span id="artifact-count">0</span></strong><small>工程 · 曲线 · 场图 · 网格 · 报告 · 轨迹</small></div><span data-icon="chevron"></span></button></section>
+    <footer class="workspace-footer"><span><i></i> 本地保存 · API 密钥仅保存在服务内存</span><span id="save-status">准备就绪</span></footer>
+  </main>
+</div>
+<nav class="mobile-switch" aria-label="切换工作区域"><button data-surface="workspace" class="active"><span data-icon="cube"></span> 设计视图</button><button data-surface="conversation"><span data-icon="activity"></span> 团队对话</button></nav>
+<dialog id="settings-dialog"><form id="settings-form"><div class="dialog-heading"><div><span class="eyebrow">MODEL CONNECTION</span><h2>连接你的模型 API</h2></div><button class="icon-button" type="button" data-close="settings-dialog" aria-label="关闭">×</button></div><p>四个 Agent 共用兼容接口。配置保存在本机服务内存中。</p><label>API Base URL<input id="base-url" type="url" required placeholder="https://your-provider.com/v1"></label><label>模型名称<input id="model-name" required placeholder="服务商提供的模型 ID"></label><label>API Key<input id="api-key" type="password" autocomplete="off" placeholder="输入密钥；留空保留已有密钥"></label><div id="config-state" class="dialog-note"></div><button class="button primary full" type="submit">保存连接配置</button></form></dialog>
+<dialog id="run-dialog"><form id="run-form"><div class="dialog-heading"><div><span class="eyebrow">SIMULATION JOB</span><h2>启动真实仿真</h2></div><button class="icon-button" type="button" data-close="run-dialog" aria-label="关闭">×</button></div><p>使用当前参数创建独立运行，记录每轮版本、反馈和模型调用。</p><label>仿真流程<select id="run-mode"><option value="ads">ADS 参数优化</option><option value="hfss">ADS → HFSS → ADS 回验证</option></select></label><label>ADS 最大轮数<input id="run-rounds" type="number" min="1" max="10" value="3" required></label><label class="checkbox-label"><input id="dfm-ack" type="checkbox">接受 DFM 中待确认的材料与工艺事项</label><div class="dialog-note">本次运行使用自动 VCC；DFM 硬性失败仍会阻断。未勾选工艺确认时，待确认事项会暂停运行。需要本机可用的仿真软件与许可证。</div><button class="button primary full" type="submit"><span data-icon="play"></span> 创建仿真任务</button></form></dialog>
+<dialog id="history-dialog"><div class="dialog-heading"><div><span class="eyebrow">SAVED WORK</span><h2>设计会话</h2></div><button class="icon-button" data-close="history-dialog" aria-label="关闭">×</button></div><div id="session-list"></div></dialog>
+<div id="toast" class="toast" role="status" hidden></div>
+</body></html>

@@ -1,0 +1,57 @@
+{
+  "id": "ro4350b_branchline_3p5_v1",
+  "reference_run_id": "j_10414209c81841e08f",
+  "scope": "Explicit development inputs submitted for job j_e03ff90e88c047d89f. All sources predate that job.",
+  "sources": [
+    {
+      "run_id": "j_10414209c81841e08f",
+      "model_sha256": "650885dd51d0b65c13dd6fa3c709b5bbbf5aeee6534ea71e48665dcfd87f5e7a",
+      "touchstone_sha256": "414ba3d06b2337a2243c7e5a34e86bbb8dd927483ffe15001c0643cb1a7b5d46"
+    },
+    {
+      "run_id": "j_8fdad42f6fe34646a6",
+      "model_sha256": "63c0854835747ee91f232f0339af5e706ffe45cf7fe937c10f9cfec50906f7b7",
+      "touchstone_sha256": "1ca2c3cf485de48b8d81a122e6e1245a479f60930b12e0fa4b923115b8ebb59c"
+    },
+    {
+      "run_id": "j_a53535d047454f6c8c",
+      "model_sha256": "dc6b5c2eda65574aaefc712137f2aa1df8bf009388f84160d6e7ac4603af9bf6",
+      "touchstone_sha256": "5a8d8f4f36d70f59ee63c894a58f55f40213250092d32c4ce0f4573f58c3e1a2"
+    },
+    {
+      "run_id": "j_5860fab84dc244b3ba_r1",
+      "model_sha256": "db81ec0fffe743edabaae6c71b9f3aef95f2997685ddf7836169b2bbe9708cd3",
+      "touchstone_sha256": "2214045a2600880ae6fb31a9864a63b2a3d32dc252dcd51e67b1a8df34cfdd17"
+    },
+    {
+      "run_id": "j_3ed05edde6cd4729ad_r1",
+      "model_sha256": "2b299bd50c2f84d93e93ec315250a145d3e204d2fb2ac3f355648e113c2f0410",
+      "touchstone_sha256": "1edbcf8e2f161ba0af7e840e5ceed44cb965cee7447164fe9749db55295e6db3"
+    },
+    {
+      "run_id": "j_440d222bf06d463aa6_r3",
+      "model_sha256": "702de2d9e496a69b9b82200c5a70ea69ddd8e6e3c7bbdd2ad43e93464585a248",
+      "touchstone_sha256": "2b7bbe1d240ad3f1e5d39718abbf540d526e594394e950bda02660e6edd25cbf"
+    },
+    {
+      "run_id": "j_440d222bf06d463aa6_r4",
+      "model_sha256": "f24ff343d3765387c507539b93ede152052780d09b1623447aa851d65166ad53",
+      "touchstone_sha256": "b0eb303ab38aa027b482df8decb816d535de1950d5de35305a6ff91d35127abb"
+    },
+    {
+      "run_id": "j_440d222bf06d463aa6_r5",
+      "model_sha256": "bf535a78697ae08e203b758dd679f8f1fd0b5724ee6fe3fa92db7f7211b90ee0",
+      "touchstone_sha256": "03915b8ed8c283f8d8402b3e43d96ea591ba345f1b6c04407b16f0b8434aae4d"
+    },
+    {
+      "run_id": "j_c183018899d64a1484_seed",
+      "model_sha256": "fc338265e376b9a812b488f8343336a9ee5d6cd0a1a81d1d9386819225adf924",
+      "touchstone_sha256": "68001169ed32593f8576a3b31e5db7a0cc3598e94f33d4642327b37bc8bf8cb1"
+    },
+    {
+      "run_id": "baseline_002",
+      "model_sha256": "bd2ca606f1e8c1802454246704b06996565767bd93d1c1ee6b27f2e54d1565b1",
+      "touchstone_sha256": "b1328d7dc530cc1760674e46a4d02fa2a55b8444e9429e1c2d2675d5a466e2a4"
+    }
+  ]
+}

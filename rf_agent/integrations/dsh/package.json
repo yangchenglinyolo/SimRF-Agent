@@ -1,0 +1,25 @@
+{
+  "name": "@rfdesignbench/dsh-rf-tools",
+  "version": "0.1.0",
+  "description": "RF model auditing and physics feedback for DSH Desktop.",
+  "private": true,
+  "type": "module",
+  "main": "./workbench.mjs",
+  "exports": {
+    ".": "./workbench.mjs",
+    "./tools": "./tools.local.mjs",
+    "./client": "./workbench.client.js",
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json",
+    "./tools/locale/*.json": "./locale/*.json"
+  },
+  "files": ["workbench.mjs", "workbench.client.js", "tools.local.mjs", "cordis.patch.yml", "locale", "README.md"],
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "client": {
+      "platform": "web",
+      "inject": ["dsh-desktop-workbenches", "@deepseek-ai/dsh-client-ui-conversation", "@deepseek-ai/dsh-client-ui-primitives"]
+    }
+  }
+}

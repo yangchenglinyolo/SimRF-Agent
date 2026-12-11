@@ -1,0 +1,52 @@
+{
+  "id": "rf-case-wilkinson-j_4eb1f7a9b5204918b9_seed",
+  "layer": "L3",
+  "kind": "verified_run",
+  "status": "published",
+  "title": "wilkinson HFSS 已验收案例 j_4eb1f7a9b5204918b9_seed",
+  "summary": "wilkinson HFSS 工程 j_4eb1f7a9b5204918b9_seed 通过原任务的样点验收和自适应收敛。",
+  "tags": "wilkinson j_4eb1f7a9b5204918b9_seed HFSS 设计案例 受控修正 ",
+  "source": "runs/rf_jobs/j_4eb1f7a9b5204918b9/result.json",
+  "locator": "最终通过的 Run ID、原始验收结果与修正记录",
+  "details": {
+    "scope": "按原任务的端口、频带、参考面和求解设置复用。历史修正需要在新任务中复验。",
+    "project": "runs/rf_agent/wilkinson/j_4eb1f7a9b5204918b9_seed/divider.aedt",
+    "exports": [
+      "runs/rf_agent/wilkinson/j_4eb1f7a9b5204918b9_seed/divider.s3p"
+    ],
+    "files": [
+      "runs/rf_agent/wilkinson/j_4eb1f7a9b5204918b9_seed/divider.aedt",
+      "runs/rf_agent/wilkinson/j_4eb1f7a9b5204918b9_seed/divider.s3p",
+      "runs/rf_agent/wilkinson/j_4eb1f7a9b5204918b9_seed/convergence.prop",
+      "runs/rf_jobs/j_4eb1f7a9b5204918b9/result.json",
+      "runs/rf_agent/wilkinson/j_4eb1f7a9b5204918b9_seed/evidence.json",
+      "runs/rf_agent/wilkinson/j_4eb1f7a9b5204918b9_seed/geometry_ir.json",
+      "runs/rf_agent/wilkinson/j_4eb1f7a9b5204918b9_seed/preflight.json",
+      "runs/rf_agent/wilkinson/j_4eb1f7a9b5204918b9_seed/run_summary.json",
+      "runs/rf_jobs/j_4eb1f7a9b5204918b9/wilkinson_trajectory.json"
+    ],
+    "run_id": "j_4eb1f7a9b5204918b9_seed",
+    "device": "wilkinson",
+    "job_id": "j_4eb1f7a9b5204918b9",
+    "convergence": {
+      "converged": true,
+      "passes": 9,
+      "delta_s": 0.014836,
+      "target": 0.02,
+      "consecutive": 2,
+      "required_consecutive": 2
+    },
+    "decisions": [],
+    "evidence_sha256": {
+      "runs/rf_agent/wilkinson/j_4eb1f7a9b5204918b9_seed/divider.aedt": "8a8abe1dca490c95e15ceb52710a702e6fb1a45fc28c11797f86bef614c6316f",
+      "runs/rf_agent/wilkinson/j_4eb1f7a9b5204918b9_seed/divider.s3p": "2affa092c798b4b7a6fd36c0120b48fc4d68384213bb5848d2a99b8b4cc1071d",
+      "runs/rf_agent/wilkinson/j_4eb1f7a9b5204918b9_seed/convergence.prop": "88f5c0ad81edf6b3207290e578b36dfc6b082fadd9eacdf4e654dd0a77eaf58f",
+      "runs/rf_jobs/j_4eb1f7a9b5204918b9/result.json": "25f2e6612437d0b55fcd7cbe6b0cfe1bf70451d790188afc2f8f003551d7fcd0",
+      "runs/rf_agent/wilkinson/j_4eb1f7a9b5204918b9_seed/evidence.json": "07fd648286d525fc1668238a536e41ec02406587feb7cc72257baeeaf9bb799c",
+      "runs/rf_agent/wilkinson/j_4eb1f7a9b5204918b9_seed/geometry_ir.json": "2ac0f2cc5d7cc93a786b7e5050d672fae73c46485d18d236b35daacf5455476d",
+      "runs/rf_agent/wilkinson/j_4eb1f7a9b5204918b9_seed/preflight.json": "3ee4927726e7656991b017c0f8353f187fac8d4080b276bc4fd0dc58653e7b6b",
+      "runs/rf_agent/wilkinson/j_4eb1f7a9b5204918b9_seed/run_summary.json": "c186497d70e133fdecc7e485706c613ac8596fac0d3afd3eff0ab81f3c8cf2b1",
+      "runs/rf_jobs/j_4eb1f7a9b5204918b9/wilkinson_trajectory.json": "25f2e6612437d0b55fcd7cbe6b0cfe1bf70451d790188afc2f8f003551d7fcd0"
+    }
+  }
+}

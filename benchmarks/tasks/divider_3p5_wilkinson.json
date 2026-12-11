@@ -1,0 +1,81 @@
+{
+  "task_id": "divider_3p5_wilkinson",
+  "device": "power_divider",
+  "difficulty": "easy",
+  "subtype": "equal",
+  "ports": 3,
+  "frequency_plan": {
+    "center_GHz": 3.5,
+    "band_GHz": [3.325, 3.675],
+    "simulation_GHz": [2.5, 4.5],
+    "grid_points_min": 401
+  },
+  "port_roles": {
+    "input_port": 1,
+    "output_ports": [2, 3],
+    "isolation_pair": [2, 3],
+    "note": "P1 输入、P2/P3 输出；隔离度只取两输出之间。"
+  },
+  "reference_state": null,
+  "target_metrics": {
+    "target_power_share": [0.5, 0.5],
+    "note": "等分二功分理想分功损耗 3.0103 dB；额外插损必须扣除它。"
+  },
+  "fbw_criterion": {
+    "metric": "return_loss_db",
+    "threshold_db": 10.0,
+    "ports": "all",
+    "note": "连续带宽按三端口 RL >= 10 dB 提取。"
+  },
+  "limits": {
+    "excess_il_db": 1.0,
+    "return_loss_db": 10.0,
+    "isolation_db": 15.0,
+    "split_ratio_error_db": 0.7,
+    "phase_imbalance_deg": 5.0,
+    "fbw_pct": 10.0
+  },
+  "roles": {
+    "excess_il_db": "hard",
+    "return_loss_db": "hard",
+    "isolation_db": "hard",
+    "split_ratio_error_db": "hard",
+    "phase_imbalance_deg": "soft",
+    "fbw_pct": "hard"
+  },
+  "expected_datasets": [
+    {"name": "expected_pass", "kind": "synthetic", "status": "defined_in_tests",
+     "test_ids": ["test_metrics.TestDividerMetrics.test_expected_pass",
+                  "test_metrics.TestDividerMetrics.test_unequal_ratio_uses_target_not_absolute_amplitude"]},
+    {"name": "expected_fail", "kind": "synthetic", "status": "defined_in_tests",
+     "test_ids": ["test_metrics.TestDividerMetrics.test_expected_fail_excess_il",
+                  "test_metrics.TestDividerMetrics.test_isolation_fail"]},
+    {"name": "boundary", "kind": "synthetic", "status": "defined_in_tests",
+     "test_ids": ["test_metrics.TestDividerMetrics.test_boundary_excess_il_exactly_at_limit",
+                  "test_metrics.TestDividerMetrics.test_soft_phase_imbalance_does_not_fail_task"]},
+    {"name": "invalid", "kind": "synthetic", "status": "defined_in_tests",
+     "test_ids": ["test_metrics.TestDividerMetrics.test_missing_port_is_invalid"]},
+    {"name": "hfss_baseline", "kind": "hfss", "status": "pending"}
+  ],
+  "hfss_setup": {
+    "topology": "标准 Wilkinson 功分器（两段 70.7 ohm 四分之一波长臂 + 100 ohm 隔离电阻）",
+    "substrate": "Rogers RO4350B, h=0.762 mm, er=3.66, tanD=0.0037, Cu=35 um",
+    "frequency_sweep": "2.5-4.5 GHz, 401 points",
+    "solver": "Driven Modal, interpolating sweep, max delta S=0.02, 10 passes",
+    "reference_impedance_ohm": 50,
+    "port_mapping": "P1 input, P2/P3 outputs",
+    "hfss_status": "pending",
+    "required_artifacts": [
+      "divider_3p5_baseline.aedt",
+      "divider_3p5_baseline.s3p",
+      "solver_log.txt",
+      "design_variables.json",
+      "touchstone_sha256.txt"
+    ]
+  },
+  "notes": [
+    "额外插损按 10*log10(eta_k/|S_k1|^2) 计算；等分输出 -3.4 dB 对应约 0.39 dB，不是 3.4 dB。",
+    "功分比误差相对目标 eta 评价；等分时退化为幅度不平衡。",
+    "相位不平衡是 soft 指标，不单独判失败。"
+  ]
+}

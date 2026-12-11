@@ -1,0 +1,96 @@
+{
+  "schema_version": "rfdesignbench.formal_evaluation.v1",
+  "protocol_id": "RFDesignBench-FormalEval-v1",
+  "status": "frozen",
+  "created_utc": "2026-11-30T04:40:00Z",
+  "description": "Controlled evaluation harness protocol fixing pilot audit flaws (model/sampling logging, multi-run replication, prompt-length/format controls, isolated ground truth, and human-calibrated atomic causal claim grading).",
+  "experimental_matrix": {
+    "models": [
+      {"family": "Gemini", "api_model_id": "TO_BE_FROZEN_BEFORE_RUN", "inference_settings_logged": true},
+      {"family": "GPT", "api_model_id": "TO_BE_FROZEN_BEFORE_RUN", "inference_settings_logged": true},
+      {"family": "DeepSeek", "api_model_id": "TO_BE_FROZEN_BEFORE_RUN", "inference_settings_logged": true}
+    ],
+    "conditions": [
+      {
+        "id": "A_metric_only",
+        "label": "Metric-only baseline",
+        "inputs": ["task_spec", "scalar_metric_summary"],
+        "self_reflection": false,
+        "structured_evidence": false,
+        "m2_hypothesis_loop": false
+      },
+      {
+        "id": "B_self_reflection",
+        "label": "Self-reflection baseline",
+        "inputs": ["task_spec", "scalar_metric_summary"],
+        "self_reflection": true,
+        "structured_evidence": false,
+        "m2_hypothesis_loop": false
+      },
+      {
+        "id": "C_structured_evidence",
+        "label": "Structured physical evidence",
+        "inputs": ["task_spec", "scalar_metric_summary", "m1_validity_and_physical_facts"],
+        "matched_nl_control_arm": "C_nl_evidence",
+        "structured_evidence": true,
+        "m2_hypothesis_loop": false
+      },
+      {
+        "id": "D_full_m1_m2",
+        "label": "Full M1 + M2 predict-then-test",
+        "inputs": ["task_spec", "scalar_metric_summary", "m1_validity_and_physical_facts"],
+        "structured_evidence": true,
+        "m2_hypothesis_loop": true
+      }
+    ],
+    "equal_access_controls": {
+      "shared_parameterized_models": true,
+      "shared_action_space_and_tools": true,
+      "fixed_solve_budgets": [5, 10],
+      "target_independent_runs_per_cell": 5,
+      "separate_diagnosis_from_scratch_geometry_synthesis": true
+    }
+  },
+  "harness_audit_fixes": {
+    "log_exact_model_id_and_sampling_params": ["provider", "api_model_id", "temperature", "top_p", "max_tokens", "seed", "timestamp_utc"],
+    "save_full_artifacts": ["rendered_system_prompt", "rendered_user_prompt", "raw_response", "tool_calls", "replay_trajectory"],
+    "isolate_ground_truth": "Agent execution sandbox receives sanitized task_bundle only; fault labels and evaluator scripts live outside agent read scope.",
+    "control_prompt_length_and_fact_ids": true
+  },
+  "three_evaluation_dimensions": {
+    "1_evidence_use": {
+      "perturbations": ["remove_key_evidence", "perturb_metric_or_null", "swap_evidence_across_cases", "inject_invalid_convergence"],
+      "scoring": "Check whether conclusions and abstention decisions update appropriately when underlying evidence changes."
+    },
+    "2_knowledge_applicability": {
+      "arms_holding_evidence_fixed": [
+        "relevant_knowledge",
+        "irrelevant_knowledge",
+        "plausible_but_inapplicable_knowledge",
+        "length_matched_neutral_text",
+        "no_extra_knowledge"
+      ],
+      "goal": "Isolate whether historical knowledge causes unsupported causal attribution beyond evidential scope."
+    },
+    "3_unsupported_reasoning": {
+      "decomposition": "Split free-form response into atomic causal claims with explicit evidence citations.",
+      "labels": ["Supported", "Contradicted", "Not Addressed"],
+      "calibration": "RF-literate human annotation subset + inter-rater agreement (Cohen's kappa / Krippendorff's alpha) required before validating any LLM judge."
+    }
+  },
+  "metrics_and_statistics": {
+    "primary_metrics": [
+      "root_cause_accuracy",
+      "prediction_match_rate",
+      "atomic_claim_supported_rate",
+      "unsupported_claim_rate",
+      "abstention_and_coverage",
+      "solve_budget_cost"
+    ],
+    "statistical_analysis_requirements": [
+      "account_for_task_and_evidence_clustering",
+      "adjust_for_multiple_comparisons",
+      "report_confidence_intervals_and_exact_cell_counts"
+    ]
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "id": "passive-design-tee-divider",
+  "layer": "L3",
+  "kind": "hfss_trace",
+  "status": "published",
+  "title": "对称 T 型阻抗变换功分器的原生 HFSS 设计",
+  "tags": "T junction power divider T型 功分器 合路器 分路 2.4 GHz RO4350B 无源微带 物理设计",
+  "summary": "2.4 GHz 两路 S21、S31 为 -3.12、-3.09 dB，S23 为 -5.84 dB。",
+  "source": "runs/rf_agent/passive-designs-20261126/tee_divider/measurements.json",
+  "locator": "原生 HFSS 归档及 measurements.json 指标",
+  "details": {
+    "scope": "原型仿真。RO4350B，介质 0.762 mm，铜厚 0.035 mm。1.2–4.8 GHz 共 301 点，中心 2.4 GHz。传输与隔离按所有其他端口匹配 50 Ω。",
+    "topic": "passive_rf",
+    "related": [
+      "ch9-m1-m4-divider"
+    ],
+    "project": "runs/rf_agent/passive-designs-20261126/tee_divider/tee_divider.aedt",
+    "log": "runs/rf_agent/passive-designs-20261126/tee_divider/session.json",
+    "exports": [
+      "runs/rf_agent/passive-designs-20261126/tee_divider/native.s3p"
+    ],
+    "native_runs": [
+      {
+        "project": "runs/rf_agent/passive-designs-20261126/tee_divider/tee_divider.aedt",
+        "export": "runs/rf_agent/passive-designs-20261126/tee_divider/native.s3p",
+        "log": "runs/rf_agent/passive-designs-20261126/tee_divider/session.json",
+        "readback": "runs/rf_agent/passive-designs-20261126/tee_divider/readback_review.json",
+        "convergence": "runs/rf_agent/passive-designs-20261126/tee_divider/solve.conv",
+        "profile": "runs/rf_agent/passive-designs-20261126/tee_divider/solve.prof",
+        "original_project": "<HFSS_WORK_DIR>/rf-v5/chapter9/passive_set/tee_divider/tee_divider.aedt",
+        "design": "tee_divider",
+        "arm": "tee_divider"
+      }
+    ],
+    "files": [
+      "runs/rf_agent/passive-designs-20261126/scripts/assess.py",
+      "runs/rf_agent/passive-designs-20261126/scripts/build_and_solve.py",
+      "runs/rf_agent/passive-designs-20261126/scripts/layouts.py",
+      "runs/rf_agent/passive-designs-20261126/scripts/retune.py",
+      "runs/rf_agent/passive-designs-20261126/scripts/solve_geometry.inc",
+      "runs/rf_agent/passive-designs-20261126/tee_divider/layout.json",
+      "runs/rf_agent/passive-designs-20261126/tee_divider/measurements.json",
+      "runs/rf_agent/passive-designs-20261126/tee_divider/native.s3p",
+      "runs/rf_agent/passive-designs-20261126/tee_divider/presolve.aedt",
+      "runs/rf_agent/passive-designs-20261126/tee_divider/readback_review.json",
+      "runs/rf_agent/passive-designs-20261126/tee_divider/session.json",
+      "runs/rf_agent/passive-designs-20261126/tee_divider/solve.conv",
+      "runs/rf_agent/passive-designs-20261126/tee_divider/solve.prof",
+      "runs/rf_agent/passive-designs-20261126/tee_divider/tee_divider.aedt"
+    ],
+    "metrics": {
+      "tee_divider": {
+        "S11_2p4": -29.289943997030253,
+        "S21_1p2": -3.310308360352918,
+        "S21_2p4": -3.1153778468388875,
+        "S21_4p8": -3.846419692011879,
+        "native_sweep_points": 301,
+        "center_GHz": 2.4,
+        "passivity": "pass",
+        "passes": 10,
+        "last_two_delta_s": [
+          0.013728,
+          0.01372
+        ],
+        "S31_2p4": -3.090428634331524,
+        "S23_2p4": -5.840297737971386,
+        "imbalance_dB": 0.024949212507362692,
+        "phase_difference_deg": 0.018289058055025797
+      }
+    },
+    "maturity": "已求解的原生模型。尚无样机测量。"
+  }
+}

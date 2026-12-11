@@ -1,0 +1,157 @@
+{
+  "id": "ch9-method-native-sweep-matrices",
+  "title": "七族无源器件的原生扫频矩阵与端口参考阻抗复核",
+  "layer": "L2",
+  "kind": "method",
+  "status": "published",
+  "tags": "无源器件 扫频 基点 端口阻抗 快速扫频 离散 插值 分辨率 归一化",
+  "source": "runs/rf_agent/ch9-passive/sweep_matrices/catalog.json",
+  "summary": "读取原生解和端口波阻抗，将完整复矩阵换算到 50 Ω 后与导出数据逐项核对。按实际扫频类别解释输出点。",
+  "locator": "七个器件族的八份原生扫频；匹配器取第六次重建 B，其他器件取 F。功分器分别核对离散验收与宽带插值。",
+  "details": {
+    "topic": "passive_rf",
+    "scope": "两、三、四端口算例；各物理模式有独立端口参考阻抗。",
+    "principle": "按求解日志、矩阵索引和原始矩阵决定哪些输出频率参与了矩阵求解。",
+    "initialize": "固定工程、设计、变参、扫频名称以及端口次序，再核对输出频率。",
+    "geometry": "复用每个工程的求解几何和端口参考面。",
+    "validation": "用同一波定义转换到 50 Ω，并逐项比较复矩阵。快速扫频报告降阶矩阵规模；离散扫频区分新求解与复用。",
+    "repair": "在两种工况共同求过矩阵的频率比较改动；对接近验收界限且缺少直接解的频率追加独立检查。",
+    "cases": [
+      "ch9-m1-m4-matching",
+      "ch9-m1-m4-coupler",
+      "ch9-m1-m4-divider",
+      "ch9-m1-m4-filter",
+      "ch9-m1-m4-circulator",
+      "ch9-m1-m4-diplexer",
+      "ch9-m1-m4-balun"
+    ],
+    "frequency_audits": {
+      "ch9-m1-m4-matching": [
+        {
+          "project": "runs/rf_agent/ch9-passive/matching/B/stub_B_rebuild.aedt",
+          "export": "runs/rf_agent/ch9-passive/matching/B/B.s2p",
+          "index": "runs/rf_agent/ch9-passive/matching/B/stub_B_rebuild.aedtresults/Stub_2400MHz.asol",
+          "matrix": "runs/rf_agent/ch9-passive/matching/B/stub_B_rebuild.aedtresults/Stub_2400MHz.results/DV32_SOL35_M0_V0.sd",
+          "sweep": "Sweep1",
+          "receipt": "runs/rf_agent/ch9-passive/sweep_matrices/family_matching.json"
+        }
+      ],
+      "ch9-m1-m4-coupler": [
+        {
+          "project": "runs/rf_agent/ch9-passive/coupler/F/coupler_F.aedt",
+          "export": "runs/rf_agent/ch9-passive/coupler/F/native.s4p",
+          "index": "runs/rf_agent/ch9-passive/coupler/F/coupler_F.aedtresults/Branchline.asol",
+          "matrix": "runs/rf_agent/ch9-passive/coupler/F/coupler_F.aedtresults/Branchline.results/DV106_SOL48_M0_V0.sd",
+          "sweep": "Sweep1",
+          "receipt": "runs/rf_agent/ch9-passive/sweep_matrices/family_coupler.json"
+        }
+      ],
+      "ch9-m1-m4-divider": [
+        {
+          "project": "runs/rf_agent/ch9-passive/divider/F/divider_F.aedt",
+          "export": "runs/rf_agent/ch9-passive/divider/F/native.s3p",
+          "index": "runs/rf_agent/ch9-passive/divider/F/divider_F.aedtresults/Wilkinson.asol",
+          "matrix": "runs/rf_agent/ch9-passive/divider/F/divider_F.aedtresults/Wilkinson.results/DV115_SOL46_M0_V0.sd",
+          "sweep": "Acceptance",
+          "receipt": "runs/rf_agent/ch9-passive/sweep_matrices/family_divider_acceptance.json"
+        },
+        {
+          "project": "runs/rf_agent/ch9-passive/divider/F/divider_F.aedt",
+          "export": "runs/rf_agent/ch9-passive/divider/F/wideband.s3p",
+          "index": "runs/rf_agent/ch9-passive/divider/F/divider_F.aedtresults/Wilkinson.asol",
+          "matrix": "runs/rf_agent/ch9-passive/divider/F/divider_F.aedtresults/Wilkinson.results/DV115_SOL44_M0_V0.sd",
+          "sweep": "Sweep1",
+          "receipt": "runs/rf_agent/ch9-passive/sweep_matrices/family_divider.json"
+        }
+      ],
+      "ch9-m1-m4-filter": [
+        {
+          "project": "runs/rf_agent/ch9-passive/filter/F/filter_F.aedt",
+          "export": "runs/rf_agent/ch9-passive/filter/F/native.s2p",
+          "index": "runs/rf_agent/ch9-passive/filter/F/filter_F.aedtresults/HFSSDesign1.asol",
+          "matrix": "runs/rf_agent/ch9-passive/filter/F/filter_F.aedtresults/HFSSDesign1.results/DV1693_SOL1631_M0_V0.sd",
+          "sweep": "0p6_2p4GHz",
+          "receipt": "runs/rf_agent/ch9-passive/sweep_matrices/family_filter.json"
+        }
+      ],
+      "ch9-m1-m4-circulator": [
+        {
+          "project": "runs/rf_agent/ch9-passive/circulator/F/circulator_F.aedt",
+          "export": "runs/rf_agent/ch9-passive/circulator/F/native.s3p",
+          "index": "runs/rf_agent/ch9-passive/circulator/F/circulator_F.aedtresults/01_FC_uniform_500Gauss.asol",
+          "matrix": "runs/rf_agent/ch9-passive/circulator/F/circulator_F.aedtresults/01_FC_uniform_500Gauss.results/DV956_SOL79_M0_V960.sd",
+          "sweep": "Sweep1",
+          "receipt": "runs/rf_agent/ch9-passive/sweep_matrices/family_circulator.json"
+        }
+      ],
+      "ch9-m1-m4-diplexer": [
+        {
+          "project": "runs/rf_agent/ch9-passive/diplexer/F/diplexer_F.aedt",
+          "export": "runs/rf_agent/ch9-passive/diplexer/F/native.s3p",
+          "index": "runs/rf_agent/ch9-passive/diplexer/F/diplexer_F.aedtresults/Diplexer.asol",
+          "matrix": "runs/rf_agent/ch9-passive/diplexer/F/diplexer_F.aedtresults/Diplexer.results/DV110_SOL52_M0_V0.sd",
+          "sweep": "Sweep1",
+          "receipt": "runs/rf_agent/ch9-passive/sweep_matrices/family_diplexer.json"
+        }
+      ],
+      "ch9-m1-m4-balun": [
+        {
+          "project": "runs/rf_agent/ch9-passive/balun/F/balun_F.aedt",
+          "export": "runs/rf_agent/ch9-passive/balun/F/native.s4p",
+          "index": "runs/rf_agent/ch9-passive/balun/F/balun_F.aedtresults/RatRace.asol",
+          "matrix": "runs/rf_agent/ch9-passive/balun/F/balun_F.aedtresults/RatRace.results/DV120_SOL62_M0_V0.sd",
+          "sweep": "Sweep1",
+          "receipt": "runs/rf_agent/ch9-passive/sweep_matrices/family_balun.json"
+        }
+      ]
+    },
+    "files": [
+      "runs/rf_agent/ch9-passive/balun/F/balun_F.aedt",
+      "runs/rf_agent/ch9-passive/balun/F/balun_F.aedtresults/RatRace.asol",
+      "runs/rf_agent/ch9-passive/balun/F/balun_F.aedtresults/RatRace.results/DV120_SOL62_M0_V0.sd",
+      "runs/rf_agent/ch9-passive/balun/F/native.s4p",
+      "runs/rf_agent/ch9-passive/balun/F/solve.prof",
+      "runs/rf_agent/ch9-passive/circulator/F/circulator_F.aedt",
+      "runs/rf_agent/ch9-passive/circulator/F/circulator_F.aedtresults/01_FC_uniform_500Gauss.asol",
+      "runs/rf_agent/ch9-passive/circulator/F/circulator_F.aedtresults/01_FC_uniform_500Gauss.results/DV956_SOL79_M0_V960.sd",
+      "runs/rf_agent/ch9-passive/circulator/F/native.s3p",
+      "runs/rf_agent/ch9-passive/circulator/F/solve.prof",
+      "runs/rf_agent/ch9-passive/coupler/F/coupler_F.aedt",
+      "runs/rf_agent/ch9-passive/coupler/F/coupler_F.aedtresults/Branchline.asol",
+      "runs/rf_agent/ch9-passive/coupler/F/coupler_F.aedtresults/Branchline.results/DV106_SOL48_M0_V0.sd",
+      "runs/rf_agent/ch9-passive/coupler/F/native.s4p",
+      "runs/rf_agent/ch9-passive/coupler/F/solve.prof",
+      "runs/rf_agent/ch9-passive/diplexer/F/diplexer_F.aedt",
+      "runs/rf_agent/ch9-passive/diplexer/F/diplexer_F.aedtresults/Diplexer.asol",
+      "runs/rf_agent/ch9-passive/diplexer/F/diplexer_F.aedtresults/Diplexer.results/DV110_SOL52_M0_V0.sd",
+      "runs/rf_agent/ch9-passive/diplexer/F/native.s3p",
+      "runs/rf_agent/ch9-passive/diplexer/F/solve.prof",
+      "runs/rf_agent/ch9-passive/divider/F/divider_F.aedt",
+      "runs/rf_agent/ch9-passive/divider/F/divider_F.aedtresults/Wilkinson.asol",
+      "runs/rf_agent/ch9-passive/divider/F/divider_F.aedtresults/Wilkinson.results/DV115_SOL44_M0_V0.sd",
+      "runs/rf_agent/ch9-passive/divider/F/divider_F.aedtresults/Wilkinson.results/DV115_SOL46_M0_V0.sd",
+      "runs/rf_agent/ch9-passive/divider/F/native.s3p",
+      "runs/rf_agent/ch9-passive/divider/F/solve.prof",
+      "runs/rf_agent/ch9-passive/divider/F/wideband.s3p",
+      "runs/rf_agent/ch9-passive/filter/F/filter_F.aedt",
+      "runs/rf_agent/ch9-passive/filter/F/filter_F.aedtresults/HFSSDesign1.asol",
+      "runs/rf_agent/ch9-passive/filter/F/filter_F.aedtresults/HFSSDesign1.results/DV1693_SOL1631_M0_V0.sd",
+      "runs/rf_agent/ch9-passive/filter/F/native.s2p",
+      "runs/rf_agent/ch9-passive/filter/F/solve.prof",
+      "runs/rf_agent/ch9-passive/matching/B/B.prof",
+      "runs/rf_agent/ch9-passive/matching/B/B.s2p",
+      "runs/rf_agent/ch9-passive/matching/B/stub_B_rebuild.aedt",
+      "runs/rf_agent/ch9-passive/matching/B/stub_B_rebuild.aedtresults/Stub_2400MHz.asol",
+      "runs/rf_agent/ch9-passive/matching/B/stub_B_rebuild.aedtresults/Stub_2400MHz.results/DV32_SOL35_M0_V0.sd",
+      "runs/rf_agent/ch9-passive/sweep_matrices/catalog.json",
+      "runs/rf_agent/ch9-passive/sweep_matrices/family_balun.json",
+      "runs/rf_agent/ch9-passive/sweep_matrices/family_circulator.json",
+      "runs/rf_agent/ch9-passive/sweep_matrices/family_coupler.json",
+      "runs/rf_agent/ch9-passive/sweep_matrices/family_diplexer.json",
+      "runs/rf_agent/ch9-passive/sweep_matrices/family_divider.json",
+      "runs/rf_agent/ch9-passive/sweep_matrices/family_divider_acceptance.json",
+      "runs/rf_agent/ch9-passive/sweep_matrices/family_filter.json",
+      "runs/rf_agent/ch9-passive/sweep_matrices/family_matching.json"
+    ]
+  }
+}

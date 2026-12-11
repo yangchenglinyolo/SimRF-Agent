@@ -1,0 +1,230 @@
+{
+  "id": "ch9-m1-m4-matching",
+  "layer": "L3",
+  "kind": "reviewed_intervention",
+  "status": "published",
+  "title": "单支节阻抗匹配器的 M1–M4 单变量 HFSS 对照",
+  "summary": "地长 36.55 → 23.3 mm。地长候选 F 相对 C 三项反射均升高，M3 的低频改善预测被推翻，M4 退回 L3。后续 H 移动支节连接点，三项均优于 C。第六次 B 按冻结设置的材料时间戳例外及已审的 38 段差异接受为物理对照。",
+  "tags": "open shunt stub impedance matching 匹配器 接地回流 地平面 支节 第六次重建 第九章 M1 M2 M3 M4 P2 100Ω 低频 中心 全带最差 HFSS 无源器件",
+  "source": "runs/rf_agent/ch9-passive/matching/comparison.json",
+  "locator": "候选 F 与 C 的同会话读回和带载反射对照",
+  "details": {
+    "scope": "P1 入射归一，P2 接 100 Ω，其余端口匹配 50 Ω。评价带 1.92–2.88 GHz，中心 2.4 GHz。候选 F 的直接对照为 C。",
+    "topic": "passive_rf",
+    "intervention": "地长 36.55 → 23.3 mm",
+    "controlled_conditions": "P1 入射归一，P2 接 100 Ω，其余端口匹配 50 Ω。评价带 1.92–2.88 GHz，中心 2.4 GHz。候选 F 的直接对照为 C。",
+    "project": "runs/rf_agent/ch9-passive/matching/F/stub_F.aedt",
+    "log": "runs/rf_agent/ch9-passive/matching/F/session.json",
+    "exports": [
+      "runs/rf_agent/ch9-passive/matching/B/B.s2p",
+      "runs/rf_agent/ch9-passive/matching/C/C.s2p",
+      "runs/rf_agent/ch9-passive/matching/D/D.s2p",
+      "runs/rf_agent/ch9-passive/matching/E/E.s2p",
+      "runs/rf_agent/ch9-passive/matching/F/F.s2p",
+      "runs/rf_agent/ch9-passive/matching/G/G.s2p",
+      "runs/rf_agent/ch9-passive/matching/H/H.s2p"
+    ],
+    "native_runs": [
+      {
+        "project": "runs/rf_agent/ch9-passive/matching/B/stub_B_rebuild.aedt",
+        "export": "runs/rf_agent/ch9-passive/matching/B/B.s2p",
+        "log": "runs/rf_agent/ch9-passive/matching/B/rebuild_log.json",
+        "convergence": "runs/rf_agent/ch9-passive/matching/B/B.conv",
+        "profile": "runs/rf_agent/ch9-passive/matching/B/B.prof",
+        "readback": "runs/rf_agent/ch9-passive/matching/B/readback_compare.json",
+        "arm": "B",
+        "original_project": "<HFSS_WORK_DIR>/rf-v5/chapter9/clean-three-arm/arm_B_rebuild/run06/stub_B_rebuild.aedt",
+        "design": "Stub_2400MHz"
+      },
+      {
+        "project": "runs/rf_agent/ch9-passive/matching/C/stub_C_extension.aedt",
+        "export": "runs/rf_agent/ch9-passive/matching/C/C.s2p",
+        "log": "runs/rf_agent/ch9-passive/matching/C/session.json",
+        "convergence": "runs/rf_agent/ch9-passive/matching/C/C.conv",
+        "profile": "runs/rf_agent/ch9-passive/matching/C/C.prof",
+        "readback": "runs/rf_agent/ch9-passive/matching/C/readback.json",
+        "arm": "C",
+        "original_project": "<HFSS_WORK_DIR>/rf-v5/chapter9/clean-three-arm/arm_C_extension/run01/stub_C_extension.aedt",
+        "design": "Stub_2400MHz"
+      },
+      {
+        "project": "runs/rf_agent/ch9-passive/matching/D/stub_D_extension.aedt",
+        "export": "runs/rf_agent/ch9-passive/matching/D/D.s2p",
+        "log": "runs/rf_agent/ch9-passive/matching/D/session.json",
+        "convergence": "runs/rf_agent/ch9-passive/matching/D/D.conv",
+        "profile": "runs/rf_agent/ch9-passive/matching/D/D.prof",
+        "readback": "runs/rf_agent/ch9-passive/matching/D/readback.json",
+        "arm": "D",
+        "original_project": "<HFSS_WORK_DIR>/rf-v5/chapter9/clean-three-arm/arm_D_substrate/run01/stub_D_extension.aedt",
+        "design": "Stub_2400MHz"
+      },
+      {
+        "project": "runs/rf_agent/ch9-passive/matching/E/stub_E_extension.aedt",
+        "export": "runs/rf_agent/ch9-passive/matching/E/E.s2p",
+        "log": "runs/rf_agent/ch9-passive/matching/E/session.json",
+        "convergence": "runs/rf_agent/ch9-passive/matching/E/E.conv",
+        "profile": "runs/rf_agent/ch9-passive/matching/E/E.prof",
+        "readback": "runs/rf_agent/ch9-passive/matching/E/readback.json",
+        "arm": "E",
+        "original_project": "<HFSS_WORK_DIR>/rf-v5/chapter9/clean-three-arm/arm_E_ground/run02/stub_E_extension.aedt",
+        "design": "Stub_2400MHz"
+      },
+      {
+        "project": "runs/rf_agent/ch9-passive/matching/F/stub_F.aedt",
+        "export": "runs/rf_agent/ch9-passive/matching/F/F.s2p",
+        "log": "runs/rf_agent/ch9-passive/matching/F/session.json",
+        "convergence": "runs/rf_agent/ch9-passive/matching/F/F.conv",
+        "profile": "runs/rf_agent/ch9-passive/matching/F/F.prof",
+        "readback": "runs/rf_agent/ch9-passive/matching/F/readback.json",
+        "arm": "F",
+        "original_project": "<HFSS_WORK_DIR>/rf-v5/chapter9/clean-three-arm/m1_m4_ground/run02/stub_F.aedt",
+        "design": "Stub_2400MHz"
+      },
+      {
+        "project": "runs/rf_agent/ch9-passive/matching/G/stub_G.aedt",
+        "export": "runs/rf_agent/ch9-passive/matching/G/G.s2p",
+        "log": "runs/rf_agent/ch9-passive/matching/G/session.json",
+        "convergence": "runs/rf_agent/ch9-passive/matching/G/G.conv",
+        "profile": "runs/rf_agent/ch9-passive/matching/G/G.prof",
+        "readback": "runs/rf_agent/ch9-passive/matching/G/readback.json",
+        "arm": "G",
+        "original_project": "<HFSS_WORK_DIR>/rf-v5/chapter9/clean-three-arm/m1_m4_controls/G/run/stub_G.aedt",
+        "design": "Stub_2400MHz"
+      },
+      {
+        "project": "runs/rf_agent/ch9-passive/matching/H/stub_H.aedt",
+        "export": "runs/rf_agent/ch9-passive/matching/H/H.s2p",
+        "log": "runs/rf_agent/ch9-passive/matching/H/session.json",
+        "convergence": "runs/rf_agent/ch9-passive/matching/H/H.conv",
+        "profile": "runs/rf_agent/ch9-passive/matching/H/H.prof",
+        "readback": "runs/rf_agent/ch9-passive/matching/H/readback.json",
+        "arm": "H",
+        "original_project": "<HFSS_WORK_DIR>/rf-v5/chapter9/clean-three-arm/m1_m4_controls/H/run/stub_H.aedt",
+        "design": "Stub_2400MHz"
+      }
+    ],
+    "files": [
+      "runs/rf_agent/ch9-passive/matching/B/B.conv",
+      "runs/rf_agent/ch9-passive/matching/B/B.prof",
+      "runs/rf_agent/ch9-passive/matching/B/B.s2p",
+      "runs/rf_agent/ch9-passive/matching/B/readback_compare.json",
+      "runs/rf_agent/ch9-passive/matching/B/rebuild_log.json",
+      "runs/rf_agent/ch9-passive/matching/B/stub_B_rebuild.aedt",
+      "runs/rf_agent/ch9-passive/matching/B_acceptance.json",
+      "runs/rf_agent/ch9-passive/matching/C/C.conv",
+      "runs/rf_agent/ch9-passive/matching/C/C.prof",
+      "runs/rf_agent/ch9-passive/matching/C/C.s2p",
+      "runs/rf_agent/ch9-passive/matching/C/readback.json",
+      "runs/rf_agent/ch9-passive/matching/C/session.json",
+      "runs/rf_agent/ch9-passive/matching/C/stub_C_extension.aedt",
+      "runs/rf_agent/ch9-passive/matching/D/D.conv",
+      "runs/rf_agent/ch9-passive/matching/D/D.prof",
+      "runs/rf_agent/ch9-passive/matching/D/D.s2p",
+      "runs/rf_agent/ch9-passive/matching/D/readback.json",
+      "runs/rf_agent/ch9-passive/matching/D/session.json",
+      "runs/rf_agent/ch9-passive/matching/D/stub_D_extension.aedt",
+      "runs/rf_agent/ch9-passive/matching/E/E.conv",
+      "runs/rf_agent/ch9-passive/matching/E/E.prof",
+      "runs/rf_agent/ch9-passive/matching/E/E.s2p",
+      "runs/rf_agent/ch9-passive/matching/E/readback.json",
+      "runs/rf_agent/ch9-passive/matching/E/session.json",
+      "runs/rf_agent/ch9-passive/matching/E/stub_E_extension.aedt",
+      "runs/rf_agent/ch9-passive/matching/F/F.conv",
+      "runs/rf_agent/ch9-passive/matching/F/F.prof",
+      "runs/rf_agent/ch9-passive/matching/F/F.s2p",
+      "runs/rf_agent/ch9-passive/matching/F/readback.json",
+      "runs/rf_agent/ch9-passive/matching/F/session.json",
+      "runs/rf_agent/ch9-passive/matching/F/stub_F.aedt",
+      "runs/rf_agent/ch9-passive/matching/G/G.conv",
+      "runs/rf_agent/ch9-passive/matching/G/G.prof",
+      "runs/rf_agent/ch9-passive/matching/G/G.s2p",
+      "runs/rf_agent/ch9-passive/matching/G/readback.json",
+      "runs/rf_agent/ch9-passive/matching/G/session.json",
+      "runs/rf_agent/ch9-passive/matching/G/stub_G.aedt",
+      "runs/rf_agent/ch9-passive/matching/H/H.conv",
+      "runs/rf_agent/ch9-passive/matching/H/H.prof",
+      "runs/rf_agent/ch9-passive/matching/H/H.s2p",
+      "runs/rf_agent/ch9-passive/matching/H/readback.json",
+      "runs/rf_agent/ch9-passive/matching/H/session.json",
+      "runs/rf_agent/ch9-passive/matching/H/stub_H.aedt",
+      "runs/rf_agent/ch9-passive/matching/comparison.json",
+      "runs/rf_agent/ch9-passive/matching/presolve_release.json",
+      "runs/rf_agent/ch9-passive/matching/proposal.json",
+      "runs/rf_agent/ch9-passive/matching/review_L3.json",
+      "runs/rf_agent/ch9-passive/matching/three_trials.json",
+      "runs/rf_agent/ch9-passive/matching/tool_calls.json"
+    ],
+    "review_file": "runs/rf_agent/ch9-passive/matching/review.json",
+    "reflection_dB": {
+      "B": {
+        "low_db": -5.21716477967916,
+        "center_db": -4.678719822985124,
+        "worst_db": -4.634138826560924,
+        "worst_at_GHz": [
+          2.328
+        ]
+      },
+      "C": {
+        "low_db": -3.4358873864176904,
+        "center_db": -10.281829419520403,
+        "worst_db": -3.4358873864176904,
+        "worst_at_GHz": [
+          1.92
+        ]
+      },
+      "D": {
+        "low_db": -4.642252341077829,
+        "center_db": -7.465233742987065,
+        "worst_db": -4.452437920813205,
+        "worst_at_GHz": [
+          2.0736
+        ]
+      },
+      "E": {
+        "low_db": -2.356238093098356,
+        "center_db": -0.22380535744788643,
+        "worst_db": -0.16339672691797774,
+        "worst_at_GHz": [
+          2.4624
+        ]
+      },
+      "F": {
+        "low_db": -0.9692469547379257,
+        "center_db": -2.7232277705300274,
+        "worst_db": -0.8155088506704813,
+        "worst_at_GHz": [
+          2.0448
+        ]
+      },
+      "G": {
+        "low_db": -5.1870121470563335,
+        "center_db": -4.41138252284214,
+        "worst_db": -3.577922367234928,
+        "worst_at_GHz": [
+          2.88
+        ]
+      },
+      "H": {
+        "low_db": -4.542582561342302,
+        "center_db": -15.214268104583176,
+        "worst_db": -4.542582561342302,
+        "worst_at_GHz": [
+          1.92
+        ]
+      }
+    },
+    "delta_dB": {
+      "low_db": 2.4666404316797648,
+      "center_db": 7.558601648990376,
+      "worst_db": 2.620378535747209
+    },
+    "band_GHz": [
+      1.92,
+      2.4,
+      2.88
+    ],
+    "route": "review_L3",
+    "interpretation": "地长候选 F 相对 C 三项反射均升高，M3 的低频改善预测被推翻，M4 退回 L3。后续 H 移动支节连接点，三项均优于 C。第六次 B 按冻结设置的材料时间戳例外及已审的 38 段差异接受为物理对照。",
+    "baseline": "C"
+  }
+}

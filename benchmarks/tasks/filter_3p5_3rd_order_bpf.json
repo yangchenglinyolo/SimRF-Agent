@@ -1,0 +1,76 @@
+{
+  "task_id": "filter_3p5_3rd_order_bpf",
+  "device": "filter",
+  "difficulty": "easy",
+  "subtype": "single_band",
+  "ports": 2,
+  "frequency_plan": {
+    "center_GHz": 3.5,
+    "passband_GHz": [3.325, 3.675],
+    "stopbands_GHz": [[2.45, 2.975], [4.025, 5.55]],
+    "simulation_GHz": [2.0, 6.0],
+    "grid_points_min": 401
+  },
+  "port_roles": {
+    "input_port": 1,
+    "output_port": 2,
+    "note": "P1 输入、P2 输出；参考面去嵌到微带边缘。"
+  },
+  "reference_state": null,
+  "target_metrics": {},
+  "limits": {
+    "center_freq_error_pct": 3.0,
+    "bw_3db_pct": 5.0,
+    "passband_il_max_db": 2.0,
+    "passband_rl_min_db": 10.0,
+    "stopband_attenuation_min_db": 15.0,
+    "passband_ripple_db": 1.0,
+    "group_delay_variation_ns": 2.0
+  },
+  "roles": {
+    "center_freq_error_pct": "hard",
+    "bw_3db_pct": "hard",
+    "passband_il_max_db": "hard",
+    "passband_rl_min_db": "hard",
+    "stopband_attenuation_min_db": "hard",
+    "passband_ripple_db": "soft",
+    "group_delay_variation_ns": "record"
+  },
+  "expected_datasets": [
+    {"name": "expected_pass", "kind": "synthetic", "status": "defined_in_tests",
+     "test_ids": ["test_metrics.TestFilterMetrics.test_expected_pass"]},
+    {"name": "expected_fail", "kind": "synthetic", "status": "defined_in_tests",
+     "test_ids": ["test_metrics.TestFilterMetrics.test_expected_fail_il"]},
+    {"name": "boundary", "kind": "synthetic", "status": "defined_in_tests",
+     "test_ids": ["test_metrics.TestFilterMetrics.test_boundary_il_exactly_at_limit_passes",
+                  "test_metrics.TestFilterMetrics.test_boundary_rl_exactly_at_limit_passes",
+                  "test_metrics.TestFilterMetrics.test_boundary_stopband_exactly_at_limit_passes"]},
+    {"name": "invalid", "kind": "synthetic", "status": "defined_in_tests",
+     "test_ids": ["test_metrics.TestFilterMetrics.test_sparse_passband_is_invalid",
+                  "test_metrics.TestFilterMetrics.test_no_3db_crossing_is_invalid_not_fail",
+                  "test_metrics.TestFilterMetrics.test_nan_is_invalid",
+                  "test_metrics.TestFilterMetrics.test_solver_failure_is_invalid_not_fail"]},
+    {"name": "hfss_baseline", "kind": "hfss", "status": "pending"}
+  ],
+  "hfss_setup": {
+    "topology": "3 阶微带耦合线/发夹带通滤波器",
+    "substrate": "Rogers RO4350B, h=0.762 mm, er=3.66, tanD=0.0037, Cu=35 um",
+    "frequency_sweep": "2.0-6.0 GHz, 401 points",
+    "solver": "Driven Modal, interpolating sweep, max delta S=0.02, 10 passes",
+    "reference_impedance_ohm": 50,
+    "port_mapping": "P1 input, P2 output",
+    "hfss_status": "pending",
+    "required_artifacts": [
+      "filter_3p5_baseline.aedt",
+      "filter_3p5_baseline.s2p",
+      "solver_log.txt",
+      "design_variables.json",
+      "touchstone_sha256.txt"
+    ]
+  },
+  "notes": [
+    "通带 3.325-3.675 GHz 是任务卡冻结区间；3 dB 带宽由 S21 峰值下降 3 dB 提取，二者不共用判定区间。",
+    "阻带用绝对频点覆盖 v0.1.1 的默认相对区间，评测时低频/高频分别取最差。",
+    "hfss_status 必须保持 pending，直到真实 Touchstone 和独立脚本复核完成。"
+  ]
+}

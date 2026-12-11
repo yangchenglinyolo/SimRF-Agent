@@ -1,0 +1,108 @@
+{
+  "id": "passive-design-notch-stub",
+  "layer": "L3",
+  "kind": "hfss_trace",
+  "status": "published",
+  "title": "并联开路四分之一波长带阻滤波器的原生 HFSS 设计",
+  "tags": "open shunt notch filter 带阻 陷波 四分之一波长 2.4 GHz RO4350B 无源微带 物理设计",
+  "summary": "完成一次尺寸修正。采样陷波点位于 2.400 GHz，S21 为 -37.63 dB。",
+  "source": "runs/rf_agent/passive-designs-20261126/notch_stub_tuned/measurements.json",
+  "locator": "原生 HFSS 归档及 measurements.json 指标",
+  "details": {
+    "scope": "原型仿真。RO4350B，介质 0.762 mm，铜厚 0.035 mm。1.2–4.8 GHz 共 301 点，中心 2.4 GHz。传输与隔离按所有其他端口匹配 50 Ω。",
+    "topic": "passive_rf",
+    "related": [
+      "ch9-m1-m4-filter"
+    ],
+    "project": "runs/rf_agent/passive-designs-20261126/notch_stub_tuned/notch_stub_tuned.aedt",
+    "log": "runs/rf_agent/passive-designs-20261126/notch_stub_tuned/session.json",
+    "exports": [
+      "runs/rf_agent/passive-designs-20261126/notch_stub/native.s2p",
+      "runs/rf_agent/passive-designs-20261126/notch_stub_tuned/native.s2p"
+    ],
+    "native_runs": [
+      {
+        "project": "runs/rf_agent/passive-designs-20261126/notch_stub/notch_stub.aedt",
+        "export": "runs/rf_agent/passive-designs-20261126/notch_stub/native.s2p",
+        "log": "runs/rf_agent/passive-designs-20261126/notch_stub/session.json",
+        "readback": "runs/rf_agent/passive-designs-20261126/notch_stub/readback_review.json",
+        "convergence": "runs/rf_agent/passive-designs-20261126/notch_stub/solve.conv",
+        "profile": "runs/rf_agent/passive-designs-20261126/notch_stub/solve.prof",
+        "original_project": "<HFSS_WORK_DIR>/rf-v5/chapter9/passive_set/notch_stub/notch_stub.aedt",
+        "design": "notch_stub",
+        "arm": "notch_stub"
+      },
+      {
+        "project": "runs/rf_agent/passive-designs-20261126/notch_stub_tuned/notch_stub_tuned.aedt",
+        "export": "runs/rf_agent/passive-designs-20261126/notch_stub_tuned/native.s2p",
+        "log": "runs/rf_agent/passive-designs-20261126/notch_stub_tuned/session.json",
+        "readback": "runs/rf_agent/passive-designs-20261126/notch_stub_tuned/readback_review.json",
+        "convergence": "runs/rf_agent/passive-designs-20261126/notch_stub_tuned/solve.conv",
+        "profile": "runs/rf_agent/passive-designs-20261126/notch_stub_tuned/solve.prof",
+        "original_project": "<HFSS_WORK_DIR>/rf-v5/chapter9/passive_set/notch_stub_tuned/notch_stub_tuned.aedt",
+        "design": "notch_stub_tuned",
+        "arm": "notch_stub_tuned"
+      }
+    ],
+    "files": [
+      "runs/rf_agent/passive-designs-20261126/notch_stub/layout.json",
+      "runs/rf_agent/passive-designs-20261126/notch_stub/measurements.json",
+      "runs/rf_agent/passive-designs-20261126/notch_stub/native.s2p",
+      "runs/rf_agent/passive-designs-20261126/notch_stub/notch_stub.aedt",
+      "runs/rf_agent/passive-designs-20261126/notch_stub/presolve.aedt",
+      "runs/rf_agent/passive-designs-20261126/notch_stub/readback_review.json",
+      "runs/rf_agent/passive-designs-20261126/notch_stub/session.json",
+      "runs/rf_agent/passive-designs-20261126/notch_stub/solve.conv",
+      "runs/rf_agent/passive-designs-20261126/notch_stub/solve.prof",
+      "runs/rf_agent/passive-designs-20261126/notch_stub_tuned/layout.json",
+      "runs/rf_agent/passive-designs-20261126/notch_stub_tuned/measurements.json",
+      "runs/rf_agent/passive-designs-20261126/notch_stub_tuned/native.s2p",
+      "runs/rf_agent/passive-designs-20261126/notch_stub_tuned/notch_stub_tuned.aedt",
+      "runs/rf_agent/passive-designs-20261126/notch_stub_tuned/presolve.aedt",
+      "runs/rf_agent/passive-designs-20261126/notch_stub_tuned/readback_review.json",
+      "runs/rf_agent/passive-designs-20261126/notch_stub_tuned/session.json",
+      "runs/rf_agent/passive-designs-20261126/notch_stub_tuned/solve.conv",
+      "runs/rf_agent/passive-designs-20261126/notch_stub_tuned/solve.prof",
+      "runs/rf_agent/passive-designs-20261126/scripts/assess.py",
+      "runs/rf_agent/passive-designs-20261126/scripts/build_and_solve.py",
+      "runs/rf_agent/passive-designs-20261126/scripts/layouts.py",
+      "runs/rf_agent/passive-designs-20261126/scripts/retune.py",
+      "runs/rf_agent/passive-designs-20261126/scripts/solve_geometry.inc"
+    ],
+    "metrics": {
+      "notch_stub": {
+        "S11_2p4": -0.34039816506175685,
+        "S21_1p2": -0.6895762906347136,
+        "S21_2p4": -13.293173852310316,
+        "S21_4p8": -0.19421944460612478,
+        "native_sweep_points": 301,
+        "center_GHz": 2.4,
+        "passivity": "pass",
+        "passes": 9,
+        "last_two_delta_s": [
+          0.018138,
+          0.010466
+        ],
+        "notch_GHz": 2.544,
+        "notch_dB": -37.508313614605974
+      },
+      "notch_stub_tuned": {
+        "S11_2p4": -0.1348847326754624,
+        "S21_1p2": -0.8196776454764401,
+        "S21_2p4": -37.6317625670902,
+        "S21_4p8": -0.14555345226514066,
+        "native_sweep_points": 301,
+        "center_GHz": 2.4,
+        "passivity": "pass",
+        "passes": 9,
+        "last_two_delta_s": [
+          0.01494,
+          0.01451
+        ],
+        "notch_GHz": 2.4,
+        "notch_dB": -37.6317625670902
+      }
+    },
+    "maturity": "已求解的原生模型。尚无样机测量。"
+  }
+}

@@ -1,0 +1,168 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 520" width="100%" role="img" aria-label="SimRF-Agent Architecture">
+  <defs>
+    <style>
+      .sans { font-family: system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    </style>
+    <filter id="cardShadow" x="-4%" y="-6%" width="108%" height="116%">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>
+    <marker id="arrowSlate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B"/>
+    </marker>
+    <marker id="arrowEmerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <linearGradient id="dispatchGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#1E293B"/>
+    </linearGradient>
+    <linearGradient id="solverGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1E293B"/>
+      <stop offset="100%" stop-color="#334155"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Outer White Card Container (works cleanly in GitHub Light & Dark themes) -->
+  <rect x="8" y="8" width="1104" height="504" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <!-- Header Banner -->
+  <text x="36" y="42" class="sans" font-size="18" font-weight="700" fill="#0F172A">SimRF-Agent</text>
+  <text x="158" y="42" class="sans" font-size="14" font-weight="500" fill="#475569">· 仿真驱动的射频工程工具闭环架构</text>
+  <rect x="884" y="22" width="200" height="26" rx="13" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="984" y="39" text-anchor="middle" class="sans" font-size="11.5" font-weight="600" fill="#334155">27 Tools · HFSS 唯一判据</text>
+
+  <!-- Tier 1: Host Entry Chips -->
+  <g filter="url(#cardShadow)">
+    <rect x="36" y="62" width="244" height="44" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+    <text x="158" y="82" text-anchor="middle" class="sans" font-size="13" font-weight="700" fill="#0F172A">DSH Desktop</text>
+    <text x="158" y="98" text-anchor="middle" class="sans" font-size="11" fill="#64748B">桌面端插件与 RF 预设工作台</text>
+
+    <rect x="300" y="62" width="244" height="44" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+    <text x="422" y="82" text-anchor="middle" class="sans" font-size="13" font-weight="700" fill="#0F172A">DSH CLI (Headless)</text>
+    <text x="422" y="98" text-anchor="middle" class="sans" font-size="11" fill="#64748B">自动化流水线与白名单模式</text>
+
+    <rect x="564" y="62" width="244" height="44" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+    <text x="686" y="82" text-anchor="middle" class="sans" font-size="13" font-weight="700" fill="#0F172A">stdio MCP 客户端</text>
+    <text x="686" y="98" text-anchor="middle" class="sans" font-size="11" fill="#64748B">标准 MCP 宿主即插即用</text>
+
+    <rect x="828" y="62" width="256" height="44" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+    <text x="956" y="82" text-anchor="middle" class="sans" font-size="13" font-weight="700" fill="#0F172A">独立 CLI / Web Studio</text>
+    <text x="956" y="98" text-anchor="middle" class="sans" font-size="11" fill="#64748B">本地命令行与浏览器工作台</text>
+  </g>
+
+  <!-- Connectors Tier 1 -> Tier 2 -->
+  <line x1="158" y1="106" x2="158" y2="128" stroke="#64748B" stroke-width="1.5" marker-end="url(#arrowSlate)"/>
+  <line x1="422" y1="106" x2="422" y2="128" stroke="#64748B" stroke-width="1.5" marker-end="url(#arrowSlate)"/>
+  <line x1="686" y1="106" x2="686" y2="128" stroke="#64748B" stroke-width="1.5" marker-end="url(#arrowSlate)"/>
+  <line x1="956" y1="106" x2="956" y2="128" stroke="#64748B" stroke-width="1.5" marker-end="url(#arrowSlate)"/>
+
+  <!-- Tier 2: Tool Dispatch Bar -->
+  <g filter="url(#cardShadow)">
+    <rect x="36" y="130" width="1048" height="44" rx="10" fill="url(#dispatchGrad)"/>
+    <text x="560" y="150" text-anchor="middle" class="sans" font-size="13.5" font-weight="700" fill="#FFFFFF">RF-Agent 确定性工具调度层</text>
+    <text x="560" y="166" text-anchor="middle" class="sans" font-size="11.5" fill="#CBD5E1">JSON Schema 校验 · 读写作用域隔离 (RF_TOOL_WRITE_SCOPE) · 求解预算硬上限 (RF_TOOL_SOLVE_BUDGET)</text>
+  </g>
+
+  <!-- Connectors Tier 2 -> Tier 3 -->
+  <line x1="145" y1="174" x2="145" y2="208" stroke="#64748B" stroke-width="1.5" marker-end="url(#arrowSlate)"/>
+  <line x1="360" y1="174" x2="360" y2="208" stroke="#64748B" stroke-width="1.5" marker-end="url(#arrowSlate)"/>
+  <line x1="575" y1="174" x2="575" y2="208" stroke="#64748B" stroke-width="1.5" marker-end="url(#arrowSlate)"/>
+  <line x1="790" y1="174" x2="790" y2="208" stroke="#64748B" stroke-width="1.5" marker-end="url(#arrowSlate)"/>
+  <line x1="988" y1="174" x2="988" y2="208" stroke="#64748B" stroke-width="1.5" marker-end="url(#arrowSlate)"/>
+
+  <!-- Tier 3 Container: Dual-Loop Core -->
+  <rect x="36" y="186" width="854" height="170" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <rect x="52" y="177" width="186" height="20" rx="6" fill="#E2E8F0"/>
+  <text x="145" y="191" text-anchor="middle" class="sans" font-size="11" font-weight="700" fill="#334155">M1–M4 物理诊断与建模双闭环</text>
+
+  <!-- Card M1 (Blue) -->
+  <g filter="url(#cardShadow)">
+    <rect x="50" y="210" width="194" height="134" rx="10" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.3"/>
+    <path d="M 50 220 Q 50 210 60 210 L 234 210 Q 244 210 244 220 L 244 242 L 50 242 Z" fill="#2563EB"/>
+    <text x="147" y="231" text-anchor="middle" class="sans" font-size="12.5" font-weight="700" fill="#FFFFFF">M1 门禁与物理降维</text>
+    <text x="62" y="262" class="sans" font-size="11.5" font-weight="600" fill="#1E293B">三层检查 + 零成本物理分析</text>
+    <text x="62" y="281" class="sans" font-size="10.8" fill="#475569">• 有效性 / 物理一致性 / 指标门禁</text>
+    <text x="62" y="298" class="sans" font-size="10.8" fill="#475569">• SVD / 特征模 / 群时延 / Bode</text>
+    <text x="62" y="315" class="sans" font-size="10.8" fill="#475569">• 体检卡与远场波束摘要</text>
+    <text x="62" y="333" class="mono" font-size="9.5" fill="#2563EB">m1_validity_gate · physics_reduce</text>
+  </g>
+
+  <!-- Card M2 (Teal) -->
+  <g filter="url(#cardShadow)">
+    <rect x="262" y="210" width="194" height="134" rx="10" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1.3"/>
+    <path d="M 262 220 Q 262 210 272 210 L 446 210 Q 456 210 456 220 L 456 242 L 262 242 Z" fill="#0D9488"/>
+    <text x="359" y="231" text-anchor="middle" class="sans" font-size="12.5" font-weight="700" fill="#FFFFFF">M2 因果诊断与规划</text>
+    <text x="274" y="262" class="sans" font-size="11.5" font-weight="600" fill="#1E293B">先假设、再证伪（拒盲目扫参）</text>
+    <text x="274" y="281" class="sans" font-size="10.8" fill="#475569">• Predict-Then-Test 假设登记</text>
+    <text x="274" y="298" class="sans" font-size="10.8" fill="#475569">• 预期变化符号与判别试验筛选</text>
+    <text x="274" y="315" class="sans" font-size="10.8" fill="#475569">• 预算受限任务拆解与状态机</text>
+    <text x="274" y="333" class="mono" font-size="9.5" fill="#0D9488">m2_diagnose · decompose_plan</text>
+  </g>
+
+  <!-- Card M3 (Amber) -->
+  <g filter="url(#cardShadow)">
+    <rect x="474" y="210" width="194" height="134" rx="10" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.3"/>
+    <path d="M 474 220 Q 474 210 484 210 L 658 210 Q 668 210 668 220 L 668 242 L 474 242 Z" fill="#D97706"/>
+    <text x="571" y="231" text-anchor="middle" class="sans" font-size="12.5" font-weight="700" fill="#FFFFFF">M3 审计与协同建议</text>
+    <text x="486" y="262" class="sans" font-size="11.5" font-weight="600" fill="#1E293B">防幻觉校验与候选筛选</text>
+    <text x="486" y="281" class="sans" font-size="10.8" fill="#475569">• 原子因果声明 &amp; 溯源核验</text>
+    <text x="486" y="298" class="sans" font-size="10.8" fill="#475569">• 求解前 L4 可实现性预检门禁</text>
+    <text x="486" y="315" class="sans" font-size="10.8" fill="#475569">• 显式区分电路预测与 EM 真值</text>
+    <text x="486" y="333" class="mono" font-size="9.5" fill="#B45309">m3_eval_audit · coopt_propose</text>
+  </g>
+
+  <!-- Card M4 (Indigo) -->
+  <g filter="url(#cardShadow)">
+    <rect x="686" y="210" width="190" height="134" rx="10" fill="#FFFFFF" stroke="#A5B4FC" stroke-width="1.3"/>
+    <path d="M 686 220 Q 686 210 696 210 L 866 210 Q 876 210 876 220 L 876 242 L 686 242 Z" fill="#4F46E5"/>
+    <text x="781" y="231" text-anchor="middle" class="sans" font-size="12.5" font-weight="700" fill="#FFFFFF">M4 建模与分阶段构建</text>
+    <text x="698" y="262" class="sans" font-size="11.5" font-weight="600" fill="#1E293B">0.1 mm 栅格 &amp; 自底向上</text>
+    <text x="698" y="281" class="sans" font-size="10.8" fill="#475569">• 候选综合与 Geometry IR 校验</text>
+    <text x="698" y="298" class="sans" font-size="10.8" fill="#475569">• line → unit → device 交接</text>
+    <text x="698" y="315" class="sans" font-size="10.8" fill="#475569">• 独立 3D 铜体 / 端口审计</text>
+    <text x="698" y="333" class="mono" font-size="9.5" fill="#4F46E5">size_device · stage_handoff</text>
+  </g>
+
+  <!-- Side Card: Knowledge Base (Slate) -->
+  <g filter="url(#cardShadow)">
+    <rect x="904" y="210" width="180" height="134" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3"/>
+    <path d="M 904 220 Q 904 210 914 210 L 1074 210 Q 1084 210 1084 220 L 1084 242 L 904 242 Z" fill="#475569"/>
+    <text x="994" y="231" text-anchor="middle" class="sans" font-size="12.5" font-weight="700" fill="#FFFFFF">L1–L4 离线知识库</text>
+    <text x="916" y="262" class="sans" font-size="11.5" font-weight="600" fill="#1E293B">只读检索（仅作解释参考）</text>
+    <text x="916" y="281" class="sans" font-size="10.8" fill="#475569">• L1–L2 教材公式与方法卡</text>
+    <text x="916" y="298" class="sans" font-size="10.8" fill="#475569">• L3 历史失效修复案例库</text>
+    <text x="916" y="315" class="sans" font-size="10.8" fill="#475569">• 不替代全波仿真证据</text>
+    <text x="916" y="333" class="mono" font-size="9.5" fill="#475569">query_knowledge · find_cases</text>
+  </g>
+
+  <!-- Flow Arrows between M1 -> M2 -> M3 -> M4 -->
+  <line x1="244" y1="277" x2="260" y2="277" stroke="#64748B" stroke-width="1.5" marker-end="url(#arrowSlate)"/>
+  <line x1="456" y1="277" x2="472" y2="277" stroke="#64748B" stroke-width="1.5" marker-end="url(#arrowSlate)"/>
+  <line x1="668" y1="277" x2="684" y2="277" stroke="#64748B" stroke-width="1.5" marker-end="url(#arrowSlate)"/>
+
+  <!-- Connector M4 -> Solver -->
+  <line x1="781" y1="344" x2="781" y2="386" stroke="#4F46E5" stroke-width="1.8" marker-end="url(#arrowSlate)"/>
+
+  <!-- Tier 4 Left: Solver Queue -->
+  <g filter="url(#cardShadow)">
+    <rect x="262" y="388" width="560" height="62" rx="10" fill="url(#solverGrad)"/>
+    <text x="542" y="413" text-anchor="middle" class="sans" font-size="13.5" font-weight="700" fill="#FFFFFF">Ansys HFSS 2026.1 / PyAEDT 1.9.0 异步求解队列</text>
+    <text x="542" y="434" text-anchor="middle" class="sans" font-size="11.5" fill="#CBD5E1">ASCII 短路径工作目录 · 实体铜 solve_inside=False · 收敛与缓存自动裁剪</text>
+  </g>
+
+  <!-- Connector Solver -> Artifacts -->
+  <line x1="822" y1="419" x2="854" y2="419" stroke="#059669" stroke-width="2" marker-end="url(#arrowEmerald)"/>
+
+  <!-- Tier 4 Right: Artifacts -->
+  <g filter="url(#cardShadow)">
+    <rect x="858" y="388" width="226" height="62" rx="10" fill="#ECFDF5" stroke="#34D399" stroke-width="1.5"/>
+    <text x="971" y="412" text-anchor="middle" class="sans" font-size="13" font-weight="700" fill="#065F46">全波可追溯交付产物</text>
+    <text x="971" y="433" text-anchor="middle" class="sans" font-size="11.2" fill="#047857">.aedt · .sNp · 收敛与 3D 审计</text>
+  </g>
+
+  <!-- Feedback Loop Return Arrow: Artifacts -> M1 -->
+  <path d="M 971 450 L 971 478 Q 971 486 963 486 L 155 486 Q 147 486 147 478 L 147 346" fill="none" stroke="#059669" stroke-width="2" marker-end="url(#arrowEmerald)"/>
+  <rect x="430" y="473" width="260" height="24" rx="12" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1"/>
+  <text x="560" y="489" text-anchor="middle" class="sans" font-size="11.5" font-weight="700" fill="#065F46">真实全波数据回流（唯一性能判据）</text>
+</svg>

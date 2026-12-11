@@ -1,0 +1,108 @@
+{
+  "id": "passive-design-coupled-bpf",
+  "layer": "L3",
+  "kind": "hfss_trace",
+  "status": "published",
+  "title": "平行耦合线双谐振器带通滤波器的原生 HFSS 设计",
+  "tags": "parallel coupled line bandpass filter 平行耦合线 双谐振器 带通 2.4 GHz RO4350B 无源微带 物理设计",
+  "summary": "完成一次尺寸修正。采样传输峰位于 2.388 GHz，S21 为 -1.11 dB。2.4 GHz 的 S21 为 -1.15 dB。",
+  "source": "runs/rf_agent/passive-designs-20261126/coupled_bpf_tuned/measurements.json",
+  "locator": "原生 HFSS 归档及 measurements.json 指标",
+  "details": {
+    "scope": "原型仿真。RO4350B，介质 0.762 mm，铜厚 0.035 mm。1.2–4.8 GHz 共 301 点，中心 2.4 GHz。传输与隔离按所有其他端口匹配 50 Ω。",
+    "topic": "passive_rf",
+    "related": [
+      "ch9-m1-m4-filter"
+    ],
+    "project": "runs/rf_agent/passive-designs-20261126/coupled_bpf_tuned/coupled_bpf_tuned.aedt",
+    "log": "runs/rf_agent/passive-designs-20261126/coupled_bpf_tuned/session.json",
+    "exports": [
+      "runs/rf_agent/passive-designs-20261126/coupled_bpf/native.s2p",
+      "runs/rf_agent/passive-designs-20261126/coupled_bpf_tuned/native.s2p"
+    ],
+    "native_runs": [
+      {
+        "project": "runs/rf_agent/passive-designs-20261126/coupled_bpf/coupled_bpf.aedt",
+        "export": "runs/rf_agent/passive-designs-20261126/coupled_bpf/native.s2p",
+        "log": "runs/rf_agent/passive-designs-20261126/coupled_bpf/session.json",
+        "readback": "runs/rf_agent/passive-designs-20261126/coupled_bpf/readback_review.json",
+        "convergence": "runs/rf_agent/passive-designs-20261126/coupled_bpf/solve.conv",
+        "profile": "runs/rf_agent/passive-designs-20261126/coupled_bpf/solve.prof",
+        "original_project": "<HFSS_WORK_DIR>/rf-v5/chapter9/passive_set/coupled_bpf/coupled_bpf.aedt",
+        "design": "coupled_bpf",
+        "arm": "coupled_bpf"
+      },
+      {
+        "project": "runs/rf_agent/passive-designs-20261126/coupled_bpf_tuned/coupled_bpf_tuned.aedt",
+        "export": "runs/rf_agent/passive-designs-20261126/coupled_bpf_tuned/native.s2p",
+        "log": "runs/rf_agent/passive-designs-20261126/coupled_bpf_tuned/session.json",
+        "readback": "runs/rf_agent/passive-designs-20261126/coupled_bpf_tuned/readback_review.json",
+        "convergence": "runs/rf_agent/passive-designs-20261126/coupled_bpf_tuned/solve.conv",
+        "profile": "runs/rf_agent/passive-designs-20261126/coupled_bpf_tuned/solve.prof",
+        "original_project": "<HFSS_WORK_DIR>/rf-v5/chapter9/passive_set/coupled_bpf_tuned/coupled_bpf_tuned.aedt",
+        "design": "coupled_bpf_tuned",
+        "arm": "coupled_bpf_tuned"
+      }
+    ],
+    "files": [
+      "runs/rf_agent/passive-designs-20261126/coupled_bpf/coupled_bpf.aedt",
+      "runs/rf_agent/passive-designs-20261126/coupled_bpf/layout.json",
+      "runs/rf_agent/passive-designs-20261126/coupled_bpf/measurements.json",
+      "runs/rf_agent/passive-designs-20261126/coupled_bpf/native.s2p",
+      "runs/rf_agent/passive-designs-20261126/coupled_bpf/presolve.aedt",
+      "runs/rf_agent/passive-designs-20261126/coupled_bpf/readback_review.json",
+      "runs/rf_agent/passive-designs-20261126/coupled_bpf/session.json",
+      "runs/rf_agent/passive-designs-20261126/coupled_bpf/solve.conv",
+      "runs/rf_agent/passive-designs-20261126/coupled_bpf/solve.prof",
+      "runs/rf_agent/passive-designs-20261126/coupled_bpf_tuned/coupled_bpf_tuned.aedt",
+      "runs/rf_agent/passive-designs-20261126/coupled_bpf_tuned/layout.json",
+      "runs/rf_agent/passive-designs-20261126/coupled_bpf_tuned/measurements.json",
+      "runs/rf_agent/passive-designs-20261126/coupled_bpf_tuned/native.s2p",
+      "runs/rf_agent/passive-designs-20261126/coupled_bpf_tuned/presolve.aedt",
+      "runs/rf_agent/passive-designs-20261126/coupled_bpf_tuned/readback_review.json",
+      "runs/rf_agent/passive-designs-20261126/coupled_bpf_tuned/session.json",
+      "runs/rf_agent/passive-designs-20261126/coupled_bpf_tuned/solve.conv",
+      "runs/rf_agent/passive-designs-20261126/coupled_bpf_tuned/solve.prof",
+      "runs/rf_agent/passive-designs-20261126/scripts/assess.py",
+      "runs/rf_agent/passive-designs-20261126/scripts/build_and_solve.py",
+      "runs/rf_agent/passive-designs-20261126/scripts/layouts.py",
+      "runs/rf_agent/passive-designs-20261126/scripts/retune.py",
+      "runs/rf_agent/passive-designs-20261126/scripts/solve_geometry.inc"
+    ],
+    "metrics": {
+      "coupled_bpf": {
+        "S11_2p4": -1.3271347174580028,
+        "S21_1p2": -39.70213344617239,
+        "S21_2p4": -6.756584029923738,
+        "S21_4p8": -9.864097028873932,
+        "native_sweep_points": 301,
+        "center_GHz": 2.4,
+        "passivity": "pass",
+        "passes": 13,
+        "last_two_delta_s": [
+          0.013323,
+          0.0051954
+        ],
+        "peak_GHz": 2.58,
+        "peak_dB": -1.1886734303949344
+      },
+      "coupled_bpf_tuned": {
+        "S11_2p4": -17.94725681480906,
+        "S21_1p2": -36.57575630201885,
+        "S21_2p4": -1.1464640776311334,
+        "S21_4p8": -35.8995373583097,
+        "native_sweep_points": 301,
+        "center_GHz": 2.4,
+        "passivity": "pass",
+        "passes": 9,
+        "last_two_delta_s": [
+          0.013761,
+          0.019605
+        ],
+        "peak_GHz": 2.388,
+        "peak_dB": -1.111966218110839
+      }
+    },
+    "maturity": "已求解的原生模型。尚无样机测量。"
+  }
+}
