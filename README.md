@@ -1,48 +1,35 @@
-# SimRF-Agent
+<p align="center"><a href="README_en.md">English</a> · <b>简体中文</b></p>
+<h1 align="center">📡 SimRF-Agent</h1>
+<p align="center"><strong>给出射频设计指标，跟着 HFSS 看每一次修改带来了什么。</strong></p>
 
-![Platform](https://img.shields.io/badge/platform-Windows-blue) ![HFSS](https://img.shields.io/badge/Ansys%20HFSS-2026.1-orange) ![Python](https://img.shields.io/badge/python-3.10%2B-green) ![License](https://img.shields.io/badge/license-MIT-lightgrey)
+<p align="center"><img alt="Platform" src="https://img.shields.io/badge/platform-Windows-blue"> <img alt="HFSS" src="https://img.shields.io/badge/Ansys%20HFSS-2026.1-orange"> <img alt="Python" src="https://img.shields.io/badge/python-3.10%2B-green"> <img alt="License" src="https://img.shields.io/badge/license-MIT-lightgrey"></p>
 
-[English](README_en.md) · **中文**
+<p align="center">
+  <a href="#start">🚀 先试一次</a> · <a href="#connect">接入大模型</a> · <a href="#results">看盲测</a> · <a href="#workflow">看架构</a> · <a href="#devices">查器件</a>
+</p>
 
-> 🛰️ 输入设计指标，SimRF-Agent 自动制定方案、完成 HFSS 建模与仿真，并持续迭代优化，直至达标。
->
-> 🔌 MCP 原生——任意 stdio MCP 客户端、DSH Desktop / CLI 均可接入。
+### 滤波器的通带偏了。下一次仿真，你会改哪里？
 
 ![28 GHz SIW 带通滤波器修复回放](docs/assets/hfss_siw_repair_replay.gif)
 
-*`case_a` · 28 GHz SIW 带通滤波器：初始 PVS 0.0022，仅 1 次新求解，中心频率回到 28.0 GHz，PVS 1.000。*
+**回放提示**　先找目标频率，再看修正前后的通带位置。这个案例用的是 28 GHz 基片集成波导（SIW）带通滤波器。想看看模型换一道题还能不能选对参数？[打开盲测对照 →](#results)
 
-## 目录
+<details>
+<summary><strong>换个任务试试 · 设计一只 Wilkinson 功分器</strong></summary>
 
-1. [核心能力](#1--核心能力)
-2. [快速开始](#2--快速开始)
-3. [接入大模型](#3--接入大模型)
-4. [盲测结果](#4--盲测结果)
-5. [工作流](#5--工作流)
-6. [支持的器件](#6--支持的器件)
-7. [局限](#7-️-局限)
-8. [引用](#8--引用)
+> 请在 RO4350B 上设计一只 3.5 GHz 等分 Wilkinson 功分器。先给出候选尺寸，解释两条支路如何确定，等我确认后再启动 HFSS。最多允许两次修正。
 
----
+| 你可以追问 | 去哪里核对 |
+| --- | --- |
+| 两条支路是否对称？ | 打开 `.aedt` 工程，查看支路线宽、长度和端口位置。 |
+| 哪个频点的输出隔离最差？ | 检查求解是否收敛，再从同次导出的 `.s3p` 读取带内 S23。 |
+| 这次修改有效吗？ | 在相同频带和端口定义下对比两次求解，检查其他指标是否退化。 |
 
-## 1. 🎯 核心能力
+</details>
 
-给定设计指标，SimRF-Agent 自动完成方案制定、建模、求解与优化的闭环：
+<a id="start"></a>
 
-**指标输入 → 方案制定（拓扑选型与尺寸综合）→ 参数化建模 → HFSS 求解 → 审核层 → 诊断与优化 ↺ 直至达标**
-
-```text
-> 3.5 GHz 等分 Wilkinson 功分器，RO4350B，3.325–3.675 GHz 内回损 ≥ 10 dB、隔离 ≥ 15 dB、额外插损 ≤ 1 dB
-  ← 方案：拓扑与候选尺寸
-  ← HFSS 求解 → 审核 → 定位未达标指标 → 修正 → 再求解
-  ← 达标交付：指标判定、.aedt 工程与 Touchstone 归档
-```
-
-大模型直接驱动全波仿真时，容易基于未收敛的结果下结论、盲目扫参，或以通用经验代替当前设计的证据。SimRF-Agent 在每次求解后经过审核层，并要求每一步修正都有明确的物理假设。
-
-5 类器件 × 4 个模型、每个任务至多 3 次新求解：启用工具后，全带达标 **2/20 → 14/20**，平均 PVS **0.410 → 0.949**（开发阶段结果，见[第 4 节](#4--盲测结果)）。
-
-## 2. 🚀 快速开始
+## 🚀 快速开始
 
 ```powershell
 # 1. 安装（Python 3.10+；DSH 插件另需 Node.js 20+）
@@ -59,10 +46,20 @@ pip install -e ".[dev,engineering]"        # 需驱动本机 HFSS 2026.1 时改�
 .\RF-Agent.cmd size --device wilkinson --f0-ghz 3.5 --er 3.66 --height-mm 0.762 --json
 .\RF-Agent.cmd size --task "计算 3.5 GHz 三端口同相等分功分器尺寸，两个输出之间有隔离电阻"
 
+```
+
+**准备好运行 HFSS 了吗？** 安装 `.[dev,engineering,hfss]` 并确认许可证可用后，再单独执行下面这段。上面的尺寸仅为「电路级预测，未经 HFSS 验证」。
+
+```powershell
 # 4. HFSS 独立闭环（退出码：0 达标 / 2 未达标 / 1 异常）
 $env:RF_SOLVER_WORK_DIR = "C:\hfss_work\rfa"                  # 使用纯英文短路径
 .\RF-Agent.cmd standalone --device wilkinson --max-repairs 2
 
+```
+
+**只运行测试**
+
+```powershell
 # 5. 运行测试
 pytest -q
 node --test rf_agent/integrations/dsh/plugin.test.mjs
@@ -70,7 +67,9 @@ node --test rf_agent/integrations/dsh/plugin.test.mjs
 
 完整 CLI 用法见 [docs/M1_M4_TOOLS.md](docs/M1_M4_TOOLS.md)。
 
-## 3. 🔌 接入大模型
+<a id="connect"></a>
+
+## 🔌 接入大模型
 
 **MCP** —— 在客户端中注册 [RF-Agent-MCP.cmd](RF-Agent-MCP.cmd)：
 
@@ -121,7 +120,9 @@ python -m rf_agent.integrations.dsh.pack_desktop
 
 新建会话时选择「RF 设计」预设，即可用自然语言描述需求。无界面运行与权限配置见 [DSH_INSTALL.md](DSH_INSTALL.md)。
 
-## 4. 📈 盲测结果
+<a id="results"></a>
+
+## 📈 盲测结果
 
 - **任务**：28 GHz SIW 带通滤波器、28 GHz SIW 短缝隙耦合器、宽带 1 分 4 Wilkinson 功分器、三频微带分支线电桥、3D 打印圆极化堆叠天线
 - **模型**：`claude-opus-5.5`、`gpt-6.2-sol`、`glm-5.3-flash`、`deepseek-v4.1-flash`
@@ -154,7 +155,15 @@ python -m rf_agent.integrations.dsh.pack_desktop
 
 </details>
 
-## 5. 🔄 工作流
+<a id="workflow"></a>
+
+## 🔄 工作流
+
+![设计输入、HFSS 求解、有效性检查、单变量修正与证据审计](docs/assets/workflow_zh.gif)
+
+**为什么要再算一次？** 模型有效且求解收敛后，如果指标仍未达标，智能体会提出物理假设。在预算允许时，只改一个变量，重新求解并核对预测。
+
+<details><summary>查看静态架构图与 M1–M4 工具表</summary>
 
 ![SimRF-Agent 架构](docs/assets/architecture_zh.png)
 
@@ -169,7 +178,11 @@ python -m rf_agent.integrations.dsh.pack_desktop
 
 共 42 个工具：默认开放 30 个只读工具；配置写入作用域与求解预算后，再开放 12 个求解与分阶段提交工具。详见 [docs/M1_M4_TOOLS.md](docs/M1_M4_TOOLS.md)。
 
-## 6. 🧩 支持的器件
+</details>
+
+<a id="devices"></a>
+
+## 🧩 支持的器件
 
 - **平面微带**：分支线电桥、Wilkinson 功分器、180° 环形电桥、四分之一波长阻抗变换器、单枝节匹配
 - **参数化模板**：多端口网络、SIW、波导与天线
@@ -179,14 +192,18 @@ python -m rf_agent.integrations.dsh.pack_desktop
 .\RF-Agent.cmd tools call rf_m4_list_devices    # 复杂器件 / 毫米波 / 论文复现模板
 ```
 
-## 7. ⚠️ 局限
+<a id="limits"></a>
+
+## ⚠️ 局限
 
 - 仅在 Windows + Ansys HFSS 2026.1 下验证
 - 测试规模有限（20 组配对），属开发阶段结果
 - 多螺钉高阶波导滤波器在小预算下尚未调通（`case_d`）
 - 仅有数值仿真，尚无实测
 
-## 8. 📝 引用
+<a id="citation"></a>
+
+## 📝 引用
 
 ```bibtex
 @software{simrf_agent,

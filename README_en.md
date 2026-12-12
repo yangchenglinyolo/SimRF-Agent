@@ -1,48 +1,35 @@
-# SimRF-Agent
+<p align="center"><b>English</b> · <a href="README.md">简体中文</a></p>
+<h1 align="center">📡 SimRF-Agent</h1>
+<p align="center"><strong>Describe an RF design. See what each revision changes in HFSS.</strong></p>
 
-![Platform](https://img.shields.io/badge/platform-Windows-blue) ![HFSS](https://img.shields.io/badge/Ansys%20HFSS-2026.1-orange) ![Python](https://img.shields.io/badge/python-3.10%2B-green) ![License](https://img.shields.io/badge/license-MIT-lightgrey)
+<p align="center"><img alt="Platform" src="https://img.shields.io/badge/platform-Windows-blue"> <img alt="HFSS" src="https://img.shields.io/badge/Ansys%20HFSS-2026.1-orange"> <img alt="Python" src="https://img.shields.io/badge/python-3.10%2B-green"> <img alt="License" src="https://img.shields.io/badge/license-MIT-lightgrey"></p>
 
-**English** · [中文](README.md)
+<p align="center">
+  <a href="#start">🚀 Try it</a> · <a href="#connect">Connect an LLM</a> · <a href="#results">Blind tests</a> · <a href="#workflow">Architecture</a> · <a href="#devices">Components</a>
+</p>
 
-> 🛰️ Give it a design specification: SimRF-Agent plans the design, builds and simulates it in HFSS, and keeps optimizing until the spec is met.
->
-> 🔌 MCP-native: works with any stdio MCP client and DSH Desktop / CLI.
+### The passband shifted. What would you change on the next solve?
 
 ![Repair replay of a 28 GHz SIW bandpass filter](docs/assets/hfss_siw_repair_replay.gif)
 
-*`case_a`, 28 GHz SIW bandpass filter: initial PVS 0.0022; after 1 new solve the center frequency returns to 28.0 GHz, PVS 1.000.*
+**Watch the passband** relative to the target frequency before and after the edit. This replay follows a 28 GHz substrate integrated waveguide (SIW) bandpass filter. Can the models choose a useful edit on a different device? [Explore the blind tests →](#results)
 
-## Contents
+<details>
+<summary><strong>Try another design · Build a Wilkinson divider</strong></summary>
 
-1. [Core Capability](#1--core-capability)
-2. [Quick Start](#2--quick-start)
-3. [Connect an LLM](#3--connect-an-llm)
-4. [Blind-Test Results](#4--blind-test-results)
-5. [Workflow](#5--workflow)
-6. [Supported Components](#6--supported-components)
-7. [Limitations](#7-️-limitations)
-8. [Citation](#8--citation)
+> Design a 3.5 GHz equal-split Wilkinson divider on RO4350B. Show the candidate dimensions and explain how you sized the two arms. Wait for my confirmation before starting HFSS. Allow at most two revisions.
 
----
+| Ask the agent | Check the evidence |
+| --- | --- |
+| Are the arms symmetric? | Open the `.aedt` project and compare arm widths, lengths and port positions. |
+| Where is output isolation weakest? | Check convergence, then inspect S23 across the band in the `.s3p` from that solve. |
+| Did the edit help? | Compare both solves over the same band with the same port definitions. Check for regressions in other metrics. |
 
-## 1. 🎯 Core Capability
+</details>
 
-From a design specification, SimRF-Agent closes the loop of planning, modeling, solving and optimization:
+<a id="start"></a>
 
-**Specification → planning (topology selection and dimension synthesis) → parametric modeling → HFSS solve → review layer → diagnosis and optimization ↺ until on spec**
-
-```text
-> Equal-split Wilkinson divider at 3.5 GHz on RO4350B: return loss ≥ 10 dB, isolation ≥ 15 dB, excess insertion loss ≤ 1 dB over 3.325–3.675 GHz
-  ← plan: topology and candidate dimensions
-  ← HFSS solve → review → locate failing metrics → revise → re-solve
-  ← delivery: spec verdict, .aedt project and Touchstone archive
-```
-
-LLMs driving full-wave simulation directly tend to draw conclusions from unconverged results, sweep parameters blindly, or substitute general experience for evidence about the current design. SimRF-Agent passes every solve through a review layer and requires each revision to rest on an explicit physical hypothesis.
-
-On 5 component tasks × 4 models with at most 3 new solves per task, enabling the tools raised full-band passes **2/20 → 14/20** and mean PVS **0.410 → 0.949**(development-stage results; see [Section 4](#4--blind-test-results)).
-
-## 2. 🚀 Quick Start
+## 🚀 Quick Start
 
 ```powershell
 # 1. Install (Python 3.10+; the DSH plugin also needs Node.js 20+)
@@ -58,10 +45,20 @@ pip install -e ".[dev,engineering]"        # use ".[dev,engineering,hfss]" to dr
 # 3. Sizing
 .\RF-Agent.cmd size --device wilkinson --f0-ghz 3.5 --er 3.66 --height-mm 0.762 --json
 
+```
+
+**Ready to run HFSS?** Install `.[dev,engineering,hfss]` and confirm your license before running this block. The dimensions above are circuit-level predictions, unverified by HFSS.
+
+```powershell
 # 4. Standalone HFSS closed loop
 $env:RF_SOLVER_WORK_DIR = "C:\hfss_work\rfa"                  # short ASCII path
 .\RF-Agent.cmd standalone --device wilkinson --max-repairs 2  # exit 0 pass / 2 off spec / 1 error
 
+```
+
+**Run tests separately**
+
+```powershell
 # 5. Tests
 pytest -q
 node --test rf_agent/integrations/dsh/plugin.test.mjs
@@ -69,7 +66,9 @@ node --test rf_agent/integrations/dsh/plugin.test.mjs
 
 More CLI usage: [docs/M1_M4_TOOLS.md](docs/M1_M4_TOOLS.md).
 
-## 3. 🔌 Connect an LLM
+<a id="connect"></a>
+
+## 🔌 Connect an LLM
 
 **MCP**: point your client at [RF-Agent-MCP.cmd](RF-Agent-MCP.cmd).
 
@@ -118,7 +117,9 @@ python -m rf_agent.integrations.dsh.pack_desktop
 
 Choose the "RF 设计" (RF design) preset in a new session and describe the requirement in natural language. Headless CLI and permissions: [DSH_INSTALL.md](DSH_INSTALL.md).
 
-## 4. 📈 Blind-Test Results
+<a id="results"></a>
+
+## 📈 Blind-Test Results
 
 - **Tasks**: 28 GHz SIW bandpass filter, 28 GHz SIW short-slot coupler, wideband 1:4 Wilkinson divider, tri-band microstrip branch-line coupler, 3D-printed CP stacked antenna
 - **Models**: `claude-opus-5.5`, `gpt-6.2-sol`, `glm-5.3-flash`, `deepseek-v4.1-flash`
@@ -151,7 +152,15 @@ Unsolved: `case_d`, a 25 GHz WR34 fifth-order, four-zero waveguide filter with o
 
 </details>
 
-## 5. 🔄 Workflow
+<a id="workflow"></a>
+
+## 🔄 Workflow
+
+![Design inputs, HFSS solve, validity checks, a single-variable revision and evidence audit](docs/assets/workflow_en.gif)
+
+**Why solve again?** If a valid, converged model misses a target, the agent proposes a physical explanation. With budget remaining, it changes one variable and runs HFSS again to test that prediction.
+
+<details><summary>View the static architecture and M1–M4 tools</summary>
 
 ![SimRF-Agent architecture](docs/assets/architecture_en.png)
 
@@ -166,7 +175,11 @@ The tools are organized in four layers by role, covering modeling, solving, diag
 
 42 tools in total: 30 read-only by default, plus 12 solve and staged-submission tools once a write scope and solve budget are set. See [docs/M1_M4_TOOLS.md](docs/M1_M4_TOOLS.md).
 
-## 6. 🧩 Supported Components
+</details>
+
+<a id="devices"></a>
+
+## 🧩 Supported Components
 
 - **Planar microstrip**: branch-line coupler, Wilkinson divider, 180° rat-race coupler, quarter-wave transformer, single-stub match
 - **Parameterized templates**: multi-port, SIW, waveguide and antenna
@@ -176,14 +189,18 @@ The tools are organized in four layers by role, covering modeling, solving, diag
 .\RF-Agent.cmd tools call rf_m4_list_devices    # parameterized complex / mmWave / paper templates
 ```
 
-## 7. ⚠️ Limitations
+<a id="limits"></a>
+
+## ⚠️ Limitations
 
 - Verified only on Windows + Ansys HFSS 2026.1
 - Small test (20 pairs), development-stage results
 - High-order multi-screw waveguide filter tuning on a small budget (`case_d`) is unsolved
 - Numerical simulation only; no board-level measurements
 
-## 8. 📝 Citation
+<a id="citation"></a>
+
+## 📝 Citation
 
 ```bibtex
 @software{simrf_agent,
