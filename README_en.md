@@ -40,7 +40,7 @@ From a design specification, SimRF-Agent closes the loop of planning, modeling, 
 
 LLMs driving full-wave simulation directly tend to draw conclusions from unconverged results, sweep parameters blindly, or substitute general experience for evidence about the current design. SimRF-Agent passes every solve through a review layer and requires each revision to rest on an explicit physical hypothesis.
 
-On 5 component tasks × 4 models with at most 3 new solves per task, enabling the tools raised full-band passes **2/20 → 14/20** and mean PVS **0.410 → 0.949**; without a solve limit, all 5 tasks reach spec, using fewer solves than without tools (development-stage results; see [Section 4](#4--blind-test-results)).
+On 5 component tasks × 4 models with at most 3 new solves per task, enabling the tools raised full-band passes **2/20 → 14/20** and mean PVS **0.410 → 0.949**(development-stage results; see [Section 4](#4--blind-test-results)).
 
 ## 2. 🚀 Quick Start
 
