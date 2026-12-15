@@ -160,7 +160,7 @@ python -m rf_agent.integrations.dsh.pack_desktop
 ## 📄 RFDesignBench 预印本、基准与四层 RAG（`v0.9.1` / `v0.9.2`）
 
 - **预印本与事实底座**：完整技术报告见 [`paper/preprint_arxiv/main.pdf`](paper/preprint_arxiv/main.pdf)（[LaTeX 源码](paper/preprint_arxiv/main.tex) · 事实清单 [`preprint_facts_v091.json`](runs/rf_agent/bench_v080/preprint_facts_v091.json)）。
-- **Tier-1 ($N=162$, $R=3$) 与 Tier-2 ($n=24$ 配对 / 74 条轨迹 / 237 次 HFSS 2026.1 求解)**：开放零强制可选助手 `rf_design_assist` 后，模型自主调用率由 `30/54 (55.6%)` 提升至 `47/54 (87.0%)`（$p=0.000242$，$\text{OR}=8.286$；[`tier1_v081_summary.json`](runs/rf_agent/bench_v080/tier1_v081_summary.json)）；全波闭环中 `Arm D v0.9.1` 将 Pass@4 由 `7/24 (29.2%)` 提升至 **`12/24 (50.0%)`**，预检阻塞轮次由 `14` 降至 **`0`**，中位最差归一化裕量由 `-0.3083` 改善为 **`+0.2013`**（[`tier2_n24_report.md`](runs/rf_agent/bench_v080/tier2_n24_report.md)）。
+- **Tier-2 全波 HFSS 闭环基准（$n=24$ 配对 / 74 条轨迹 / 237 次 HFSS 2026.1 求解）**：`Arm D v0.9.1` 将 Pass@4 由 `7/24 (29.2%)` 提升至 **`12/24 (50.0%)`**，预检阻塞轮次由 `14` 降至 **`0`**，中位最差归一化裕量由 `-0.3083` 改善为 **`+0.2013`**（[`tier2_n24_report.md`](runs/rf_agent/bench_v080/tier2_n24_report.md)）。
 - **`RF-Agent v0.9.2`（`2026-12-15`）**：在 `rf_design_assist` 的 2.5D 版图预筛中加入有界内置优化与多支路/双频校准支持（输出均标为「电路级预测，未经 HFSS 验证」）；在严格隔离的真实 HFSS 2026.1 探针（[`summary.json`](runs/rf_agent/bench_v080/tier2_v092_probe/summary.json)，未混入冻结的 `v0.9.1` $n=24$ 主表）中，`T3_opus_d092` 首次通过 `5/5` 门限（最差归一化裕量 `+0.2478`，仅 `3` 次 `prescreen`；模型与数据：`runs/rf_agent/bench_v080/tier2_v092_probe/hfss_archives/t3_opus_d092_r4c/t3_opus_d092_r4c.aedt`、`native.s3p`）。
 - **四层离线 RAG 知识库（[`hub/rag/`](hub/rag/README.md)）**：随附 L1–L4 共 `465` 张卡片、锁定 `10,056` 条项目来源条目与便携只读 SQLite FTS5 索引（[`rf_knowledge.sqlite3`](hub/rag/rf_knowledge.sqlite3)，约 `5.4 MB`），可通过 `pytest tests/test_rag_portable.py -q` 与 `.\hub\rag\rag.ps1 search` 离线验证和检索。
 
