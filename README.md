@@ -5,7 +5,7 @@
 <p align="center"><img alt="Platform" src="https://img.shields.io/badge/platform-Windows-blue"> <img alt="HFSS" src="https://img.shields.io/badge/Ansys%20HFSS-2026.1-orange"> <img alt="Python" src="https://img.shields.io/badge/python-3.10%2B-green"> <a href="https://github.com/yangchenglinyolo/SimRF-Agent/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/yangchenglinyolo/SimRF-Agent/actions/workflows/ci.yml/badge.svg"></a> <img alt="License" src="https://img.shields.io/badge/license-MIT-lightgrey"></p>
 
 <p align="center">
-  <a href="#start">🚀 先试一次</a> · <a href="#connect">接入大模型</a> · <a href="#results">看盲测</a> · <a href="#preprint">📄 预印本与 RAG</a> · <a href="#workflow">看架构</a> · <a href="#devices">查器件</a>
+  <a href="#start">🚀 先试一次</a> · <a href="#connect">接入大模型</a> · <a href="#results">看盲测</a> · <a href="#preprint">📄 预印本与 RAG</a> · <a href="#workflow">看架构</a> · <a href="#tools-22">🧰 1–22 号物理工具</a> · <a href="#devices">查器件</a>
 </p>
 
 ### 滤波器的通带偏了。下一次仿真，你会改哪里？
@@ -186,6 +186,40 @@ python -m rf_agent.integrations.dsh.pack_desktop
 | **M4** 建模与调度 | 尺寸综合、几何冲突检查、求解提交与异步作业管理 | `rf_size_device`、`rf_submit_design` |
 
 共 46 个工具（含零强制可选设计助手 `rf_design_assist`）。详见 [docs/M1_M4_TOOLS.md](docs/M1_M4_TOOLS.md)。
+
+</details>
+
+<a id="tools-22"></a>
+
+<details open>
+<summary><strong>🧰 1–22 号物理工具清单（第一性原理降维、因果诊断与协同优化）</strong></summary>
+
+| 编号与工具名称 | 代码入口 | 针对情况 | 核心作用 |
+| --- | --- | --- | --- |
+| ① 耗散矩阵 SVD | `m1: dissipation_svd` | 插损偏大、网格疑似异常或需判别能量去向 | 计算 $D = I - S^H S$ 特征值与耗散本征模，校验无源性并区分辐射/介质/反射损耗 |
+| ② 奇偶模 / C4 本征模 | `m1: symmetry_eigenmodes` | 电桥、功分器、圆极化阵等对称多端口器件 | 按奇偶模或 C4 基底本征分解 S 矩阵，解耦多口耦合并定位不平衡源 |
+| ③ 级联互耦精确推演 | `m1: srf_cascade` | 馈网接负载/天线阵且端口间存在互耦 | 用馈网与阵列 S 矩阵精确求解级联响应，替代忽略互耦的近似式 |
+| ④ 群时延色散 | `m1: group_delay_dispersion` | 宽带滤波器、移相器或馈网担心相位失真 | 统计通带群时延均值、斜率与峰峰值波动，识别高 Q 色散失真区 |
+| ⑤ Bode–Fano 极限 | `m1: bode_fano` | 多轮优化带宽仍上不去，疑逼近物理上限 | 依据谐振负载 Q 值估算理论最大匹配带宽，判断继续调参还是换拓扑 |
+| ⑥ 归一化阻抗与谷点 | `m1: impedance_and_notch` | 回损不达标、频点偏低/高或不知增减感容 | 提取阻抗实虚部象限、斜率与谐振谷点位置，明确感/容性调谐与线长缩放方向 |
+| ⑦ TDR 时域冲击定位 | `m1: tdr_impulse` | 宽带反射大，不知是焊盘、拐角还是端口引起 | 对频域反射系数做 IFFT 得时域脉冲，按电长度定位具体物理不连续位置 |
+| ⑧ AR / XPD 解析上界 | `m1: symmetry_eigenmodes` | 圆极化天线或四馈电网络轴比（AR）超标 | 由 C4 端口幅相模比推导 AR 与 XPD 上界，无需每次跑全远场即可定位瓶颈 |
+| ⑨ 灵敏度雅可比 SVD | `m3: jacobian_svd` | 几何参数多、指标耦合紧，不知优先调哪维 | 对历史“参数-指标”雅可比矩阵做 SVD，挑出最敏感几何主方向并剔除冗余变量 |
+| ⑩ M2 因果诊断与证伪 | `m2: rf_m2_diagnose` | 改参后指标反常、多指标冲突或陷入震荡 | 建 L4→L1 符号因果链并做冲突检验与 EIG 排序，选出最高信息收益最小验证步 |
+| ⑪ 端口外侧秒级联 | `m3: port_extension` | 主体已算好，仅需在端口外侧补匹配/移相段 | 固定主体 HFSS `.sNp`，毫秒级筛选外接匹配或移相网络（G2 候选） |
+| ⑫ 空间映射校准 | `m3: space_mapping` / `da: calibrate` | 1D/2.5D 粗模型与 HFSS 3D 存在系统偏差 | 对齐粗模型与 HFSS 精模型，以廉价粗模型寻优再映射到 3D（G2 候选） |
+| ⑬ 内部端口分区优化 | `m3: internal_port` | 大尺寸馈网/功分器仅需改动局部匹配结构 | 拆分为固定子块与待改区并用内部端口重联，局部迭代后再交 HFSS 复核（G2 候选） |
+| ⑭ 简化实频法（SRFT） | `m3: srft` | 天线或复阻抗负载宽带匹配且无预设拓扑 | 直接基于实测复负载数据综合宽带匹配初值，无需手推等效电路（G2 候选） |
+| ⑮ CMA 特征模分析 | `m1: cma` | 宽带/多模贴片、缝隙或天线带宽拓展受限 | 提取特征角与模式显著度（MS），识别可激励谐振模式以指导馈点与开槽设计 |
+| ⑯ 矢量拟合（VF） | `m1: vector_fitting` | 滤波/谐振器存在寄生杂散模或需提取 Q 值 | 将频域 S 参数拟合为有理分式极点-留数模型，读出谐振频点、有载 Q 与寄生极点 |
+| ⑰ 耦合矩阵综合摘要 | `m1: coupling_matrix` | 多腔/耦合线滤波器通带波纹大或边带不对称 | 提取带内谐振频偏与级间耦合强度摘要，定位失谐谐振器与耦合偏强/偏弱级间 |
+| ⑱ Co-Kriging 代理 | `m3: co_kriging` | 参数空间复杂且单次 HFSS 求解耗时较长 | 融合粗算与少量 HFSS 精算建 GP 代理，按预期改进（EI）与不确定度选高价值点（G2 候选） |
+| ⑲ 扫描有源反射 / TARC | `m1: active_tarc` | 相控阵宽角扫描出现盲点或互耦恶化匹配 | 按波束扫描角与加权激励合成有源 S 与 TARC，评估真实扫描工况匹配与效率恶化 |
+| ⑳ KK 因果性检验 | `m1: kramers_kronig` | 插值扫频结果可疑或高频段出现非物理抖动 | 用 Kramers–Kronig 关系检验实虚部一致性，拦截不收敛插值或非因果异常数据 |
+| ㉑ 两端口夹具去嵌 | `physics_reduction.py: deembed_two_port_fixtures` | 仿真/测试含长馈线或 SMA 夹具遮蔽本征特性 | 通过 T 矩阵求逆剥离左右夹具网络效应，还原被测件（DUT）本征 S 参数 |
+| ㉒ Rollett 稳定因子 K | `m1: rollett_stability` | 含放大器或有源移相链路需排查自激振荡 | 计算无条件稳定因子 $K$、$B_1$、MSG/MAG 与稳定圆，检验全频段无条件稳定性 |
+
+注：标有「G2 候选」的代理/外推工具输出一律属于「电路级预测，未经 HFSS 验证」，仅用于候选筛选，最终电性能验收以 HFSS 2026.1 收敛求解及导出 Touchstone 为唯一判据。
 
 </details>
 

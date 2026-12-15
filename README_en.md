@@ -5,7 +5,7 @@
 <p align="center"><img alt="Platform" src="https://img.shields.io/badge/platform-Windows-blue"> <img alt="HFSS" src="https://img.shields.io/badge/Ansys%20HFSS-2026.1-orange"> <img alt="Python" src="https://img.shields.io/badge/python-3.10%2B-green"> <a href="https://github.com/yangchenglinyolo/SimRF-Agent/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/yangchenglinyolo/SimRF-Agent/actions/workflows/ci.yml/badge.svg"></a> <img alt="License" src="https://img.shields.io/badge/license-MIT-lightgrey"></p>
 
 <p align="center">
-  <a href="#start">🚀 Try it</a> · <a href="#connect">Connect an LLM</a> · <a href="#results">Blind tests</a> · <a href="#preprint">📄 Preprint & RAG</a> · <a href="#workflow">Architecture</a> · <a href="#devices">Components</a>
+  <a href="#start">🚀 Try it</a> · <a href="#connect">Connect an LLM</a> · <a href="#results">Blind tests</a> · <a href="#preprint">📄 Preprint & RAG</a> · <a href="#workflow">Architecture</a> · <a href="#tools-22">🧰 Tools #1–#22</a> · <a href="#devices">Components</a>
 </p>
 
 ### The passband shifted. What would you change on the next solve?
@@ -183,6 +183,40 @@ The tools are organized in four layers by role, covering modeling, solving, diag
 | **M4** Modeling and queue | Sizing, geometry conflict checks, solve submission, async job tracking | `rf_size_device`, `rf_submit_design` |
 
 46 tools in total (including the zero-mandate optional assistant `rf_design_assist`). See [docs/M1_M4_TOOLS.md](docs/M1_M4_TOOLS.md).
+
+</details>
+
+<a id="tools-22"></a>
+
+<details open>
+<summary><strong>🧰 Physics &amp; Diagnostic Toolbox (#1–#22)</strong></summary>
+
+| # &amp; Tool Name | Code Entry | When to Use | Core Capability |
+| --- | --- | --- | --- |
+| #1 Dissipation Matrix SVD | `m1: dissipation_svd` | High insertion loss, suspected mesh error, or power-loss attribution | Compute eigenvalues &amp; loss eigenmodes of $D = I - S^H S$ to verify passivity and separate radiation/dielectric/reflection loss |
+| #2 Even–Odd / C4 Eigenmodes | `m1: symmetry_eigenmodes` | Symmetric multi-port couplers, dividers, and CP arrays | Decompose S-matrix in even–odd or C4 bases to decouple ports and locate imbalance sources |
+| #3 Coupled Array Cascade | `m1: srf_cascade` | Feed network driving coupled antennas or multi-port loads | Solve exact coupled cascade of feed &amp; array `.sNp` instead of neglecting mutual coupling |
+| #4 Group-Delay Dispersion | `m1: group_delay_dispersion` | Wideband filters, phase shifters, or feed phase distortion checks | Quantify passband group-delay mean, slope, and peak-to-peak ripple to flag high-$Q$ dispersion |
+| #5 Bode–Fano Limit | `m1: bode_fano` | Bandwidth stalls after repeated tuning near suspected physical limits | Estimate theoretical maximum matching bandwidth from resonator $Q$ to decide tuning vs. topology change |
+| #6 Normalized Impedance &amp; Notches | `m1: impedance_and_notch` | Return loss miss, center frequency shift, or unclear $L/C$ direction | Extract normalized $z=r+jx$ quadrant, slope, and notch minima to guide inductive/capacitive &amp; length scaling |
+| #7 TDR Impulse Localization | `m1: tdr_impulse` | Large broadband reflections from unknown pad, bend, or port mismatch | Apply IFFT to reflection sweep to pinpoint physical discontinuities by electrical length |
+| #8 AR / XPD Analytical Upper Bounds | `m1: symmetry_eigenmodes` | Circularly polarized antenna or quad-feed axial ratio (AR) failures | Derive AR and XPD upper bounds from C4 port modal ratios without running full far-field sweeps every iteration |
+| #9 Sensitivity Jacobian SVD | `m3: jacobian_svd` | Many coupled geometry parameters with unclear tuning priority | Run SVD on historical geometry-vs-metric Jacobians to extract dominant sensitivity directions |
+| #10 M2 Causal Diagnosis &amp; Falsification | `m2: rf_m2_diagnose` | Counter-intuitive edits, metric conflicts, or oscillating rounds | Build L4→L1 signed causal chains, check conflicts, and rank minimal discriminating tests by EIG |
+| #11 Fast External Port Matching | `m3: port_extension` | Core board solved; external matching or phase-shift section needed | Freeze solved core `.sNp` and screen external matching/phase networks in milliseconds (G2 candidate) |
+| #12 Space Mapping Calibration | `m3: space_mapping` / `da: calibrate` | Systematic offset between 1D/2.5D coarse model and 3D HFSS | Align coarse surrogate with solved HFSS samples and map optimal steps back to 3D (G2 candidate) |
+| #13 Internal-Port Sub-Block Partitioning | `m3: internal_port` | Large feed/divider needing localized matching adjustment only | Split fixed sub-blocks from mutable sections via internal ports for local tuning before HFSS re-verification (G2 candidate) |
+| #14 Simplified Real Frequency Technique (SRFT) | `m3: srft` | Broadband matching of complex antenna/load impedance without a preset circuit | Synthesize initial broadband matching parameters directly from complex load `.sNp` (G2 candidate) |
+| #15 Characteristic Mode Analysis (CMA) | `m1: cma` | Bandwidth bottleneck on wideband/multimode patches or slots | Extract characteristic angles &amp; modal significance (MS) to identify excitable modes and feed/slot placement |
+| #16 Vector Fitting (VF) | `m1: vector_fitting` | Parasitic spurious modes or loaded-$Q$ extraction in filters/resonators | Fit rational pole-residue models to broadband `.sNp` to read resonance frequencies, loaded $Q$, and spurious poles |
+| #17 Coupling-Matrix Synthesis Summary | `m1: coupling_matrix` | Passband ripple or asymmetric skirts in multi-cavity/coupled-line filters | Extract resonator detuning &amp; inter-stage coupling strengths to locate over-/under-coupled sections |
+| #18 Co-Kriging Surrogate | `m3: co_kriging` | Expensive parameter spaces needing high-value next HFSS sample selection | Combine coarse evaluations and sparse HFSS solves into a GP surrogate ranked by EI &amp; uncertainty (G2 candidate) |
+| #19 Active Scan Reflection / TARC | `m1: active_tarc` | Phased-array wide-angle scan blindness or coupling-induced mismatch | Synthesize active $S$ and TARC across beam scan angles and excitation weights |
+| #20 Kramers–Kronig Causality Check | `m1: kramers_kronig` | Suspect interpolating sweeps or non-physical high-frequency ripple | Test real/imaginary Hilbert consistency to reject unconverged interpolations or non-causal artifacts |
+| #21 Two-Port Fixture De-Embedding | `physics_reduction.py: deembed_two_port_fixtures` | Long feedlines or SMA launch fixtures masking intrinsic DUT performance | Invert left/right fixture $T$-matrices to recover intrinsic DUT S-parameters for staged gating |
+| #22 Rollett Stability Factor $K$ | `m1: rollett_stability` | Stability audit for active phase-shifter or amplifier chains | Compute unconditional stability $K$, $B_1$, MSG/MAG, and stability circles across the band |
+
+Note: Outputs from surrogates/extrapolations marked **G2 candidate** are strictly *circuit-level predictions, unverified by HFSS*, used solely to screen candidates; converged HFSS 2026.1 solves and exported Touchstone files remain the sole authority on electrical performance.
 
 </details>
 
