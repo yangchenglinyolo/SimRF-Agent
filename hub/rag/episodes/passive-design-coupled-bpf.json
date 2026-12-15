@@ -28,7 +28,7 @@
         "readback": "runs/rf_agent/passive-designs-20261126/coupled_bpf/readback_review.json",
         "convergence": "runs/rf_agent/passive-designs-20261126/coupled_bpf/solve.conv",
         "profile": "runs/rf_agent/passive-designs-20261126/coupled_bpf/solve.prof",
-        "original_project": "D:/Users/admin/Desktop/com/test/rf-v5/chapter9/passive_set/coupled_bpf/coupled_bpf.aedt",
+        "original_project": "<HFSS_WORK_DIR>/rf-v5/chapter9/passive_set/coupled_bpf/coupled_bpf.aedt",
         "design": "coupled_bpf",
         "arm": "coupled_bpf"
       },
@@ -39,7 +39,7 @@
         "readback": "runs/rf_agent/passive-designs-20261126/coupled_bpf_tuned/readback_review.json",
         "convergence": "runs/rf_agent/passive-designs-20261126/coupled_bpf_tuned/solve.conv",
         "profile": "runs/rf_agent/passive-designs-20261126/coupled_bpf_tuned/solve.prof",
-        "original_project": "D:/Users/admin/Desktop/com/test/rf-v5/chapter9/passive_set/coupled_bpf_tuned/coupled_bpf_tuned.aedt",
+        "original_project": "<HFSS_WORK_DIR>/rf-v5/chapter9/passive_set/coupled_bpf_tuned/coupled_bpf_tuned.aedt",
         "design": "coupled_bpf_tuned",
         "arm": "coupled_bpf_tuned"
       }

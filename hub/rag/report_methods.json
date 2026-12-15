@@ -20,7 +20,7 @@
       ],
       "related_scope": "相关器件或诊断主题，具体采用的方法以该案例调用记录为准。",
       "implementation_reference": {
-        "path": "D:\\Users\\admin\\Desktop\\com\\test\\rf-v5\\phase2\\workbench\\rf-physics-feedback\\physics_reduction.py",
+        "path": "<HFSS_WORK_DIR>\\rf-v5\\phase2\\workbench\\rf-physics-feedback\\physics_reduction.py",
         "function": "reduction",
         "sha256": "54bf13a140bc5a01c9a96eecea30b0cfce28e4b6a62ae97dc10e8918e6a6cd4e",
         "scope": "对应算子或部分实现。适用范围以函数及已登记调用为准。"
@@ -48,7 +48,7 @@
       ],
       "related_scope": "相关器件或诊断主题，具体采用的方法以该案例调用记录为准。",
       "implementation_reference": {
-        "path": "D:\\Users\\admin\\Desktop\\com\\test\\rf-v5\\phase2\\workbench\\rf-physics-feedback\\physics_reduction.py",
+        "path": "<HFSS_WORK_DIR>\\rf-v5\\phase2\\workbench\\rf-physics-feedback\\physics_reduction.py",
         "function": "modes",
         "sha256": "54bf13a140bc5a01c9a96eecea30b0cfce28e4b6a62ae97dc10e8918e6a6cd4e",
         "scope": "对应算子或部分实现。适用范围以函数及已登记调用为准。"
@@ -94,7 +94,7 @@
       "maturity": "报告方法，适用条件与原文位置已核对",
       "topic_catalog": "hub/rag/report_methods.json",
       "implementation_reference": {
-        "path": "D:\\Users\\admin\\Desktop\\com\\test\\rf-v5\\phase2\\workbench\\rf-physics-feedback\\physics_reduction.py",
+        "path": "<HFSS_WORK_DIR>\\rf-v5\\phase2\\workbench\\rf-physics-feedback\\physics_reduction.py",
         "function": "group_delay",
         "sha256": "54bf13a140bc5a01c9a96eecea30b0cfce28e4b6a62ae97dc10e8918e6a6cd4e",
         "scope": "对应算子或部分实现。适用范围以函数及已登记调用为准。"
@@ -142,7 +142,7 @@
       ],
       "related_scope": "相关器件或诊断主题，具体采用的方法以该案例调用记录为准。",
       "implementation_reference": {
-        "path": "D:\\Users\\admin\\Desktop\\com\\test\\rf-v5\\phase2\\workbench\\rf-physics-feedback\\physics_reduction.py",
+        "path": "<HFSS_WORK_DIR>\\rf-v5\\phase2\\workbench\\rf-physics-feedback\\physics_reduction.py",
         "function": "reduction",
         "sha256": "54bf13a140bc5a01c9a96eecea30b0cfce28e4b6a62ae97dc10e8918e6a6cd4e",
         "scope": "对应算子或部分实现。适用范围以函数及已登记调用为准。"
@@ -166,7 +166,7 @@
       "maturity": "报告方法，适用条件与原文位置已核对",
       "topic_catalog": "hub/rag/report_methods.json",
       "implementation_reference": {
-        "path": "D:\\Users\\admin\\Desktop\\com\\test\\rf-v5\\phase2\\workbench\\rf-physics-feedback\\physics_reduction.py",
+        "path": "<HFSS_WORK_DIR>\\rf-v5\\phase2\\workbench\\rf-physics-feedback\\physics_reduction.py",
         "function": "reduction",
         "sha256": "54bf13a140bc5a01c9a96eecea30b0cfce28e4b6a62ae97dc10e8918e6a6cd4e",
         "scope": "对应算子或部分实现。适用范围以函数及已登记调用为准。"
@@ -190,7 +190,7 @@
       "maturity": "报告方法，适用条件与原文位置已核对",
       "topic_catalog": "hub/rag/report_methods.json",
       "implementation_reference": {
-        "path": "D:\\Users\\admin\\Desktop\\com\\test\\rf-v5\\phase2\\workbench\\rf-physics-feedback\\physics_reduction.py",
+        "path": "<HFSS_WORK_DIR>\\rf-v5\\phase2\\workbench\\rf-physics-feedback\\physics_reduction.py",
         "function": "modes",
         "sha256": "54bf13a140bc5a01c9a96eecea30b0cfce28e4b6a62ae97dc10e8918e6a6cd4e",
         "scope": "对应算子或部分实现。适用范围以函数及已登记调用为准。"
@@ -236,7 +236,7 @@
       ],
       "related_scope": "相关器件或诊断主题，具体采用的方法以该案例调用记录为准。",
       "implementation_reference": {
-        "path": "D:\\Users\\admin\\Desktop\\com\\test\\rf-v5\\phase2\\workbench\\rf-physics-feedback\\evidence_action.py",
+        "path": "<HFSS_WORK_DIR>\\rf-v5\\phase2\\workbench\\rf-physics-feedback\\evidence_action.py",
         "function": "validate",
         "sha256": "502b5ef81ceaf48fee7e6ec42d5c0225d6e82d60dbc266fb35fb1f12501104bd",
         "scope": "对应算子或部分实现。适用范围以函数及已登记调用为准。"
@@ -283,7 +283,7 @@
       ],
       "related_scope": "相关器件或诊断主题，具体采用的方法以该案例调用记录为准。",
       "implementation_reference": {
-        "path": "D:\\Users\\admin\\Desktop\\com\\test\\rf-v5\\phase2\\workbench\\rf-physics-feedback\\circuit_coopt.py",
+        "path": "<HFSS_WORK_DIR>\\rf-v5\\phase2\\workbench\\rf-physics-feedback\\circuit_coopt.py",
         "function": "space_mapping_step",
         "sha256": "25d9a61f7cc0a805563f4826a67afe4398d1a8f2c90db9158ded71b50bb929cf",
         "scope": "对应算子或部分实现。适用范围以函数及已登记调用为准。"
@@ -327,7 +327,7 @@
       "maturity": "报告方法，适用条件与原文位置已核对",
       "topic_catalog": "hub/rag/report_methods.json",
       "implementation_reference": {
-        "path": "D:\\Users\\admin\\Desktop\\com\\test\\rf-v5\\phase2\\workbench\\rf-physics-feedback\\circuit_coopt.py",
+        "path": "<HFSS_WORK_DIR>\\rf-v5\\phase2\\workbench\\rf-physics-feedback\\circuit_coopt.py",
         "function": "real_frequency_ladder",
         "sha256": "25d9a61f7cc0a805563f4826a67afe4398d1a8f2c90db9158ded71b50bb929cf",
         "scope": "对应算子或部分实现。适用范围以函数及已登记调用为准。"
@@ -505,7 +505,7 @@
       ],
       "related_scope": "相关器件或诊断主题，具体采用的方法以该案例调用记录为准。",
       "implementation_reference": {
-        "path": "D:\\Users\\admin\\Desktop\\com\\test\\rf-v5\\phase2\\workbench\\rf-physics-feedback\\evidence_action.py",
+        "path": "<HFSS_WORK_DIR>\\rf-v5\\phase2\\workbench\\rf-physics-feedback\\evidence_action.py",
         "function": "validate",
         "sha256": "502b5ef81ceaf48fee7e6ec42d5c0225d6e82d60dbc266fb35fb1f12501104bd",
         "scope": "对应算子或部分实现。适用范围以函数及已登记调用为准。"

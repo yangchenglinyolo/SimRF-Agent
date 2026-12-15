@@ -31,7 +31,7 @@
         "profile": "runs/rf_agent/ch9-passive/balun/A0/solve.prof",
         "readback": "runs/rf_agent/ch9-passive/balun/A0/readback.json",
         "arm": "A0",
-        "original_project": "D:/Users/admin/Desktop/com/test/rf-v5/chapter9/family_loops/balun/A0/balun_A0.aedt",
+        "original_project": "<HFSS_WORK_DIR>/rf-v5/chapter9/family_loops/balun/A0/balun_A0.aedt",
         "design": "RatRace"
       },
       {
@@ -42,7 +42,7 @@
         "profile": "runs/rf_agent/ch9-passive/balun/A1/solve.prof",
         "readback": "runs/rf_agent/ch9-passive/balun/A1/readback.json",
         "arm": "A1",
-        "original_project": "D:/Users/admin/Desktop/com/test/rf-v5/chapter9/family_loops/balun/A1/balun_A1.aedt",
+        "original_project": "<HFSS_WORK_DIR>/rf-v5/chapter9/family_loops/balun/A1/balun_A1.aedt",
         "design": "RatRace"
       },
       {
@@ -53,7 +53,7 @@
         "profile": "runs/rf_agent/ch9-passive/balun/A2/solve.prof",
         "readback": "runs/rf_agent/ch9-passive/balun/A2/readback.json",
         "arm": "A2",
-        "original_project": "D:/Users/admin/Desktop/com/test/rf-v5/chapter9/family_loops/balun/A2/balun_A2.aedt",
+        "original_project": "<HFSS_WORK_DIR>/rf-v5/chapter9/family_loops/balun/A2/balun_A2.aedt",
         "design": "RatRace"
       },
       {
@@ -64,7 +64,7 @@
         "profile": "runs/rf_agent/ch9-passive/balun/A3/solve.prof",
         "readback": "runs/rf_agent/ch9-passive/balun/A3/readback.json",
         "arm": "A3",
-        "original_project": "D:/Users/admin/Desktop/com/test/rf-v5/chapter9/family_loops/balun/A3/balun_A3.aedt",
+        "original_project": "<HFSS_WORK_DIR>/rf-v5/chapter9/family_loops/balun/A3/balun_A3.aedt",
         "design": "RatRace"
       },
       {
@@ -75,7 +75,7 @@
         "profile": "runs/rf_agent/ch9-passive/balun/F/solve.prof",
         "readback": "runs/rf_agent/ch9-passive/balun/F/readback.json",
         "arm": "F",
-        "original_project": "D:/Users/admin/Desktop/com/test/rf-v5/chapter9/family_loops/balun/F/balun_F.aedt",
+        "original_project": "<HFSS_WORK_DIR>/rf-v5/chapter9/family_loops/balun/F/balun_F.aedt",
         "design": "RatRace"
       }
     ],

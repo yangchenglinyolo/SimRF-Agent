@@ -2,7 +2,7 @@
 
 约束：
 - 主项目 Python 不直接 import keysight；一律通过 ADS 自带 Python 子进程；
-- ADS 对中文路径不友好，求解放在 ``D:/Users/admin/Desktop/com/srf/ads_work``，再复制回项目；
+- ADS 对中文路径不友好，求解放在 ``<RFDESIGNBENCH_ADS_WORK_ROOT>/ads_work``，再复制回项目；
 - 任何失败返回 INVALID 并记录原因，绝不生成占位 S 参数。
 """
 

@@ -31,7 +31,7 @@
         "profile": "runs/rf_agent/ch9-passive/filter/A0/solve.prof",
         "readback": "runs/rf_agent/ch9-passive/filter/A0/readback.json",
         "arm": "A0",
-        "original_project": "D:/Users/admin/Desktop/com/test/rf-v5/chapter9/family_loops/filter/A0/filter_A0.aedt",
+        "original_project": "<HFSS_WORK_DIR>/rf-v5/chapter9/family_loops/filter/A0/filter_A0.aedt",
         "design": "HFSSDesign1"
       },
       {
@@ -42,7 +42,7 @@
         "profile": "runs/rf_agent/ch9-passive/filter/A1/solve.prof",
         "readback": "runs/rf_agent/ch9-passive/filter/A1/readback.json",
         "arm": "A1",
-        "original_project": "D:/Users/admin/Desktop/com/test/rf-v5/chapter9/family_loops/filter/A1/filter_A1.aedt",
+        "original_project": "<HFSS_WORK_DIR>/rf-v5/chapter9/family_loops/filter/A1/filter_A1.aedt",
         "design": "HFSSDesign1"
       },
       {
@@ -53,7 +53,7 @@
         "profile": "runs/rf_agent/ch9-passive/filter/A2/solve.prof",
         "readback": "runs/rf_agent/ch9-passive/filter/A2/readback.json",
         "arm": "A2",
-        "original_project": "D:/Users/admin/Desktop/com/test/rf-v5/chapter9/family_loops/filter/A2/filter_A2.aedt",
+        "original_project": "<HFSS_WORK_DIR>/rf-v5/chapter9/family_loops/filter/A2/filter_A2.aedt",
         "design": "HFSSDesign1"
       },
       {
@@ -64,7 +64,7 @@
         "profile": "runs/rf_agent/ch9-passive/filter/A3/solve.prof",
         "readback": "runs/rf_agent/ch9-passive/filter/A3/readback.json",
         "arm": "A3",
-        "original_project": "D:/Users/admin/Desktop/com/test/rf-v5/chapter9/family_loops/filter/A3/filter_A3.aedt",
+        "original_project": "<HFSS_WORK_DIR>/rf-v5/chapter9/family_loops/filter/A3/filter_A3.aedt",
         "design": "HFSSDesign1"
       },
       {
@@ -75,7 +75,7 @@
         "profile": "runs/rf_agent/ch9-passive/filter/F/solve.prof",
         "readback": "runs/rf_agent/ch9-passive/filter/F/readback.json",
         "arm": "F",
-        "original_project": "D:/Users/admin/Desktop/com/test/rf-v5/chapter9/family_loops/filter/F/filter_F.aedt",
+        "original_project": "<HFSS_WORK_DIR>/rf-v5/chapter9/family_loops/filter/F/filter_F.aedt",
         "design": "HFSSDesign1"
       }
     ],

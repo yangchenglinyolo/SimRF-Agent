@@ -31,7 +31,7 @@
         "profile": "runs/rf_agent/ch9-passive/coupler/A0/solve.prof",
         "readback": "runs/rf_agent/ch9-passive/coupler/A0/readback.json",
         "arm": "A0",
-        "original_project": "D:/Users/admin/Desktop/com/test/rf-v5/chapter9/family_loops/coupler/A0/coupler_A0.aedt",
+        "original_project": "<HFSS_WORK_DIR>/rf-v5/chapter9/family_loops/coupler/A0/coupler_A0.aedt",
         "design": "Branchline"
       },
       {
@@ -42,7 +42,7 @@
         "profile": "runs/rf_agent/ch9-passive/coupler/A1/solve.prof",
         "readback": "runs/rf_agent/ch9-passive/coupler/A1/readback.json",
         "arm": "A1",
-        "original_project": "D:/Users/admin/Desktop/com/test/rf-v5/chapter9/family_loops/coupler/A1/coupler_A1.aedt",
+        "original_project": "<HFSS_WORK_DIR>/rf-v5/chapter9/family_loops/coupler/A1/coupler_A1.aedt",
         "design": "Branchline"
       },
       {
@@ -53,7 +53,7 @@
         "profile": "runs/rf_agent/ch9-passive/coupler/A2/solve.prof",
         "readback": "runs/rf_agent/ch9-passive/coupler/A2/readback.json",
         "arm": "A2",
-        "original_project": "D:/Users/admin/Desktop/com/test/rf-v5/chapter9/family_loops/coupler/A2/coupler_A2.aedt",
+        "original_project": "<HFSS_WORK_DIR>/rf-v5/chapter9/family_loops/coupler/A2/coupler_A2.aedt",
         "design": "Branchline"
       },
       {
@@ -64,7 +64,7 @@
         "profile": "runs/rf_agent/ch9-passive/coupler/A3/solve.prof",
         "readback": "runs/rf_agent/ch9-passive/coupler/A3/readback.json",
         "arm": "A3",
-        "original_project": "D:/Users/admin/Desktop/com/test/rf-v5/chapter9/family_loops/coupler/A3/coupler_A3.aedt",
+        "original_project": "<HFSS_WORK_DIR>/rf-v5/chapter9/family_loops/coupler/A3/coupler_A3.aedt",
         "design": "Branchline"
       },
       {
@@ -75,7 +75,7 @@
         "profile": "runs/rf_agent/ch9-passive/coupler/F/solve.prof",
         "readback": "runs/rf_agent/ch9-passive/coupler/F/readback.json",
         "arm": "F",
-        "original_project": "D:/Users/admin/Desktop/com/test/rf-v5/chapter9/family_loops/coupler/F/coupler_F.aedt",
+        "original_project": "<HFSS_WORK_DIR>/rf-v5/chapter9/family_loops/coupler/F/coupler_F.aedt",
         "design": "Branchline"
       }
     ],

@@ -31,7 +31,7 @@ python -m tools.agent.run_design --family phased_array_system --mode preview --p
 python -m tools.agent.run_wilkinson_loop --runtime dual_loop --auto-approve --acknowledge-dfm --parameters-json benchmarks/pggs/wilkinson_short_arm.json --max-ads-rounds 4 --with-hfss --max-hfss-rounds 1 --output-dir runs/my_wilkinson_loop
 ```
 
-本机使用 `C:/Users/admin/aris-mcp/pyaedt-mcp-venv/python.exe`；WindowsApps 下的 `python` 是占位程序。不要复用已存在的输出目录。新原生工程默认在 `D:/rf_closure/dual_loop/<uuid>/`，可用 `RFDESIGNBENCH_NATIVE_WORK_ROOT` 调整为 ASCII 路径。
+本机使用 `<USER_HOME>/aris-mcp/pyaedt-mcp-venv/python.exe`；WindowsApps 下的 `python` 是占位程序。不要复用已存在的输出目录。新原生工程默认在 `D:/rf_closure/dual_loop/<uuid>/`，可用 `RFDESIGNBENCH_NATIVE_WORK_ROOT` 调整为 ASCII 路径。
 
 原生器件的参数 JSON 只允许注册白名单，例如 `{"patch_mm":22.2,"para_mm":22.1,"probe_off_mm":7.7}`。所有新几何扰动采用 0.1 mm 网格，不修改选定介质厚度。数组当前是统一阵元尺寸扰动，不是逐阵元或扫描状态优化。
 

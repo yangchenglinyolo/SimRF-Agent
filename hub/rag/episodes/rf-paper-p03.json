@@ -12,7 +12,7 @@
     "scope": "闭式综合、准静态尺寸初算和理想三端口电路复验，另附两套设置已回读的未求解 HFSS 候选。",
     "paper_doi": "10.2528/PIER09030501",
     "paper_sha256": "c2a81e81920023f1c408c5af1a093b44c183eb3b15cd453942a9fb151d17550b",
-    "workspace": "D:/Users/admin/Desktop/com/test/paper-reproduction/P03_Dual_Band_Wilkinson",
+    "workspace": "<HFSS_WORK_DIR>/paper-reproduction/P03_Dual_Band_Wilkinson",
     "claims": [
       "两例 Z1–Z8 最大差 0.003 Ω",
       "隔离电抗 X=26.90/−27.92 与论文一致",

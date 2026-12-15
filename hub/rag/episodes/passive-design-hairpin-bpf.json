@@ -27,7 +27,7 @@
         "readback": "runs/rf_agent/passive-designs-20261126/hairpin_bpf/readback_review.json",
         "convergence": "runs/rf_agent/passive-designs-20261126/hairpin_bpf/solve.conv",
         "profile": "runs/rf_agent/passive-designs-20261126/hairpin_bpf/solve.prof",
-        "original_project": "D:/Users/admin/Desktop/com/test/rf-v5/chapter9/passive_set/hairpin_bpf/hairpin_bpf.aedt",
+        "original_project": "<HFSS_WORK_DIR>/rf-v5/chapter9/passive_set/hairpin_bpf/hairpin_bpf.aedt",
         "design": "hairpin_bpf",
         "arm": "hairpin_bpf"
       }

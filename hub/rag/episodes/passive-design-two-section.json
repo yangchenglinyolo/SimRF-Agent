@@ -27,7 +27,7 @@
         "readback": "runs/rf_agent/passive-designs-20261126/two_section/readback_review.json",
         "convergence": "runs/rf_agent/passive-designs-20261126/two_section/solve.conv",
         "profile": "runs/rf_agent/passive-designs-20261126/two_section/solve.prof",
-        "original_project": "D:/Users/admin/Desktop/com/test/rf-v5/chapter9/passive_set/two_section/two_section.aedt",
+        "original_project": "<HFSS_WORK_DIR>/rf-v5/chapter9/passive_set/two_section/two_section.aedt",
         "design": "two_section",
         "arm": "two_section"
       }

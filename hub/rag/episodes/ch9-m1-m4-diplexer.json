@@ -31,7 +31,7 @@
         "profile": "runs/rf_agent/ch9-passive/diplexer/A0/solve.prof",
         "readback": "runs/rf_agent/ch9-passive/diplexer/A0/readback.json",
         "arm": "A0",
-        "original_project": "D:/Users/admin/Desktop/com/test/rf-v5/chapter9/family_loops/diplexer/A0/diplexer_A0.aedt",
+        "original_project": "<HFSS_WORK_DIR>/rf-v5/chapter9/family_loops/diplexer/A0/diplexer_A0.aedt",
         "design": "Diplexer"
       },
       {
@@ -42,7 +42,7 @@
         "profile": "runs/rf_agent/ch9-passive/diplexer/A1/solve.prof",
         "readback": "runs/rf_agent/ch9-passive/diplexer/A1/readback.json",
         "arm": "A1",
-        "original_project": "D:/Users/admin/Desktop/com/test/rf-v5/chapter9/family_loops/diplexer/A1/diplexer_A1.aedt",
+        "original_project": "<HFSS_WORK_DIR>/rf-v5/chapter9/family_loops/diplexer/A1/diplexer_A1.aedt",
         "design": "Diplexer"
       },
       {
@@ -53,7 +53,7 @@
         "profile": "runs/rf_agent/ch9-passive/diplexer/A2/solve.prof",
         "readback": "runs/rf_agent/ch9-passive/diplexer/A2/readback.json",
         "arm": "A2",
-        "original_project": "D:/Users/admin/Desktop/com/test/rf-v5/chapter9/family_loops/diplexer/A2/diplexer_A2.aedt",
+        "original_project": "<HFSS_WORK_DIR>/rf-v5/chapter9/family_loops/diplexer/A2/diplexer_A2.aedt",
         "design": "Diplexer"
       },
       {
@@ -64,7 +64,7 @@
         "profile": "runs/rf_agent/ch9-passive/diplexer/A3/solve.prof",
         "readback": "runs/rf_agent/ch9-passive/diplexer/A3/readback.json",
         "arm": "A3",
-        "original_project": "D:/Users/admin/Desktop/com/test/rf-v5/chapter9/family_loops/diplexer/A3/diplexer_A3.aedt",
+        "original_project": "<HFSS_WORK_DIR>/rf-v5/chapter9/family_loops/diplexer/A3/diplexer_A3.aedt",
         "design": "Diplexer"
       },
       {
@@ -75,7 +75,7 @@
         "profile": "runs/rf_agent/ch9-passive/diplexer/F/solve.prof",
         "readback": "runs/rf_agent/ch9-passive/diplexer/F/readback.json",
         "arm": "F",
-        "original_project": "D:/Users/admin/Desktop/com/test/rf-v5/chapter9/family_loops/diplexer/F/diplexer_F.aedt",
+        "original_project": "<HFSS_WORK_DIR>/rf-v5/chapter9/family_loops/diplexer/F/diplexer_F.aedt",
         "design": "Diplexer"
       }
     ],

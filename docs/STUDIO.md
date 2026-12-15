@@ -61,7 +61,7 @@ XY 尺寸来自 `tools/agent/design.py`，铜厚在视图中为可见性略作�
 
 ```powershell
 # 已验证的本机解释器
-Set-Alias python 'C:/Users/admin/anaconda3/python.exe'
+Set-Alias python '<USER_HOME>/anaconda3/python.exe'
 
 # 打开浏览器，自动启动本地服务
 python -m tools.studio open

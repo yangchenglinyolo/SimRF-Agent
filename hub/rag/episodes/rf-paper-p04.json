@@ -12,7 +12,7 @@
     "scope": "孤立开路谐振器复算，另附完整强耦合候选几何和求解设置。候选尚无同版 HFSS 通带、损耗与群时延结果。",
     "paper_doi": "10.1109/LMWC.2005.859011",
     "paper_sha256": "6704f6b4cfed98fc9402cf3c1bcfd9ace8f30f5171536d013976342b6660346e",
-    "workspace": "D:/Users/admin/Desktop/com/test/paper-reproduction/P04_UWB_MMR_Filter",
+    "workspace": "<HFSS_WORK_DIR>/paper-reproduction/P04_UWB_MMR_Filter",
     "claims": [
       "0.10 mm 线 ≈109 Ω、1.08 mm 线 ≈55 Ω，与高低阻抗段称呼一致",
       "实测截止 2.96/10.67 GHz → 分数带宽 113.1%，与论文约 113% 一致",

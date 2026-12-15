@@ -28,7 +28,7 @@
         "readback": "runs/rf_agent/passive-designs-20261126/notch_stub/readback_review.json",
         "convergence": "runs/rf_agent/passive-designs-20261126/notch_stub/solve.conv",
         "profile": "runs/rf_agent/passive-designs-20261126/notch_stub/solve.prof",
-        "original_project": "D:/Users/admin/Desktop/com/test/rf-v5/chapter9/passive_set/notch_stub/notch_stub.aedt",
+        "original_project": "<HFSS_WORK_DIR>/rf-v5/chapter9/passive_set/notch_stub/notch_stub.aedt",
         "design": "notch_stub",
         "arm": "notch_stub"
       },
@@ -39,7 +39,7 @@
         "readback": "runs/rf_agent/passive-designs-20261126/notch_stub_tuned/readback_review.json",
         "convergence": "runs/rf_agent/passive-designs-20261126/notch_stub_tuned/solve.conv",
         "profile": "runs/rf_agent/passive-designs-20261126/notch_stub_tuned/solve.prof",
-        "original_project": "D:/Users/admin/Desktop/com/test/rf-v5/chapter9/passive_set/notch_stub_tuned/notch_stub_tuned.aedt",
+        "original_project": "<HFSS_WORK_DIR>/rf-v5/chapter9/passive_set/notch_stub_tuned/notch_stub_tuned.aedt",
         "design": "notch_stub_tuned",
         "arm": "notch_stub_tuned"
       }

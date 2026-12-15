@@ -143,7 +143,7 @@ def _run_dsh_turn(
         "- id: agent-default-model\n"
         '  name: "@deepseek-ai/dsh-agent-default-model"\n'
         "  config:\n"
-        "    provider: magpie\n"
+        "    provider: " + os.environ.get("DSH_MODEL_PROVIDER", "openai") + "\n"
         f"    model: {model}\n"
     )
     if reasoning_effort:
@@ -197,7 +197,8 @@ def _run_dsh_turn(
             cmd.extend(["--session-id", dsh_session_id])
         cmd.append(prompt)
 
-        dsh_cwd = Path(r"D:\Users\admin\Desktop\com\test")
+        env_work = os.environ.get("RF_SOLVER_WORK_DIR", "").strip()
+        dsh_cwd = Path(env_work) if env_work else ROOT
         if not dsh_cwd.is_dir():
             dsh_cwd = ROOT
         if cwd is not None:

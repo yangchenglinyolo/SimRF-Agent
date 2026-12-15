@@ -12,6 +12,7 @@ from __future__ import annotations
 import json
 import http.client
 import os
+import shutil
 import subprocess
 import tempfile
 import time
@@ -21,7 +22,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
-DEFAULT_CODEX_BIN = Path("C:/Users/admin/.codex/.sandbox-bin/codex.exe")
+DEFAULT_CODEX_BIN = Path(os.environ.get("CODEX_BIN", shutil.which("codex") or "codex"))
 DEFAULT_CODEX_MODEL = "gpt-6.1-sol"
 
 

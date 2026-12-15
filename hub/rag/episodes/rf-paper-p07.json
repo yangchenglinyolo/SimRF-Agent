@@ -12,7 +12,7 @@
     "scope": "论文规格、图示拓扑与三阶段具名几何核验，另附未求解 HFSS 候选。论文带宽、增益和机制归因待本项目同版仿真验证。",
     "paper_doi": "10.1109/LAWP.2017.2767180",
     "paper_sha256": "b73555a2b771fee0c19cb0e2288e00239acd5c0099b736de895a942c46b15094",
-    "workspace": "D:/Users/admin/Desktop/com/test/paper-reproduction/P07_Sequential_Rotation_Array",
+    "workspace": "<HFSS_WORK_DIR>/paper-reproduction/P07_Sequential_Rotation_Array",
     "claims": [
       "实测阻抗带 5.1–8.9 GHz、轴比带 5.15–7.9 GHz、峰值增益 11.3 dBic",
       "Step2 阶段轴比带为分段（5.5–6.1/6.75–7/8.5–9 GHz）且未全被阻抗带覆盖——局部达标整体不达标的现成样本",
