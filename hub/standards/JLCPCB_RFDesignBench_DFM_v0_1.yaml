@@ -1,0 +1,235 @@
+# RFDesignBench | 嘉立创 PCB DFM 候选约束
+# 注意：该文件用于预检查，不是厂商加工承诺。所有选项以实际下单页面/人工审核为准。
+# verified_on: 2026-10-26
+schema_version: "0.1"
+vendor: "嘉立创 PCB"
+profile_id: "jlcpcb_rf_2layer_candidate"
+status: "reference_only_not_order_approved"
+units: {length: mm, copper: um, angle: degree}
+
+materials:
+  fr4:
+    offered: true
+    layers_range_published: [1, 64]
+    total_finished_thickness_mm:
+      published_general_range: [0.4, 4.8]
+      listed_common_options_historical: [0.4, 0.6, 0.8, 1.0, 1.2, 1.6, 2.0]
+      must_check_actual_order_options: true
+    er: "obtain exact laminate/stackup data; no universal guaranteed constant"
+  rogers:
+    offered: true
+    standard_high_frequency_service_layers: 2
+    finished_copper_oz_published: 1
+    historical_core_or_laminate_thickness_mm: [0.51, 0.76, 1.52]
+    historical_finished_board_thickness_examples_mm: [0.65, 0.9, 1.65, 3.2]
+    notes:
+      - "芯板介质厚度、成品厚度属于不同维度，不能按列表顺序直接配对"
+      - "公开高频板说明未保证双面板阻抗管控（见 2025 官方问答）"
+      - "需确认实际型号：例如 RO4350B，而非只确认 Rogers 品牌"
+  ptfe:
+    offered: true
+    standard_high_frequency_service_layers: 2
+    finished_copper_oz_published: 1
+    historical_laminate_thickness_mm: [0.76, 1.52]
+    mechanical_drill_min_mm: 0.30
+    notes: ["公开高频服务不支持塞油墨、塞树脂、塞铜浆"]
+
+fabrication_limits:
+  fr4_2layer_1oz:
+    trace_width_min_mm: 0.10
+    copper_space_min_mm: 0.10
+    via_drill_min_mm_nonstandard: 0.15
+    via_pad_min_mm_when_drill_0p15: 0.25
+  high_frequency_2layer_1oz:
+    trace_width_min_mm: 0.10
+    copper_space_min_mm: 0.10
+    rogers_drill_min_mm: 0.15
+    ptfe_drill_min_mm: 0.30
+    mask_color_listed: green
+    finish_listed: ENIG
+    hasl_supported: false
+    via_filling_published: false
+    max_board_size_mm: [590, 438]
+    note: "特种高频板部分限值需下单审核；不得自动套用 FR4 极限能力"
+  all_generic_pcb:
+    copper_to_routed_edge_min_mm: 0.20
+    pth_slot_width_min_mm_2layer: 0.50
+    npth_slot_width_min_mm: 1.00
+    via_hole_edge_to_edge_min_mm: 0.20
+    via_pad_min_mm: {inner: 0.15, outer: 0.25}
+
+published_generic_tolerances:
+  applies_to_special_materials_without_confirmation: false
+  trace_width_pct: 20
+  total_board_thickness_ge_1mm_pct: 10
+  total_board_thickness_lt_1mm_abs_mm: 0.10
+  through_hole_component_finished_diameter_mm: {plus: 0.13, minus: 0.08}
+  npth_hole_diameter_abs_mm: 0.10
+  outline_routed_normal_abs_mm: 0.20
+  outline_routed_precision_abs_mm: 0.10
+  controlled_impedance_multilayer_optional_pct: 10
+  controlled_impedance_hf_2layer_guaranteed: false
+  note: "以上为官方一般 PCB 能力口径；单独介质芯板厚度、镀层厚度、孔壁铜厚及高频板精度应向厂家确认"
+
+engineering_recommendations_not_vendor_guarantees:
+  two_layer_rf_min_trace_width_mm: 0.15
+  two_layer_rf_min_copper_space_mm: 0.20
+  rf_via_drill_preferred_mm: 0.30
+  rf_via_pad_preferred_mm: 0.60
+  rf_copper_to_routed_edge_preferred_mm: 0.30
+  pth_slot_preferred_min_mm: 0.60
+  npth_slot_preferred_min_mm: 1.20
+  recommend_differential_mask_open_vs_mask_covered_simulation: true
+  evaluate_width_variation_pct: [-20, 0, 20]
+  require_exact_stackup_before_manufacture: true
+  check_connector_footprint_and_assembly_separately: true
+
+visual_confirmation_fields_required:
+  - laminate_brand_and_exact_grade
+  - layer_count
+  - substrate_dielectric_thickness_mm
+  - total_finished_board_thickness_mm
+  - copper_finish_thickness_top_bottom_um
+  - top_mask_presence_and_openings
+  - bottom_ground_plane
+  - finish_process
+  - min_trace_width_and_gap_mm
+  - via_drill_and_pad_mm
+  - port_positions_and_names
+  - board_outline_and_copper_clearance_mm
+  - tolerances_and_unverified_values
+  - dfm_source_url_and_revision
+
+# ===========================================================================
+# 以下为 RFDesignBench 项目追加段：不改变上面的厂家能力口径，
+# 只记录当前设计假设、检查项映射和预览必填项。
+# ===========================================================================
+project_profiles:
+  wilkinson_3p5:
+    device: "3.5 GHz 等分 Wilkinson 功分器"
+    laminate_brand_and_exact_grade: "Rogers RO4350B"
+    substrate:
+      design_dk: 3.66
+      datasheet_dk_10ghz: 3.48
+      datasheet_dk_tolerance: 0.05
+      loss_tangent_10ghz: 0.0037
+      dielectric_height_mm: 0.762
+      copper_thickness_um: 35
+      layers: 2
+      copper_oz: 1
+      surface_finish: "ENIG"
+      solder_mask: "green"
+      finished_board_thickness_mm: null
+      stackup_confirmed: false
+    notes:
+      - "0.762 mm 是仿真介质厚度，不是成品板厚。"
+      - "Dk=3.66 是设计值；数据手册 10 GHz 规范 Dk=3.48 测试条件不同，两者不是矛盾。"
+      - "成品板厚、铜箔构造与介质型号必须在打样前由厂家确认。"
+
+# 检查项只写映射，阈值仍引用上面的 official / engineering 段，避免数值重复。
+dfm_rules:
+  - id: min_line_width
+    observable: min_trace_width_mm
+    title: "最小线宽"
+    rule: min
+    official_path: fabrication_limits.high_frequency_2layer_1oz.trace_width_min_mm
+    recommended_path: engineering_recommendations_not_vendor_guarantees.two_layer_rf_min_trace_width_mm
+    severity_below_official: FAIL
+    severity_below_recommended: WARNING
+    impact: "线宽 ±20% 公差会改变微带阻抗与中心频率。"
+  - id: min_line_spacing
+    observable: min_trace_spacing_mm
+    title: "最小线距"
+    rule: min
+    official_path: fabrication_limits.high_frequency_2layer_1oz.copper_space_min_mm
+    recommended_path: engineering_recommendations_not_vendor_guarantees.two_layer_rf_min_copper_space_mm
+    severity_below_official: FAIL
+    severity_below_recommended: WARNING
+    impact: "窄间距引入寄生耦合，对窄带器件尤其敏感。"
+  - id: min_edge_clearance
+    observable: min_edge_clearance_mm
+    title: "铜到板边距离"
+    rule: min
+    official_path: fabrication_limits.all_generic_pcb.copper_to_routed_edge_min_mm
+    recommended_path: engineering_recommendations_not_vendor_guarantees.rf_copper_to_routed_edge_preferred_mm
+    severity_below_official: FAIL
+    severity_below_recommended: WARNING
+    impact: "锣边公差 ±0.20 mm 可能侵蚀走线或地平面。"
+  - id: min_drill
+    observable: min_drill_mm
+    title: "最小机械钻孔"
+    rule: min
+    official_path: fabrication_limits.high_frequency_2layer_1oz.rogers_drill_min_mm
+    recommended_path: engineering_recommendations_not_vendor_guarantees.rf_via_drill_preferred_mm
+    severity_below_official: FAIL
+    severity_below_recommended: WARNING
+    impact: "0.15 mm 属非常规工艺，需要单独确认。"
+  - id: min_via_pad_inner
+    observable: min_via_pad_inner_mm
+    title: "过孔焊盘内径"
+    rule: min
+    official_path: fabrication_limits.all_generic_pcb.via_pad_min_mm.inner
+    recommended_path: null
+    severity_below_official: FAIL
+    severity_below_recommended: WARNING
+  - id: min_via_pad_outer
+    observable: min_via_pad_outer_mm
+    title: "过孔焊盘外径"
+    rule: min
+    official_path: fabrication_limits.all_generic_pcb.via_pad_min_mm.outer
+    recommended_path: engineering_recommendations_not_vendor_guarantees.rf_via_pad_preferred_mm
+    severity_below_official: FAIL
+    severity_below_recommended: WARNING
+  - id: min_hole_to_hole
+    observable: min_hole_to_hole_mm
+    title: "孔边到孔边"
+    rule: min
+    official_path: fabrication_limits.all_generic_pcb.via_hole_edge_to_edge_min_mm
+    recommended_path: null
+    severity_below_official: FAIL
+    severity_below_recommended: WARNING
+  - id: max_panel_width
+    observable: board_width_mm
+    title: "最大板宽"
+    rule: max
+    official_path: fabrication_limits.high_frequency_2layer_1oz.max_board_size_mm.0
+    recommended_path: null
+    severity_above_official: FAIL
+  - id: max_panel_height
+    observable: board_height_mm
+    title: "最大板高"
+    rule: max
+    official_path: fabrication_limits.high_frequency_2layer_1oz.max_board_size_mm.1
+    recommended_path: null
+    severity_above_official: FAIL
+
+dfm_confirmations:
+  stackup_finished_thickness:
+    severity: NEEDS_CONFIRMATION
+    title: "成品板厚与介质厚度映射"
+    message: "0.762 mm 是介质厚度；0.76 mm 芯板与 0.65/0.9/1.65 mm 成品厚度口径不同，必须确认实际 stackup。"
+  impedance_control:
+    severity_needs_confirmation: NEEDS_CONFIRMATION
+    severity_warning: WARNING
+    title: "高频双面板阻抗管控"
+    message: "公开信息显示常规双面板不保证阻抗管控；设计不能依赖厂家 ±10%，需按线宽公差留余量。"
+  surface_finish_modeled:
+    severity: WARNING
+    title: "表面处理未建模"
+    message: "ENIG 镍金层未进入 HFSS 模型；精细插损需实物复测。"
+  solder_mask_modeled:
+    severity: WARNING
+    title: "阻焊未建模"
+    message: "HFSS 未建模绿色阻焊；关键微带区应比较覆阻焊与开窗。"
+  line_width_tolerance:
+    severity: WARNING
+    title: "线宽公差敏感性"
+    message: "官方一般线宽公差 ±20%；窄带器件应做扰动实验，不能以标称设计一次通过作为量产鲁棒性证明。"
+
+sources:
+  capability: "https://www.jlc.com/portal/vtechnology.html"
+  fabrication_guidelines: "https://www.jlc.com/portal/1/serviceGuide"
+  high_frequency_service: "https://www.jlc.com/portal/server_guide_36391.html"
+  high_frequency_material_thickness_historical: "https://www.jlc.com/portal/factoryVisitDetails/38752"
+  high_frequency_impedance_notice_2025: "https://www.jlc.com/portal/q1i49622.html"
+  rogers_datasheet: "https://www.rogerscorp.com/-/media/project/rogerscorp/documents/advanced-electronics-solutions/chinese/data-sheets/ro4000-laminates---data-sheet---cn.pdf"

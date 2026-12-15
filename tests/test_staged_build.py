@@ -189,6 +189,26 @@ def test_queue_submission_respects_stage_order_scope_and_budget(tmp_path):
     assert staged_build.status("q", base=base)["solves_used"] == 1
 
 
+def test_ledger_keeps_every_section_and_reports_all_p02_frequencies(tmp_path):
+    from scripts import update_experiment_ledger as ledger_tool
+
+    row = {"return_loss_db": 12.0, "isolation_db": 12.0, "imbalance_db": 1.9, "phase_s31_minus_s21_deg": -81.0}
+    path = tmp_path / "ledger.json"
+    path.write_text(json.dumps({
+        "equal_split_trials": {"t": {"model": "m"}},
+        "p02_paper_trials": {"p": {"arm": "basic_cad", "round": 1, "model_path": "a.aedt", "touchstone_path": "a.s4p",
+                                   "frequencies_ghz": {f: row for f in ("0.9", "0.92", "2.0", "2.03")}}},
+        "ingestion_history": [],
+    }), encoding="utf-8")
+    loaded = ledger_tool.load_ledger(path)
+    assert "equal_split_trials" in loaded and "p02_paper_trials" in loaded
+    ledger_tool.save_ledger(loaded, path)
+    assert "p02_paper_trials" in ledger_tool.load_ledger(path)
+    loaded["equal_split_trials"] = {}
+    text = ledger_tool.render_experiment_report(loaded)
+    assert all(f"| basic_cad | 1 | {f} |" in text for f in ("0.9", "0.92", "2.0", "2.03"))
+
+
 def _launch(freqs, c_pf=0.08):
     """Shunt capacitance at a port: the same parasitic at both ends of every line."""
     out = np.zeros((len(freqs), 2, 2), complex)

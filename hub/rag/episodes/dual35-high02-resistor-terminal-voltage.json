@@ -1,0 +1,91 @@
+{
+  "id": "dual35-high02-resistor-terminal-voltage",
+  "title": "串联双电桥两只固定电阻的端电压、相位差和功率核对",
+  "layer": "L3",
+  "kind": "hfss_trace",
+  "status": "published",
+  "source": "runs/rf_agent/dual-hybrid-35/high02_resistor_voltage/result.json",
+  "summary": "沿读回的电流积分线提取两只固定电阻的复端电压，按峰值换算耗散，并以独立闭合面能流和两端口复电压核对。",
+  "locator": "整板 HFSS 工程和离散 S2P、两张电阻片与端口片的复电场、原生积分线和六组闭合面积分",
+  "tags": "高档功率 双电桥 固定电阻 端电压 相位差 支路耗散 能量收支",
+  "details": {
+    "topic": "passive_rf",
+    "scope": "折返 15.4 mm，高档码 2。固定 A 为 0.98 V、B 为 4.20 V，P1 入射 1 W、P2 匹配 50 Ω。仅覆盖这套网格的三个离散频点。",
+    "project": "runs/rf_agent/dual-hybrid-35/tandem_em/high02/loaded.aedt",
+    "log": "runs/rf_agent/dual-hybrid-35/tandem_em/high02/session.json",
+    "native_runs": [
+      {
+        "configuration": "runs/rf_agent/dual-hybrid-35/tandem_em/high02/command.json",
+        "convergence": "runs/rf_agent/dual-hybrid-35/tandem_em/high02/solve.conv",
+        "design": "Tandem",
+        "export": "runs/rf_agent/dual-hybrid-35/tandem_em/high02/native.s2p",
+        "log": "runs/rf_agent/dual-hybrid-35/tandem_em/high02/session.json",
+        "original_project": "D:/Users/admin/Desktop/com/Dual_Hybrid_All/validation_35/tandem_em/high02/loaded.aedt",
+        "presolve": "runs/rf_agent/dual-hybrid-35/tandem_em/high02/presolve.aedt",
+        "profile": "runs/rf_agent/dual-hybrid-35/tandem_em/high02/solve.prof",
+        "project": "runs/rf_agent/dual-hybrid-35/tandem_em/high02/loaded.aedt",
+        "readback": "runs/rf_agent/dual-hybrid-35/tandem_em/high02/readback_review.json",
+        "release": "runs/rf_agent/dual-hybrid-35/tandem_em/high02/release.json"
+      }
+    ],
+    "exports": [
+      "runs/rf_agent/dual-hybrid-35/tandem_em/high02/native.s2p"
+    ],
+    "resistor_terminal_voltage": {
+      "field_parent": "dual35-high02-eight-load-flux",
+      "protocol": "runs/rf_agent/dual-hybrid-35/high02_resistor_voltage/protocol.json",
+      "session": "runs/rf_agent/dual-hybrid-35/high02_resistor_voltage/fields.json",
+      "paired": "runs/rf_agent/dual-hybrid-35/high02_resistor_voltage/paired.s2p",
+      "extraction": "runs/rf_agent/dual-hybrid-35/high02_resistor_voltage/extraction.json",
+      "driver": "runs/rf_agent/dual-hybrid-35/high02_resistor_voltage/export_terminal.py",
+      "direct": "runs/rf_agent/dual-hybrid-35/tandem_em/high02/direct.s2p",
+      "baseline": "runs/rf_agent/dual-hybrid-35/high02_resistor_voltage/tandem_high02_resistor_sites_mcp.json",
+      "fields": {
+        "Ports_EZImag_D1_F3400.aedtplt": "runs/rf_agent/dual-hybrid-35/high02_resistor_voltage/Ports_EZImag_D1_F3400.aedtplt",
+        "Ports_EZImag_D1_F3500.aedtplt": "runs/rf_agent/dual-hybrid-35/high02_resistor_voltage/Ports_EZImag_D1_F3500.aedtplt",
+        "Ports_EZImag_D1_F3600.aedtplt": "runs/rf_agent/dual-hybrid-35/high02_resistor_voltage/Ports_EZImag_D1_F3600.aedtplt",
+        "Ports_EZReal_D1_F3400.aedtplt": "runs/rf_agent/dual-hybrid-35/high02_resistor_voltage/Ports_EZReal_D1_F3400.aedtplt",
+        "Ports_EZReal_D1_F3500.aedtplt": "runs/rf_agent/dual-hybrid-35/high02_resistor_voltage/Ports_EZReal_D1_F3500.aedtplt",
+        "Ports_EZReal_D1_F3600.aedtplt": "runs/rf_agent/dual-hybrid-35/high02_resistor_voltage/Ports_EZReal_D1_F3600.aedtplt",
+        "Sheets_EXImag_D1_F3400.aedtplt": "runs/rf_agent/dual-hybrid-35/high02_resistor_voltage/Sheets_EXImag_D1_F3400.aedtplt",
+        "Sheets_EXImag_D1_F3500.aedtplt": "runs/rf_agent/dual-hybrid-35/high02_resistor_voltage/Sheets_EXImag_D1_F3500.aedtplt",
+        "Sheets_EXImag_D1_F3600.aedtplt": "runs/rf_agent/dual-hybrid-35/high02_resistor_voltage/Sheets_EXImag_D1_F3600.aedtplt",
+        "Sheets_EXReal_D1_F3400.aedtplt": "runs/rf_agent/dual-hybrid-35/high02_resistor_voltage/Sheets_EXReal_D1_F3400.aedtplt",
+        "Sheets_EXReal_D1_F3500.aedtplt": "runs/rf_agent/dual-hybrid-35/high02_resistor_voltage/Sheets_EXReal_D1_F3500.aedtplt",
+        "Sheets_EXReal_D1_F3600.aedtplt": "runs/rf_agent/dual-hybrid-35/high02_resistor_voltage/Sheets_EXReal_D1_F3600.aedtplt"
+      }
+    },
+    "files": [
+      "runs/rf_agent/dual-hybrid-35/high02_resistor_voltage/Ports_EZImag_D1_F3400.aedtplt",
+      "runs/rf_agent/dual-hybrid-35/high02_resistor_voltage/Ports_EZImag_D1_F3500.aedtplt",
+      "runs/rf_agent/dual-hybrid-35/high02_resistor_voltage/Ports_EZImag_D1_F3600.aedtplt",
+      "runs/rf_agent/dual-hybrid-35/high02_resistor_voltage/Ports_EZReal_D1_F3400.aedtplt",
+      "runs/rf_agent/dual-hybrid-35/high02_resistor_voltage/Ports_EZReal_D1_F3500.aedtplt",
+      "runs/rf_agent/dual-hybrid-35/high02_resistor_voltage/Ports_EZReal_D1_F3600.aedtplt",
+      "runs/rf_agent/dual-hybrid-35/high02_resistor_voltage/Sheets_EXImag_D1_F3400.aedtplt",
+      "runs/rf_agent/dual-hybrid-35/high02_resistor_voltage/Sheets_EXImag_D1_F3500.aedtplt",
+      "runs/rf_agent/dual-hybrid-35/high02_resistor_voltage/Sheets_EXImag_D1_F3600.aedtplt",
+      "runs/rf_agent/dual-hybrid-35/high02_resistor_voltage/Sheets_EXReal_D1_F3400.aedtplt",
+      "runs/rf_agent/dual-hybrid-35/high02_resistor_voltage/Sheets_EXReal_D1_F3500.aedtplt",
+      "runs/rf_agent/dual-hybrid-35/high02_resistor_voltage/Sheets_EXReal_D1_F3600.aedtplt",
+      "runs/rf_agent/dual-hybrid-35/high02_resistor_voltage/export_terminal.py",
+      "runs/rf_agent/dual-hybrid-35/high02_resistor_voltage/extraction.json",
+      "runs/rf_agent/dual-hybrid-35/high02_resistor_voltage/fields.json",
+      "runs/rf_agent/dual-hybrid-35/high02_resistor_voltage/paired.s2p",
+      "runs/rf_agent/dual-hybrid-35/high02_resistor_voltage/protocol.json",
+      "runs/rf_agent/dual-hybrid-35/high02_resistor_voltage/resistor_terminal_voltage.py",
+      "runs/rf_agent/dual-hybrid-35/high02_resistor_voltage/result.json",
+      "runs/rf_agent/dual-hybrid-35/high02_resistor_voltage/tandem_high02_resistor_sites_mcp.json",
+      "runs/rf_agent/dual-hybrid-35/tandem_em/high02/command.json",
+      "runs/rf_agent/dual-hybrid-35/tandem_em/high02/direct.s2p",
+      "runs/rf_agent/dual-hybrid-35/tandem_em/high02/loaded.aedt",
+      "runs/rf_agent/dual-hybrid-35/tandem_em/high02/native.s2p",
+      "runs/rf_agent/dual-hybrid-35/tandem_em/high02/presolve.aedt",
+      "runs/rf_agent/dual-hybrid-35/tandem_em/high02/readback_review.json",
+      "runs/rf_agent/dual-hybrid-35/tandem_em/high02/release.json",
+      "runs/rf_agent/dual-hybrid-35/tandem_em/high02/session.json",
+      "runs/rf_agent/dual-hybrid-35/tandem_em/high02/solve.conv",
+      "runs/rf_agent/dual-hybrid-35/tandem_em/high02/solve.prof"
+    ]
+  }
+}

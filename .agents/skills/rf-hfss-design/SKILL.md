@@ -72,7 +72,7 @@ $OutputEncoding = [System.Text.UTF8Encoding]::new($false)
 
 - **Non Model 局部网格盒与铜面重叠**：在 PyAEDT 1.9.0 中禁止写 `obj.model = False`（会被静默忽略），必须使用 `m[name].is_model = False` 或调用 `tools.hfss.hfss_common.create_non_model_mesh_box(..., require_z_overlap=(0.0, t))`，且加密盒 Z 范围务必包住目标信号铜层（避免悬空加密在空气中）。
 - **设计级变量与空气盒全实体挖除**：全部参数化变量一律建为**设计级变量**（禁用 `$` 前缀，规避 PyAEDT 1.9.0 Touchstone 导出缺陷）；空气盒用 `hf.create_airbox(..., subtract_all_model_solids=True)` 自动挖除全部 `is_model=True` 物理体（包括次级介质与 PEC），实体铜显式设置 `solve_inside=False` 且严禁对 PEC 调用。
-- **ASCII 短路径与启动韧性**：求解目录保持纯 ASCII 且全长 `< 200` 字符（推荐 `C:\hfss_work\rfa` 或 `<HFSS_WORK_DIR>\...`，先过 `hf.assert_ascii_short_path()`）；用 `hf.launch_hfss(..., retries=3)` 抵御 gRPC 启动瞬断，严禁强杀 `ansyslmd`。
+- **ASCII 短路径与启动韧性**：求解目录保持纯 ASCII 且全长 `< 200` 字符（推荐 `C:\hfss_work\rfa` 或 `D:\Users\admin\Desktop\com\srf\...`，先过 `hf.assert_ascii_short_path()`）；用 `hf.launch_hfss(..., retries=3)` 抵御 gRPC 启动瞬断，严禁强杀 `ansyslmd`。
 - **多端口远场激励与厚板探针补偿**：顺序旋转/相控阵列在导出远场前必须调用 `hf.apply_farfield_sources(app, sources)` 设置各端口幅度与相位（注意 HFSS $e^{+j\omega t}$ 下 RHCP 顺旋单元滞后需超前 $+90^\circ \cdot k$ 激励）并配 `SweepRad` 离散扫频；厚板同轴探针可用短桩集总端口 + 宽边电容圆盘 `CapDisk` 抵消 `+jX` 感抗。
 - **物理优先诊断与 3D/2D 复审**：复现论文先核对原图几何/切角定义再建基线；连轮未改善时停扫参，先查复阻抗 $Z_{11}(f)$、端口参考面与 `AR(f)` 定位机理，交付前完成原生 `.aedt` 3D 属性审计与 2D/3D 视图目检。
 

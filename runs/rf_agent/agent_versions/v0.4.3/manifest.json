@@ -1,0 +1,25 @@
+{
+  "schema": "rfdesignbench.agent_version.v1",
+  "version": "v0.4.3",
+  "timestamp": "2026-12-11T10:36:04.151875+00:00",
+  "title": "Unified HFSS cache auto-prune & full DSH plugin.test.mjs green",
+  "summary": "Added _prune_job_caches across planar_candidate, NATIVE_DEVICE_JOBS (wilkinson/rat_race/etc.), and failed/timed-out _drain jobs; updated DSH plugin.test.mjs counts (40 tools, 9 M4 devices).",
+  "evidence": "9-module pytest: 76 passed, 26 subtests passed in 10.24s; full Node plugin.test.mjs: 5 pass, 0 fail",
+  "files": [
+    {
+      "path": "rf_agent/jobs.py",
+      "sha256": "3a37837b1a5e673321e64cad727f7f5500c8938ab609700e957a244ca6d758c6",
+      "bytes": 41012
+    },
+    {
+      "path": "rf_agent/integrations/dsh/plugin.test.mjs",
+      "sha256": "d445aaed40ab9ccd0129b2cdc6f97a17cfad0ac16a0685f3ec920d9e4efe0a9d",
+      "bytes": 7726
+    },
+    {
+      "path": "tests/test_rf_jobs.py",
+      "sha256": "9d1daca2d0904648b2e8a1e5575cd05540c5fff6b56aa448f86d0856410dc42b",
+      "bytes": 18931
+    }
+  ]
+}

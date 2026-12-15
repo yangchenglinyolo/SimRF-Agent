@@ -1,0 +1,550 @@
+{
+  "id": "dual35-method-compact-air-crossover",
+  "layer": "L2",
+  "kind": "method",
+  "status": "published",
+  "title": "紧凑型双电桥空气跨接与变容二极管封装避让",
+  "source": "runs/rf_agent/dual-hybrid-35/sc79_air/result.json",
+  "summary": "在两条铜带交叉处检查桥面、桥脚和二极管包络。按相同的两档原码表比较通过几何检查的候选。电路级预测，未经 HFSS 验证。",
+  "tags": "空气桥 跨接 封装碰撞 回流 紧凑耦合线 双电桥 码表 步进",
+  "locator": "原厂 SC-79 封装尺寸、ADS 两档数据和两份加载态 HFSS 建模读回",
+  "details": {
+    "topic": "passive_rf",
+    "scope": "两条 8 mm 折返线的紧凑 A 电桥，第 1 版固定偏压表。",
+    "principle": "检查元件最大包络与金属之间的三维间距。未给出焊接及贴装余量时单列相邻封装间距。",
+    "initialize": "固定芯线、负载位置、裸板和码表，对两处交叉登记几何与电路扫描。",
+    "geometry": "跨接宽度改变时固定内边，使电容交叉节点和铜箔位置一起移动。",
+    "validation": "用原生 ADS 两档 128 码筛选，再用 HFSS 原生模型核对桥面与下层走线的间隙。电路级预测，未经 HFSS 验证。",
+    "repair": "核对封装和焊盘后，选择同一码位的两档加载模型供整板复验。",
+    "cases": [
+      "dual35-loaded-power-by-board-and-fixed-table"
+    ],
+    "compact_crossing": {
+      "bank": "runs/rf_agent/dual-hybrid-35/sc79_air/signals.npz",
+      "result": "runs/rf_agent/dual-hybrid-35/sc79_air/result.json",
+      "protocol": "runs/rf_agent/dual-hybrid-35/sc79_air/protocol.json",
+      "favorite": "runs/rf_agent/dual-hybrid-35/favorites/20261127/01_phase_margin.zip",
+      "pinned_inputs": {
+        "D:\\Users\\admin\\Desktop\\com\\Dual_Hybrid_All\\validation_35\\tandem_compact_assembly_ads.py": "runs/rf_agent/dual-hybrid-35/sc79_air/inputs/d0ece013d9/tandem_compact_assembly_ads.py",
+        "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\rf_agent\\compact_crossing_assembly.py": "runs/rf_agent/dual-hybrid-35/sc79_air/inputs/5d8472018a/compact_crossing_assembly.py",
+        "D:\\rf35cm\\Compact8\\ads_result.json": "runs/rf_agent/dual-hybrid-35/sc79_air/inputs/51a27e7ede/ads_result.json",
+        "D:\\rf35cm\\Compact8\\ads_protocol.json": "runs/rf_agent/dual-hybrid-35/sc79_air/inputs/48f7f78069/ads_protocol.json",
+        "D:\\rf35cm\\Compact8\\signals.npz": "runs/rf_agent/dual-hybrid-35/sc79_air/inputs/3a9eafc41d/signals.npz",
+        "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\dual-hybrid-35\\favorites\\20261127\\01_phase_margin.zip": "runs/rf_agent/dual-hybrid-35/favorites/20261127/01_phase_margin.zip",
+        "D:\\Users\\admin\\Desktop\\com\\Dual_Hybrid_All\\validation_35\\component_candidates\\SMV123x\\Skyworks_SMV123x.pdf": "runs/rf_agent/dual-hybrid-35/sc79_air/inputs/55f728efbd/Skyworks_SMV123x.pdf",
+        "D:\\rf35cm\\Compact8\\assembly\\w08_h02.json": "runs/rf_agent/dual-hybrid-35/sc79_air/inputs/ab420d1b15/w08_h02.json",
+        "D:\\rf35cm\\Compact8\\assembly\\w17_h02.json": "runs/rf_agent/dual-hybrid-35/sc79_air/inputs/b174a7f2b5/w17_h02.json",
+        "D:\\rf35cm\\Compact8\\assembly\\w08_h04.json": "runs/rf_agent/dual-hybrid-35/sc79_air/inputs/1d950957d6/w08_h04.json",
+        "D:\\rf35cm\\Compact8\\assembly\\w17_h04.json": "runs/rf_agent/dual-hybrid-35/sc79_air/inputs/8424e2d5e1/w17_h04.json",
+        "D:\\rf35cm\\Compact8\\assembly\\w08_h06.json": "runs/rf_agent/dual-hybrid-35/sc79_air/inputs/c4eabf41d6/w08_h06.json",
+        "D:\\rf35cm\\Compact8\\assembly\\w17_h06.json": "runs/rf_agent/dual-hybrid-35/sc79_air/inputs/7ec9259c49/w17_h06.json",
+        "D:\\rf35cm\\Compact8\\assembly\\w08_h08.json": "runs/rf_agent/dual-hybrid-35/sc79_air/inputs/aa6baf68b8/w08_h08.json",
+        "D:\\rf35cm\\Compact8\\assembly\\w17_h08.json": "runs/rf_agent/dual-hybrid-35/sc79_air/inputs/98e9f257bb/w17_h08.json"
+      },
+      "geometry": {
+        "w08_h02": "runs/rf_agent/dual-hybrid-35/sc79_air/inputs/ab420d1b15/w08_h02.json",
+        "w08_h04": "runs/rf_agent/dual-hybrid-35/sc79_air/inputs/1d950957d6/w08_h04.json",
+        "w08_h06": "runs/rf_agent/dual-hybrid-35/sc79_air/inputs/c4eabf41d6/w08_h06.json",
+        "w08_h08": "runs/rf_agent/dual-hybrid-35/sc79_air/inputs/aa6baf68b8/w08_h08.json",
+        "w17_h02": "runs/rf_agent/dual-hybrid-35/sc79_air/inputs/b174a7f2b5/w17_h02.json",
+        "w17_h04": "runs/rf_agent/dual-hybrid-35/sc79_air/inputs/8424e2d5e1/w17_h04.json",
+        "w17_h06": "runs/rf_agent/dual-hybrid-35/sc79_air/inputs/7ec9259c49/w17_h06.json",
+        "w17_h08": "runs/rf_agent/dual-hybrid-35/sc79_air/inputs/98e9f257bb/w17_h08.json"
+      },
+      "full_width": {
+        "02": "runs/rf_agent/dual-hybrid-35/sc79_air/wide2.json",
+        "04": "runs/rf_agent/dual-hybrid-35/sc79_air/wide4.json",
+        "06": "runs/rf_agent/dual-hybrid-35/sc79_air/wide6.json",
+        "08": "runs/rf_agent/dual-hybrid-35/sc79_air/wide8.json"
+      },
+      "ads": {
+        "w08_h02_k05": [
+          {
+            "netlist": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h02_k05/lo.net",
+            "dataset": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h02_k05/lo.ds",
+            "schematic": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h02_k05/lo.oa"
+          },
+          {
+            "netlist": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h02_k05/hi.net",
+            "dataset": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h02_k05/hi.ds",
+            "schematic": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h02_k05/hi.oa"
+          }
+        ],
+        "w17_h02_k05": [
+          {
+            "netlist": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h02_k05/lo.net",
+            "dataset": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h02_k05/lo.ds",
+            "schematic": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h02_k05/lo.oa"
+          },
+          {
+            "netlist": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h02_k05/hi.net",
+            "dataset": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h02_k05/hi.ds",
+            "schematic": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h02_k05/hi.oa"
+          }
+        ],
+        "w08_h02_k10": [
+          {
+            "netlist": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h02_k10/lo.net",
+            "dataset": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h02_k10/lo.ds",
+            "schematic": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h02_k10/lo.oa"
+          },
+          {
+            "netlist": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h02_k10/hi.net",
+            "dataset": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h02_k10/hi.ds",
+            "schematic": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h02_k10/hi.oa"
+          }
+        ],
+        "w17_h02_k10": [
+          {
+            "netlist": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h02_k10/lo.net",
+            "dataset": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h02_k10/lo.ds",
+            "schematic": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h02_k10/lo.oa"
+          },
+          {
+            "netlist": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h02_k10/hi.net",
+            "dataset": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h02_k10/hi.ds",
+            "schematic": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h02_k10/hi.oa"
+          }
+        ],
+        "w08_h02_k20": [
+          {
+            "netlist": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h02_k20/lo.net",
+            "dataset": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h02_k20/lo.ds",
+            "schematic": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h02_k20/lo.oa"
+          },
+          {
+            "netlist": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h02_k20/hi.net",
+            "dataset": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h02_k20/hi.ds",
+            "schematic": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h02_k20/hi.oa"
+          }
+        ],
+        "w17_h02_k20": [
+          {
+            "netlist": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h02_k20/lo.net",
+            "dataset": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h02_k20/lo.ds",
+            "schematic": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h02_k20/lo.oa"
+          },
+          {
+            "netlist": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h02_k20/hi.net",
+            "dataset": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h02_k20/hi.ds",
+            "schematic": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h02_k20/hi.oa"
+          }
+        ],
+        "w08_h04_k05": [
+          {
+            "netlist": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h04_k05/lo.net",
+            "dataset": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h04_k05/lo.ds",
+            "schematic": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h04_k05/lo.oa"
+          },
+          {
+            "netlist": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h04_k05/hi.net",
+            "dataset": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h04_k05/hi.ds",
+            "schematic": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h04_k05/hi.oa"
+          }
+        ],
+        "w17_h04_k05": [
+          {
+            "netlist": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h04_k05/lo.net",
+            "dataset": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h04_k05/lo.ds",
+            "schematic": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h04_k05/lo.oa"
+          },
+          {
+            "netlist": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h04_k05/hi.net",
+            "dataset": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h04_k05/hi.ds",
+            "schematic": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h04_k05/hi.oa"
+          }
+        ],
+        "w08_h04_k10": [
+          {
+            "netlist": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h04_k10/lo.net",
+            "dataset": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h04_k10/lo.ds",
+            "schematic": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h04_k10/lo.oa"
+          },
+          {
+            "netlist": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h04_k10/hi.net",
+            "dataset": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h04_k10/hi.ds",
+            "schematic": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h04_k10/hi.oa"
+          }
+        ],
+        "w17_h04_k10": [
+          {
+            "netlist": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h04_k10/lo.net",
+            "dataset": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h04_k10/lo.ds",
+            "schematic": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h04_k10/lo.oa"
+          },
+          {
+            "netlist": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h04_k10/hi.net",
+            "dataset": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h04_k10/hi.ds",
+            "schematic": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h04_k10/hi.oa"
+          }
+        ],
+        "w08_h04_k20": [
+          {
+            "netlist": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h04_k20/lo.net",
+            "dataset": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h04_k20/lo.ds",
+            "schematic": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h04_k20/lo.oa"
+          },
+          {
+            "netlist": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h04_k20/hi.net",
+            "dataset": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h04_k20/hi.ds",
+            "schematic": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h04_k20/hi.oa"
+          }
+        ],
+        "w17_h04_k20": [
+          {
+            "netlist": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h04_k20/lo.net",
+            "dataset": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h04_k20/lo.ds",
+            "schematic": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h04_k20/lo.oa"
+          },
+          {
+            "netlist": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h04_k20/hi.net",
+            "dataset": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h04_k20/hi.ds",
+            "schematic": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h04_k20/hi.oa"
+          }
+        ],
+        "w08_h06_k05": [
+          {
+            "netlist": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h06_k05/lo.net",
+            "dataset": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h06_k05/lo.ds",
+            "schematic": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h06_k05/lo.oa"
+          },
+          {
+            "netlist": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h06_k05/hi.net",
+            "dataset": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h06_k05/hi.ds",
+            "schematic": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h06_k05/hi.oa"
+          }
+        ],
+        "w17_h06_k05": [
+          {
+            "netlist": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h06_k05/lo.net",
+            "dataset": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h06_k05/lo.ds",
+            "schematic": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h06_k05/lo.oa"
+          },
+          {
+            "netlist": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h06_k05/hi.net",
+            "dataset": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h06_k05/hi.ds",
+            "schematic": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h06_k05/hi.oa"
+          }
+        ],
+        "w08_h06_k10": [
+          {
+            "netlist": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h06_k10/lo.net",
+            "dataset": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h06_k10/lo.ds",
+            "schematic": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h06_k10/lo.oa"
+          },
+          {
+            "netlist": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h06_k10/hi.net",
+            "dataset": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h06_k10/hi.ds",
+            "schematic": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h06_k10/hi.oa"
+          }
+        ],
+        "w17_h06_k10": [
+          {
+            "netlist": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h06_k10/lo.net",
+            "dataset": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h06_k10/lo.ds",
+            "schematic": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h06_k10/lo.oa"
+          },
+          {
+            "netlist": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h06_k10/hi.net",
+            "dataset": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h06_k10/hi.ds",
+            "schematic": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h06_k10/hi.oa"
+          }
+        ],
+        "w08_h06_k20": [
+          {
+            "netlist": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h06_k20/lo.net",
+            "dataset": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h06_k20/lo.ds",
+            "schematic": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h06_k20/lo.oa"
+          },
+          {
+            "netlist": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h06_k20/hi.net",
+            "dataset": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h06_k20/hi.ds",
+            "schematic": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h06_k20/hi.oa"
+          }
+        ],
+        "w17_h06_k20": [
+          {
+            "netlist": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h06_k20/lo.net",
+            "dataset": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h06_k20/lo.ds",
+            "schematic": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h06_k20/lo.oa"
+          },
+          {
+            "netlist": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h06_k20/hi.net",
+            "dataset": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h06_k20/hi.ds",
+            "schematic": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h06_k20/hi.oa"
+          }
+        ],
+        "w08_h08_k05": [
+          {
+            "netlist": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h08_k05/lo.net",
+            "dataset": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h08_k05/lo.ds",
+            "schematic": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h08_k05/lo.oa"
+          },
+          {
+            "netlist": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h08_k05/hi.net",
+            "dataset": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h08_k05/hi.ds",
+            "schematic": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h08_k05/hi.oa"
+          }
+        ],
+        "w17_h08_k05": [
+          {
+            "netlist": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h08_k05/lo.net",
+            "dataset": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h08_k05/lo.ds",
+            "schematic": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h08_k05/lo.oa"
+          },
+          {
+            "netlist": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h08_k05/hi.net",
+            "dataset": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h08_k05/hi.ds",
+            "schematic": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h08_k05/hi.oa"
+          }
+        ],
+        "w08_h08_k10": [
+          {
+            "netlist": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h08_k10/lo.net",
+            "dataset": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h08_k10/lo.ds",
+            "schematic": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h08_k10/lo.oa"
+          },
+          {
+            "netlist": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h08_k10/hi.net",
+            "dataset": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h08_k10/hi.ds",
+            "schematic": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h08_k10/hi.oa"
+          }
+        ],
+        "w17_h08_k10": [
+          {
+            "netlist": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h08_k10/lo.net",
+            "dataset": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h08_k10/lo.ds",
+            "schematic": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h08_k10/lo.oa"
+          },
+          {
+            "netlist": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h08_k10/hi.net",
+            "dataset": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h08_k10/hi.ds",
+            "schematic": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h08_k10/hi.oa"
+          }
+        ],
+        "w08_h08_k20": [
+          {
+            "netlist": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h08_k20/lo.net",
+            "dataset": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h08_k20/lo.ds",
+            "schematic": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h08_k20/lo.oa"
+          },
+          {
+            "netlist": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h08_k20/hi.net",
+            "dataset": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h08_k20/hi.ds",
+            "schematic": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h08_k20/hi.oa"
+          }
+        ],
+        "w17_h08_k20": [
+          {
+            "netlist": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h08_k20/lo.net",
+            "dataset": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h08_k20/lo.ds",
+            "schematic": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h08_k20/lo.oa"
+          },
+          {
+            "netlist": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h08_k20/hi.net",
+            "dataset": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h08_k20/hi.ds",
+            "schematic": "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h08_k20/hi.oa"
+          }
+        ]
+      },
+      "prepared": [
+        {
+          "configuration": "runs/rf_agent/dual-hybrid-35/sc79_air/lo/command.json",
+          "session": "runs/rf_agent/dual-hybrid-35/sc79_air/lo/session.json",
+          "project": "runs/rf_agent/dual-hybrid-35/sc79_air/lo/presolve.aedt",
+          "readback": "runs/rf_agent/dual-hybrid-35/sc79_air/lo/readback.json"
+        },
+        {
+          "configuration": "runs/rf_agent/dual-hybrid-35/sc79_air/hi/command.json",
+          "session": "runs/rf_agent/dual-hybrid-35/sc79_air/hi/session.json",
+          "project": "runs/rf_agent/dual-hybrid-35/sc79_air/hi/presolve.aedt",
+          "readback": "runs/rf_agent/dual-hybrid-35/sc79_air/hi/readback.json"
+        }
+      ]
+    },
+    "files": [
+      "runs/rf_agent/dual-hybrid-35/favorites/20261127/01_phase_margin.zip",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h02_k05/hi.ds",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h02_k05/hi.net",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h02_k05/hi.oa",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h02_k05/lo.ds",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h02_k05/lo.net",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h02_k05/lo.oa",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h02_k10/hi.ds",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h02_k10/hi.net",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h02_k10/hi.oa",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h02_k10/lo.ds",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h02_k10/lo.net",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h02_k10/lo.oa",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h02_k20/hi.ds",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h02_k20/hi.net",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h02_k20/hi.oa",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h02_k20/lo.ds",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h02_k20/lo.net",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h02_k20/lo.oa",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h04_k05/hi.ds",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h04_k05/hi.net",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h04_k05/hi.oa",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h04_k05/lo.ds",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h04_k05/lo.net",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h04_k05/lo.oa",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h04_k10/hi.ds",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h04_k10/hi.net",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h04_k10/hi.oa",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h04_k10/lo.ds",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h04_k10/lo.net",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h04_k10/lo.oa",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h04_k20/hi.ds",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h04_k20/hi.net",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h04_k20/hi.oa",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h04_k20/lo.ds",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h04_k20/lo.net",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h04_k20/lo.oa",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h06_k05/hi.ds",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h06_k05/hi.net",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h06_k05/hi.oa",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h06_k05/lo.ds",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h06_k05/lo.net",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h06_k05/lo.oa",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h06_k10/hi.ds",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h06_k10/hi.net",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h06_k10/hi.oa",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h06_k10/lo.ds",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h06_k10/lo.net",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h06_k10/lo.oa",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h06_k20/hi.ds",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h06_k20/hi.net",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h06_k20/hi.oa",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h06_k20/lo.ds",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h06_k20/lo.net",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h06_k20/lo.oa",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h08_k05/hi.ds",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h08_k05/hi.net",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h08_k05/hi.oa",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h08_k05/lo.ds",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h08_k05/lo.net",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h08_k05/lo.oa",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h08_k10/hi.ds",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h08_k10/hi.net",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h08_k10/hi.oa",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h08_k10/lo.ds",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h08_k10/lo.net",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h08_k10/lo.oa",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h08_k20/hi.ds",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h08_k20/hi.net",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h08_k20/hi.oa",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h08_k20/lo.ds",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h08_k20/lo.net",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w08_h08_k20/lo.oa",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h02_k05/hi.ds",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h02_k05/hi.net",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h02_k05/hi.oa",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h02_k05/lo.ds",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h02_k05/lo.net",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h02_k05/lo.oa",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h02_k10/hi.ds",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h02_k10/hi.net",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h02_k10/hi.oa",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h02_k10/lo.ds",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h02_k10/lo.net",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h02_k10/lo.oa",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h02_k20/hi.ds",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h02_k20/hi.net",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h02_k20/hi.oa",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h02_k20/lo.ds",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h02_k20/lo.net",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h02_k20/lo.oa",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h04_k05/hi.ds",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h04_k05/hi.net",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h04_k05/hi.oa",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h04_k05/lo.ds",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h04_k05/lo.net",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h04_k05/lo.oa",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h04_k10/hi.ds",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h04_k10/hi.net",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h04_k10/hi.oa",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h04_k10/lo.ds",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h04_k10/lo.net",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h04_k10/lo.oa",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h04_k20/hi.ds",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h04_k20/hi.net",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h04_k20/hi.oa",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h04_k20/lo.ds",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h04_k20/lo.net",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h04_k20/lo.oa",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h06_k05/hi.ds",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h06_k05/hi.net",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h06_k05/hi.oa",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h06_k05/lo.ds",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h06_k05/lo.net",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h06_k05/lo.oa",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h06_k10/hi.ds",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h06_k10/hi.net",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h06_k10/hi.oa",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h06_k10/lo.ds",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h06_k10/lo.net",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h06_k10/lo.oa",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h06_k20/hi.ds",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h06_k20/hi.net",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h06_k20/hi.oa",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h06_k20/lo.ds",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h06_k20/lo.net",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h06_k20/lo.oa",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h08_k05/hi.ds",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h08_k05/hi.net",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h08_k05/hi.oa",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h08_k05/lo.ds",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h08_k05/lo.net",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h08_k05/lo.oa",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h08_k10/hi.ds",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h08_k10/hi.net",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h08_k10/hi.oa",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h08_k10/lo.ds",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h08_k10/lo.net",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h08_k10/lo.oa",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h08_k20/hi.ds",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h08_k20/hi.net",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h08_k20/hi.oa",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h08_k20/lo.ds",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h08_k20/lo.net",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/ads/w17_h08_k20/lo.oa",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/extra/UFold_detail.png",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/extra/compact_crossing_feedback.py",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/extra/isometric.png",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/extra/planar_bends.json",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/extra/readback.json",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/extra/tandem_compact_native.py",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/extra/tandem_raised_copper.py",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/hi/command.json",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/hi/presolve.aedt",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/hi/readback.json",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/hi/session.json",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/inputs/1d950957d6/w08_h04.json",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/inputs/3a9eafc41d/signals.npz",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/inputs/48f7f78069/ads_protocol.json",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/inputs/51a27e7ede/ads_result.json",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/inputs/55f728efbd/Skyworks_SMV123x.pdf",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/inputs/5d8472018a/compact_crossing_assembly.py",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/inputs/7ec9259c49/w17_h06.json",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/inputs/8424e2d5e1/w17_h04.json",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/inputs/98e9f257bb/w17_h08.json",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/inputs/aa6baf68b8/w08_h08.json",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/inputs/ab420d1b15/w08_h02.json",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/inputs/b174a7f2b5/w17_h02.json",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/inputs/c4eabf41d6/w08_h06.json",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/inputs/d0ece013d9/tandem_compact_assembly_ads.py",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/lo/command.json",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/lo/presolve.aedt",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/lo/readback.json",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/lo/session.json",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/protocol.json",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/result.json",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/signals.npz",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/wide2.json",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/wide4.json",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/wide6.json",
+      "runs/rf_agent/dual-hybrid-35/sc79_air/wide8.json"
+    ],
+    "notice": "电路级预测，未经 HFSS 验证"
+  }
+}

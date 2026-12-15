@@ -1,0 +1,32 @@
+{
+  "id": "dual35-method-branch-voltage",
+  "layer": "L2",
+  "kind": "method",
+  "status": "published",
+  "source": "runs/rf_agent/dual-hybrid-35/branch_fields/method/branch_feed_result.json",
+  "title": "利用同驱动复场区分电桥两支路相位差与支路内部电压分配",
+  "summary": "将两段实际集总片的有向电场积分、端口复电压校准、路径敏感性与固定偏压的整板 S2P 排序联系起来。",
+  "locator": "各板三档、同一相位码、两频点及偏移积分线",
+  "tags": "双电桥 支路电压分配 复电压 电流 回流 端口校准 路径敏感性 负载馈线",
+  "details": {
+    "topic": "passive_rf",
+    "scope": "具有电阻片和并联 RLC 片、且已保存该频点复场的反射负载。",
+    "principle": "同驱动下比较两片电压的复数和及两片幅度比，可以区分两支路之间与单一支路内部发生的变化。整板功率与中心相位由同一原生 S2P 给出。",
+    "initialize": "选取档位反转频点和中心频点，冻结相位码、电压及组件；使用匹配 P2 和 P1 相位零度、1 W 入射。",
+    "geometry": "在各自真实 RLC 积分线沿同向提取负电场积分，在相同终点截面复核中心与两侧平行路径，并在信号和地对应窗口积同一方向表面电流。",
+    "validation": "以两端口 S 参数复核场驱动、复相位和符号。完整板对照采用同会话读回、201 点扫频和失效频点独立自适应。",
+    "repair": "跨片电压和仅对应指定路径。当改变匹配电感和移动负载落点影响不同全带目标，分别记录排序、中心中档误差、高档最低值及低档误差，保留各自限制频点。",
+    "cases": [
+      "dual35-loaded-branch-phasors",
+      "dual35-loaded-common-feed"
+    ],
+    "files": [
+      "runs/rf_agent/dual-hybrid-35/branch_fields/method/branch_field_replay.json",
+      "runs/rf_agent/dual-hybrid-35/branch_fields/method/branch_feed_result.json",
+      "runs/rf_agent/dual-hybrid-35/branch_fields/method/branch_field_sources.json",
+      "runs/rf_agent/dual-hybrid-35/branch_fields/method/branch_feed_fields.json",
+      "runs/rf_agent/dual-hybrid-35/branch_fields/method/isometric.png",
+      "runs/rf_agent/dual-hybrid-35/branch_fields/method/section.png"
+    ]
+  }
+}

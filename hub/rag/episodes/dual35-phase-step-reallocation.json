@@ -1,0 +1,79 @@
+{
+  "id": "dual35-phase-step-reallocation",
+  "layer": "L3",
+  "kind": "hfss_trace",
+  "status": "published",
+  "source": "runs/rf_agent/dual-hybrid-35/phase_step_screen/native_steps.json",
+  "title": "双电桥固定 128 码的真实单步与电压重分配",
+  "summary": "从相邻原生工程读出局部相位突跳，计算保留实算锚点时的最低步数。新电压表为电路级预测，未经 HFSS 验证。",
+  "locator": "两档十四个锚点、3.4–3.6 GHz 的原生数据和两份可编辑 ADS 新指令表",
+  "tags": "128 码 步进 均匀度 反向 相位误差 电压重分配",
+  "details": {
+    "topic": "passive_rf",
+    "scope": "保留相同硬件和实算电压锚点，以 10 mV 候选网格分配 128 个命令。",
+    "step_resize": "runs/rf_agent/dual-hybrid-35/phase_step_screen/candidate.json",
+    "step_reference": "runs/rf_agent/dual-hybrid-35/phase_step_screen/native_steps.json",
+    "files": [
+      "runs/rf_agent/dual-hybrid-35/phase_step_screen/candidate.json",
+      "runs/rf_agent/dual-hybrid-35/phase_step_screen/native_steps.json",
+      "runs/rf_agent/dual-hybrid-35/phase_step_screen/step_realloc_middle_10mv/step_realloc_middle_10mv.ds",
+      "runs/rf_agent/dual-hybrid-35/phase_step_screen/step_realloc_middle_10mv/generated.net",
+      "runs/rf_agent/dual-hybrid-35/phase_step_screen/step_realloc_high_10mv/step_realloc_high_10mv.ds",
+      "runs/rf_agent/dual-hybrid-35/phase_step_screen/step_realloc_high_10mv/generated.net",
+      "runs/rf_agent/dual-hybrid-35/phase_step_screen/curves/fine_high_022.json",
+      "runs/rf_agent/dual-hybrid-35/phase_step_screen/curves/fine_high_023.json",
+      "runs/rf_agent/dual-hybrid-35/phase_step_screen/curves/fine_high_024.json",
+      "runs/rf_agent/dual-hybrid-35/phase_step_screen/curves/fine_high_025.json",
+      "runs/rf_agent/dual-hybrid-35/phase_step_screen/curves/fine_high_026.json",
+      "runs/rf_agent/dual-hybrid-35/phase_step_screen/curves/fine_high_027.json",
+      "runs/rf_agent/dual-hybrid-35/phase_step_screen/ads_step_allocation.py",
+      "runs/rf_agent/dual-hybrid-35/la2_c068/la2_c068.aedt",
+      "runs/rf_agent/dual-hybrid-35/la2_c068/native.s2p",
+      "runs/rf_agent/dual-hybrid-35/la2_c068/session.json",
+      "runs/rf_agent/dual-hybrid-35/la2_c068/readback_review.json",
+      "runs/rf_agent/dual-hybrid-35/la2_c068/solve.conv",
+      "runs/rf_agent/dual-hybrid-35/la2_c068/solve.prof",
+      "runs/rf_agent/dual-hybrid-35/la2_c069/la2_c069.aedt",
+      "runs/rf_agent/dual-hybrid-35/la2_c069/native.s2p",
+      "runs/rf_agent/dual-hybrid-35/la2_c069/session.json",
+      "runs/rf_agent/dual-hybrid-35/la2_c069/readback_review.json",
+      "runs/rf_agent/dual-hybrid-35/la2_c069/solve.conv",
+      "runs/rf_agent/dual-hybrid-35/la2_c069/solve.prof"
+    ],
+    "native_runs": [
+      {
+        "arm": "la2_c068",
+        "design": "la2_c068",
+        "code": 68,
+        "level": "high",
+        "project": "runs/rf_agent/dual-hybrid-35/la2_c068/la2_c068.aedt",
+        "export": "runs/rf_agent/dual-hybrid-35/la2_c068/native.s2p",
+        "log": "runs/rf_agent/dual-hybrid-35/la2_c068/session.json",
+        "original_project": "D:/Users/admin/Desktop/com/Dual_Hybrid_All/validation_35/hfss/la2_c068/la2_c068.aedt",
+        "readback": "runs/rf_agent/dual-hybrid-35/la2_c068/readback_review.json",
+        "convergence": "runs/rf_agent/dual-hybrid-35/la2_c068/solve.conv",
+        "profile": "runs/rf_agent/dual-hybrid-35/la2_c068/solve.prof"
+      },
+      {
+        "arm": "la2_c069",
+        "design": "la2_c069",
+        "code": 69,
+        "level": "high",
+        "project": "runs/rf_agent/dual-hybrid-35/la2_c069/la2_c069.aedt",
+        "export": "runs/rf_agent/dual-hybrid-35/la2_c069/native.s2p",
+        "log": "runs/rf_agent/dual-hybrid-35/la2_c069/session.json",
+        "original_project": "D:/Users/admin/Desktop/com/Dual_Hybrid_All/validation_35/hfss/la2_c069/la2_c069.aedt",
+        "readback": "runs/rf_agent/dual-hybrid-35/la2_c069/readback_review.json",
+        "convergence": "runs/rf_agent/dual-hybrid-35/la2_c069/solve.conv",
+        "profile": "runs/rf_agent/dual-hybrid-35/la2_c069/solve.prof"
+      }
+    ],
+    "exports": [
+      "runs/rf_agent/dual-hybrid-35/la2_c068/native.s2p",
+      "runs/rf_agent/dual-hybrid-35/la2_c069/native.s2p"
+    ],
+    "project": "runs/rf_agent/dual-hybrid-35/la2_c068/la2_c068.aedt",
+    "log": "runs/rf_agent/dual-hybrid-35/la2_c068/session.json",
+    "notice": "电路级预测，未经 HFSS 验证"
+  }
+}

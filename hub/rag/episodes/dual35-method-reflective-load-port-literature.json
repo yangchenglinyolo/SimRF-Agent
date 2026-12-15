@@ -1,0 +1,62 @@
+{
+  "id": "dual35-method-reflective-load-port-literature",
+  "kind": "method",
+  "status": "published",
+  "layer": "L2",
+  "title": "反射负载的多谐振、分子带调谐与器件端口参考面",
+  "summary": "查明多谐振样机的回损带宽、双偏压负载的瞬时带宽与端口模型证据，供已有 HFSS 六端口和 ADS 组合验证使用。",
+  "tags": "Liu 2021 425° 20% 回损带宽 多谐振 两电感 两变容 CL-TRD Vilenskiy 10.3% 1.7% 分子带 瞬时带宽 反射系数 Keysight 5992-0415EN Modelithics Momentum 器件端口 焊盘 参考面 固定码表 HFSS S6P ADS",
+  "source": "runs/rf_agent/dual-hybrid-35/reflective_load_port_literature/reflection_load_sources.json",
+  "locator": "Vilenskiy 图 13、14，Liu 图 1、5–7 与表 2，Keysight 页 2–5、10–11",
+  "details": {
+    "topic": "ads",
+    "scope": "两篇论文的实测仅适用于各自样机。Keysight 文档提供端口建模方法。本板达到的指标以本板相应层级的证据单独核验。",
+    "web_sources": [
+      {
+        "author": "Artem R. Vilenskiy et al.",
+        "year": 2018,
+        "identifier": "10.2528/PIERC18060504",
+        "url": "https://www.jpier.org/issues/volume.html?paper=18060504",
+        "full_text": "https://www.jpier.org/pierc/pierc86/01.18060504.pdf",
+        "locator": "摘要，图 7、8、13、14，页 8–10",
+        "method": "每个反射负载内的两支变容支节独立偏置。作者分析复反射系数 Γ，实测不同频点在两维偏压上的 |Γ|，从等幅变化小的区域选取移相轨迹。",
+        "measured_scope": "5.8 GHz 设计的反射负载。各子带分别优化控制路径后，总工作带宽为 10.3%。一套路径对应约 100 MHz、即 1.7% 的瞬时子带。"
+      },
+      {
+        "author": "Hongmei Liu et al.",
+        "year": 2021,
+        "identifier": "10.2528/PIERL21091802",
+        "url": "https://www.jpier.org/ac_api/download.php?id=21091802",
+        "landing_page": "https://www.jpier.org/issues/volume.html?paper=21091802",
+        "locator": "图 1 及第 2 节，图 5–7、第 3 节、表 2 及脚注 a、b",
+        "method": "CL-TRD 电桥接两只相同的反射负载。每只负载含两只电感 L1、L2 和两只相同变容二极管，共同控制电容产生多个谐振。",
+        "measured_scope": "样机的 425° 相对移相在中心 2 GHz 测得。摘要与表 2 的 20% 使用 |S11|<−10 dB 的回损带宽定义。第 3 节逐项写明仿真 1.83–2.23 GHz（20%），实测 1.71–2.14 GHz（21.5%）。全文给出的带宽口径并未验证全带逐频 425°。"
+      },
+      {
+        "author": "Keysight EEsof EDA",
+        "year": 2015,
+        "identifier": "5992-0415EN",
+        "url": "https://www.keysight.com.cn/content/dam/keysight/en/doc/gate/application-notes/5992-0415.pdf",
+        "locator": "页 2–5（端口、校准与焊盘），页 10–11（建议和结论）",
+        "method": "EM 与离散器件组合时，端点、接地回路、端口校准及焊盘归属应与器件模型参考面对应。Modelithics 的 Sim_mode 2 可关闭模型内焊盘，以便由 EM 显式计入。",
+        "measured_scope": "应用说明验证的是 ADS Momentum 搭配 Modelithics 器件模型的端口配置。HFSS 多端口与普通厂商 S2P 的参考面、夹具和焊盘须分别核对。"
+      }
+    ],
+    "files": [
+      "runs/rf_agent/dual-hybrid-35/reflective_load_port_literature/reflection_load_sources.json"
+    ],
+    "related": [
+      "rtps-method",
+      "dual35-method-board01-phase-power-locus",
+      "dual35-method-polar-biphase-reflection-literature",
+      "dual35-printed-tandem-six-board01",
+      "fixed-states"
+    ],
+    "principle": "每个反射负载内的两支变容支节独立偏置。作者分析复反射系数 Γ，实测不同频点在两维偏压上的 |Γ|，从等幅变化小的区域选取移相轨迹。",
+    "geometry": "CL-TRD 电桥接两只相同的反射负载。每只负载含两只电感 L1、L2 和两只相同变容二极管，共同控制电容产生多个谐振。",
+    "initialize": "EM 与离散器件组合时，端点、接地回路、端口校准及焊盘归属应与器件模型参考面对应。Modelithics 的 Sim_mode 2 可关闭模型内焊盘，以便由 EM 显式计入。",
+    "validation": "5.8 GHz 设计的反射负载。各子带分别优化控制路径后，总工作带宽为 10.3%。一套路径对应约 100 MHz、即 1.7% 的瞬时子带。 样机的 425° 相对移相在中心 2 GHz 测得。摘要与表 2 的 20% 使用 |S11|<−10 dB 的回损带宽定义。第 3 节逐项写明仿真 1.83–2.23 GHz（20%），实测 1.71–2.14 GHz（21.5%）。全文给出的带宽口径并未验证全带逐频 425°。 应用说明验证的是 ADS Momentum 搭配 Modelithics 器件模型的端口配置。HFSS 多端口与普通厂商 S2P 的参考面、夹具和焊盘须分别核对。",
+    "repair": "本项目先保持原 HFSS 六端口 S6P 及其端口映射，在 ADS 仅替换 B 侧对称负载，并用原负载作对照。记录接地、元件与基板焊盘的归属。用 3.5 GHz 一次冻结 128 态，在 3.4–3.6 GHz 评估两档及共同有序覆盖、相邻步进和同相位输出功率比。若负载筛查指向电桥为限制因素，再改变电桥几何并重新提取 S6P。以上是本项目的试验安排。加载结果属于电路级预测，未经 HFSS 验证。",
+    "notice": "电路级预测，未经 HFSS 验证"
+  }
+}

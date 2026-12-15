@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1760" height="590" viewBox="0 0 1760 590" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748B"/></marker><marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#059669"/></marker><marker id="ahv" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7C3AED"/></marker></defs>
+<rect x="1" y="1" width="1758" height="588" rx="20" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+<text x="40" y="50" font-size="28" font-weight="700" fill="#0F172A">SimRF-Agent</text>
+<text x="252" y="50" font-size="17" fill="#64748B">指标驱动的 HFSS 自动设计闭环</text>
+<rect x="514.0" y="89.0" width="959.0" height="401.0" rx="18" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="7 6"/>
+<text x="532.0" y="476.0" font-size="15" font-weight="600" fill="#64748B">优化闭环 · 迭代至达标</text>
+<text x="389.0" y="77.0" text-anchor="middle" font-size="16" font-weight="700" fill="#2563EB" letter-spacing="1">规划</text>
+<text x="877.0" y="77.0" text-anchor="middle" font-size="16" font-weight="700" fill="#EA580C" letter-spacing="1">仿真</text>
+<text x="1243.0" y="77.0" text-anchor="middle" font-size="16" font-weight="700" fill="#059669" letter-spacing="1">审核与优化</text>
+<text x="1609.0" y="77.0" text-anchor="middle" font-size="16" font-weight="700" fill="#7C3AED" letter-spacing="1">交付</text>
+<rect x="40.0" y="115.0" width="210" height="120" rx="14" fill="#F1F5F9" stroke="#475569" stroke-width="2"/>
+<rect x="40.0" y="129.0" width="5" height="92" rx="2.5" fill="#475569"/>
+<text x="145.0" y="172.0" text-anchor="middle" font-size="22" font-weight="700" fill="#0F172A">指标输入</text>
+<text x="145.0" y="200.0" text-anchor="middle" font-size="15" fill="#475569">频段 · 端口 · 叠层</text>
+<rect x="284.0" y="115.0" width="210" height="120" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<rect x="284.0" y="129.0" width="5" height="92" rx="2.5" fill="#2563EB"/>
+<text x="389.0" y="162.0" text-anchor="middle" font-size="22" font-weight="700" fill="#0F172A">方案制定</text>
+<text x="389.0" y="190.0" text-anchor="middle" font-size="15" fill="#475569">拓扑选型</text>
+<text x="389.0" y="210.0" text-anchor="middle" font-size="15" fill="#475569">尺寸综合</text>
+<rect x="528.0" y="115.0" width="210" height="120" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<rect x="528.0" y="129.0" width="5" height="92" rx="2.5" fill="#2563EB"/>
+<text x="633.0" y="162.0" text-anchor="middle" font-size="22" font-weight="700" fill="#0F172A">参数化建模</text>
+<text x="633.0" y="190.0" text-anchor="middle" font-size="15" fill="#475569">参数化几何</text>
+<text x="633.0" y="210.0" text-anchor="middle" font-size="15" fill="#475569">求解前预检</text>
+<rect x="692.0" y="103.0" width="40" height="24" rx="12" fill="#2563EB"/>
+<text x="712.0" y="120.0" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">M4</text>
+<rect x="772.0" y="115.0" width="210" height="120" rx="14" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+<rect x="772.0" y="129.0" width="5" height="92" rx="2.5" fill="#EA580C"/>
+<text x="877.0" y="162.0" text-anchor="middle" font-size="22" font-weight="700" fill="#0F172A">HFSS 求解</text>
+<text x="877.0" y="190.0" text-anchor="middle" font-size="15" fill="#475569">自适应网格</text>
+<text x="877.0" y="210.0" text-anchor="middle" font-size="15" fill="#475569">收敛判定</text>
+<rect x="1016.0" y="115.0" width="210" height="120" rx="14" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+<rect x="1016.0" y="129.0" width="5" height="92" rx="2.5" fill="#059669"/>
+<text x="1121.0" y="162.0" text-anchor="middle" font-size="22" font-weight="700" fill="#0F172A">审核层</text>
+<text x="1121.0" y="190.0" text-anchor="middle" font-size="15" fill="#475569">收敛 · 无源 · 互易</text>
+<text x="1121.0" y="210.0" text-anchor="middle" font-size="15" fill="#475569">指标核算</text>
+<rect x="1180.0" y="103.0" width="40" height="24" rx="12" fill="#059669"/>
+<text x="1200.0" y="120.0" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">M1</text>
+<rect x="1504.0" y="115.0" width="210" height="120" rx="14" fill="#F5F3FF" stroke="#7C3AED" stroke-width="2"/>
+<rect x="1504.0" y="129.0" width="5" height="92" rx="2.5" fill="#7C3AED"/>
+<text x="1609.0" y="162.0" text-anchor="middle" font-size="22" font-weight="700" fill="#0F172A">达标交付</text>
+<text x="1609.0" y="190.0" text-anchor="middle" font-size="15" fill="#475569">.aedt · Touchstone</text>
+<text x="1609.0" y="210.0" text-anchor="middle" font-size="15" fill="#475569">指标判定</text>
+<path d="M 1365.0,113 L 1443.0,175 L 1365.0,237 L 1287.0,175 Z" fill="#FFFBEB" stroke="#D97706" stroke-width="2"/>
+<text x="1365.0" y="183" text-anchor="middle" font-size="21" font-weight="700" fill="#0F172A">达标？</text>
+<rect x="1016.0" y="346.0" width="210" height="104" rx="14" fill="#F0FDFA" stroke="#0D9488" stroke-width="2"/>
+<rect x="1016.0" y="360.0" width="5" height="76" rx="2.5" fill="#0D9488"/>
+<text x="1121.0" y="385.0" text-anchor="middle" font-size="22" font-weight="700" fill="#0F172A">诊断</text>
+<text x="1121.0" y="413.0" text-anchor="middle" font-size="15" fill="#475569">物理假设</text>
+<text x="1121.0" y="433.0" text-anchor="middle" font-size="15" fill="#475569">单变量试验</text>
+<rect x="1180.0" y="334.0" width="40" height="24" rx="12" fill="#0D9488"/>
+<text x="1200.0" y="351.0" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">M2</text>
+<rect x="772.0" y="346.0" width="210" height="104" rx="14" fill="#F0FDFA" stroke="#0D9488" stroke-width="2"/>
+<rect x="772.0" y="360.0" width="5" height="76" rx="2.5" fill="#0D9488"/>
+<text x="877.0" y="385.0" text-anchor="middle" font-size="22" font-weight="700" fill="#0F172A">审计</text>
+<text x="877.0" y="413.0" text-anchor="middle" font-size="15" fill="#475569">结论溯源</text>
+<text x="877.0" y="433.0" text-anchor="middle" font-size="15" fill="#475569">.aedt / .sNp</text>
+<rect x="936.0" y="334.0" width="40" height="24" rx="12" fill="#0D9488"/>
+<text x="956.0" y="351.0" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">M3</text>
+<path d="M 252.0,175 L 280.0,175" fill="none" stroke="#64748B" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#ah)"/>
+<path d="M 496.0,175 L 524.0,175" fill="none" stroke="#64748B" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#ah)"/>
+<path d="M 740.0,175 L 768.0,175" fill="none" stroke="#64748B" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#ah)"/>
+<path d="M 984.0,175 L 1012.0,175" fill="none" stroke="#64748B" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#ah)"/>
+<path d="M 1228.0,175 L 1283.0,175" fill="none" stroke="#64748B" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#ah)"/>
+<path d="M 1445.0,175 L 1500.0,175" fill="none" stroke="#7C3AED" stroke-width="3" stroke-linejoin="round" marker-end="url(#ahv)"/>
+<text x="1473.5" y="161" text-anchor="middle" font-size="16" font-weight="700" fill="#7C3AED">是</text>
+<path d="M 1365.0,239 L 1365.0,398 L 1230.0,398" fill="none" stroke="#059669" stroke-width="3" stroke-linejoin="round" marker-end="url(#ahg)"/>
+<text x="1379.0" y="323.5" font-size="16" font-weight="700" fill="#059669">否</text>
+<path d="M 1014.0,398 L 986.0,398" fill="none" stroke="#059669" stroke-width="3" stroke-linejoin="round" marker-end="url(#ahg)"/>
+<path d="M 770.0,398 L 633.0,398 L 633.0,239.0" fill="none" stroke="#059669" stroke-width="3" stroke-linejoin="round" marker-end="url(#ahg)"/>
+<text x="647.0" y="322.5" font-size="16" font-weight="700" fill="#059669">迭代优化</text>
+<text x="40" y="558" font-size="16" fill="#334155">接入：任意 stdio MCP 客户端 · DSH Desktop / CLI</text>
+<text x="1640" y="558" font-size="15" fill="#334155">建模与调度</text>
+<rect x="1592" y="540" width="40" height="24" rx="12" fill="#2563EB"/><text x="1612" y="557" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">M4</text>
+<text x="1538" y="558" font-size="15" fill="#334155">审计</text>
+<rect x="1490" y="540" width="40" height="24" rx="12" fill="#0D9488"/><text x="1510" y="557" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">M3</text>
+<text x="1436" y="558" font-size="15" fill="#334155">诊断</text>
+<rect x="1388" y="540" width="40" height="24" rx="12" fill="#0D9488"/><text x="1408" y="557" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">M2</text>
+<text x="1318" y="558" font-size="15" fill="#334155">审核层</text>
+<rect x="1270" y="540" width="40" height="24" rx="12" fill="#059669"/><text x="1290" y="557" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">M1</text>
+</svg>

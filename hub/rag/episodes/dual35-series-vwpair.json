@@ -1,0 +1,76 @@
+{
+  "id": "dual35-series-vwpair",
+  "layer": "L3",
+  "kind": "hfss_trace",
+  "status": "published",
+  "title": "双电桥 收窄纵臂后的高低偏压整板对照",
+  "summary": "两组固定负载、固定偏压的完整加载板，独立复核纵臂线宽对整板的影响。保留原生二端口工程、频扫和同会话读回。",
+  "source": "runs/rf_agent/dual-hybrid-35/manifests/vw_pair_selection.json",
+  "locator": "各态对应工程、双端口导出及放行记录",
+  "tags": "双电桥 可调相移 功率 幅度 固定电阻 电容 状态表 HFSS vwpair",
+  "details": {
+    "topic": "passive_rf",
+    "scope": "固定 50 Ω 吸收电阻和端口参考阻抗。仅所列离散状态有独立全波结果。",
+    "project": "runs/rf_agent/dual-hybrid-35/vw_pair_120/vw_pair_120.aedt",
+    "log": "runs/rf_agent/dual-hybrid-35/vw_pair_120/session.json",
+    "exports": [
+      "runs/rf_agent/dual-hybrid-35/vw_pair_120/native.s2p",
+      "runs/rf_agent/dual-hybrid-35/vw_pair_125/native.s2p"
+    ],
+    "files": [
+      "runs/rf_agent/dual-hybrid-35/device_inputs/component_candidates/SMV123x/Skyworks_SMV123x.pdf",
+      "runs/rf_agent/dual-hybrid-35/device_inputs/device_models.py",
+      "runs/rf_agent/dual-hybrid-35/manifests/dev_smv32_120.json",
+      "runs/rf_agent/dual-hybrid-35/manifests/dev_smv32_125.json",
+      "runs/rf_agent/dual-hybrid-35/manifests/vw_pair_selection.json",
+      "runs/rf_agent/dual-hybrid-35/vw_pair_120/design.json",
+      "runs/rf_agent/dual-hybrid-35/vw_pair_120/native.s2p",
+      "runs/rf_agent/dual-hybrid-35/vw_pair_120/presolve.aedt",
+      "runs/rf_agent/dual-hybrid-35/vw_pair_120/readback_review.json",
+      "runs/rf_agent/dual-hybrid-35/vw_pair_120/release.json",
+      "runs/rf_agent/dual-hybrid-35/vw_pair_120/session.json",
+      "runs/rf_agent/dual-hybrid-35/vw_pair_120/solve.conv",
+      "runs/rf_agent/dual-hybrid-35/vw_pair_120/solve.prof",
+      "runs/rf_agent/dual-hybrid-35/vw_pair_120/vw_pair_120.aedt",
+      "runs/rf_agent/dual-hybrid-35/vw_pair_125/design.json",
+      "runs/rf_agent/dual-hybrid-35/vw_pair_125/native.s2p",
+      "runs/rf_agent/dual-hybrid-35/vw_pair_125/presolve.aedt",
+      "runs/rf_agent/dual-hybrid-35/vw_pair_125/readback_review.json",
+      "runs/rf_agent/dual-hybrid-35/vw_pair_125/release.json",
+      "runs/rf_agent/dual-hybrid-35/vw_pair_125/session.json",
+      "runs/rf_agent/dual-hybrid-35/vw_pair_125/solve.conv",
+      "runs/rf_agent/dual-hybrid-35/vw_pair_125/solve.prof",
+      "runs/rf_agent/dual-hybrid-35/vw_pair_125/vw_pair_125.aedt"
+    ],
+    "native_runs": [
+      {
+        "arm": "vw_pair_120",
+        "design": "vw_pair_120",
+        "project": "runs/rf_agent/dual-hybrid-35/vw_pair_120/vw_pair_120.aedt",
+        "export": "runs/rf_agent/dual-hybrid-35/vw_pair_120/native.s2p",
+        "log": "runs/rf_agent/dual-hybrid-35/vw_pair_120/session.json",
+        "readback": "runs/rf_agent/dual-hybrid-35/vw_pair_120/readback_review.json",
+        "convergence": "runs/rf_agent/dual-hybrid-35/vw_pair_120/solve.conv",
+        "profile": "runs/rf_agent/dual-hybrid-35/vw_pair_120/solve.prof",
+        "configuration": "runs/rf_agent/dual-hybrid-35/vw_pair_120/design.json",
+        "original_project": "D:/Users/admin/Desktop/com/Dual_Hybrid_All/validation_35/hfss/vw_pair_120/vw_pair_120.aedt"
+      },
+      {
+        "arm": "vw_pair_125",
+        "design": "vw_pair_125",
+        "project": "runs/rf_agent/dual-hybrid-35/vw_pair_125/vw_pair_125.aedt",
+        "export": "runs/rf_agent/dual-hybrid-35/vw_pair_125/native.s2p",
+        "log": "runs/rf_agent/dual-hybrid-35/vw_pair_125/session.json",
+        "readback": "runs/rf_agent/dual-hybrid-35/vw_pair_125/readback_review.json",
+        "convergence": "runs/rf_agent/dual-hybrid-35/vw_pair_125/solve.conv",
+        "profile": "runs/rf_agent/dual-hybrid-35/vw_pair_125/solve.prof",
+        "configuration": "runs/rf_agent/dual-hybrid-35/vw_pair_125/design.json",
+        "original_project": "D:/Users/admin/Desktop/com/Dual_Hybrid_All/validation_35/hfss/vw_pair_125/vw_pair_125.aedt"
+      }
+    ],
+    "device_trial": true,
+    "comparison_parents": [
+      "dual35-series-bridge"
+    ]
+  }
+}

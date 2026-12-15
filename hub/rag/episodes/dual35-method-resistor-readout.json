@@ -1,0 +1,33 @@
+{
+  "id": "dual35-method-resistor-readout",
+  "layer": "L2",
+  "kind": "method",
+  "status": "published",
+  "title": "用完整板复场和匹配端口交叉校验负载耗散及单支路定值补偿",
+  "summary": "同频同驱动配对核对两端口、两条片电压积分、诊断端口功率和体面损耗；结合原厂测量筛选后，用完整板复验。",
+  "locator": "双电桥五点诊断与三档完整板、八点离散和全带结果",
+  "source": "runs/rf_agent/dual-hybrid-35/fixed_chip/method/load_power_result.json",
+  "tags": "功率预算 端口替代 片电压 积分 固定补偿 实测S2P 低频排序",
+  "details": {
+    "topic": "passive_rf",
+    "scope": "50 Ω 实电阻片、两端口匹配及具有串联模式 S2P 的两端器件。",
+    "principle": "诊断板 P3/P4 的匹配功率可逐支路测量；将完整板两端口剩余功率单独保留，量化端口替代对外部矩阵和剩余功率的影响。",
+    "initialize": "先冻结激励、偏压、相位码、参考面及频率。分别记录完整场保存和仅辐射场选项；缺少负载场时在原网格重新保存完整场。",
+    "geometry": "沿实际 RLC 积分线及平移路径读取峰值复电压。对照若将电阻换为端口，逐一核对原片和接触铜、积分线和匹配阻抗。",
+    "validation": "核对 S2P 外端口复电压、S4P 外部复矩阵、入射与接受功率、介质和全部铜的损耗。独立比较电压法、两个替代端口与整板余量，记录不能闭合的原始损耗输出。",
+    "repair": "选择候选时同时比较两种电路级预测；以完整板多档全波扫频、独立频点和固定码的中心相位判断局部改善与带内退化。",
+    "cases": [
+      "dual35-resistor-power-readouts",
+      "dual35-fixed-shunt-screen",
+      "dual35-fixed-shunt-loaded"
+    ],
+    "files": [
+      "runs/rf_agent/dual-hybrid-35/fixed_chip/method/load_power_result.json",
+      "runs/rf_agent/dual-hybrid-35/fixed_chip/method/shunt_screen_proposal.json",
+      "runs/rf_agent/dual-hybrid-35/fixed_chip/method/shunt_result.json",
+      "runs/rf_agent/dual-hybrid-35/fixed_chip/method/native_views.json",
+      "runs/rf_agent/dual-hybrid-35/fixed_chip/method/isometric.png",
+      "runs/rf_agent/dual-hybrid-35/fixed_chip/method/section.png"
+    ]
+  }
+}

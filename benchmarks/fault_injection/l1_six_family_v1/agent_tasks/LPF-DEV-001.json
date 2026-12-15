@@ -1,0 +1,108 @@
+{
+  "schema_version": "rfdesignbench.task_bundle.v1",
+  "task_id": "LPF-DEV-001",
+  "device_family": "stepped_impedance_lpf",
+  "stack_spec": {
+    "substrate": "RO4350B",
+    "er": 3.66,
+    "loss_tangent": 0.0037,
+    "height_mm": 0.762,
+    "copper_mm": 0.035
+  },
+  "port_roles": {
+    "P1": "input",
+    "P2": "output"
+  },
+  "target_protocol": "passive_2p4_stepped_impedance_lpf",
+  "solve_budget": 3,
+  "baseline_geometry_ir": {
+    "design_id": "LPF-DEV-001",
+    "revision": 1,
+    "topology": "stepped_impedance_lpf_2p4",
+    "units": "mm",
+    "parameters": {
+      "cap_length_mm": 5.4,
+      "cap_width_mm": 4.7,
+      "ind_width_mm": 0.5,
+      "end_ind_length_mm": 3.4,
+      "mid_ind_length_mm": 10.9
+    }
+  },
+  "baseline_metrics": {
+    "evaluation_band_ghz": [
+      1.2,
+      4.8
+    ],
+    "frequency_points": 301,
+    "all_constraints_passed": false,
+    "pvs": 0.7089289280495106,
+    "metrics": [
+      {
+        "metric": "S21_1p2_db",
+        "worst_value": -0.06158604498698519,
+        "worst_frequency_ghz": 1.2,
+        "threshold": -0.5,
+        "unit": "dB",
+        "passed": true,
+        "violation": 0.0
+      },
+      {
+        "metric": "S21_4p8_db",
+        "worst_value": -12.164410132841967,
+        "worst_frequency_ghz": 4.8,
+        "threshold": -12.0,
+        "unit": "dB",
+        "passed": true,
+        "violation": 0.0
+      },
+      {
+        "metric": "cutoff_offset_ghz",
+        "worst_value": 0.5940000000000003,
+        "worst_frequency_ghz": 3.144,
+        "threshold": 0.25,
+        "unit": "GHz",
+        "passed": false,
+        "violation": 0.3440000000000003
+      }
+    ]
+  },
+  "baseline_features": {
+    "center_ghz": 2.4,
+    "cutoff_3db_ghz": 3.144,
+    "S21_2p4_db": -0.6165263054656398
+  },
+  "baseline_validity_summary": {
+    "converged": true,
+    "convergence_gate_passed": true,
+    "passes": 8,
+    "delta_s": 0.010057,
+    "port_names": [
+      "P1",
+      "P2"
+    ]
+  },
+  "empirical_tolerances": {
+    "S21_1p2_db": 0.05,
+    "S21_4p8_db": 1.1756,
+    "cutoff_offset_ghz": 0.018,
+    "overall_violation_sum": 0.05
+  },
+  "permitted_interventions": [
+    {
+      "intervention_id": "I1",
+      "parameter": "cap_length_mm",
+      "from_value": 5.4,
+      "to_value": 7.8,
+      "units": "mm",
+      "solve_cost": 1
+    },
+    {
+      "intervention_id": "I2",
+      "parameter": "ind_width_mm",
+      "from_value": 0.5,
+      "to_value": 0.8,
+      "units": "mm",
+      "solve_cost": 1
+    }
+  ]
+}

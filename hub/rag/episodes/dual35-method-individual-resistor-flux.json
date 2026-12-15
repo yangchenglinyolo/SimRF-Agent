@@ -1,0 +1,35 @@
+{
+  "id": "dual35-method-individual-resistor-flux",
+  "layer": "L2",
+  "kind": "method",
+  "status": "published",
+  "title": "分别比较两处固定电阻邻域的功率变化",
+  "source": "runs/rf_agent/dual-hybrid-35/resistor_site_method/tandem_high02_resistor_sites_mcp.json",
+  "summary": "在相同频点或相同偏压的成对工况上，分别检验两个固定电阻邻域的净能流变化，识别同向增减、相反变化和未分辨情况。",
+  "locator": "HFSS 原生项目的双端口数据、闭合面实坡印廷矢量、六组积分、工具复算与变偏压试验登记",
+  "tags": "固定电阻 支路 单变量 净能流 分配变化 功率 校准 共网格",
+  "details": {
+    "topic": "passive_rf",
+    "scope": "匹配两端口。两处负载包络面互不重叠，P1 入射功率和端口参考面在成对工况相同。",
+    "principle": "沿闭合面积分实坡印廷矢量得到净流入。保持两工况的面积分设置配对，对各支路的有符号变化相减。",
+    "initialize": "登记对照、激励、频率、积分面间距与积分阶数，保留比较方向和区间跨零时的处理。",
+    "geometry": "按 HFSS 读回区分两个物理负载片与积分线，核对位置、阻值、端口和面边界，再检查各包络面分离。",
+    "validation": "从同一端口激励的原生复数 S 参数校验两个端口的净功率。将端口偏差传递到支路差分区间。若有第二套共网格，加入逐项换网格的变化。",
+    "repair": "端口校验未通过或更换积分面后结果不稳定时，将变化记为未分辨。邻域包括铜、介质和负载，单独的元件耗散需要独立证据。",
+    "cases": [
+      "dual35-high02-eight-load-flux"
+    ],
+    "files": [
+      "runs/rf_agent/dual-hybrid-35/resistor_site_method/tandem_high02_resistor_sites_mcp.json",
+      "runs/rf_agent/dual-hybrid-35/resistor_site_method/resistor_site_contrast.py",
+      "runs/rf_agent/dual-hybrid-35/resistor_site_method/individual_resistors.json"
+    ],
+    "tool_call": {
+      "tool": "rf_dual_hybrid_feedback",
+      "arguments": {
+        "case_id": "dual35-high02-eight-load-flux",
+        "paired": true
+      }
+    }
+  }
+}

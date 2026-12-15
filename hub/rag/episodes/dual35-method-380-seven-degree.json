@@ -1,0 +1,44 @@
+{
+  "id": "dual35-method-380-seven-degree",
+  "layer": "L2",
+  "kind": "method",
+  "status": "published",
+  "title": "两功率档共同 380 度与七度相邻步进的联合验收",
+  "summary": "固定两档的 128 码和共同相位参考，分别验证真实相邻步进、逆向步数、带内共同有序范围及传输功率。",
+  "locator": "七度联合验收工具的五次 MCP 复算，关联原生 HFSS 工程及 Touchstone",
+  "source": "runs/rf_agent/dual-hybrid-35/phase_seven_method/phase_seven_baseline_mcp.json",
+  "tags": "7度 七度 步进 相邻码 128码 380度 两档功率 带边加密",
+  "details": {
+    "topic": "passive_rf",
+    "scope": "3.4–3.6 GHz、匹配端口；中心冻结指令并保留跨频的同一码。",
+    "principle": "复传输相邻比值的主值给出有符号单步。检查绝对值是否小于等于允许上限，另记反向。缺码时以两端最短相角距离给出必要步数。",
+    "initialize": "以 3.5 GHz 分配 128 码，记录偏压网格及其硬件验证状态。",
+    "geometry": "每个偏压独立生成完整板，以同会话读回、网格收敛和原生 Touchstone 追踪同一组端口。",
+    "validation": "两个功率档逐频通过全部 127 步、方向与共同覆盖后，方可在这些频点报告保证的功率档距。局部细分试验独立核对。",
+    "repair": "将异常单步的两个偏压在对应带边重新自适应，从加密端点反推保留该区间至少需要的步数，并与候选控制器可分配的电压格数比较。",
+    "cases": [
+      "dual35-phase-first-l1-screen",
+      "dual35-phase-first-interior",
+      "dual35-coupler-two-section-endpoints",
+      "dual35-phase-step-native-bracket",
+      "dual35-phase-step-edge-readapt",
+      "dual35-seven-topology-schedule",
+      "dual35-seven-double-adjacent"
+    ],
+    "files": [
+      "runs/rf_agent/dual-hybrid-35/phase_seven_method/phase_seven_baseline_mcp.json",
+      "runs/rf_agent/dual-hybrid-35/phase_seven_method/phase_seven_interior_mcp.json",
+      "runs/rf_agent/dual-hybrid-35/phase_seven_method/phase_seven_topology_mcp.json",
+      "runs/rf_agent/dual-hybrid-35/phase_seven_method/phase_seven_bracket_mcp.json",
+      "runs/rf_agent/dual-hybrid-35/phase_seven_method/phase_seven_tight_mcp.json",
+      "runs/rf_agent/dual-hybrid-35/phase_seven_method/ads_phase_seven.json",
+      "runs/rf_agent/dual-hybrid-35/phase_seven_method/ads_phase_seven.py",
+      "runs/rf_agent/dual-hybrid-35/phase_seven_method/ads_seven_budget.json",
+      "runs/rf_agent/dual-hybrid-35/phase_seven_method/ads_seven_budget.py",
+      "runs/rf_agent/dual-hybrid-35/phase_seven_method/phase_seven_acceptance.py",
+      "runs/rf_agent/dual-hybrid-35/phase_seven_method/seven_topology_plan_mcp.json",
+      "runs/rf_agent/dual-hybrid-35/phase_seven_method/seven_topology_result_mcp.json"
+    ],
+    "superseded_criterion": "本卡的 7° 相邻步进上限是 2026-11-28 之前的验收口径。现行 AGENTS.md 第 3 节按固定码表覆盖 ≥380° 验收，相邻步进以 8° 作描述性参考并允许非均匀。"
+  }
+}

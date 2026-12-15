@@ -1,0 +1,81 @@
+{
+  "schema_version": "0.1.1",
+  "id": "COUPLER_3P5_BRANCHLINE__result__run001",
+  "data_origin": "fullwave_simulation",
+  "design_id": "COUPLER_3P5_BRANCHLINE",
+  "geometry_id": "COUPLER_3P5_BRANCHLINE__geo__rev1",
+  "run_id": "COUPLER_3P5_BRANCHLINE__run001",
+  "solver": "HFSS",
+  "solver_version": "Ansys HFSS 2026.1 / DrivenModal",
+  "status": "completed",
+  "model_artifact": {
+    "path": "runs/hfss_baselines_v011/branchline_3p5_protocol_v1/coupler_3p5_baseline.aedt",
+    "sha256": "5096aa6013baab0a8ef28fab96d21c3ff8e1fca4e31b56f359d537e72b0c83fb",
+    "format": "aedt"
+  },
+  "touchstone": {
+    "path": "runs/hfss_baselines_v011/branchline_3p5_protocol_v1/coupler_3p5_baseline.s4p",
+    "sha256": "dd55f549d66c8a6540b9af8953799483608554621035194340f2b4f8f19fd823",
+    "format": "s4p",
+    "ports": 4,
+    "reference_impedance_ohm": 50
+  },
+  "ports": [
+    {
+      "port": 1,
+      "name": "P1",
+      "role": "input",
+      "reference_ohm": 50
+    },
+    {
+      "port": 2,
+      "name": "P2",
+      "role": "through",
+      "reference_ohm": 50
+    },
+    {
+      "port": 3,
+      "name": "P3",
+      "role": "coupled",
+      "reference_ohm": 50
+    },
+    {
+      "port": 4,
+      "name": "P4",
+      "role": "isolated",
+      "reference_ohm": 50
+    }
+  ],
+  "frequency_range_ghz": [
+    2.5,
+    4.5
+  ],
+  "frequency_points": 401,
+  "mesh_convergence": "passed",
+  "setup": "Setup1 / adaptive 3.5 GHz / max passes 10 / max delta S 0.02",
+  "sweep": "Interpolating 2.5-4.5 GHz, 401 points, tolerance 0.5%",
+  "execution": {
+    "solver_status": "CONVERGED",
+    "data_validity": "VALID",
+    "port_order": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "radiation_boundary": "present",
+    "lumped_ports": "50 ohm",
+    "copper_thickness_mm": 0.035
+  },
+  "provenance": {
+    "source_kind": "fullwave_simulation",
+    "project_path": "runs/hfss_baselines_v011/branchline_3p5_protocol_v1/coupler_3p5_baseline.aedt",
+    "data_path": "runs/hfss_baselines_v011/branchline_3p5_protocol_v1/coupler_3p5_baseline.s4p",
+    "project_sha256": "5096aa6013baab0a8ef28fab96d21c3ff8e1fca4e31b56f359d537e72b0c83fb",
+    "data_sha256": "dd55f549d66c8a6540b9af8953799483608554621035194340f2b4f8f19fd823",
+    "source_ref": "HFSS 2026.1 DrivenModal exported Touchstone",
+    "created_at": "2026-10-27T02:12:48Z",
+    "git_commit": null
+  },
+  "notes": "HFSS 求解结果。所有电性能指标从该 Touchstone 重新计算。"
+}

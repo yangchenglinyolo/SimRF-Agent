@@ -1,0 +1,33 @@
+{
+  "id": "dual35-method-one-branch-feed",
+  "layer": "L2",
+  "kind": "method",
+  "status": "published",
+  "title": "用匹配端口功率差与双网格复场检验单侧馈线改动",
+  "source": "runs/rf_agent/dual-hybrid-35/single_feed/method/single_feed_channels.json",
+  "summary": "以实际端口功率确认差值来自反射还是端口余量，用两侧独立长度候选和同激励复场对照检验一个单侧负载变化。",
+  "locator": "原板与单侧馈线整板的同码三档、双网格与复场",
+  "tags": "单侧负载 馈线 谷值 反射 电流 接触 端口余量 双网格",
+  "details": {
+    "topic": "passive_rf",
+    "scope": "适用于匹配双端口以及可固定控制码、偏压和第二端口负载的整板。",
+    "principle": "将高档减中档输出分解为中档减高档的反射及端口余量。保留符号，把余量与器件耗散的独立测量分开记录。",
+    "initialize": "冻结中心选定的偏压与相位码，保留原板及受控接触面的原生工程。以同一频率集检测反转，并在两套网格上分别定位最差点。",
+    "geometry": "只移动一侧馈线末端及与它相连的电阻片、并联片、铜岛、焊盘和过孔。核对所有实体尺寸、八条积分线、参考面与未移动支路。",
+    "validation": "分别检查全带低档误差、高档下限、中档中心误差、最差高减中、相位变化和离散频点覆盖。用同激励下的支路电压、信号铜与地回流交叉检验物理解释。",
+    "repair": "若不同频点的变化相反，逐频分开输入反射与端口余量。报告每个极值邻域的采样覆盖，缺少邻近直接解时限定最差值结论。",
+    "cases": [
+      "dual35-fixed-shunt-valleys",
+      "dual35-single-feed-screen",
+      "dual35-single-feed-loaded"
+    ],
+    "files": [
+      "runs/rf_agent/dual-hybrid-35/single_feed/method/single_feed_channels.json",
+      "runs/rf_agent/dual-hybrid-35/single_feed/method/single_feed_plan.json",
+      "runs/rf_agent/dual-hybrid-35/single_feed/method/single_feed_result.json",
+      "runs/rf_agent/dual-hybrid-35/single_feed/method/native_views.json",
+      "runs/rf_agent/dual-hybrid-35/single_feed/method/isometric.png",
+      "runs/rf_agent/dual-hybrid-35/single_feed/method/section.png"
+    ]
+  }
+}

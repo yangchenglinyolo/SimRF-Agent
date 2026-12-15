@@ -1,0 +1,9 @@
+{
+  "system_id": "feed_transition_subarray_demo",
+  "scope": "dependency scheduling only; not proof of an assembled RF connection",
+  "modules": [
+    {"id": "feed", "family": "feed_1to4", "parameters": {}, "depends_on": []},
+    {"id": "transition", "family": "via_transition", "parameters": {}, "depends_on": ["feed"]},
+    {"id": "radiators", "family": "subarray_2x2", "parameters": {}, "depends_on": ["transition"]}
+  ]
+}

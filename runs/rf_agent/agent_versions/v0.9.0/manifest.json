@@ -1,0 +1,40 @@
+{
+  "schema": "rfdesignbench.agent_version.v1",
+  "version": "v0.9.0",
+  "timestamp": "2026-12-14T02:50:33.842752+00:00",
+  "title": "2.5D Layout Circuit Extraction and HFSS-Calibrated Space Mapping",
+  "summary": "Added layout_circuit_25d.py (segment/junction extraction, bend/tee/step/open discontinuities, Goldfarb-Pucel vias, pad inductance, KJ dispersion, Aggressive Space Mapping), wired into rf_design_assist prescreen and calibrate actions, verified offline against HFSS Touchstones",
+  "evidence": "pytest test_general_rf_tools+test_unified_planar_builder+test_p0_optional: 22 passed; node --test plugin.test.mjs: 6 passed (tools.size=46)",
+  "files": [
+    {
+      "path": "rf_agent/layout_circuit_25d.py",
+      "sha256": "1240a3cb57f39d527160e5ea250da9406914528282909aaa026a149758d89bf0",
+      "bytes": 44025
+    },
+    {
+      "path": "rf_agent/general_rf_tools.py",
+      "sha256": "f8d95aa87ff6aeb20a6a8cb928b0ac305e82fcb3f3ca6fff5827be7ee7acdff1",
+      "bytes": 72263
+    },
+    {
+      "path": "rf_agent/capabilities.py",
+      "sha256": "7a9169288963c6c9599b21c82bab0c3f4df2e4cba20b5bde8ac715d747ecfebd",
+      "bytes": 175733
+    },
+    {
+      "path": "rf_agent/VERSION",
+      "sha256": "9d8c94f1ad3ea96b1e2ac4914fda4cb93c76b4a3e0d8cc6dd8976d6c0b227d15",
+      "bytes": 6
+    },
+    {
+      "path": "tests/test_general_rf_tools.py",
+      "sha256": "beb7c7e37d84ac346bf0d0c8c5bcb04378d3a60f8c36c50ed754b515ff87175f",
+      "bytes": 28009
+    },
+    {
+      "path": "rf_agent/integrations/dsh/plugin.test.mjs",
+      "sha256": "854d0b26531a445801e5b95a586480106fc162d46e93f073ca5788a973fd586b",
+      "bytes": 11000
+    }
+  ]
+}

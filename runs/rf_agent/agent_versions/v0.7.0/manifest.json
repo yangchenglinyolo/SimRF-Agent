@@ -1,0 +1,85 @@
+{
+  "schema": "rfdesignbench.agent_version.v1",
+  "version": "v0.7.0",
+  "timestamp": "2026-12-12T03:46:17.707580+00:00",
+  "title": "Optional trial memory and experiment ranking",
+  "summary": "Compare explicitly named M4 archives, report local signed margins and lost constraints, rank supplied hypotheses within budget. No dispatch or scoring changes.",
+  "evidence": "129 pytest passed plus 26 subtests. Two failures: default ma_baf9f59f5f23_r2 missing native results and dual35-loaded-common-feed.json cloud read error. Node 6 passed. Historical case_a plus three trials, one controlled pair. Opus zero-budget diagnosis p0_diagnostic_20261212_114520, no repair benchmark.",
+  "files": [
+    {
+      "path": "rf_agent/capabilities.py",
+      "sha256": "6ec78eb790d444ae35954fb97edcb93a9307c1acdd41182b41d74484f5254368",
+      "bytes": 174227
+    },
+    {
+      "path": "rf_agent/jobs.py",
+      "sha256": "666097642b3887a653ba935c69eaab2a06f87d9894a9c8012be85a9a892188a4",
+      "bytes": 45873
+    },
+    {
+      "path": "rf_agent/field_sampling.py",
+      "sha256": "bfbf8abb2ff37f92f472c7e418b033242d9ff0e6e42035ec4df05fb4c55d6454",
+      "bytes": 10689
+    },
+    {
+      "path": "rf_agent/field_job.py",
+      "sha256": "a8fa1130677b45e79d400310dcea44a123724d6000d63773117051fc9e4b5351",
+      "bytes": 3540
+    },
+    {
+      "path": "rf_agent/field_diagnostics.py",
+      "sha256": "c464e7d627393ee90257d47d0db142a783aeb0a468ebfed7cd6515c5b8b0aab4",
+      "bytes": 6402
+    },
+    {
+      "path": "tests/test_field_sampling.py",
+      "sha256": "58814e3a80e17d084276a1feae23aea4ce685ccfd160b40b4d0b134ae48a4448",
+      "bytes": 5476
+    },
+    {
+      "path": "tests/test_field_diagnostics.py",
+      "sha256": "167d67e92bc0a5ab0d867e21fa87733784d1001b7e46de3e61a43c854f2c2c6b",
+      "bytes": 3401
+    },
+    {
+      "path": "rf_agent/integrations/dsh/plugin.test.mjs",
+      "sha256": "c8dbe3ad8e8e6f21863df4d9dceae0a3b61570ef2be91e8e8c5b555bf8f14824",
+      "bytes": 10813
+    },
+    {
+      "path": "tests/test_p0_optional.py",
+      "sha256": "23ff2b317fafc990ad77cba6c95be639409215c26efa85a75ff9cca768ac26a3",
+      "bytes": 1159
+    },
+    {
+      "path": "scripts/direct_blind_eval.py",
+      "sha256": "51064a1621bed3dfdedbc344e0aa34ae14ae1401adad990ece15e1c5a14746d9",
+      "bytes": 69124
+    },
+    {
+      "path": "scripts/p0_replay.py",
+      "sha256": "e9e35478aba1a5fb3a6a26ade258fac2fe48109eed48f19300244609ab8655cc",
+      "bytes": 3384
+    },
+    {
+      "path": "rf_agent/trial_advice.py",
+      "sha256": "63e60584d2cee2e0ca56dcb06be79e3c029b1f3213b345fe862217e329100aaa",
+      "bytes": 6237
+    },
+    {
+      "path": "tests/test_trial_advice.py",
+      "sha256": "a72e0af34b8ca386e6168a2e291d68d2c90f9c13d6ea1e518ce592e466ed0517",
+      "bytes": 2829
+    },
+    {
+      "path": "tests/test_advice_rank.py",
+      "sha256": "2912391dac1505b7155ba5e443e2d988549516fbcbd88ad4f3b627afb5718e39",
+      "bytes": 1974
+    },
+    {
+      "path": "docs/optional_rf_tools.md",
+      "sha256": "90e81ea03dddbfc7094dfbd416ce10548c8ad5fb7a5595984a70869dc5fd8568",
+      "bytes": 2807
+    }
+  ]
+}

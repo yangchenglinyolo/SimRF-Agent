@@ -1,0 +1,25 @@
+{
+  "schema": "rfdesignbench.agent_version.v1",
+  "version": "v0.7.7",
+  "timestamp": "2026-12-12T10:40:38.083047+00:00",
+  "title": "Fix rf_design_assist schema hints, batch microstrip, and error reporting",
+  "summary": "Added payload field descriptions, batch z0_ohm/widths_mm + t_mm compatibility in microstrip, and friendly ValueError hints mapped to RF_INPUT_OR_EVIDENCE_REJECTED",
+  "evidence": "pytest tests/test_general_rf_tools.py tests/test_unified_planar_builder.py tests/test_p0_optional.py: 13 passed; node plugin.test.mjs: 6 passed",
+  "files": [
+    {
+      "path": "rf_agent/general_rf_tools.py",
+      "sha256": "6de06b3d526033c645bea5d330f847abcb1f82b536fe81b758fed0d962a5717c",
+      "bytes": 25171
+    },
+    {
+      "path": "rf_agent/capabilities.py",
+      "sha256": "104061fe81e4f0b8d4fcbf8ca7775285dd5c8b79f2da6a54dd1593fa3ce58f5d",
+      "bytes": 175286
+    },
+    {
+      "path": "tests/test_general_rf_tools.py",
+      "sha256": "11f7e7cf3a527f43a2d4c141b53d7d4e571d5a72d7f6b26771ee441b469ff725",
+      "bytes": 6347
+    }
+  ]
+}

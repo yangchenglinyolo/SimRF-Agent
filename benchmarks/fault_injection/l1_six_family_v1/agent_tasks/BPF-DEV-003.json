@@ -1,0 +1,108 @@
+{
+  "schema_version": "rfdesignbench.task_bundle.v1",
+  "task_id": "BPF-DEV-003",
+  "device_family": "parallel_coupled_bpf",
+  "stack_spec": {
+    "substrate": "RO4350B",
+    "er": 3.66,
+    "loss_tangent": 0.0037,
+    "height_mm": 0.762,
+    "copper_mm": 0.035
+  },
+  "port_roles": {
+    "P1": "input",
+    "P2": "output"
+  },
+  "target_protocol": "passive_2p4_parallel_coupled_bpf",
+  "solve_budget": 3,
+  "baseline_geometry_ir": {
+    "design_id": "BPF-DEV-003",
+    "revision": 1,
+    "topology": "parallel_coupled_bpf_2p4",
+    "units": "mm",
+    "parameters": {
+      "resonator_length_mm": 39.8,
+      "coupling_gap_mm": 0.3
+    }
+  },
+  "baseline_metrics": {
+    "evaluation_band_ghz": [
+      1.2,
+      4.8
+    ],
+    "frequency_points": 301,
+    "all_constraints_passed": true,
+    "pvs": 1.0,
+    "metrics": [
+      {
+        "metric": "S21_2p4_db",
+        "worst_value": -1.1464640776311334,
+        "worst_frequency_ghz": 2.4,
+        "threshold": -2.0,
+        "unit": "dB",
+        "passed": true,
+        "violation": 0.0
+      },
+      {
+        "metric": "S11_2p4_db",
+        "worst_value": -17.94725681480906,
+        "worst_frequency_ghz": 2.4,
+        "threshold": -12.0,
+        "unit": "dB",
+        "passed": true,
+        "violation": 0.0
+      },
+      {
+        "metric": "peak_offset_ghz",
+        "worst_value": 0.01200000000000001,
+        "worst_frequency_ghz": 2.388,
+        "threshold": 0.08,
+        "unit": "GHz",
+        "passed": true,
+        "violation": 0.0
+      },
+      {
+        "metric": "S21_1p2_db",
+        "worst_value": -36.57575630201885,
+        "worst_frequency_ghz": 1.2,
+        "threshold": -25.0,
+        "unit": "dB",
+        "passed": true,
+        "violation": 0.0
+      },
+      {
+        "metric": "S21_4p8_db",
+        "worst_value": -35.8995373583097,
+        "worst_frequency_ghz": 4.8,
+        "threshold": -25.0,
+        "unit": "dB",
+        "passed": true,
+        "violation": 0.0
+      }
+    ]
+  },
+  "baseline_features": {
+    "center_ghz": 2.4,
+    "peak_ghz": 2.388,
+    "peak_s21_db": -1.11196621811084
+  },
+  "baseline_validity_summary": {
+    "converged": true,
+    "convergence_gate_passed": true,
+    "passes": 9,
+    "delta_s": 0.019605,
+    "port_names": [
+      "P1",
+      "P2"
+    ]
+  },
+  "empirical_tolerances": {
+    "S21_2p4_db": 0.1312,
+    "S11_2p4_db": 1.4719,
+    "peak_offset_ghz": 0.018,
+    "S21_1p2_db": 2.8131,
+    "S21_4p8_db": 2.9681,
+    "overall_violation_sum": 0.05
+  },
+  "permitted_interventions": []
+}

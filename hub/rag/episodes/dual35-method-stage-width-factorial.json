@@ -1,0 +1,28 @@
+{
+  "id": "dual35-method-stage-width-factorial",
+  "layer": "L2",
+  "kind": "method",
+  "status": "published",
+  "title": "用四组几何和两档固定负载分离 A、B 电桥的线宽影响",
+  "summary": "先比较六端口裸桥的两路功分与正交，再分别对同一偏压的外部二端口复算。把双桥同时改动在固定频点的功率变化分为只改 A、只改 B 和两者交互。",
+  "locator": "四个原生匹配六端口、八个原生加载二端口与同会话读回",
+  "source": "runs/rf_agent/dual-hybrid-35/methods/stage_loaded_outcome.json",
+  "tags": "单桥线宽 两桥交互 四格对照 正交度 带边功率 器件负载",
+  "details": {
+    "topic": "passive_rf",
+    "scope": "由两个分支线电桥形成的反射式无源网络，两级线宽可独立调节，每级两根纵臂保持相同。",
+    "initialize": "从已解原宽与同时收窄两组出发，复制可编辑 ADS 电路，并分别只改 A 桥或 B 桥的两根纵臂。固定中心线、其他铜体与端口参考面。",
+    "geometry": "从 AEDT 盒体历史核对所有未改尺寸与四根中心线，再由实体面读回每根铜线的实际宽度。加载板与裸桥的控制组分别验证。",
+    "principle": "匹配六端口分开统计每一级的功分不平衡、正交模功率和正交误差。同时依据高低档实际负载下的整板 S21 评估交付功率比。",
+    "validation": "同一频点计算各单桥改动与原宽之差；交互项取两桥同时改的变化减去两项单桥变化。对逐频取极值的指标保留各自极值频点。",
+    "repair": "若单桥功分收益与加载板带边功率相反，利用固定负载的四格实算找出主导级和相互作用，随后针对该级的实际限制频点作单变量对照。",
+    "cases": [
+      "dual35-stage-width-direct",
+      "dual35-series-swloaded"
+    ],
+    "files": [
+      "runs/rf_agent/dual-hybrid-35/methods/stage_width_outcome.json",
+      "runs/rf_agent/dual-hybrid-35/methods/stage_loaded_outcome.json"
+    ]
+  }
+}

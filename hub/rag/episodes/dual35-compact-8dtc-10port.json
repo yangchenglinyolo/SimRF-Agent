@@ -1,0 +1,92 @@
+{
+  "id": "dual35-compact-8dtc-10port",
+  "layer": "L3",
+  "kind": "hfss_trace",
+  "status": "published",
+  "title": "3.50 GHz 小信号紧凑双桥 8-DTC 矢量调制器 10 端口原生 HFSS 全板验证",
+  "summary": "RO4350B 0.762 mm 裸开板双桥（1 节 BLC1 360° 移相 + 垂直二节 45° 梯形 BLC2 双零点吸收，59.52×49.04 mm，面积比四桥 -43.0%），10 端口全板 HFSS 收敛（MaxDeltaS=0.008，12 passes）。3.50 GHz 精选池最低插损 1.122 dB（全局直通态 [61,4,61,0]=1.006 dB），65 档 0.50 dB 7-bit LUT 覆盖 2.57–34.50 dB（DR 31.93 dB，worst_gap 6.058° / DNL +1.154 LSB，3.50G min_RL 17.13 dB，200 MHz worst S11 -12.57 dB）；[62,4,5,5] 标称绝对关断 36.12 dB（相对开关比 35.00 dB）；线性模型下 +15 dBm 最大 7.81 mW / 5.87 V（+30 dBm 外推达 246.9 mW / 33.0 V 超限）。",
+  "locator": "10 端口 RO4350B 原生 HFSS 求解、12 端口 H2 500 次 Monte-Carlo 容差及 21 频点自适应验证",
+  "tags": "双桥 紧凑 矢量调制器 8-DTC 10端口 垂直二节电桥 3.5 GHz RO4350B MXD8262K02 小信号 宽带关断 7-bit compact dual bridge",
+  "source": "runs/rf_agent/dual-hybrid-35/compact_dual_bridge_10port/dual_bridge_m4_summary.json",
+  "details": {
+    "topic": "passive_rf",
+    "scope": "RF-only 理想化 2 层 RO4350B (0.762 mm) 裸开板模型，3.40–3.60 GHz；线性模型热/电压安全工作区 <= +15 dBm（非线性 IIP3/P1dB、DC/MIPI 走线、隔直电容 ESL 与阻焊层未建模）；1 W 场景 H1 节点 2 外推超限，仍需四桥架构。36.5/37.5 dB 高衰档仅 3.50 GHz 标称通过，不作宽带或量产承诺；主动相消关断（MaxDeltaS=0.008，3 点离散校验仅测带边/中心）在标准 BOM 公差下需逐板 LUT 校准。",
+    "project": "runs/rf_agent/dual-hybrid-35/compact_dual_bridge_10port/dual_bridge_ro4350b.aedt",
+    "log": "runs/rf_agent/dual-hybrid-35/compact_dual_bridge_10port/session.json",
+    "exports": [
+      "runs/rf_agent/dual-hybrid-35/compact_dual_bridge_10port/native_10port_dual_bridge.s10p"
+    ],
+    "native_runs": [
+      {
+        "arm": "dual_bridge_10port",
+        "design": "dual_bridge_10port",
+        "project": "runs/rf_agent/dual-hybrid-35/compact_dual_bridge_10port/dual_bridge_ro4350b.aedt",
+        "export": "runs/rf_agent/dual-hybrid-35/compact_dual_bridge_10port/native_10port_dual_bridge.s10p",
+        "log": "runs/rf_agent/dual-hybrid-35/compact_dual_bridge_10port/session.json",
+        "readback": "runs/rf_agent/dual-hybrid-35/compact_dual_bridge_10port/readback_review.json",
+        "convergence": "runs/rf_agent/dual-hybrid-35/compact_dual_bridge_10port/solve.conv",
+        "profile": "runs/rf_agent/dual-hybrid-35/compact_dual_bridge_10port/solve.prof",
+        "original_project": "D:/Users/admin/Desktop/com/Dual_Hybrid_All/compact_dual_bridge_35g_vm/hfss_3d/dual_bridge_ro4350b.aedt"
+      }
+    ],
+    "files": [
+      "runs/rf_agent/dual-hybrid-35/compact_dual_bridge_10port/DSH_FABLE_DUAL_BRIDGE_AUDIT.md",
+      "runs/rf_agent/dual-hybrid-35/compact_dual_bridge_10port/DUAL_BRIDGE_DESIGN_REPORT.md",
+      "runs/rf_agent/dual-hybrid-35/compact_dual_bridge_10port/EMConvData.raw",
+      "runs/rf_agent/dual-hybrid-35/compact_dual_bridge_10port/comparison_2bridge_vs_4bridge.json",
+      "runs/rf_agent/dual-hybrid-35/compact_dual_bridge_10port/dual_bridge_audit_addendum.json",
+      "runs/rf_agent/dual-hybrid-35/compact_dual_bridge_10port/dual_bridge_cell_tuning.json",
+      "runs/rf_agent/dual-hybrid-35/compact_dual_bridge_10port/dual_bridge_m4_summary.json",
+      "runs/rf_agent/dual-hybrid-35/compact_dual_bridge_10port/dual_bridge_ro4350b.aedt",
+      "runs/rf_agent/dual-hybrid-35/compact_dual_bridge_10port/hfss_dual_bridge_meta.json",
+      "runs/rf_agent/dual-hybrid-35/compact_dual_bridge_10port/native_10port_dual_bridge.s10p",
+      "runs/rf_agent/dual-hybrid-35/compact_dual_bridge_10port/native_10port_dual_bridge_disc3.s10p",
+      "runs/rf_agent/dual-hybrid-35/compact_dual_bridge_10port/readback_review.json",
+      "runs/rf_agent/dual-hybrid-35/compact_dual_bridge_10port/session.json",
+      "runs/rf_agent/dual-hybrid-35/compact_dual_bridge_10port/solve.conv",
+      "runs/rf_agent/dual-hybrid-35/compact_dual_bridge_10port/solve.prof"
+    ],
+    "related": [
+      "dual35-method-compact-8dtc-vm"
+    ],
+    "metrics": {
+      "board_mm": [
+        59.52,
+        49.04
+      ],
+      "area_reduction_vs_4bridge_pct": 43.0,
+      "min_il_lut_pool_db": 1.122,
+      "thru_state_unquantized_il_db": 1.006,
+      "lut_tiers": 65,
+      "lut_first_last_db": [
+        2.57,
+        34.5
+      ],
+      "worst_gap_deg": 6.058,
+      "worst_phi_rmse_deg": 0.859,
+      "worst_amp_rmse_db": 0.0694,
+      "min_rl_35g_db": 17.13,
+      "worst_s11_band_db": -12.57,
+      "shutoff_band_min_abs_s21_db": 36.118,
+      "shutoff_band_min_on_off_ratio_db": 34.996,
+      "mc_500_tight_recal_p5_db": 33.37,
+      "mc_500_tight_recal_ge32_pct": 99.6,
+      "adaptive_21f_passed": {
+        "Flat_6.0dB": 16,
+        "Flat_6.5dB": 18,
+        "Flat_7.0dB": 20,
+        "Flat_7.5dB": 18,
+        "Flat_8.0dB": 20,
+        "Flat_10.0dB": 21
+      },
+      "stress_15dbm_max_mw_v": [
+        7.808,
+        5.869
+      ],
+      "stress_30dbm_linear_extrap_mw_v": [
+        246.91,
+        33.0
+      ]
+    }
+  }
+}

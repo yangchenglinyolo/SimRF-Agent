@@ -1,0 +1,35 @@
+{
+  "schema": "rfdesignbench.agent_version.v1",
+  "version": "v0.4.0",
+  "timestamp": "2026-12-11T07:42:32.540376+00:00",
+  "title": "Baseline before m2_diagnose joint-hint & staged workflow audit",
+  "summary": "Snapshot baseline prior to Direction 1 (m2_diagnose + case_h) and bottom-up staged structural changelog audit.",
+  "evidence": "Pre-edit baseline recorded; prior 7-module pytest 63 passed, 26 subtests passed",
+  "files": [
+    {
+      "path": "rf_agent/m1_m4_tools.py",
+      "sha256": "6d552e7daf447e68c425e005d40e67b0c2957917bc2dd19db9c6b422dfd181f8",
+      "bytes": 182805
+    },
+    {
+      "path": "rf_agent/staged_build.py",
+      "sha256": "92711049f74658d689400ec6fc15ef9210c9199ac0bdddfe828e5971ce8bd8b2",
+      "bytes": 20151
+    },
+    {
+      "path": "rf_agent/capabilities.py",
+      "sha256": "9a70f2fe4b0492f5f1161f95bcfe64d914b6003e7fa7ccf1bf05372c871f4c06",
+      "bytes": 153820
+    },
+    {
+      "path": "AGENTS.md",
+      "sha256": "498fe5d0d34916ff7bf9d0357e94db951e47956b6df5fbd098be54789ba28237",
+      "bytes": 4913
+    },
+    {
+      "path": "docs/staged_build.md",
+      "sha256": "9206db570424c9f90dc687213ca68860c1cbbbc0512d1fec1027378cab57be4c",
+      "bytes": 5747
+    }
+  ]
+}

@@ -28,7 +28,7 @@
         "profile": "runs/rf_agent/ch9-passive/matching/B/B.prof",
         "readback": "runs/rf_agent/ch9-passive/matching/B/readback_compare.json",
         "arm": "B",
-        "original_project": "<HFSS_WORK_DIR>/rf-v5/chapter9/clean-three-arm/arm_B_rebuild/run06/stub_B_rebuild.aedt",
+        "original_project": "D:/Users/admin/Desktop/com/test/rf-v5/chapter9/clean-three-arm/arm_B_rebuild/run06/stub_B_rebuild.aedt",
         "design": "Stub_2400MHz"
       },
       {
@@ -39,7 +39,7 @@
         "profile": "runs/rf_agent/ch9-passive/matching/C/C.prof",
         "readback": "runs/rf_agent/ch9-passive/matching/C/readback.json",
         "arm": "C",
-        "original_project": "<HFSS_WORK_DIR>/rf-v5/chapter9/clean-three-arm/arm_C_extension/run01/stub_C_extension.aedt",
+        "original_project": "D:/Users/admin/Desktop/com/test/rf-v5/chapter9/clean-three-arm/arm_C_extension/run01/stub_C_extension.aedt",
         "design": "Stub_2400MHz"
       },
       {
@@ -50,7 +50,7 @@
         "profile": "runs/rf_agent/ch9-passive/matching/D/D.prof",
         "readback": "runs/rf_agent/ch9-passive/matching/D/readback.json",
         "arm": "D",
-        "original_project": "<HFSS_WORK_DIR>/rf-v5/chapter9/clean-three-arm/arm_D_substrate/run01/stub_D_extension.aedt",
+        "original_project": "D:/Users/admin/Desktop/com/test/rf-v5/chapter9/clean-three-arm/arm_D_substrate/run01/stub_D_extension.aedt",
         "design": "Stub_2400MHz"
       },
       {
@@ -61,7 +61,7 @@
         "profile": "runs/rf_agent/ch9-passive/matching/E/E.prof",
         "readback": "runs/rf_agent/ch9-passive/matching/E/readback.json",
         "arm": "E",
-        "original_project": "<HFSS_WORK_DIR>/rf-v5/chapter9/clean-three-arm/arm_E_ground/run02/stub_E_extension.aedt",
+        "original_project": "D:/Users/admin/Desktop/com/test/rf-v5/chapter9/clean-three-arm/arm_E_ground/run02/stub_E_extension.aedt",
         "design": "Stub_2400MHz"
       }
     ],

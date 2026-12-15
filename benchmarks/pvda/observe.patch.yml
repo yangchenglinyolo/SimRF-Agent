@@ -1,0 +1,3 @@
+- insert:
+    - id: rf-benchmark-observation
+      name: ./observe.mjs

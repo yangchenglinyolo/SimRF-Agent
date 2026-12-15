@@ -1,0 +1,251 @@
+{
+  "schema": "rfdesignbench.hierarchy.v0.3.1",
+  "system_id": "demo",
+  "task_revision": "demo-not-benchmark-r1",
+  "stackup_revision": "ro4350b-r1",
+  "builder_revision": "synthetic-r1",
+  "frequency_hz": [
+    3325000000.0,
+    3675000000.0
+  ],
+  "modules": [
+    {
+      "instance_id": "feed",
+      "parent_id": "demo",
+      "template_id": "container",
+      "template_revision": "r1",
+      "design_revision": "r1",
+      "context_revision": "r1",
+      "kind": "assembly",
+      "ports": [],
+      "geometry_regions": [],
+      "parameters": []
+    },
+    {
+      "instance_id": "divider",
+      "parent_id": "feed",
+      "template_id": "divider",
+      "template_revision": "r1",
+      "design_revision": "r1",
+      "context_revision": "neighborhood-r1",
+      "kind": "component",
+      "ports": [
+        {
+          "port_id": "in",
+          "mode": "quasi_TEM",
+          "polarity": "normal",
+          "wave_definition": "power",
+          "impedance_ohm": 50.0,
+          "reference_plane": "input",
+          "frequency_hz": [
+            3000000000.0,
+            4000000000.0
+          ],
+          "role": "input"
+        },
+        {
+          "port_id": "out1",
+          "mode": "quasi_TEM",
+          "polarity": "normal",
+          "wave_definition": "power",
+          "impedance_ohm": 50.0,
+          "reference_plane": "join_A",
+          "frequency_hz": [
+            3000000000.0,
+            4000000000.0
+          ],
+          "role": "output"
+        },
+        {
+          "port_id": "out2",
+          "mode": "quasi_TEM",
+          "polarity": "normal",
+          "wave_definition": "power",
+          "impedance_ohm": 50.0,
+          "reference_plane": "output2",
+          "frequency_hz": [
+            3000000000.0,
+            4000000000.0
+          ],
+          "role": "output"
+        }
+      ],
+      "geometry_regions": [
+        "divider_copper"
+      ],
+      "parameters": [
+        {
+          "name": "width",
+          "value": 1.0,
+          "unit": "mm"
+        }
+      ]
+    },
+    {
+      "instance_id": "via",
+      "parent_id": "feed",
+      "template_id": "via",
+      "template_revision": "r1",
+      "design_revision": "r1",
+      "context_revision": "neighborhood-r1",
+      "kind": "interface",
+      "ports": [
+        {
+          "port_id": "in",
+          "mode": "quasi_TEM",
+          "polarity": "normal",
+          "wave_definition": "power",
+          "impedance_ohm": 50.0,
+          "reference_plane": "join_A",
+          "frequency_hz": [
+            3000000000.0,
+            4000000000.0
+          ],
+          "role": "input"
+        },
+        {
+          "port_id": "out",
+          "mode": "quasi_TEM",
+          "polarity": "normal",
+          "wave_definition": "power",
+          "impedance_ohm": 50.0,
+          "reference_plane": "join_B",
+          "frequency_hz": [
+            3000000000.0,
+            4000000000.0
+          ],
+          "role": "output"
+        }
+      ],
+      "geometry_regions": [
+        "via_copper"
+      ],
+      "parameters": [
+        {
+          "name": "width",
+          "value": 1.0,
+          "unit": "mm"
+        }
+      ]
+    },
+    {
+      "instance_id": "line",
+      "parent_id": "feed",
+      "template_id": "line",
+      "template_revision": "r1",
+      "design_revision": "r1",
+      "context_revision": "neighborhood-r1",
+      "kind": "component",
+      "ports": [
+        {
+          "port_id": "in",
+          "mode": "quasi_TEM",
+          "polarity": "normal",
+          "wave_definition": "power",
+          "impedance_ohm": 50.0,
+          "reference_plane": "join_B",
+          "frequency_hz": [
+            3000000000.0,
+            4000000000.0
+          ],
+          "role": "input"
+        },
+        {
+          "port_id": "out",
+          "mode": "quasi_TEM",
+          "polarity": "normal",
+          "wave_definition": "power",
+          "impedance_ohm": 50.0,
+          "reference_plane": "output1",
+          "frequency_hz": [
+            3000000000.0,
+            4000000000.0
+          ],
+          "role": "output"
+        }
+      ],
+      "geometry_regions": [
+        "line_copper"
+      ],
+      "parameters": [
+        {
+          "name": "width",
+          "value": 1.0,
+          "unit": "mm"
+        }
+      ]
+    },
+    {
+      "instance_id": "unrelated",
+      "parent_id": "feed",
+      "template_id": "unrelated",
+      "template_revision": "r1",
+      "design_revision": "r1",
+      "context_revision": "neighborhood-r1",
+      "kind": "component",
+      "ports": [
+        {
+          "port_id": "in",
+          "mode": "quasi_TEM",
+          "polarity": "normal",
+          "wave_definition": "power",
+          "impedance_ohm": 50.0,
+          "reference_plane": "aux",
+          "frequency_hz": [
+            3000000000.0,
+            4000000000.0
+          ],
+          "role": "input"
+        }
+      ],
+      "geometry_regions": [
+        "unrelated_copper"
+      ],
+      "parameters": [
+        {
+          "name": "width",
+          "value": 1.0,
+          "unit": "mm"
+        }
+      ]
+    }
+  ],
+  "interfaces": [
+    {
+      "module_id": "via",
+      "interface_kind": "vertical_via",
+      "geometry_owner": "via",
+      "model_scope": "neighbor_aware"
+    }
+  ],
+  "connections": [
+    {
+      "connection_id": "divider_via",
+      "port_a": "divider.out1",
+      "port_b": "via.in"
+    },
+    {
+      "connection_id": "via_line",
+      "port_a": "via.out",
+      "port_b": "line.in"
+    }
+  ],
+  "coupling_regions": [
+    {
+      "region_id": "via_neighborhood",
+      "members": [
+        "via",
+        "line"
+      ],
+      "revision": "r1"
+    }
+  ],
+  "external_ports": [
+    "divider.in",
+    "divider.out2",
+    "line.out"
+  ],
+  "terminated_ports": [
+    "unrelated.in"
+  ]
+}

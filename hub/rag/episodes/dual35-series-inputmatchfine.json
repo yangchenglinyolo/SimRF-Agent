@@ -1,0 +1,76 @@
+{
+  "id": "dual35-series-inputmatchfine",
+  "layer": "L3",
+  "kind": "hfss_trace",
+  "status": "published",
+  "title": "双电桥 变换段中心与带底净收益的网格复验",
+  "summary": "两组相同高档偏压与几何用更紧的自适应阈值重新求解，复算中心与全带最小输出的等权增益，并检查带顶反射变化。",
+  "source": "runs/rf_agent/dual-hybrid-35/manifests/input_match_repeat_selection.json",
+  "locator": "各态对应工程、双端口导出及放行记录",
+  "tags": "双电桥 可调相移 功率 幅度 固定电阻 电容 状态表 HFSS inputmatchfine",
+  "details": {
+    "topic": "passive_rf",
+    "scope": "固定 50 Ω 吸收电阻和端口参考阻抗。仅所列离散状态有独立全波结果。",
+    "project": "runs/rf_agent/dual-hybrid-35/imf_control/imf_control.aedt",
+    "log": "runs/rf_agent/dual-hybrid-35/imf_control/session.json",
+    "exports": [
+      "runs/rf_agent/dual-hybrid-35/imf_control/native.s2p",
+      "runs/rf_agent/dual-hybrid-35/imf_candidate/native.s2p"
+    ],
+    "files": [
+      "runs/rf_agent/dual-hybrid-35/device_inputs/component_candidates/SMV123x/Skyworks_SMV123x.pdf",
+      "runs/rf_agent/dual-hybrid-35/device_inputs/device_models.py",
+      "runs/rf_agent/dual-hybrid-35/imf_candidate/design.json",
+      "runs/rf_agent/dual-hybrid-35/imf_candidate/imf_candidate.aedt",
+      "runs/rf_agent/dual-hybrid-35/imf_candidate/native.s2p",
+      "runs/rf_agent/dual-hybrid-35/imf_candidate/presolve.aedt",
+      "runs/rf_agent/dual-hybrid-35/imf_candidate/readback_review.json",
+      "runs/rf_agent/dual-hybrid-35/imf_candidate/release.json",
+      "runs/rf_agent/dual-hybrid-35/imf_candidate/session.json",
+      "runs/rf_agent/dual-hybrid-35/imf_candidate/solve.conv",
+      "runs/rf_agent/dual-hybrid-35/imf_candidate/solve.prof",
+      "runs/rf_agent/dual-hybrid-35/imf_control/design.json",
+      "runs/rf_agent/dual-hybrid-35/imf_control/imf_control.aedt",
+      "runs/rf_agent/dual-hybrid-35/imf_control/native.s2p",
+      "runs/rf_agent/dual-hybrid-35/imf_control/presolve.aedt",
+      "runs/rf_agent/dual-hybrid-35/imf_control/readback_review.json",
+      "runs/rf_agent/dual-hybrid-35/imf_control/release.json",
+      "runs/rf_agent/dual-hybrid-35/imf_control/session.json",
+      "runs/rf_agent/dual-hybrid-35/imf_control/solve.conv",
+      "runs/rf_agent/dual-hybrid-35/imf_control/solve.prof",
+      "runs/rf_agent/dual-hybrid-35/manifests/dev_smv32_125.json",
+      "runs/rf_agent/dual-hybrid-35/manifests/input_match_outcome.json",
+      "runs/rf_agent/dual-hybrid-35/manifests/input_match_repeat_selection.json"
+    ],
+    "native_runs": [
+      {
+        "arm": "imf_control",
+        "design": "imf_control",
+        "project": "runs/rf_agent/dual-hybrid-35/imf_control/imf_control.aedt",
+        "export": "runs/rf_agent/dual-hybrid-35/imf_control/native.s2p",
+        "log": "runs/rf_agent/dual-hybrid-35/imf_control/session.json",
+        "readback": "runs/rf_agent/dual-hybrid-35/imf_control/readback_review.json",
+        "convergence": "runs/rf_agent/dual-hybrid-35/imf_control/solve.conv",
+        "profile": "runs/rf_agent/dual-hybrid-35/imf_control/solve.prof",
+        "configuration": "runs/rf_agent/dual-hybrid-35/imf_control/design.json",
+        "original_project": "D:/Users/admin/Desktop/com/Dual_Hybrid_All/validation_35/hfss/imf_control/imf_control.aedt"
+      },
+      {
+        "arm": "imf_candidate",
+        "design": "imf_candidate",
+        "project": "runs/rf_agent/dual-hybrid-35/imf_candidate/imf_candidate.aedt",
+        "export": "runs/rf_agent/dual-hybrid-35/imf_candidate/native.s2p",
+        "log": "runs/rf_agent/dual-hybrid-35/imf_candidate/session.json",
+        "readback": "runs/rf_agent/dual-hybrid-35/imf_candidate/readback_review.json",
+        "convergence": "runs/rf_agent/dual-hybrid-35/imf_candidate/solve.conv",
+        "profile": "runs/rf_agent/dual-hybrid-35/imf_candidate/solve.prof",
+        "configuration": "runs/rf_agent/dual-hybrid-35/imf_candidate/design.json",
+        "original_project": "D:/Users/admin/Desktop/com/Dual_Hybrid_All/validation_35/hfss/imf_candidate/imf_candidate.aedt"
+      }
+    ],
+    "input_match_repeat": {
+      "parent_case": "dual35-series-inputmatch",
+      "proposal": "runs/rf_agent/dual-hybrid-35/manifests/input_match_outcome.json"
+    }
+  }
+}

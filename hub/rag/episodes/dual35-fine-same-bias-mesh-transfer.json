@@ -1,0 +1,213 @@
+{
+  "id": "dual35-fine-same-bias-mesh-transfer",
+  "title": "低功率码 8 在细网格导入前后的同偏压复算",
+  "layer": "L3",
+  "kind": "hfss_trace",
+  "status": "published",
+  "source": "runs/rf_agent/dual-hybrid-35/paired_mesh/F8_F8R_import.json",
+  "tags": "细网格 导入误差 同一偏压 网格密度 复传输 相位分辨率",
+  "summary": "复算粗细网格两次接收解的相位差，并与细网格源工程到接收工程的变化对照。两者均取同一偏压。",
+  "locator": "三个 HFSS 工程、直接 S2P 以及细网格源和接收解各七个实体的原始体网格",
+  "details": {
+    "topic": "passive_rf",
+    "scope": "同一低档码 8 的三个直接频点。",
+    "project": "runs/rf_agent/dual-hybrid-35/paired_mesh/F8/F8.aedt",
+    "log": "runs/rf_agent/dual-hybrid-35/paired_mesh/F8/session.json",
+    "exports": [
+      "runs/rf_agent/dual-hybrid-35/paired_mesh/F8/native.s2p"
+    ],
+    "native_runs": [
+      {
+        "project": "runs/rf_agent/dual-hybrid-35/paired_mesh/F8/F8.aedt",
+        "direct": "runs/rf_agent/dual-hybrid-35/paired_mesh/F8/direct.s2p",
+        "export": "runs/rf_agent/dual-hybrid-35/paired_mesh/F8/native.s2p",
+        "log": "runs/rf_agent/dual-hybrid-35/paired_mesh/F8/session.json",
+        "convergence": "runs/rf_agent/dual-hybrid-35/paired_mesh/F8/solve.conv",
+        "profile": "runs/rf_agent/dual-hybrid-35/paired_mesh/F8/solve.prof",
+        "release": "runs/rf_agent/dual-hybrid-35/paired_mesh/F8/release.json",
+        "readback": "runs/rf_agent/dual-hybrid-35/paired_mesh/F8/readback_review.json",
+        "arm": "F8",
+        "design": "Tandem",
+        "original_project": "D:/rf35cm/F8/F8.aedt",
+        "mesh_identity": "runs/rf_agent/dual-hybrid-35/paired_mesh/F8/volume/identity.json",
+        "mesh_files": [
+          "runs/rf_agent/dual-hybrid-35/paired_mesh/F8/volume/Air.aedtplt",
+          "runs/rf_agent/dual-hybrid-35/paired_mesh/F8/volume/Substrate.aedtplt",
+          "runs/rf_agent/dual-hybrid-35/paired_mesh/F8/volume/Ground.aedtplt",
+          "runs/rf_agent/dual-hybrid-35/paired_mesh/F8/volume/Core1Upper.aedtplt",
+          "runs/rf_agent/dual-hybrid-35/paired_mesh/F8/volume/Core1Lower.aedtplt",
+          "runs/rf_agent/dual-hybrid-35/paired_mesh/F8/volume/IslandBLoad0.aedtplt",
+          "runs/rf_agent/dual-hybrid-35/paired_mesh/F8/volume/IslandBLoad1.aedtplt"
+        ],
+        "solved_mesh": "runs/rf_agent/dual-hybrid-35/paired_mesh/F8/converged.ngmesh"
+      }
+    ],
+    "mesh_import_control": {
+      "states": [
+        {
+          "project": "runs/rf_agent/dual-hybrid-35/paired_mesh/F8/F8.aedt",
+          "direct": "runs/rf_agent/dual-hybrid-35/paired_mesh/F8/direct.s2p",
+          "export": "runs/rf_agent/dual-hybrid-35/paired_mesh/F8/native.s2p",
+          "log": "runs/rf_agent/dual-hybrid-35/paired_mesh/F8/session.json",
+          "convergence": "runs/rf_agent/dual-hybrid-35/paired_mesh/F8/solve.conv",
+          "profile": "runs/rf_agent/dual-hybrid-35/paired_mesh/F8/solve.prof",
+          "release": "runs/rf_agent/dual-hybrid-35/paired_mesh/F8/release.json",
+          "readback": "runs/rf_agent/dual-hybrid-35/paired_mesh/F8/readback_review.json",
+          "arm": "F8",
+          "design": "Tandem",
+          "original_project": "D:/rf35cm/F8/F8.aedt",
+          "mesh_identity": "runs/rf_agent/dual-hybrid-35/paired_mesh/F8/volume/identity.json",
+          "mesh_files": [
+            "runs/rf_agent/dual-hybrid-35/paired_mesh/F8/volume/Air.aedtplt",
+            "runs/rf_agent/dual-hybrid-35/paired_mesh/F8/volume/Substrate.aedtplt",
+            "runs/rf_agent/dual-hybrid-35/paired_mesh/F8/volume/Ground.aedtplt",
+            "runs/rf_agent/dual-hybrid-35/paired_mesh/F8/volume/Core1Upper.aedtplt",
+            "runs/rf_agent/dual-hybrid-35/paired_mesh/F8/volume/Core1Lower.aedtplt",
+            "runs/rf_agent/dual-hybrid-35/paired_mesh/F8/volume/IslandBLoad0.aedtplt",
+            "runs/rf_agent/dual-hybrid-35/paired_mesh/F8/volume/IslandBLoad1.aedtplt"
+          ],
+          "solved_mesh": "runs/rf_agent/dual-hybrid-35/paired_mesh/F8/converged.ngmesh"
+        },
+        {
+          "project": "runs/rf_agent/dual-hybrid-35/paired_mesh/F8R/F8R.aedt",
+          "direct": "runs/rf_agent/dual-hybrid-35/paired_mesh/F8R/direct.s2p",
+          "export": "runs/rf_agent/dual-hybrid-35/paired_mesh/F8R/native.s2p",
+          "log": "runs/rf_agent/dual-hybrid-35/paired_mesh/F8R/session.json",
+          "convergence": "runs/rf_agent/dual-hybrid-35/paired_mesh/F8R/solve.conv",
+          "profile": "runs/rf_agent/dual-hybrid-35/paired_mesh/F8R/solve.prof",
+          "release": "runs/rf_agent/dual-hybrid-35/paired_mesh/F8R/release.json",
+          "readback": "runs/rf_agent/dual-hybrid-35/paired_mesh/F8R/readback_review.json",
+          "arm": "F8R",
+          "design": "Tandem",
+          "original_project": "D:/rf35cm/F8R/F8R.aedt",
+          "mesh_identity": "runs/rf_agent/dual-hybrid-35/paired_mesh/F8R/volume/identity.json",
+          "mesh_files": [
+            "runs/rf_agent/dual-hybrid-35/paired_mesh/F8R/volume/Air.aedtplt",
+            "runs/rf_agent/dual-hybrid-35/paired_mesh/F8R/volume/Substrate.aedtplt",
+            "runs/rf_agent/dual-hybrid-35/paired_mesh/F8R/volume/Ground.aedtplt",
+            "runs/rf_agent/dual-hybrid-35/paired_mesh/F8R/volume/Core1Upper.aedtplt",
+            "runs/rf_agent/dual-hybrid-35/paired_mesh/F8R/volume/Core1Lower.aedtplt",
+            "runs/rf_agent/dual-hybrid-35/paired_mesh/F8R/volume/IslandBLoad0.aedtplt",
+            "runs/rf_agent/dual-hybrid-35/paired_mesh/F8R/volume/IslandBLoad1.aedtplt"
+          ],
+          "linked_mesh": "runs/rf_agent/dual-hybrid-35/paired_mesh/F8R/imported.ngmesh"
+        }
+      ],
+      "comparison": "runs/rf_agent/dual-hybrid-35/paired_mesh/F8_F8R_import.json"
+    },
+    "same_bias_mesh_transfer": {
+      "states": [
+        {
+          "project": "runs/rf_agent/dual-hybrid-35/paired_mesh/C8/C8.aedt",
+          "direct": "runs/rf_agent/dual-hybrid-35/paired_mesh/C8/direct.s2p",
+          "export": "runs/rf_agent/dual-hybrid-35/paired_mesh/C8/native.s2p",
+          "log": "runs/rf_agent/dual-hybrid-35/paired_mesh/C8/session.json",
+          "convergence": "runs/rf_agent/dual-hybrid-35/paired_mesh/C8/solve.conv",
+          "profile": "runs/rf_agent/dual-hybrid-35/paired_mesh/C8/solve.prof",
+          "release": "runs/rf_agent/dual-hybrid-35/paired_mesh/C8/release.json",
+          "readback": "runs/rf_agent/dual-hybrid-35/paired_mesh/C8/readback_review.json",
+          "arm": "C8",
+          "design": "Tandem",
+          "original_project": "D:/rf35cm/C8/C8.aedt"
+        },
+        {
+          "project": "runs/rf_agent/dual-hybrid-35/paired_mesh/F8/F8.aedt",
+          "direct": "runs/rf_agent/dual-hybrid-35/paired_mesh/F8/direct.s2p",
+          "export": "runs/rf_agent/dual-hybrid-35/paired_mesh/F8/native.s2p",
+          "log": "runs/rf_agent/dual-hybrid-35/paired_mesh/F8/session.json",
+          "convergence": "runs/rf_agent/dual-hybrid-35/paired_mesh/F8/solve.conv",
+          "profile": "runs/rf_agent/dual-hybrid-35/paired_mesh/F8/solve.prof",
+          "release": "runs/rf_agent/dual-hybrid-35/paired_mesh/F8/release.json",
+          "readback": "runs/rf_agent/dual-hybrid-35/paired_mesh/F8/readback_review.json",
+          "arm": "F8",
+          "design": "Tandem",
+          "original_project": "D:/rf35cm/F8/F8.aedt",
+          "mesh_identity": "runs/rf_agent/dual-hybrid-35/paired_mesh/F8/volume/identity.json",
+          "mesh_files": [
+            "runs/rf_agent/dual-hybrid-35/paired_mesh/F8/volume/Air.aedtplt",
+            "runs/rf_agent/dual-hybrid-35/paired_mesh/F8/volume/Substrate.aedtplt",
+            "runs/rf_agent/dual-hybrid-35/paired_mesh/F8/volume/Ground.aedtplt",
+            "runs/rf_agent/dual-hybrid-35/paired_mesh/F8/volume/Core1Upper.aedtplt",
+            "runs/rf_agent/dual-hybrid-35/paired_mesh/F8/volume/Core1Lower.aedtplt",
+            "runs/rf_agent/dual-hybrid-35/paired_mesh/F8/volume/IslandBLoad0.aedtplt",
+            "runs/rf_agent/dual-hybrid-35/paired_mesh/F8/volume/IslandBLoad1.aedtplt"
+          ],
+          "solved_mesh": "runs/rf_agent/dual-hybrid-35/paired_mesh/F8/converged.ngmesh"
+        },
+        {
+          "project": "runs/rf_agent/dual-hybrid-35/paired_mesh/F8R/F8R.aedt",
+          "direct": "runs/rf_agent/dual-hybrid-35/paired_mesh/F8R/direct.s2p",
+          "export": "runs/rf_agent/dual-hybrid-35/paired_mesh/F8R/native.s2p",
+          "log": "runs/rf_agent/dual-hybrid-35/paired_mesh/F8R/session.json",
+          "convergence": "runs/rf_agent/dual-hybrid-35/paired_mesh/F8R/solve.conv",
+          "profile": "runs/rf_agent/dual-hybrid-35/paired_mesh/F8R/solve.prof",
+          "release": "runs/rf_agent/dual-hybrid-35/paired_mesh/F8R/release.json",
+          "readback": "runs/rf_agent/dual-hybrid-35/paired_mesh/F8R/readback_review.json",
+          "arm": "F8R",
+          "design": "Tandem",
+          "original_project": "D:/rf35cm/F8R/F8R.aedt",
+          "mesh_identity": "runs/rf_agent/dual-hybrid-35/paired_mesh/F8R/volume/identity.json",
+          "mesh_files": [
+            "runs/rf_agent/dual-hybrid-35/paired_mesh/F8R/volume/Air.aedtplt",
+            "runs/rf_agent/dual-hybrid-35/paired_mesh/F8R/volume/Substrate.aedtplt",
+            "runs/rf_agent/dual-hybrid-35/paired_mesh/F8R/volume/Ground.aedtplt",
+            "runs/rf_agent/dual-hybrid-35/paired_mesh/F8R/volume/Core1Upper.aedtplt",
+            "runs/rf_agent/dual-hybrid-35/paired_mesh/F8R/volume/Core1Lower.aedtplt",
+            "runs/rf_agent/dual-hybrid-35/paired_mesh/F8R/volume/IslandBLoad0.aedtplt",
+            "runs/rf_agent/dual-hybrid-35/paired_mesh/F8R/volume/IslandBLoad1.aedtplt"
+          ],
+          "linked_mesh": "runs/rf_agent/dual-hybrid-35/paired_mesh/F8R/imported.ngmesh"
+        }
+      ],
+      "command": "runs/rf_agent/dual-hybrid-35/paired_mesh/F8R/command.json"
+    },
+    "files": [
+      "runs/rf_agent/dual-hybrid-35/paired_mesh/C8/C8.aedt",
+      "runs/rf_agent/dual-hybrid-35/paired_mesh/C8/direct.s2p",
+      "runs/rf_agent/dual-hybrid-35/paired_mesh/C8/native.s2p",
+      "runs/rf_agent/dual-hybrid-35/paired_mesh/C8/readback_review.json",
+      "runs/rf_agent/dual-hybrid-35/paired_mesh/C8/release.json",
+      "runs/rf_agent/dual-hybrid-35/paired_mesh/C8/session.json",
+      "runs/rf_agent/dual-hybrid-35/paired_mesh/C8/solve.conv",
+      "runs/rf_agent/dual-hybrid-35/paired_mesh/C8/solve.prof",
+      "runs/rf_agent/dual-hybrid-35/paired_mesh/F8/F8.aedt",
+      "runs/rf_agent/dual-hybrid-35/paired_mesh/F8/converged.ngmesh",
+      "runs/rf_agent/dual-hybrid-35/paired_mesh/F8/direct.s2p",
+      "runs/rf_agent/dual-hybrid-35/paired_mesh/F8/native.s2p",
+      "runs/rf_agent/dual-hybrid-35/paired_mesh/F8/readback_review.json",
+      "runs/rf_agent/dual-hybrid-35/paired_mesh/F8/release.json",
+      "runs/rf_agent/dual-hybrid-35/paired_mesh/F8/session.json",
+      "runs/rf_agent/dual-hybrid-35/paired_mesh/F8/solve.conv",
+      "runs/rf_agent/dual-hybrid-35/paired_mesh/F8/solve.prof",
+      "runs/rf_agent/dual-hybrid-35/paired_mesh/F8/volume/Air.aedtplt",
+      "runs/rf_agent/dual-hybrid-35/paired_mesh/F8/volume/Core1Lower.aedtplt",
+      "runs/rf_agent/dual-hybrid-35/paired_mesh/F8/volume/Core1Upper.aedtplt",
+      "runs/rf_agent/dual-hybrid-35/paired_mesh/F8/volume/Ground.aedtplt",
+      "runs/rf_agent/dual-hybrid-35/paired_mesh/F8/volume/IslandBLoad0.aedtplt",
+      "runs/rf_agent/dual-hybrid-35/paired_mesh/F8/volume/IslandBLoad1.aedtplt",
+      "runs/rf_agent/dual-hybrid-35/paired_mesh/F8/volume/Substrate.aedtplt",
+      "runs/rf_agent/dual-hybrid-35/paired_mesh/F8/volume/identity.json",
+      "runs/rf_agent/dual-hybrid-35/paired_mesh/F8/volume/paired.s2p",
+      "runs/rf_agent/dual-hybrid-35/paired_mesh/F8R/F8R.aedt",
+      "runs/rf_agent/dual-hybrid-35/paired_mesh/F8R/command.json",
+      "runs/rf_agent/dual-hybrid-35/paired_mesh/F8R/direct.s2p",
+      "runs/rf_agent/dual-hybrid-35/paired_mesh/F8R/imported.ngmesh",
+      "runs/rf_agent/dual-hybrid-35/paired_mesh/F8R/native.s2p",
+      "runs/rf_agent/dual-hybrid-35/paired_mesh/F8R/readback_review.json",
+      "runs/rf_agent/dual-hybrid-35/paired_mesh/F8R/release.json",
+      "runs/rf_agent/dual-hybrid-35/paired_mesh/F8R/session.json",
+      "runs/rf_agent/dual-hybrid-35/paired_mesh/F8R/solve.conv",
+      "runs/rf_agent/dual-hybrid-35/paired_mesh/F8R/solve.prof",
+      "runs/rf_agent/dual-hybrid-35/paired_mesh/F8R/volume/Air.aedtplt",
+      "runs/rf_agent/dual-hybrid-35/paired_mesh/F8R/volume/Core1Lower.aedtplt",
+      "runs/rf_agent/dual-hybrid-35/paired_mesh/F8R/volume/Core1Upper.aedtplt",
+      "runs/rf_agent/dual-hybrid-35/paired_mesh/F8R/volume/Ground.aedtplt",
+      "runs/rf_agent/dual-hybrid-35/paired_mesh/F8R/volume/IslandBLoad0.aedtplt",
+      "runs/rf_agent/dual-hybrid-35/paired_mesh/F8R/volume/IslandBLoad1.aedtplt",
+      "runs/rf_agent/dual-hybrid-35/paired_mesh/F8R/volume/Substrate.aedtplt",
+      "runs/rf_agent/dual-hybrid-35/paired_mesh/F8R/volume/identity.json",
+      "runs/rf_agent/dual-hybrid-35/paired_mesh/F8R/volume/paired.s2p",
+      "runs/rf_agent/dual-hybrid-35/paired_mesh/F8_F8R_import.json"
+    ]
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "schema": "rfdesignbench.agent_version.v1",
+  "version": "v0.8.2",
+  "timestamp": "2026-12-13T17:03:48.025377+00:00",
+  "title": "General-purpose rf_design_assist v0.8.2 (diagnose alerts/dips, preflight connectivity, prescreen optimize)",
+  "summary": "Upgraded rf_design_assist in general_rf_tools.py and capabilities.py: diagnose isolation dips (S32/S41) + band transmission summaries + general physical_alerts (phase/ratio sign swap, extreme IL); preflight 1e-4 float tolerance + grid-snapped pad hints + EM-aware port connectivity; prescreen bounded multi-var coordinate optimize.",
+  "evidence": "pytest: 20 passed; node --test plugin.test.mjs: 6 passed (tools.size=46)",
+  "files": [
+    {
+      "path": "rf_agent/VERSION",
+      "sha256": "ceb9b2c03afb769df3b1e518520c4e1798e9a3313a1c5ffffcb054fef5d6d6fb",
+      "bytes": 6
+    },
+    {
+      "path": "rf_agent/rf_metrics.py",
+      "sha256": "d0d7db99415c4931a40d15b880bdbbe0c076c05b31d5b31bdd0c220b69a0f6b0",
+      "bytes": 11976
+    },
+    {
+      "path": "rf_agent/general_rf_tools.py",
+      "sha256": "acd31f77ca842e47c92c92d8d43bb571f2a00cae12b61c5989a2b012bd37db58",
+      "bytes": 70621
+    },
+    {
+      "path": "rf_agent/capabilities.py",
+      "sha256": "bc4a09dacce73de7177577b291123966400a2bcc486535a86df9cf8070b6b26c",
+      "bytes": 175510
+    },
+    {
+      "path": "tests/test_general_rf_tools.py",
+      "sha256": "9a8bd1e6e17d24173ccc1cf8597fab6c3192c7ef31b5a50919a026bbead5bc77",
+      "bytes": 23923
+    },
+    {
+      "path": "rf_agent/integrations/dsh/plugin.test.mjs",
+      "sha256": "6cf95864bbd0612a1dcf9468ee20e9f7f1a8df9cd014dbfa5bac247cece22629",
+      "bytes": 10987
+    }
+  ]
+}

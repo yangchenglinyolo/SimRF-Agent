@@ -1,0 +1,79 @@
+{
+  "id": "dual35-series-bias",
+  "layer": "L3",
+  "kind": "hfss_trace",
+  "status": "published",
+  "title": "双电桥 吸收侧偏压的功率与保相对照",
+  "summary": "同一矩形板、同一器件和移相侧偏压下，分别按功率和联合幅相条件选择吸收侧偏压，再独立全波复验。",
+  "source": "runs/rf_agent/dual-hybrid-35/manifests/bias_outcomes_selection.json",
+  "locator": "各态对应工程、双端口导出及放行记录",
+  "tags": "双电桥 可调相移 功率 幅度 固定电阻 电容 状态表 HFSS bias SMV1232 低档 偏压 保相",
+  "details": {
+    "topic": "passive_rf",
+    "scope": "固定 50 Ω 吸收电阻和端口参考阻抗。仅所列离散状态有独立全波结果。",
+    "project": "runs/rf_agent/dual-hybrid-35/bias_trim_b385/bias_trim_b385.aedt",
+    "log": "runs/rf_agent/dual-hybrid-35/bias_trim_b385/session.json",
+    "exports": [
+      "runs/rf_agent/dual-hybrid-35/bias_trim_b385/native.s2p",
+      "runs/rf_agent/dual-hybrid-35/bias_trim_phase_b010/native.s2p"
+    ],
+    "files": [
+      "runs/rf_agent/dual-hybrid-35/bias_trim_b385/bias_trim_b385.aedt",
+      "runs/rf_agent/dual-hybrid-35/bias_trim_b385/design.json",
+      "runs/rf_agent/dual-hybrid-35/bias_trim_b385/native.s2p",
+      "runs/rf_agent/dual-hybrid-35/bias_trim_b385/presolve.aedt",
+      "runs/rf_agent/dual-hybrid-35/bias_trim_b385/readback_review.json",
+      "runs/rf_agent/dual-hybrid-35/bias_trim_b385/release.json",
+      "runs/rf_agent/dual-hybrid-35/bias_trim_b385/session.json",
+      "runs/rf_agent/dual-hybrid-35/bias_trim_b385/solve.conv",
+      "runs/rf_agent/dual-hybrid-35/bias_trim_b385/solve.prof",
+      "runs/rf_agent/dual-hybrid-35/bias_trim_phase_b010/bias_trim_phase_b010.aedt",
+      "runs/rf_agent/dual-hybrid-35/bias_trim_phase_b010/design.json",
+      "runs/rf_agent/dual-hybrid-35/bias_trim_phase_b010/native.s2p",
+      "runs/rf_agent/dual-hybrid-35/bias_trim_phase_b010/presolve.aedt",
+      "runs/rf_agent/dual-hybrid-35/bias_trim_phase_b010/readback_review.json",
+      "runs/rf_agent/dual-hybrid-35/bias_trim_phase_b010/release.json",
+      "runs/rf_agent/dual-hybrid-35/bias_trim_phase_b010/session.json",
+      "runs/rf_agent/dual-hybrid-35/bias_trim_phase_b010/solve.conv",
+      "runs/rf_agent/dual-hybrid-35/bias_trim_phase_b010/solve.prof",
+      "runs/rf_agent/dual-hybrid-35/device_inputs/component_candidates/SMV123x/Skyworks_SMV123x.pdf",
+      "runs/rf_agent/dual-hybrid-35/device_inputs/device_models.py",
+      "runs/rf_agent/dual-hybrid-35/manifests/bias_outcomes_selection.json",
+      "runs/rf_agent/dual-hybrid-35/manifests/bias_trim_b385.json",
+      "runs/rf_agent/dual-hybrid-35/manifests/bias_trim_phase_b010.json",
+      "runs/rf_agent/dual-hybrid-35/manifests/bias_trim_phase_proposal.json",
+      "runs/rf_agent/dual-hybrid-35/manifests/bias_trim_proposal.json"
+    ],
+    "native_runs": [
+      {
+        "arm": "bias_trim_b385",
+        "design": "bias_trim_b385",
+        "project": "runs/rf_agent/dual-hybrid-35/bias_trim_b385/bias_trim_b385.aedt",
+        "export": "runs/rf_agent/dual-hybrid-35/bias_trim_b385/native.s2p",
+        "log": "runs/rf_agent/dual-hybrid-35/bias_trim_b385/session.json",
+        "readback": "runs/rf_agent/dual-hybrid-35/bias_trim_b385/readback_review.json",
+        "convergence": "runs/rf_agent/dual-hybrid-35/bias_trim_b385/solve.conv",
+        "profile": "runs/rf_agent/dual-hybrid-35/bias_trim_b385/solve.prof",
+        "configuration": "runs/rf_agent/dual-hybrid-35/bias_trim_b385/design.json",
+        "original_project": "D:/Users/admin/Desktop/com/Dual_Hybrid_All/validation_35/hfss/bias_trim_b385/bias_trim_b385.aedt"
+      },
+      {
+        "arm": "bias_trim_phase_b010",
+        "design": "bias_trim_phase_b010",
+        "project": "runs/rf_agent/dual-hybrid-35/bias_trim_phase_b010/bias_trim_phase_b010.aedt",
+        "export": "runs/rf_agent/dual-hybrid-35/bias_trim_phase_b010/native.s2p",
+        "log": "runs/rf_agent/dual-hybrid-35/bias_trim_phase_b010/session.json",
+        "readback": "runs/rf_agent/dual-hybrid-35/bias_trim_phase_b010/readback_review.json",
+        "convergence": "runs/rf_agent/dual-hybrid-35/bias_trim_phase_b010/solve.conv",
+        "profile": "runs/rf_agent/dual-hybrid-35/bias_trim_phase_b010/solve.prof",
+        "configuration": "runs/rf_agent/dual-hybrid-35/bias_trim_phase_b010/design.json",
+        "original_project": "D:/Users/admin/Desktop/com/Dual_Hybrid_All/validation_35/hfss/bias_trim_phase_b010/bias_trim_phase_b010.aedt"
+      }
+    ],
+    "device_trial": true,
+    "control_intervention": "state_b",
+    "comparison_parents": [
+      "dual35-series-bridge"
+    ]
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "id": "dual35-series-phaseband",
+  "layer": "L3",
+  "kind": "hfss_trace",
+  "status": "published",
+  "title": "双电桥 固定吸收侧时移相侧偏压的双网格对照",
+  "summary": "用两档自适应收敛阈值对同一单变量改动做成对复核，按预先登记的中心、全带、中心相位与数值分辨判据报告结果。",
+  "source": "runs/rf_agent/dual-hybrid-35/manifests/phasebias_native_selection.json",
+  "locator": "各态对应工程、双端口导出及放行记录",
+  "tags": "双电桥 可调相移 功率 幅度 固定电阻 电容 状态表 HFSS phaseband SMV1232 移相侧偏压 网格分辨率 功率误差",
+  "details": {
+    "topic": "passive_rf",
+    "scope": "固定 50 Ω 吸收电阻和端口参考阻抗。仅所列离散状态有独立全波结果。",
+    "project": "runs/rf_agent/dual-hybrid-35/pb_a128/pb_a128.aedt",
+    "log": "runs/rf_agent/dual-hybrid-35/pb_a128/session.json",
+    "exports": [
+      "runs/rf_agent/dual-hybrid-35/pb_a128/native.s2p",
+      "runs/rf_agent/dual-hybrid-35/pb_a128_fine/native.s2p",
+      "runs/rf_agent/dual-hybrid-35/pb_anchor_fine/native.s2p"
+    ],
+    "files": [
+      "runs/rf_agent/dual-hybrid-35/device_inputs/component_candidates/SMV123x/Skyworks_SMV123x.pdf",
+      "runs/rf_agent/dual-hybrid-35/device_inputs/device_models.py",
+      "runs/rf_agent/dual-hybrid-35/manifests/dev_smv32_120.json",
+      "runs/rf_agent/dual-hybrid-35/manifests/pb_a128.json",
+      "runs/rf_agent/dual-hybrid-35/manifests/phasebias_band_proposal.json",
+      "runs/rf_agent/dual-hybrid-35/manifests/phasebias_native_selection.json",
+      "runs/rf_agent/dual-hybrid-35/pb_a128/design.json",
+      "runs/rf_agent/dual-hybrid-35/pb_a128/native.s2p",
+      "runs/rf_agent/dual-hybrid-35/pb_a128/pb_a128.aedt",
+      "runs/rf_agent/dual-hybrid-35/pb_a128/presolve.aedt",
+      "runs/rf_agent/dual-hybrid-35/pb_a128/readback_review.json",
+      "runs/rf_agent/dual-hybrid-35/pb_a128/release.json",
+      "runs/rf_agent/dual-hybrid-35/pb_a128/session.json",
+      "runs/rf_agent/dual-hybrid-35/pb_a128/solve.conv",
+      "runs/rf_agent/dual-hybrid-35/pb_a128/solve.prof",
+      "runs/rf_agent/dual-hybrid-35/pb_a128_fine/design.json",
+      "runs/rf_agent/dual-hybrid-35/pb_a128_fine/native.s2p",
+      "runs/rf_agent/dual-hybrid-35/pb_a128_fine/pb_a128_fine.aedt",
+      "runs/rf_agent/dual-hybrid-35/pb_a128_fine/presolve.aedt",
+      "runs/rf_agent/dual-hybrid-35/pb_a128_fine/readback_review.json",
+      "runs/rf_agent/dual-hybrid-35/pb_a128_fine/release.json",
+      "runs/rf_agent/dual-hybrid-35/pb_a128_fine/session.json",
+      "runs/rf_agent/dual-hybrid-35/pb_a128_fine/solve.conv",
+      "runs/rf_agent/dual-hybrid-35/pb_a128_fine/solve.prof",
+      "runs/rf_agent/dual-hybrid-35/pb_anchor_fine/design.json",
+      "runs/rf_agent/dual-hybrid-35/pb_anchor_fine/native.s2p",
+      "runs/rf_agent/dual-hybrid-35/pb_anchor_fine/pb_anchor_fine.aedt",
+      "runs/rf_agent/dual-hybrid-35/pb_anchor_fine/presolve.aedt",
+      "runs/rf_agent/dual-hybrid-35/pb_anchor_fine/readback_review.json",
+      "runs/rf_agent/dual-hybrid-35/pb_anchor_fine/release.json",
+      "runs/rf_agent/dual-hybrid-35/pb_anchor_fine/session.json",
+      "runs/rf_agent/dual-hybrid-35/pb_anchor_fine/solve.conv",
+      "runs/rf_agent/dual-hybrid-35/pb_anchor_fine/solve.prof"
+    ],
+    "native_runs": [
+      {
+        "arm": "pb_a128",
+        "design": "pb_a128",
+        "project": "runs/rf_agent/dual-hybrid-35/pb_a128/pb_a128.aedt",
+        "export": "runs/rf_agent/dual-hybrid-35/pb_a128/native.s2p",
+        "log": "runs/rf_agent/dual-hybrid-35/pb_a128/session.json",
+        "readback": "runs/rf_agent/dual-hybrid-35/pb_a128/readback_review.json",
+        "convergence": "runs/rf_agent/dual-hybrid-35/pb_a128/solve.conv",
+        "profile": "runs/rf_agent/dual-hybrid-35/pb_a128/solve.prof",
+        "configuration": "runs/rf_agent/dual-hybrid-35/pb_a128/design.json",
+        "original_project": "D:/Users/admin/Desktop/com/Dual_Hybrid_All/validation_35/hfss/pb_a128/pb_a128.aedt"
+      },
+      {
+        "arm": "pb_a128_fine",
+        "design": "pb_a128_fine",
+        "project": "runs/rf_agent/dual-hybrid-35/pb_a128_fine/pb_a128_fine.aedt",
+        "export": "runs/rf_agent/dual-hybrid-35/pb_a128_fine/native.s2p",
+        "log": "runs/rf_agent/dual-hybrid-35/pb_a128_fine/session.json",
+        "readback": "runs/rf_agent/dual-hybrid-35/pb_a128_fine/readback_review.json",
+        "convergence": "runs/rf_agent/dual-hybrid-35/pb_a128_fine/solve.conv",
+        "profile": "runs/rf_agent/dual-hybrid-35/pb_a128_fine/solve.prof",
+        "configuration": "runs/rf_agent/dual-hybrid-35/pb_a128_fine/design.json",
+        "original_project": "D:/Users/admin/Desktop/com/Dual_Hybrid_All/validation_35/hfss/pb_a128_fine/pb_a128_fine.aedt"
+      },
+      {
+        "arm": "pb_anchor_fine",
+        "design": "pb_anchor_fine",
+        "project": "runs/rf_agent/dual-hybrid-35/pb_anchor_fine/pb_anchor_fine.aedt",
+        "export": "runs/rf_agent/dual-hybrid-35/pb_anchor_fine/native.s2p",
+        "log": "runs/rf_agent/dual-hybrid-35/pb_anchor_fine/session.json",
+        "readback": "runs/rf_agent/dual-hybrid-35/pb_anchor_fine/readback_review.json",
+        "convergence": "runs/rf_agent/dual-hybrid-35/pb_anchor_fine/solve.conv",
+        "profile": "runs/rf_agent/dual-hybrid-35/pb_anchor_fine/solve.prof",
+        "configuration": "runs/rf_agent/dual-hybrid-35/pb_anchor_fine/design.json",
+        "original_project": "D:/Users/admin/Desktop/com/Dual_Hybrid_All/validation_35/hfss/pb_anchor_fine/pb_anchor_fine.aedt"
+      }
+    ],
+    "adaptive_pairs": {
+      "control_case": "dual35-series-bridge",
+      "proposal": "runs/rf_agent/dual-hybrid-35/manifests/phasebias_band_proposal.json"
+    }
+  }
+}

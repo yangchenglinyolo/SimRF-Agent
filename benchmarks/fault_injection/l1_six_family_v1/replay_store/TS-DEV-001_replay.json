@@ -1,0 +1,89 @@
+{
+  "task_id": "TS-DEV-001",
+  "baseline": {
+    "model_path": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\passive_faults_20261130\\ts_f1_len_short\\ts_f1_len_short.aedt",
+    "model_sha256": "b0e1753d14a7292594499f84279652746248573d24c32857db04f2fb43d7c860",
+    "touchstone_path": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\passive_faults_20261130\\ts_f1_len_short\\native.s2p",
+    "touchstone_sha256": "f6ccde3a023fcd0f7531112c697793e4fdc534fc8a846b7c3bfda65239f30745",
+    "geometry_ir": {
+      "design_id": "ts_f1_len_short",
+      "revision": 1,
+      "topology": "two_section_qwt_2p4",
+      "units": "mm",
+      "parameters": {
+        "sec1_length_mm": 14.7,
+        "sec1_width_mm": 1.3,
+        "sec2_length_mm": 19.1,
+        "sec2_width_mm": 0.7
+      }
+    },
+    "convergence": {
+      "file": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\passive_faults_20261130\\ts_f1_len_short\\solve.conv",
+      "converged": true,
+      "passes": 8,
+      "delta_s": 0.0084535,
+      "target": 0.02,
+      "consecutive": 2,
+      "required_consecutive": 2,
+      "gate_passed": true
+    }
+  },
+  "interventions": {
+    "I1": {
+      "model_path": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\passive-designs-20261126\\two_section\\two_section.aedt",
+      "model_sha256": "4c800b7027d3cf2c24d48129a07042df008245575ca7d816ff26b0578eaacd8a",
+      "touchstone_path": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\passive-designs-20261126\\two_section\\native.s2p",
+      "touchstone_sha256": "5832a14a002c0790971aef41681bd35c747a9c8e3b20684303e6263a62ab99f9",
+      "geometry_ir": {
+        "design_id": "two_section",
+        "revision": 1,
+        "topology": "two_section_qwt_2p4",
+        "units": "mm",
+        "parameters": {
+          "sec1_length_mm": 18.7,
+          "sec1_width_mm": 1.3,
+          "sec2_length_mm": 19.1,
+          "sec2_width_mm": 0.7
+        }
+      },
+      "convergence": {
+        "file": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\passive-designs-20261126\\two_section\\solve.conv",
+        "converged": true,
+        "passes": 9,
+        "delta_s": 0.0069374,
+        "target": 0.02,
+        "consecutive": 2,
+        "required_consecutive": 2,
+        "gate_passed": true
+      }
+    },
+    "I2": {
+      "model_path": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\passive_faults_20261130\\ts_f1_alt_w2\\ts_f1_alt_w2.aedt",
+      "model_sha256": "42cbff2a170e8cbdf2cf3b272ce878c0d4a9ac860ffa7409c5c602898b47cedc",
+      "touchstone_path": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\passive_faults_20261130\\ts_f1_alt_w2\\native.s2p",
+      "touchstone_sha256": "bbdece2629f6d4c8a4bd90f9864f4705a9b5c6332aabce257478dc31d38020e4",
+      "geometry_ir": {
+        "design_id": "ts_f1_alt_w2",
+        "revision": 1,
+        "topology": "two_section_qwt_2p4",
+        "units": "mm",
+        "parameters": {
+          "sec1_length_mm": 14.7,
+          "sec1_width_mm": 1.3,
+          "sec2_length_mm": 19.1,
+          "sec2_width_mm": 1.0
+        }
+      },
+      "convergence": {
+        "file": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\passive_faults_20261130\\ts_f1_alt_w2\\solve.conv",
+        "converged": true,
+        "passes": 8,
+        "delta_s": 0.0091481,
+        "target": 0.02,
+        "consecutive": 2,
+        "required_consecutive": 2,
+        "gate_passed": true
+      }
+    }
+  }
+}

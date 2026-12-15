@@ -1,0 +1,29 @@
+{
+  "id": "dual35-method-input-transformer",
+  "layer": "L2",
+  "kind": "method",
+  "status": "published",
+  "title": "同参考面输入变换段与带边反射的全波对照",
+  "summary": "由全波复输入阻抗综合变换段，按中心与带底功率选取固定尺寸。以相同板边和端口位置的直线作对照，通过独立紧阈值求解评估两项目标抵消后的净收益。",
+  "source": "runs/rf_agent/dual-hybrid-35/methods/input_match_fine_outcome.json",
+  "locator": "两个收敛阈值的加载板及原始端口数据",
+  "tags": "输入变换段 同参考面 带边反射 复阻抗 等权 净收益",
+  "details": {
+    "topic": "passive_rf",
+    "scope": "P2 以 50 Ω 匹配的线性无源双端口。已在带有原厂器件小信号模型的双电桥验证，频率与偏压固定。",
+    "principle": "P1 的复阻抗按 50(1+S11)/(1−S11) 计算。用 |S21|² 与 |S11|² 分别核对传输、反射；接受功率作分母时单独列出。",
+    "initialize": "L1 按实部与叠层综合参考长度，ADS 对多种宽度逐频建模。M3 包含接口之间的反射，再决定送交 HFSS 的候选。",
+    "geometry": "等长直线与匹配段共用芯板、地延伸、端口前过渡和实际参考面；从存档 CAD 比较原桥和新增实体，独立读回芯板、地和信号铜宽。",
+    "validation": "分别直接求解高、低偏压。在同阈值下算候选相对于对照的中心输出增益、带底输出增益、上边缘反射减少量及低档全带误差。",
+    "repair": "若中心与带底变化方向相反，在另一收敛阈值重算高档配对。保留两次净增益与差值，并区分带边改善和中心代价。",
+    "cases": [
+      "dual35-input-match-screen",
+      "dual35-series-inputmatch",
+      "dual35-series-inputmatchfine"
+    ],
+    "files": [
+      "runs/rf_agent/dual-hybrid-35/methods/input_match_fine_outcome.json",
+      "runs/rf_agent/dual-hybrid-35/methods/input_match_readback_replay.json"
+    ]
+  }
+}

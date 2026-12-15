@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rfdesignbench.local/schema/GeometrySpec/0.1.1",
+  "type": "object",
+  "required": ["schema_version", "id", "data_origin", "design_id", "revision", "topology", "parameters", "elements", "connections", "ports", "geometry_status", "grid_mm", "provenance"],
+  "properties": {
+    "schema_version": {"const": "0.1.1"},
+    "id": {"type": "string", "minLength": 1},
+    "data_origin": {"const": "fullwave_simulation"},
+    "design_id": {"type": "string", "minLength": 1},
+    "revision": {"type": "integer", "minimum": 0},
+    "topology": {"type": "string", "minLength": 1},
+    "parametric_template": {"type": "string"},
+    "parameters": {"type": "object", "minProperties": 1, "additionalProperties": {"type": "object", "required": ["value", "unit"], "properties": {"value": {"type": "number"}, "unit": {"enum": ["mm", "ohm", "GHz", "deg", "dimensionless"]}, "source": {"type": "string"}}, "additionalProperties": false}},
+    "elements": {"type": "array", "minItems": 1, "items": {"type": "object", "required": ["element_id", "kind", "net", "parameters"], "properties": {"element_id": {"type": "string"}, "kind": {"type": "string"}, "net": {"type": "string"}, "parameters": {"type": "array", "items": {"type": "string"}}}, "additionalProperties": false}},
+    "connections": {"type": "array", "items": {"type": "object", "required": ["from", "to"], "properties": {"from": {"type": "string"}, "to": {"type": "string"}}, "additionalProperties": false}},
+    "ports": {"type": "array", "minItems": 1, "items": {"$ref": "common.schema.json#/$defs/port"}},
+    "geometry_status": {"enum": ["draft", "generated", "validated"]},
+    "grid_mm": {"const": 0.1},
+    "grid_compliance": {"enum": ["compliant", "legacy_continuous_source", "requires_re_solve"]},
+    "provenance": {"$ref": "common.schema.json#/$defs/provenance"},
+    "notes": {"type": "string"}
+  },
+  "additionalProperties": false
+}

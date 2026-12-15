@@ -1,0 +1,33 @@
+{
+  "task_id": "LPF-DEV-002",
+  "baseline": {
+    "model_path": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\passive-designs-20261126\\stepped_lpf\\stepped_lpf.aedt",
+    "model_sha256": "b4f8162e72abe336af6b8ad14f113634629f0c82a3997d4968ea87e7276f21e1",
+    "touchstone_path": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\passive-designs-20261126\\stepped_lpf\\native.s2p",
+    "touchstone_sha256": "e93bf5c32f1e40d9b2664bc98d0ee7239472d7ff5ecd71e019229fdf69e702dd",
+    "geometry_ir": {
+      "design_id": "stepped_lpf",
+      "revision": 1,
+      "topology": "stepped_impedance_lpf_2p4",
+      "units": "mm",
+      "parameters": {
+        "cap_length_mm": 7.8,
+        "cap_width_mm": 4.7,
+        "ind_width_mm": 0.5,
+        "end_ind_length_mm": 3.4,
+        "mid_ind_length_mm": 10.9
+      }
+    },
+    "convergence": {
+      "file": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\passive-designs-20261126\\stepped_lpf\\solve.conv",
+      "converged": true,
+      "passes": 6,
+      "delta_s": 0.017687,
+      "target": 0.02,
+      "consecutive": 2,
+      "required_consecutive": 2,
+      "gate_passed": true
+    }
+  },
+  "interventions": {}
+}

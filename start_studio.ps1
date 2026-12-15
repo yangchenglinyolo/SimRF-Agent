@@ -5,11 +5,11 @@ param(
 $ErrorActionPreference = 'Stop'
 Set-Location -LiteralPath $PSScriptRoot
 $studioCandidates = @(
-    $env:RF_BACKEND_PYTHON,
     (Join-Path $PSScriptRoot '.venv/Scripts/python.exe'),
-    (Join-Path $env:USERPROFILE 'aris-mcp/pyaedt-mcp-venv/python.exe')
-) | Where-Object { $_ -and (Test-Path -LiteralPath $_) }
-$studioPython = $studioCandidates | Select-Object -First 1
+    'C:/Users/admin/anaconda3/python.exe',
+    'C:/Users/admin/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe'
+)
+$studioPython = $studioCandidates | Where-Object { Test-Path -LiteralPath $_ } | Select-Object -First 1
 if (-not $studioPython) {
     $studioCommand = Get-Command python -ErrorAction SilentlyContinue
     if ($studioCommand) { $studioPython = $studioCommand.Source }

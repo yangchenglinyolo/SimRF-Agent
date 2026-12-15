@@ -1,0 +1,49 @@
+{
+  "id": "dual35-high-edge-absorber",
+  "layer": "L3",
+  "kind": "hfss_trace",
+  "status": "published",
+  "title": "宽带对照板高档的带顶吸收功率",
+  "summary": "在固定 12/6 V 高档下，直接读取两只匹配电阻位置的功率并与未替换的整板双端口核对。",
+  "source": "runs/rf_agent/dual-hybrid-35/manifests/high_edge_probe_selection.json",
+  "locator": "HFSS 原生四端口与对应的两端口",
+  "tags": "双电桥 带边 退化 电阻 吸收 功率去向",
+  "details": {
+    "topic": "passive_rf",
+    "scope": "矩形板两只固定电阻的端口功率，P1 激励，P2/P3/P4 匹配。",
+    "project": "runs/rf_agent/dual-hybrid-35/rp_high_edge/rp_high_edge.aedt",
+    "log": "runs/rf_agent/dual-hybrid-35/rp_high_edge/session.json",
+    "native_runs": [
+      {
+        "arm": "rp_high_edge",
+        "design": "rp_high_edge",
+        "project": "runs/rf_agent/dual-hybrid-35/rp_high_edge/rp_high_edge.aedt",
+        "export": "runs/rf_agent/dual-hybrid-35/rp_high_edge/native.s4p",
+        "log": "runs/rf_agent/dual-hybrid-35/rp_high_edge/session.json",
+        "profile": "runs/rf_agent/dual-hybrid-35/rp_high_edge/solve.prof",
+        "convergence": "runs/rf_agent/dual-hybrid-35/rp_high_edge/solve.conv",
+        "configuration": "runs/rf_agent/dual-hybrid-35/rp_high_edge/design.json",
+        "readback": "runs/rf_agent/dual-hybrid-35/rp_high_edge/readback_review.json",
+        "original_project": "D:/Users/admin/Desktop/com/Dual_Hybrid_All/validation_35/hfss/rp_high_edge/rp_high_edge.aedt"
+      }
+    ],
+    "exports": [
+      "runs/rf_agent/dual-hybrid-35/rp_high_edge/native.s4p"
+    ],
+    "files": [
+      "runs/rf_agent/dual-hybrid-35/manifests/high_edge_probe_selection.json",
+      "runs/rf_agent/dual-hybrid-35/rp_high_edge/design.json",
+      "runs/rf_agent/dual-hybrid-35/rp_high_edge/native.s4p",
+      "runs/rf_agent/dual-hybrid-35/rp_high_edge/presolve.aedt",
+      "runs/rf_agent/dual-hybrid-35/rp_high_edge/readback_review.json",
+      "runs/rf_agent/dual-hybrid-35/rp_high_edge/release.json",
+      "runs/rf_agent/dual-hybrid-35/rp_high_edge/rp_high_edge.aedt",
+      "runs/rf_agent/dual-hybrid-35/rp_high_edge/session.json",
+      "runs/rf_agent/dual-hybrid-35/rp_high_edge/solve.conv",
+      "runs/rf_agent/dual-hybrid-35/rp_high_edge/solve.prof"
+    ],
+    "power_readout_cases": [
+      "dual35-series-bridge"
+    ]
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "schema_version": "0.1.1",
+  "id": "COUPLER_3P5_BRANCHLINE__geo__rev1",
+  "data_origin": "fullwave_simulation",
+  "design_id": "COUPLER_3P5_BRANCHLINE",
+  "revision": 1,
+  "topology": "single_section_microstrip_branchline",
+  "parametric_template": "tools/hfss/build_branchline.py",
+  "parameters": {
+    "series_arm_width": {
+      "value": 2.803,
+      "unit": "mm",
+      "source": "design.json"
+    },
+    "shunt_arm_width": {
+      "value": 1.668,
+      "unit": "mm",
+      "source": "design.json"
+    },
+    "quarter_wave_length": {
+      "value": 12.5,
+      "unit": "mm",
+      "source": "design.json"
+    },
+    "port_feed_width": {
+      "value": 1.668,
+      "unit": "mm",
+      "source": "design.json"
+    },
+    "series_arm_impedance": {
+      "value": 35.355,
+      "unit": "ohm",
+      "source": "design.json"
+    },
+    "shunt_arm_impedance": {
+      "value": 50.0,
+      "unit": "ohm",
+      "source": "design.json"
+    }
+  },
+  "elements": [
+    {
+      "element_id": "series_arm",
+      "kind": "microstrip",
+      "net": "RF_PATH",
+      "parameters": [
+        "series_arm_width",
+        "quarter_wave_length"
+      ]
+    },
+    {
+      "element_id": "shunt_arm",
+      "kind": "microstrip",
+      "net": "RF_PATH",
+      "parameters": [
+        "shunt_arm_width",
+        "quarter_wave_length"
+      ]
+    },
+    {
+      "element_id": "substrate",
+      "kind": "dielectric",
+      "net": "STACKUP",
+      "parameters": []
+    },
+    {
+      "element_id": "airbox",
+      "kind": "radiation_boundary",
+      "net": "BOUNDARY",
+      "parameters": []
+    }
+  ],
+  "connections": [
+    {
+      "from": "series_arm",
+      "to": "shunt_arm"
+    }
+  ],
+  "ports": [
+    {
+      "port": 1,
+      "name": "P1",
+      "role": "input",
+      "reference_ohm": 50
+    },
+    {
+      "port": 2,
+      "name": "P2",
+      "role": "through",
+      "reference_ohm": 50
+    },
+    {
+      "port": 3,
+      "name": "P3",
+      "role": "coupled",
+      "reference_ohm": 50
+    },
+    {
+      "port": 4,
+      "name": "P4",
+      "role": "isolated",
+      "reference_ohm": 50
+    }
+  ],
+  "geometry_status": "validated",
+  "grid_mm": 0.1,
+  "grid_compliance": "legacy_continuous_source",
+  "provenance": {
+    "source_kind": "fullwave_simulation",
+    "project_path": "runs/hfss_baselines_v011/branchline_3p5_protocol_v1/coupler_3p5_baseline.aedt",
+    "data_path": "runs/hfss_baselines_v011/branchline_3p5_protocol_v1/design_variables.json",
+    "project_sha256": "5096aa6013baab0a8ef28fab96d21c3ff8e1fca4e31b56f359d537e72b0c83fb",
+    "data_sha256": "e34e24537fce69c7a393e34903ad496f3dd089954332cab342cab8b2566e6e5d",
+    "source_ref": "design_variables.json and HFSS project",
+    "created_at": "2026-10-27T02:12:48Z",
+    "git_commit": null
+  },
+  "notes": "该记录描述现有 HFSS 工程的可追溯中间表示，不能替代 AEDT 原生几何。"
+}

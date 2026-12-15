@@ -1,0 +1,22 @@
+\begin{table*}[t]
+\centering\scriptsize\setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcclcll@{}}
+\toprule
+\textbf{Device ID} & \textbf{Band (GHz)} & \textbf{Conv.\ (Passes, $\Delta S$)} & \textbf{PVS (Checks)} & \textbf{M1 / 3D} & \textbf{AEDT Model (SHA-16)} & \textbf{Touchstone (SHA-16)} \\
+\midrule
+\texttt{wilkinson\_1to4\_wideband\_v4} & 2.8--4.2 & 12p, 0.0021873 & 1.0000 (7/7) & \texttt{VALID\_PASS / PASS} & \texttt{wilkinson\_1to4\_wideband\_v4.aedt} (\texttt{ce84e9585170c3cd}) & \texttt{native.s5p} (\texttt{43332110378b3955}) \\
+\texttt{mmw\_28g\_siw\_bpf\_v4} & 27.3--28.7 & 7p, 0.0023772 & 1.0000 (6/6) & \texttt{VALID\_PASS / PASS} & \texttt{mmw\_28g\_siw\_bpf\_v4.aedt} (\texttt{590c417a43b08c1a}) & \texttt{native.s2p} (\texttt{9d594a08d80913bf}) \\
+\texttt{mmw\_28g\_siw\_coupler\_v4} & 27.3--28.7 & 7p, 0.0068035 & 1.0000 (4/4) & \texttt{VALID\_PASS / PASS} & \texttt{mmw\_28g\_siw\_coupler\_v4.aedt} (\texttt{33afd7acc58c587c}) & \texttt{native.s4p} (\texttt{37fa646f7263def9}) \\
+\texttt{paper\_p04\_zhu\_mwcl2005\_uwb\_mmr\_v4} & 3.1--10.6 & 8p, 0.011611 & 1.0000 (7/7) & \texttt{VALID\_PASS / PASS} & \texttt{paper\_p04\_zhu\_mwcl2005\_uwb\_mmr\_v4.aedt} (\texttt{07c8a791f527c69e}) & \texttt{native.s2p} (\texttt{44fe90d14a24709c}) \\
+\texttt{paper\_p02\_zhang\_mwcl2007\_dualband\_blc\_v4} & 0.92--2.03 & 8p, 0.0090738 & 1.0000 (10/10) & \texttt{VALID\_PASS / PASS} & \texttt{paper\_p02\_zhang\_mwcl2007\_dualband\_blc\_v4.aedt} (\texttt{3e8dee5365a43c7e}) & \texttt{native.s4p} (\texttt{e0db8ef406b46067}) \\
+\texttt{paper\_muntoni\_access2024\_cp\_stacked\_v4} & 2.15--3.03 & 7p, 0.013551 & 1.0000 (5/5) & \texttt{VALID\_PASS / PASS} & \texttt{paper\_muntoni\_access2024\_cp\_stacked\_v4.aedt} (\texttt{e70ec3891762735f}) & \texttt{native.s1p} (\texttt{1ac3e365c2796857}) \\
+\texttt{butler\_matrix\_4x4\_v4} & 3.4--3.6 & 13p, 0.0074596 & 1.0000 (6/6) & \texttt{VALID\_PASS / PASS} & \texttt{butler\_matrix\_4x4\_v4.aedt} (\texttt{7501ead1ce6a96d9}) & \texttt{native.s8p} (\texttt{a41772cce30bb320}) \\
+\texttt{paper\_alazemi\_jmw2025\_triband\_blc\_v4} & 1.5--4.2 & 20p, 0.012083 & 0.9144 (9/12) & \texttt{VALID\_FAIL / PASS} & \texttt{paper\_alazemi\_jmw2025\_triband\_blc\_v4.aedt} (\texttt{e49bca16c60f4bb3}) & \texttt{native.s4p} (\texttt{2cc0fa4322813f9f}) \\
+\texttt{paper\_yang\_tmtt2025\_wr34\_fdc\_5\_4\_v4} & 24.85--25.15 & 12p, 0.007882 & 0.7786 (4/5) & \texttt{VALID\_FAIL / PASS} & \texttt{paper\_yang\_tmtt2025\_wr34\_fdc\_5\_4\_v4.aedt} (\texttt{d9bd195787b33534}) & \texttt{native.s2p} (\texttt{8d65ba994f3271a4}) \\
+\bottomrule
+\end{tabular}%
+}
+\caption{Nine non-array v4 reference devices solved in Ansys HFSS 2026.1 with 3D geometry audit under \texttt{runs/rf\_agent/dsh\_m4\_repro/}.}
+\label{tab:ref9}
+\end{table*}

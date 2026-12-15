@@ -1,0 +1,43 @@
+{
+  "id": "dual35-method-sequential-resonator-bias",
+  "kind": "method",
+  "layer": "L2",
+  "status": "published",
+  "title": "反射式移相器双谐振支路独立偏置与顺序调谐",
+  "summary": "以相同端口和码表复核两种先后调谐，再以同一偏压栅格对比共压和双偏置的中心可达功率。电路级预测，未经 HFSS 验证。",
+  "tags": "顺序调谐 双谐振器 独立偏置 稳态 反射式移相器 复反射系数 角域功率 顺序控压 Vilenskiy Yang",
+  "source": "runs/rf_agent/dual-hybrid-35/sequential_resonator_bias_20261129/center_reachability.json",
+  "locator": "中心偏压可达性、原生ADS端点与两个中间稳态",
+  "details": {
+    "topic": "ads",
+    "scope": "固定电桥与端面使用线性小信号数据。分离两支路直流控制是候选硬件条件。采样覆盖与制造验证单独判断。",
+    "principle": "两个调谐自由度改变复反射系数。比较两个端点和两种更新次序的中间稳态；再在同一电压域评价功率与角度的联合可达性。",
+    "initialize": "导入电桥多端口、器件和两档开关的完整复数模型。首先以原始共压128码和原生ADS的完整两端口核对。",
+    "geometry": "两只镜像反射负载中，按同一类型同时更新谐振支路。另一支路固定。共同驱动比较使用同样的电压上下限。",
+    "validation": "相邻127段在101个频点重算两种先后。扫描中心频点与功率门槛，记录空缺角域和弱角区功率。项目限于一个频率选表，带内回放。",
+    "repair": "如高档功率门槛仍有明显角度缺口，转查传输损耗及各端口失配。独立硬件验证还要加入偏置回路和贴装参考面。",
+    "literature": [
+      "https://doi.org/10.1109/IMS37964.2023.10188110",
+      "https://doi.org/10.2528/PIERC18060504"
+    ],
+    "related": [
+      "dual35-method-input-shunt-candidate-index"
+    ],
+    "files": [
+      "runs/rf_agent/dual-hybrid-35/B_fixed_bypass/board/board.aedt",
+      "runs/rf_agent/dual-hybrid-35/B_fixed_bypass/board/native.s6p",
+      "runs/rf_agent/dual-hybrid-35/dual_spdt_hfss_line_feedback_20261129/power/inputs/3/fixed_commands.csv",
+      "runs/rf_agent/dual-hybrid-35/input_shunt_candidate_index_20261129/P1_L_LQG15HS1N2B02/native_101.npz",
+      "runs/rf_agent/dual-hybrid-35/input_shunt_candidate_index_20261129/P1_L_LQG15HS1N2B02/tier_0/generated.net",
+      "runs/rf_agent/dual-hybrid-35/input_shunt_candidate_index_20261129/P1_L_LQG15HS1N2B02/tier_1/generated.net",
+      "runs/rf_agent/dual-hybrid-35/input_shunt_candidate_index_20261129/repair/manifest.json",
+      "runs/rf_agent/dual-hybrid-35/sequential_resonator_bias_20261129/center_reachability.json",
+      "runs/rf_agent/dual-hybrid-35/sequential_resonator_bias_20261129/center_reachability.py",
+      "runs/rf_agent/dual-hybrid-35/sequential_resonator_bias_20261129/replay.json",
+      "runs/rf_agent/dual-hybrid-35/sequential_resonator_bias_20261129/sequential_resonator_feedback.py",
+      "runs/rf_agent/dual-hybrid-35/sequential_resonator_bias_20261129/study_sequential.py",
+      "runs/rf_agent/dual-hybrid-35/sequential_resonator_bias_20261129/update_order_corners.npz"
+    ],
+    "notice": "电路级预测，未经 HFSS 验证"
+  }
+}

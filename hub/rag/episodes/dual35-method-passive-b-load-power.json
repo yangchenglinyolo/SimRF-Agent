@@ -1,0 +1,151 @@
+{
+  "id": "dual35-method-passive-b-load-power",
+  "layer": "L2",
+  "kind": "method",
+  "status": "published",
+  "title": "固定吸收电阻并联实测电感的功率与相位筛选",
+  "source": "runs/rf_agent/dual-hybrid-35/B_fixed_bypass/result.json",
+  "summary": "以裸板六端口计算不同无源端接条件下的输出功率上界，从原厂 S2P 按带内复阻抗归并候选。用已有整板对照挑选功率变化可测的单一物理指令。电路级预测，未经 HFSS 验证。",
+  "locator": "原生裸板、三组整板 S2P、六份 ADS 原理图与数据集、原厂器件压缩包及固定码表。",
+  "tags": "双电桥 固定吸收电阻 无源负载 输出功率上界 村田电感 切档相位",
+  "details": {
+    "topic": "passive_rf",
+    "scope": "双电桥 3.4–3.6 GHz，P1 和 P2 采用 50 Ω 参考，固定两档各 128 码。",
+    "principle": "消去固定负载端口，以各局部无源端接的入射与反射功率不等式约束输出波。",
+    "initialize": "归档原始频带数据和离散裸板 S6P、固定电压表、厂家文件及原生整板对照。",
+    "geometry": "在 B 桥两只固定电阻的原有焊盘上分别并联同一款器件，控制变量为旁路器件。",
+    "validation": "筛选时独立闭合六端口并复核原生 ADS，整板功率增量须用相同偏压和网格的 HFSS 两端口对照。",
+    "repair": "按最低高档输出、两档共同相位范围及步进筛选，另按已有基准的功率偏差选择诊断码。",
+    "cases": [
+      "dual35-intact-tandem-high-power-anchor"
+    ],
+    "files": [
+      "runs/rf_agent/dual-hybrid-35/B_fixed_bypass/ads/bias_retimed_lo/bias_retimed_lo.ds",
+      "runs/rf_agent/dual-hybrid-35/B_fixed_bypass/ads/bias_retimed_lo/generated.net",
+      "runs/rf_agent/dual-hybrid-35/B_fixed_bypass/ads/bias_retimed_lo/sch.oa",
+      "runs/rf_agent/dual-hybrid-35/B_fixed_bypass/ads/rpair_lqg15hs10ng02_0/generated.net",
+      "runs/rf_agent/dual-hybrid-35/B_fixed_bypass/ads/rpair_lqg15hs10ng02_0/rpair_lqg15hs10ng02_0.ds",
+      "runs/rf_agent/dual-hybrid-35/B_fixed_bypass/ads/rpair_lqg15hs10ng02_0/sch.oa",
+      "runs/rf_agent/dual-hybrid-35/B_fixed_bypass/ads/rpair_lqg15hs10ng02_1/generated.net",
+      "runs/rf_agent/dual-hybrid-35/B_fixed_bypass/ads/rpair_lqg15hs10ng02_1/rpair_lqg15hs10ng02_1.ds",
+      "runs/rf_agent/dual-hybrid-35/B_fixed_bypass/ads/rpair_lqg15hs10ng02_1/sch.oa",
+      "runs/rf_agent/dual-hybrid-35/B_fixed_bypass/ads/rpair_lqg15hs1n0b02_0/generated.net",
+      "runs/rf_agent/dual-hybrid-35/B_fixed_bypass/ads/rpair_lqg15hs1n0b02_0/rpair_lqg15hs1n0b02_0.ds",
+      "runs/rf_agent/dual-hybrid-35/B_fixed_bypass/ads/rpair_lqg15hs1n0b02_0/sch.oa",
+      "runs/rf_agent/dual-hybrid-35/B_fixed_bypass/ads/rpair_lqg15hs1n0b02_1/generated.net",
+      "runs/rf_agent/dual-hybrid-35/B_fixed_bypass/ads/rpair_lqg15hs1n0b02_1/rpair_lqg15hs1n0b02_1.ds",
+      "runs/rf_agent/dual-hybrid-35/B_fixed_bypass/ads/rpair_lqg15hs1n0b02_1/sch.oa",
+      "runs/rf_agent/dual-hybrid-35/B_fixed_bypass/ads/switch_a_step_local/generated.net",
+      "runs/rf_agent/dual-hybrid-35/B_fixed_bypass/ads/switch_a_step_local/sch.oa",
+      "runs/rf_agent/dual-hybrid-35/B_fixed_bypass/ads/switch_a_step_local/switch_a_step_local.ds",
+      "runs/rf_agent/dual-hybrid-35/B_fixed_bypass/board/board.aedt",
+      "runs/rf_agent/dual-hybrid-35/B_fixed_bypass/board/direct.s6p",
+      "runs/rf_agent/dual-hybrid-35/B_fixed_bypass/board/native.s6p",
+      "runs/rf_agent/dual-hybrid-35/B_fixed_bypass/board/session.json",
+      "runs/rf_agent/dual-hybrid-35/B_fixed_bypass/board/solve.conv",
+      "runs/rf_agent/dual-hybrid-35/B_fixed_bypass/fixed_commands.npz",
+      "runs/rf_agent/dual-hybrid-35/B_fixed_bypass/high02/command.json",
+      "runs/rf_agent/dual-hybrid-35/B_fixed_bypass/high02/direct.s2p",
+      "runs/rf_agent/dual-hybrid-35/B_fixed_bypass/high02/loaded.aedt",
+      "runs/rf_agent/dual-hybrid-35/B_fixed_bypass/high02/session.json",
+      "runs/rf_agent/dual-hybrid-35/B_fixed_bypass/high02/solve.conv",
+      "runs/rf_agent/dual-hybrid-35/B_fixed_bypass/load08b/command.json",
+      "runs/rf_agent/dual-hybrid-35/B_fixed_bypass/load08b/direct.s2p",
+      "runs/rf_agent/dual-hybrid-35/B_fixed_bypass/load08b/loaded.aedt",
+      "runs/rf_agent/dual-hybrid-35/B_fixed_bypass/load08b/session.json",
+      "runs/rf_agent/dual-hybrid-35/B_fixed_bypass/load08b/solve.conv",
+      "runs/rf_agent/dual-hybrid-35/B_fixed_bypass/load09b/command.json",
+      "runs/rf_agent/dual-hybrid-35/B_fixed_bypass/load09b/direct.s2p",
+      "runs/rf_agent/dual-hybrid-35/B_fixed_bypass/load09b/loaded.aedt",
+      "runs/rf_agent/dual-hybrid-35/B_fixed_bypass/load09b/session.json",
+      "runs/rf_agent/dual-hybrid-35/B_fixed_bypass/load09b/solve.conv",
+      "runs/rf_agent/dual-hybrid-35/B_fixed_bypass/method/device_models.py",
+      "runs/rf_agent/dual-hybrid-35/B_fixed_bypass/method/dual_hybrid_fixed_shunt.py",
+      "runs/rf_agent/dual-hybrid-35/B_fixed_bypass/method/passive_load_power.py",
+      "runs/rf_agent/dual-hybrid-35/B_fixed_bypass/method/passive_load_review.py",
+      "runs/rf_agent/dual-hybrid-35/B_fixed_bypass/method/tandem_passive_load_screen.py",
+      "runs/rf_agent/dual-hybrid-35/B_fixed_bypass/parts/LQG15HS_02.zip",
+      "runs/rf_agent/dual-hybrid-35/B_fixed_bypass/parts/source.json",
+      "runs/rf_agent/dual-hybrid-35/B_fixed_bypass/protocol.json",
+      "runs/rf_agent/dual-hybrid-35/B_fixed_bypass/result.json",
+      "runs/rf_agent/dual-hybrid-35/B_fixed_bypass/selection.json",
+      "runs/rf_agent/dual-hybrid-35/B_fixed_bypass/signals.npz"
+    ],
+    "passive_load_screen": {
+      "protocol": "runs/rf_agent/dual-hybrid-35/B_fixed_bypass/protocol.json",
+      "selection": "runs/rf_agent/dual-hybrid-35/B_fixed_bypass/selection.json",
+      "result": "runs/rf_agent/dual-hybrid-35/B_fixed_bypass/result.json",
+      "bank": "runs/rf_agent/dual-hybrid-35/B_fixed_bypass/signals.npz",
+      "board": "runs/rf_agent/dual-hybrid-35/B_fixed_bypass/board/native.s6p",
+      "direct": "runs/rf_agent/dual-hybrid-35/B_fixed_bypass/board/direct.s6p",
+      "board_project": "runs/rf_agent/dual-hybrid-35/B_fixed_bypass/board/board.aedt",
+      "board_session": "runs/rf_agent/dual-hybrid-35/B_fixed_bypass/board/session.json",
+      "board_convergence": "runs/rf_agent/dual-hybrid-35/B_fixed_bypass/board/solve.conv",
+      "source": "runs/rf_agent/dual-hybrid-35/B_fixed_bypass/parts/source.json",
+      "archive": "runs/rf_agent/dual-hybrid-35/B_fixed_bypass/parts/LQG15HS_02.zip",
+      "parent_bank": "runs/rf_agent/dual-hybrid-35/B_fixed_bypass/fixed_commands.npz",
+      "controls": {
+        "load08b": {
+          "configuration": "runs/rf_agent/dual-hybrid-35/B_fixed_bypass/load08b/command.json",
+          "session": "runs/rf_agent/dual-hybrid-35/B_fixed_bypass/load08b/session.json",
+          "convergence": "runs/rf_agent/dual-hybrid-35/B_fixed_bypass/load08b/solve.conv",
+          "project": "runs/rf_agent/dual-hybrid-35/B_fixed_bypass/load08b/loaded.aedt",
+          "direct": "runs/rf_agent/dual-hybrid-35/B_fixed_bypass/load08b/direct.s2p"
+        },
+        "load09b": {
+          "configuration": "runs/rf_agent/dual-hybrid-35/B_fixed_bypass/load09b/command.json",
+          "session": "runs/rf_agent/dual-hybrid-35/B_fixed_bypass/load09b/session.json",
+          "convergence": "runs/rf_agent/dual-hybrid-35/B_fixed_bypass/load09b/solve.conv",
+          "project": "runs/rf_agent/dual-hybrid-35/B_fixed_bypass/load09b/loaded.aedt",
+          "direct": "runs/rf_agent/dual-hybrid-35/B_fixed_bypass/load09b/direct.s2p"
+        },
+        "high02": {
+          "configuration": "runs/rf_agent/dual-hybrid-35/B_fixed_bypass/high02/command.json",
+          "session": "runs/rf_agent/dual-hybrid-35/B_fixed_bypass/high02/session.json",
+          "convergence": "runs/rf_agent/dual-hybrid-35/B_fixed_bypass/high02/solve.conv",
+          "project": "runs/rf_agent/dual-hybrid-35/B_fixed_bypass/high02/loaded.aedt",
+          "direct": "runs/rf_agent/dual-hybrid-35/B_fixed_bypass/high02/direct.s2p"
+        }
+      },
+      "ads": {
+        "base": [
+          {
+            "netlist": "runs/rf_agent/dual-hybrid-35/B_fixed_bypass/ads/bias_retimed_lo/generated.net",
+            "dataset": "runs/rf_agent/dual-hybrid-35/B_fixed_bypass/ads/bias_retimed_lo/bias_retimed_lo.ds",
+            "schematic": "runs/rf_agent/dual-hybrid-35/B_fixed_bypass/ads/bias_retimed_lo/sch.oa"
+          },
+          {
+            "netlist": "runs/rf_agent/dual-hybrid-35/B_fixed_bypass/ads/switch_a_step_local/generated.net",
+            "dataset": "runs/rf_agent/dual-hybrid-35/B_fixed_bypass/ads/switch_a_step_local/switch_a_step_local.ds",
+            "schematic": "runs/rf_agent/dual-hybrid-35/B_fixed_bypass/ads/switch_a_step_local/sch.oa"
+          }
+        ],
+        "LQG15HS1N0B02.s2p": [
+          {
+            "netlist": "runs/rf_agent/dual-hybrid-35/B_fixed_bypass/ads/rpair_lqg15hs1n0b02_0/generated.net",
+            "dataset": "runs/rf_agent/dual-hybrid-35/B_fixed_bypass/ads/rpair_lqg15hs1n0b02_0/rpair_lqg15hs1n0b02_0.ds",
+            "schematic": "runs/rf_agent/dual-hybrid-35/B_fixed_bypass/ads/rpair_lqg15hs1n0b02_0/sch.oa"
+          },
+          {
+            "netlist": "runs/rf_agent/dual-hybrid-35/B_fixed_bypass/ads/rpair_lqg15hs1n0b02_1/generated.net",
+            "dataset": "runs/rf_agent/dual-hybrid-35/B_fixed_bypass/ads/rpair_lqg15hs1n0b02_1/rpair_lqg15hs1n0b02_1.ds",
+            "schematic": "runs/rf_agent/dual-hybrid-35/B_fixed_bypass/ads/rpair_lqg15hs1n0b02_1/sch.oa"
+          }
+        ],
+        "LQG15HS10NG02.s2p": [
+          {
+            "netlist": "runs/rf_agent/dual-hybrid-35/B_fixed_bypass/ads/rpair_lqg15hs10ng02_0/generated.net",
+            "dataset": "runs/rf_agent/dual-hybrid-35/B_fixed_bypass/ads/rpair_lqg15hs10ng02_0/rpair_lqg15hs10ng02_0.ds",
+            "schematic": "runs/rf_agent/dual-hybrid-35/B_fixed_bypass/ads/rpair_lqg15hs10ng02_0/sch.oa"
+          },
+          {
+            "netlist": "runs/rf_agent/dual-hybrid-35/B_fixed_bypass/ads/rpair_lqg15hs10ng02_1/generated.net",
+            "dataset": "runs/rf_agent/dual-hybrid-35/B_fixed_bypass/ads/rpair_lqg15hs10ng02_1/rpair_lqg15hs10ng02_1.ds",
+            "schematic": "runs/rf_agent/dual-hybrid-35/B_fixed_bypass/ads/rpair_lqg15hs10ng02_1/sch.oa"
+          }
+        ]
+      }
+    },
+    "notice": "电路级预测，未经 HFSS 验证"
+  }
+}

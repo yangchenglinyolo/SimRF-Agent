@@ -1,0 +1,20 @@
+{
+  "schema": "rfdesignbench.agent_version.v1",
+  "version": "v0.7.1",
+  "timestamp": "2026-12-12T08:53:17.131165+00:00",
+  "title": "Baseline before general-purpose optional RF tools",
+  "summary": "Snapshot baseline before adding rf_microstrip_calc, rf_layout_preflight, and rf_circuit_prescreen",
+  "evidence": "Pre-edit baseline snapshot",
+  "files": [
+    {
+      "path": "rf_agent/capabilities.py",
+      "sha256": "6ec78eb790d444ae35954fb97edcb93a9307c1acdd41182b41d74484f5254368",
+      "bytes": 174227
+    },
+    {
+      "path": "rf_agent/integrations/dsh/plugin.test.mjs",
+      "sha256": "c8dbe3ad8e8e6f21863df4d9dceae0a3b61570ef2be91e8e8c5b555bf8f14824",
+      "bytes": 10813
+    }
+  ]
+}

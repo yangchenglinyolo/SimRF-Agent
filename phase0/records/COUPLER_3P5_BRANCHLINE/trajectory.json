@@ -1,0 +1,33 @@
+{
+  "trajectory_id": "COUPLER_3P5_BRANCHLINE__traj__001",
+  "design_id": "COUPLER_3P5_BRANCHLINE",
+  "baseline_result_id": "COUPLER_3P5_BRANCHLINE__result__run001",
+  "events": [
+    {
+      "event_id": "e000",
+      "type": "baseline_hfss_result",
+      "result_id": "COUPLER_3P5_BRANCHLINE__result__run001",
+      "status": "observed"
+    },
+    {
+      "event_id": "e001",
+      "type": "controlled_fault",
+      "fault_id": "branchline_port_role_swap",
+      "fault": {
+        "kind": "port_mapping",
+        "change": "swap P2 and P3 roles in the task interpretation",
+        "requires_hfss_resolve": true
+      },
+      "status": "defined"
+    },
+    {
+      "event_id": "e002",
+      "type": "repair_proposal",
+      "action": "restore_port_role_map_from_DesignSpec",
+      "parameter": "ports",
+      "status": "candidate",
+      "verification_status": "pending_hfss_resolve"
+    }
+  ],
+  "acceptance_note": "故障与修正轨迹已建立为可执行记录。故障注入后的电性能结果必须在 HFSS 重新求解并导出新的 .s4p 后补齐。"
+}

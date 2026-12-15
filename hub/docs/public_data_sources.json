@@ -1,0 +1,74 @@
+[
+  {
+    "name": "Touchstone official specification",
+    "type": "standard",
+    "source": "https://www.ibis.org/specs/",
+    "suggested_use": "Format conventions; port ordering and reference impedance",
+    "origin": "reference",
+    "license_note": "Review standard copyright; link instead of redistributing"
+  },
+  {
+    "name": "openEMS directional coupler",
+    "type": "simulation example",
+    "source": "https://github.com/thliebig/openEMS/blob/master/matlab/examples/transmission_lines/directional_coupler.m",
+    "suggested_use": "Four-port coupler template and reproducible S-parameter simulation",
+    "origin": "fullwave_simulation_if_rerun",
+    "license_note": "Check repo and example license before redistribution"
+  },
+  {
+    "name": "openEMS microstrip examples",
+    "type": "simulation example",
+    "source": "https://github.com/js216/openEMS_examples",
+    "suggested_use": "geometry and intentional discontinuity test cases",
+    "origin": "fullwave_simulation_if_rerun",
+    "license_note": "Verify license at selected revision"
+  },
+  {
+    "name": "PyAEDT examples",
+    "type": "code examples",
+    "source": "https://github.com/ansys/pyaedt-examples",
+    "suggested_use": "HFSS creation and Touchstone export",
+    "origin": "reference",
+    "license_note": "Check project license"
+  },
+  {
+    "name": "scikit-rf",
+    "type": "analysis library",
+    "source": "https://github.com/scikit-rf/scikit-rf",
+    "suggested_use": "S-parameter normalization and network checks",
+    "origin": "reference",
+    "license_note": "BSD-3-Clause (check pinned version)"
+  },
+  {
+    "name": "LibreVNA measurements",
+    "type": "real measurement files",
+    "source": "https://github.com/jankae/LibreVNA/tree/master/Documentation/Measurements",
+    "suggested_use": "S-parameter measurement import and calibration metadata",
+    "origin": "measurement",
+    "license_note": "Verify data licensing and redistribution separately"
+  },
+  {
+    "name": "S-parameter conformance corpus",
+    "type": "labelled synthetic",
+    "source": "https://huggingface.co/datasets/nickh007/sparam-conformance",
+    "suggested_use": "Verifier unit tests for invalid networks",
+    "origin": "synthetic",
+    "license_note": "CC-BY-4.0 claimed on dataset page; verify and attribute"
+  },
+  {
+    "name": "Exact_HF",
+    "type": "HFSS material dataset",
+    "source": "https://github.com/DrTissot/Exact_HF",
+    "suggested_use": "material extraction example, wideband S-parameters",
+    "origin": "fullwave_simulation",
+    "license_note": "Verify repository data license"
+  },
+  {
+    "name": "JLCPCB board capabilities",
+    "type": "fabrication rules",
+    "source": "https://jlcpcb.com/capabilities/pcb-capabilities/",
+    "suggested_use": "process-specific DFM parameter source",
+    "origin": "reference",
+    "license_note": "Do not interpret as universal process specifications"
+  }
+]

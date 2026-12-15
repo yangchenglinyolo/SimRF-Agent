@@ -59,7 +59,7 @@ def _list_dsh_sessions():
             "session_id": entry.name,
             "title": meta.get("title") or entry.name,
             "device_id": meta.get("device_id"),
-            "model": meta.get("model") or "default",
+            "model": meta.get("model") or "magpie/default",
             "phase": meta.get("phase") or ("live" if events_path.is_file() else "archived"),
             "status": meta.get("status") or ("completed" if stream_path.is_file() else "pending"),
             "started_at": meta.get("started_at"),

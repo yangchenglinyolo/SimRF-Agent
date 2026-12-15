@@ -1,0 +1,32 @@
+{
+  "task_id": "SM-DEV-002",
+  "baseline": {
+    "model_path": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\passive-designs-20261126\\open_match\\open_match.aedt",
+    "model_sha256": "523571ad0228e712cf7ce2b3e97f29cc85cb529d56705d7e54b3b6c09edda9df",
+    "touchstone_path": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\passive-designs-20261126\\open_match\\native.s2p",
+    "touchstone_sha256": "da6d760e70cd751f76a8ba592986c088f53d203649fc13f6f5717dc51518e3ee",
+    "geometry_ir": {
+      "design_id": "open_match",
+      "revision": 1,
+      "topology": "single_stub_matching_2p4",
+      "units": "mm",
+      "parameters": {
+        "stub_length_mm": 6.9,
+        "line_d_mm": 25.8,
+        "stub_width_mm": 1.6,
+        "short_via": false
+      }
+    },
+    "convergence": {
+      "file": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\passive-designs-20261126\\open_match\\solve.conv",
+      "converged": true,
+      "passes": 8,
+      "delta_s": 0.012441,
+      "target": 0.02,
+      "consecutive": 2,
+      "required_consecutive": 2,
+      "gate_passed": true
+    }
+  },
+  "interventions": {}
+}

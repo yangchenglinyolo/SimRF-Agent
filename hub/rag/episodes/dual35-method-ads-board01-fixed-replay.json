@@ -1,0 +1,69 @@
+{
+  "id": "dual35-method-ads-board01-fixed-replay",
+  "layer": "L2",
+  "kind": "method",
+  "status": "published",
+  "title": "board01 印制电桥六端口接入 ADS 的双档固定码表共同相位复算",
+  "source": "runs/rf_agent/dual-hybrid-35/ads_fixed_replay_20261129/manifest.json",
+  "locator": "board01 原生 S6P 与两份 ADS 原生数据集的 SweepState.SP1.SP 结果块",
+  "summary": "核对 HFSS 印制板和六端口，从两档 ADS 原生复数矩阵逐码复算低档、高档和共同相位覆盖。记录关联逐码整板队列关闭时的原生证据。电路级预测，未经 HFSS 验证。",
+  "tags": "board01 ADS HFSS S6P 固定码表 共同相位 低档 高档 相位参考 380度 双电桥 native dataset 256 states",
+  "details": {
+    "topic": "ads",
+    "scope": "3.4–3.6 GHz，P1、P2 均取 50 Ω，低档与高档各采用相同指令顺序。",
+    "principle": "以低档码零和高低档码零的相对相位为跨频基准，将两组有序相位区间放在同一参考面，逐频求交集。",
+    "initialize": "在 3.5 GHz 冻结两组各 128 个指令，沿频率向两侧延续码零基准，再沿固定码序展开。",
+    "geometry": "使用同一个 HFSS 印制板六端口，外接两端口与四个器件终端的位置和顺序来自原始板工程及 ADS 网表。",
+    "validation": "从两个 ADS 原生结果块重读复数 S 矩阵，核对冻结数据、逐频覆盖及 HFSS 关闭记录的哈希。电路级预测，未经 HFSS 验证。",
+    "repair": "几何变化时重新提取 HFSS 印制板六端口。电路负载变化时在 ADS 使用原固定码表，并先核对码零参考。",
+    "cases": [
+      "dual35-printed-tandem-six-board01"
+    ],
+    "notice": "电路级预测，未经 HFSS 验证",
+    "ads_fixed_board_replay": {
+      "board": "runs/rf_agent/dual-hybrid-35/tandem_em/board01/board.aedt",
+      "s6p": "runs/rf_agent/dual-hybrid-35/tandem_em/board01/native.s6p",
+      "tiers": [
+        {
+          "dataset": "runs/rf_agent/dual-hybrid-35/ads_fixed_replay_20261129/ads_tier_0/six_board01_lo.ds",
+          "netlist": "runs/rf_agent/dual-hybrid-35/ads_fixed_replay_20261129/ads_tier_0/generated.net",
+          "log": "runs/rf_agent/dual-hybrid-35/ads_fixed_replay_20261129/ads_tier_0/circv8fey2m_.ckt.out"
+        },
+        {
+          "dataset": "runs/rf_agent/dual-hybrid-35/ads_fixed_replay_20261129/ads_tier_1/six_board01_hi.ds",
+          "netlist": "runs/rf_agent/dual-hybrid-35/ads_fixed_replay_20261129/ads_tier_1/generated.net",
+          "log": "runs/rf_agent/dual-hybrid-35/ads_fixed_replay_20261129/ads_tier_1/circlbe5ecql.ckt.out"
+        }
+      ],
+      "coverage": "runs/rf_agent/dual-hybrid-35/ads_fixed_replay_20261129/coverage.json",
+      "manifest": "runs/rf_agent/dual-hybrid-35/ads_fixed_replay_20261129/manifest.json",
+      "bank": "runs/rf_agent/dual-hybrid-35/ads_fixed_replay_20261129/ads_replay.npz",
+      "closure": "runs/rf_agent/dual-hybrid-35/ads_fixed_replay_20261129/per_code_hfss/fixed_table_dispatch_closed.json",
+      "snapshot": "runs/rf_agent/dual-hybrid-35/ads_fixed_replay_20261129/per_code_hfss/666cbeea4610a803da4efbc87fe8546ba36d34137781a898b61d36e5165b5adf.json",
+      "last_model": "runs/rf_agent/dual-hybrid-35/ads_fixed_replay_20261129/per_code_hfss/SC0_039_3400-3500-3600_a1.aedt",
+      "last_export": "runs/rf_agent/dual-hybrid-35/ads_fixed_replay_20261129/per_code_hfss/direct.s2p"
+    },
+    "files": [
+      "runs/rf_agent/dual-hybrid-35/ads_fixed_replay_20261129/ads_replay.npz",
+      "runs/rf_agent/dual-hybrid-35/ads_fixed_replay_20261129/ads_tier_0/circv8fey2m_.ckt.out",
+      "runs/rf_agent/dual-hybrid-35/ads_fixed_replay_20261129/ads_tier_0/generated.net",
+      "runs/rf_agent/dual-hybrid-35/ads_fixed_replay_20261129/ads_tier_0/six_board01_lo.ds",
+      "runs/rf_agent/dual-hybrid-35/ads_fixed_replay_20261129/ads_tier_1/circlbe5ecql.ckt.out",
+      "runs/rf_agent/dual-hybrid-35/ads_fixed_replay_20261129/ads_tier_1/generated.net",
+      "runs/rf_agent/dual-hybrid-35/ads_fixed_replay_20261129/ads_tier_1/six_board01_hi.ds",
+      "runs/rf_agent/dual-hybrid-35/ads_fixed_replay_20261129/coverage.csv",
+      "runs/rf_agent/dual-hybrid-35/ads_fixed_replay_20261129/coverage.json",
+      "runs/rf_agent/dual-hybrid-35/ads_fixed_replay_20261129/coverage_from_ads.py",
+      "runs/rf_agent/dual-hybrid-35/ads_fixed_replay_20261129/manifest.json",
+      "runs/rf_agent/dual-hybrid-35/ads_fixed_replay_20261129/methods/ads_board_replay.py",
+      "runs/rf_agent/dual-hybrid-35/ads_fixed_replay_20261129/per_code_hfss/666cbeea4610a803da4efbc87fe8546ba36d34137781a898b61d36e5165b5adf.json",
+      "runs/rf_agent/dual-hybrid-35/ads_fixed_replay_20261129/per_code_hfss/SC0_039_3400-3500-3600_a1.aedt",
+      "runs/rf_agent/dual-hybrid-35/ads_fixed_replay_20261129/per_code_hfss/direct.s2p",
+      "runs/rf_agent/dual-hybrid-35/ads_fixed_replay_20261129/per_code_hfss/fixed_table_dispatch_closed.json",
+      "runs/rf_agent/dual-hybrid-35/ads_fixed_replay_20261129/replay_ads_fixed_board01.py",
+      "runs/rf_agent/dual-hybrid-35/ads_fixed_replay_20261129/rule_source_review.json",
+      "runs/rf_agent/dual-hybrid-35/tandem_em/board01/board.aedt",
+      "runs/rf_agent/dual-hybrid-35/tandem_em/board01/native.s6p"
+    ]
+  }
+}

@@ -1,0 +1,81 @@
+# Product headless profile. Its only model-facing capability is the native read tool.
+- id: llm-deepseek
+  disabled: true
+- id: llm-pi-ai
+  config:
+    providers:
+      rf-local:
+        apiKeyEnv: RF_LOOPBACK_PLACEHOLDER
+        api: openai-completions
+        baseURL: !!js process.env.RF_LOCAL_ENDPOINT
+        streamIdleTimeoutMs: 120000
+        compat:
+          supportsStore: false
+          supportsDeveloperRole: false
+          supportsStrictMode: false
+          supportsReasoningEffort: false
+          maxTokensField: max_tokens
+          chatTemplateKwargs:
+            enable_thinking: false
+        retryPolicy:
+          mode: normal
+          maxRetries: 0
+        models:
+          - id: !!js process.env.RF_LOCAL_MODEL
+            contextWindow: !!js Number(process.env.RF_LOCAL_CONTEXT)
+            maxTokens: 512
+            reasoningEfforts: false
+- id: agent-default-model
+  config:
+    provider: rf-local
+    model: !!js process.env.RF_LOCAL_MODEL
+- id: system-prompt
+  config:
+    personaPrefix: "Call the provided tool to obtain the data the user requests. After a successful result, answer from that result."
+    includeHarnessIdentity: false
+    includeRuntimeContext: false
+- id: session-persistence-jsonl
+  config:
+    root: !!js process.env.RF_SESSION_DIR
+    compression: none
+- id: session-title-llm
+  disabled: true
+- id: agent-instructions
+  disabled: true
+- id: skill-filesystem
+  disabled: true
+- id: tool-fs
+  config:
+    read: true
+    readImage: false
+    write: false
+    edit: false
+    applyPatch: false
+- id: tool-fs-search
+  disabled: true
+- id: tool-bash
+  disabled: true
+- id: tool-pwsh
+  disabled: true
+- id: tool-jobs
+  disabled: true
+- id: tool-skill
+  disabled: true
+- id: tool-agent-team
+  disabled: true
+- id: tool-subagent-control
+  disabled: true
+- id: tool-subagent
+  disabled: true
+- id: tool-subagent-fork
+  disabled: true
+- id: tool-workflow
+  disabled: true
+- id: tool-todo
+  disabled: true
+- id: tool-goal
+  disabled: true
+- id: tool-web
+  disabled: true
+- id: tool-working-directory
+  disabled: true

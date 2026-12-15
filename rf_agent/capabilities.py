@@ -18,8 +18,11 @@ import uuid
 from jsonschema import Draft202012Validator
 import numpy as np
 
-from . import builder, device_families, feedback_loop, jobs, m1_m4_tools, web_data
+from . import builder, device_families, feedback_loop, general_rf_tools, jobs, m1_m4_tools, web_data
 from .conversation import MAX_MESSAGE_CHARS, MAX_TURNS
+from .trial_advice import advise
+from .field_diagnostics import inspect_fields
+from .field_job import submit as submit_field_export
 from .tool_policy import ID, ToolError, ToolPolicy, host_policy, unique_object
 
 
@@ -94,7 +97,13 @@ def _job_output(job, *, include_result=True):
     if hashlib.sha256(raw).hexdigest() != job["result_sha256"]:
         raise ValueError("The job result no longer matches its recorded SHA-256")
     result = json.loads(raw)
-    if job["kind"] == "build":
+    if job["kind"] == "field_export":
+        dest = (builder.ARCHIVE / job["id"]).resolve()
+        if (Path(result["archive_dir"]).resolve() != dest or result["source_run"] != job["payload"]["run_id"]
+                or result["field_sha256"] != m1_m4_tools.sha256_file(dest / "field_samples.json")):
+            raise ValueError("Field export receipt does not match archived data")
+        output.update(result)
+    elif job["kind"] == "build":
         if result["run_id"] != job["id"]:
             raise ValueError("Native build receipt refers to a different run")
         verified = feedback_loop.inspect_run(builder.ARCHIVE / job["id"])
@@ -1536,7 +1545,22 @@ def _m1_validity_gate(policy, device_id=None, archive_dir=None, max_delta_s=0.02
         raise _fail("INVALID_INPUT", str(exc)[:240], "custom_spec" if custom_spec is not None else "archive_dir") from exc
 
 
-def _trial_digest(policy, job_id=None, archive_dir=None, device_id=None, custom_spec=None, require_3d_audit=None):
+def _diagnostic_options(verdict, device_id):
+    # Discovery only. Never dispatch, consume budget or change gate results.
+    if verdict in ("VALID_FAIL", "VALID_FAIL_UNAUDITED"):
+        choices = ["inspect limiting frequency and reference planes"]
+        if device_id in m1_m4_tools.M4_NON_ARRAY_DEVICES:
+            choices.append("rf_m2_diagnose")
+    elif verdict in ("VALID_PASS", "VALID_PASS_UNAUDITED"):
+        choices = ["review archived evidence"]
+    elif verdict == "VALID_SPEC_UNKNOWN":
+        choices = ["supply a spec for evaluation"]
+    else:
+        choices = ["inspect model checks and convergence"]
+    return {"optional": True, "choices": choices}
+
+
+def _trial_digest(policy, job_id=None, archive_dir=None, device_id=None, custom_spec=None, require_3d_audit=None, include_options=False):
     if job_id is None and archive_dir is None:
         raise _fail("INVALID_INPUT", "Provide at least one of job_id or archive_dir", "job_id")
     scope = policy.queue_scope if policy.readable_runs is not None else None
@@ -1639,6 +1663,7 @@ def _trial_digest(policy, job_id=None, archive_dir=None, device_id=None, custom_
             "touchstone_sha256": arts.get("touchstone_sha256"),
         },
         "next_action": next_act,
+        **({"options": _diagnostic_options(verdict, device_id)} if include_options else {}),
     }
 
 
@@ -1880,7 +1905,42 @@ def _submit_m4_trial(policy, device_id, trial_name, parameter_overrides, base_ar
 
 
 # Each entry is the contract, handler and policy metadata for one tool.
+_TRIAL_CHOICE = _object({
+    "name": {"type":"string", "minLength":1, "maxLength":80},
+    "parameter": {"type":"string", "minLength":1, "maxLength":80},
+    "value_mm": {"type":"number", "minimum":-10000, "maximum":10000},
+    "cost": {"type":"integer", "minimum":1, "maximum":50},
+    "predictions": {"type":"object", "minProperties":2, "maxProperties":12,
+                    "additionalProperties":{"type":"integer", "enum":[-1,0,1]},
+                    "description":"Hypothesis to predicted direction for a common observable (-1, 0, 1)."},
+}, ("name", "parameter", "value_mm", "predictions"))
+
 _TOOLS = {
+    "rf_trial_advice": Tool(
+        "Optional read-only memory over explicitly named M4 archives. Compares verified one-variable pairs. Optionally rank user-proposed alternatives by hypothesis separation per solve. Does not select, submit or change acceptance.",
+        _object({"device_id": _M4_DEVICE,
+                 "archive_dir": {"type":"string", "minLength":1, "maxLength":240},
+                 "trial_archive_dirs": {"type":"array", "maxItems":8, "uniqueItems":True,
+                                        "items":{"type":"string", "minLength":1,"maxLength":240}},
+                 "remaining_solves": {"type":"integer", "minimum":0, "maximum":50},
+                 "candidates": {"type":"array", "maxItems":12, "items":_TRIAL_CHOICE}},
+                ("device_id","archive_dir")), advise, {"status": {"type":"string"}}),
+    "rf_field_export": Tool(
+        "Optional queued postprocessing of a saved native job copy. One matched excitation at 1 W, 0 deg. No solve. Pass completed archive_dir to rf_field_compare.",
+        _object({"run_id": {"type": "string", "pattern": "^j_[0-9a-f]{18}$"}, "request_id": _ID,
+                 "quantity": {"type":"string", "enum": ["E", "H", "Jsurf"]}, "solution": {"type":"string", "maxLength":128},
+                 "frequency_ghz": _FREQUENCY, "excitation": {"type":"string", "maxLength":64},
+                 "component": {"type":"string", "enum":["x","y","z"]},
+                 "points_mm": {"type":"array", "minItems":1,"maxItems":512,
+                               "items":{"type":"array", "items":{"type":"number"}, "minItems":3,"maxItems":3}}},
+                ("run_id","request_id","quantity","solution","frequency_ghz","excitation","component","points_mm")),
+        submit_field_export, _JOB, ("queue","solver","archive"), lambda args: 0),
+    "rf_field_compare": Tool(
+        "Optional, read-only. Inspect saved field_samples.json or compare two HFSS samples on identical coordinates. No solve or acceptance decision.",
+        _object({"archive_dir": {"type": "string", "minLength": 1, "maxLength": 240},
+                 "compare_dir": {"type": "string", "minLength": 1, "maxLength": 240},
+                 "limit": {"type": "integer", "minimum": 1, "maximum": 20}}, ("archive_dir",)),
+        inspect_fields, {"status": {"type": "string"}}),
     "rf_m4_list_devices": Tool(
         "M4 non-array complex/mmWave/IEEE device catalog (exact 9 devices; arrays excluded) with live HFSS reproduction and 3D audit status.",
         _object({"archive_scope": _ID}),
@@ -1909,8 +1969,9 @@ _TOOLS = {
         },
     ),
     "rf_trial_digest": Tool(
-        "One-shot read-only post-solve digest: merges rf_job_status + rf_m1_validity_gate (with optional custom_spec) into a compact <3KB verdict, tightest metric, SHA-256 artifacts, and next_action.",
+        "Set include_options=true for optional follow-ups. One-shot read-only post-solve digest: merges rf_job_status + rf_m1_validity_gate (with optional custom_spec) into a compact <3KB verdict, tightest metric, SHA-256 artifacts, and next_action.",
         _object({
+            "include_options": {"type": "boolean"},
             "job_id": {"type": "string", "pattern": r"^j_[0-9a-f]{18}$(?![\s\S])"},
             "archive_dir": {"type": "string", "minLength": 1, "maxLength": 240},
             "device_id": _M4_DEVICE,
@@ -2458,6 +2519,21 @@ _TOOLS = {
         }, ("job_id",)),
         _job_status,
         _JOB,
+    ),
+    "rf_design_assist": Tool(
+        "Optional fused read-only RF design assistant. Actions & payload keys: "
+        "(1) action='microstrip': {freq_ghz, z0_ohm (number or list) | width_mm/widths_mm | (z0e_ohm,z0o_ohm) | (length_mm,freqs_ghz), optional er,h_mm,t_mm,tand}; "
+        "(2) action='preflight': {board_mm:[xmin,ymin,xmax,ymax], traces:[{name,width_mm,points}], ports:[{name,axis:'X'|'Y',x,y,width}], optional vias,resistors,lc}; "
+        "(3) action='prescreen': 1D {n_ports:2..6, start_ghz, stop_ghz, points, elements:[...], optional bands, sweep, optimize} OR 2.5D {geometry:{board_mm,traces,ports,...}, start_ghz, stop_ghz, points, optional substrate, bands, optimize:true|{max_evals}}; "
+        "(4) action='diagnose': {touchstone_path|artifact_id, bands:[{name,band_ghz:[lo,hi],...gates}]} (active-trial HFSS Touchstone readout with isolation dips & physical alerts); "
+        "(5) action='calibrate': {touchstone_path|artifact_id, geometry, bands, optional substrate} (HFSS-calibrated 2.5D Space-Mapping surrogate & candidate geometry sensitivity advice). "
+        "Circuit/extrapolation outputs are advisory only, never HFSS verified.",
+        _object({
+            "action": {"type": "string", "enum": ["microstrip", "preflight", "prescreen", "diagnose", "calibrate"]},
+            "payload": {"type": "object"},
+        }, ("action", "payload")),
+        general_rf_tools.handle_design_assist,
+        {"action": {"type": "string"}, "status": {"type": "string"}},
     ),
 }
 

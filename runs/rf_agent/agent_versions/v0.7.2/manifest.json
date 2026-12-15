@@ -1,0 +1,30 @@
+{
+  "schema": "rfdesignbench.agent_version.v1",
+  "version": "v0.7.2",
+  "timestamp": "2026-12-12T08:56:15.242131+00:00",
+  "title": "Add general-purpose optional RF tools",
+  "summary": "Added rf_microstrip_calc, rf_layout_preflight, and rf_circuit_prescreen as low-friction optional read-only tools and updated DSH plugin tests",
+  "evidence": "pytest tests/test_general_rf_tools.py tests/test_p0_optional.py: 8 passed; node --test plugin.test.mjs: 6 passed",
+  "files": [
+    {
+      "path": "rf_agent/general_rf_tools.py",
+      "sha256": "07c33d5064b28a469fde36d178184e2f89adf333cb68b60bafb6d99d75004708",
+      "bytes": 20499
+    },
+    {
+      "path": "rf_agent/capabilities.py",
+      "sha256": "f52a2223748d4e0fbdc2ba91f7e357d431a3458400cd22b68f3447dd4e4f6301",
+      "bytes": 177333
+    },
+    {
+      "path": "rf_agent/integrations/dsh/plugin.test.mjs",
+      "sha256": "dd48e55bfe23c610eb02bb5107ff356f85a60a67229c31ad2e3a11ae6fdf9b72",
+      "bytes": 10887
+    },
+    {
+      "path": "tests/test_general_rf_tools.py",
+      "sha256": "2cc64680fd9ed4ae6c84ca4a59c57a1f0adeaa237817cfc7da0aaa6ff231a8d4",
+      "bytes": 3859
+    }
+  ]
+}

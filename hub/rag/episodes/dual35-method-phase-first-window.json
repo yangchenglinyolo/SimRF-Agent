@@ -1,0 +1,30 @@
+{
+  "id": "dual35-method-phase-first-window",
+  "layer": "L2",
+  "kind": "method",
+  "status": "published",
+  "title": "固定频带与功率指令下的共同相位优先判读",
+  "source": "runs/rf_agent/dual-hybrid-35/phase_priority_method/phase_priority_result.json",
+  "locator": "窄带固定码表与八个首末码完整板",
+  "summary": "先按共同端口参考面核对展开轨迹的单调性、覆盖与缺码，再检查合格区间的输送功率范围。",
+  "tags": "双电桥 共同移相 功率下限 功率上限 固定频带 有序绕行 端点",
+  "details": {
+    "topic": "passive_rf",
+    "scope": "固定码表、两种以上功率档及共同端口参考面。",
+    "principle": "使用相同参考面对各档按码序展开，允许整周平移后求有序区间交集；单档跨度及单一高功率样点各自保留。",
+    "initialize": "先明确入射功率归一化、负载、频带及相位优先级，在中心一次确定指令。",
+    "geometry": "改变一项物理量后读回两档各自的器件、铜几何与端口。",
+    "validation": "将稀疏码的估计与完整 128 码区分，失序或绕行未分辨处留空。端点改动仅以复传输之比的主值计入。",
+    "repair": "按高低端点的相对移动定位相位缺口，随后按同功率档的已算内部码验证绕行和步长。",
+    "cases": [
+      "dual35-phase-first-l1-screen",
+      "dual35-phase-first-endpoints",
+      "dual35-intermediate-power-corrected"
+    ],
+    "files": [
+      "runs/rf_agent/dual-hybrid-35/phase_priority_method/phase_priority_result.json",
+      "runs/rf_agent/dual-hybrid-35/phase_priority_method/phase_first_l1_plan.json",
+      "runs/rf_agent/dual-hybrid-35/phase_priority_method/phase_first_l1_result.json"
+    ]
+  }
+}

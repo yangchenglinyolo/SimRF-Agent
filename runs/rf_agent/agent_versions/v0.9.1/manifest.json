@@ -1,0 +1,30 @@
+{
+  "schema": "rfdesignbench.agent_version.v1",
+  "version": "v0.9.1",
+  "timestamp": "2026-12-14T04:00:20.596776+00:00",
+  "title": "Fix Kirschning-Jansen 10x Unit Bug, Multi-Resistor Space Mapping, and Lumped Copper-Overlap Physics",
+  "summary": "Fixed KJ fn=freq_ghz*(h_mm/10) 10x dispersion unit bug in general_rf_tools.py and layout_circuit_25d.py, fixed multi-resistor override clobbering in Space Mapping calibration, added RESISTOR_COPPER_OVERLAP non-blocking warning and R_eff exposed-fraction scaling when exposed_frac<0.65",
+  "evidence": "pytest: 23 passed; node --test plugin.test.mjs: 6/6 passed (tools.size=46); verified offline against 6 HFSS Touchstone archives (T2 rms 0.106, T3 rms 0.108->0.047, T5 m_opt > m_cur, T1 overlap R1:0.6 flagged)",
+  "files": [
+    {
+      "path": "rf_agent/general_rf_tools.py",
+      "sha256": "b745d4022e87f5b04889191020ddf8fe637b64faeec5bf0252e56de7b19c00b8",
+      "bytes": 73198
+    },
+    {
+      "path": "rf_agent/layout_circuit_25d.py",
+      "sha256": "f87eb253238378b0179fbd07f15cef38e509a6951b1df8cceae72e56718c5c15",
+      "bytes": 45840
+    },
+    {
+      "path": "rf_agent/VERSION",
+      "sha256": "179a5390966e85c2071a87c1b31de13df67460665196f6529f8c4986842f81e5",
+      "bytes": 6
+    },
+    {
+      "path": "tests/test_general_rf_tools.py",
+      "sha256": "11342eec4e0693d4c57dd6e3fba70be32f0f6334055e3e0b02b344fe5f89bf5d",
+      "bytes": 32509
+    }
+  ]
+}

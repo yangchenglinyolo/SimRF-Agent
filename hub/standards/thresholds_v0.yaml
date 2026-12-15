@@ -1,0 +1,959 @@
+# EMDesignArena 器件阈值 v0.1.1（评测口径修正版）
+# ---------------------------------------------------------------------------
+# 本版目标：只修正判据定义、适用范围与聚合顺序，数值门槛保持 v0.1 不变。
+# 通过/失败仍只依据冻结设置下的 HFSS 全波结果；文献实测仅用于校准阈值包络。
+# 人类可读说明见同目录 RF_COMPONENT_SPECS.md。
+# ---------------------------------------------------------------------------
+version: "0.1.1"
+revision: "r2-candidate"
+status: candidate-protocol-not-frozen
+freeze_target: "0.2"
+updated: "2026-10-26"
+numbers_changed: false
+schema_changed: true
+frozen: false
+revision_note: >
+  0.1.1 仅修正判据定义、适用范围与聚合语义；相对 v0.1 的数值门槛保持不变。
+  主要变更：滤波器 3 dB 带宽与通带 IL/RL 分离、阻带区间显式化；
+  耦合器 single_band/wideband/multi_band 子类型分离；移相器参考态、RMS 口径、
+  数字/模拟分辨率分离；功分器额外插损与功分比误差公式；全局聚合顺序。
+  r2 追加：任务级 Pass/Fail 与套件成功率分离，实例仅指同任务鲁棒性重复试验；
+  增加 INVALID 状态与四类 3.5 GHz HFSS 基准任务卡。
+reference_impedance_ohm: 50
+frequency_scope_GHz: [2.4, 5.8]
+units:
+  db: dB
+  deg: degree
+  ns: nanosecond
+  pct: percent
+  ghz: GHz
+
+# ===========================================================================
+# 1. 评测模型
+# ===========================================================================
+evaluation_model:
+  roles:
+    hard: "决定 Pass/Fail；同一任务的全部 hard 指标必须同时满足"
+    soft: "进入质量评分；不单独判失败"
+    record: "只记录，不计分"
+  status_model:
+    pass: "全部 hard 指标满足，且没有 INVALID 条件"
+    fail: "数据有效，但至少一个 hard 指标不满足"
+    invalid: "无法形成可信判定：求解未收敛、端口/状态缺失、频率网格不足、数据非有限值等"
+    precedence: [invalid, fail, pass]
+    note: >
+      INVALID 不是性能失败，也不得计入 Pass；套件统计必须同时报告
+      pass/fail/invalid 三类计数，禁止把求解失败折算成 FAIL。
+  task_aggregation:
+    function: independent_pass_fail
+    rule: "每个 task_id 独立判定 Pass/Fail；不同任务之间不得取 worst，也不得合并阈值。"
+  suite_aggregation:
+    function: success_rate
+    numerator: passed_tasks
+    denominator: total_tasks
+    report_also: [pass_count, fail_count, invalid_count, success_rate_valid, invalid_rate]
+    success_rate_valid: "passed / (passed + failed)，排除 INVALID；仅作诊断，不替代主成功率"
+  robustness_trial_aggregation:
+    function: worst
+    applies_to: "同一 task_id 的重复试验（网格收敛、材料角、制造偏差等）"
+    forbidden: "跨 task_id 取 worst；不同设计或不同任务必须分别判定"
+  aggregation_order: [frequency, port, state, robustness_trial]
+  default_function: worst
+  worst_definition:
+    lower_is_better: max
+    higher_is_better: min
+  instance_definition: >
+    本文件的 “instance/robustness_trial” 仅指同一 task_id 的重复试验，
+    不是不同任务、不同拓扑或不同设计。跨任务只能统计成功率，不能取最差值。
+  report_also: [mean, pass_rate, violation_magnitude]
+  outputs:
+    task_level: [task_status, hard_failures, violation_magnitude, simulation_calls, runtime_s, design_trace]
+    suite_level: [pass_count, fail_count, invalid_count, success_rate, invalid_rate]
+  note: >
+    同一任务内部固定为“频率 → 端口 → 状态 → 同任务重复试验”，每一级先按 worst 处理；
+    不允许先跨重复试验平均再判 hard。RMS/均值类指标先在其定义域内计算，
+    再按各自的 aggregation 规则进入 worst 链。任务之间只统计成功率，不共享 worst。
+
+metric_schema:
+  required_fields: [unit, direction, limit, role, evaluation_scope, aggregation, provenance]
+  limit: "按难度分级的阈值映射；null 表示该级别不要求"
+  role: "hard / soft / record"
+  role_overrides: "子类型可覆盖 metric 的 role；覆盖后以子类型的 role_overrides 为准"
+  evaluation_scope: "引用 evaluation_scopes 中的命名范围（频率、端口、状态、同任务重复试验）"
+  aggregation: "引用 aggregations 中的命名聚合"
+  provenance: "literature_calibrated / project_definition / hfss_calibrated"
+
+task_card_schema:
+  required_fields:
+    - task_id
+    - device
+    - difficulty
+    - subtype
+    - ports
+    - frequency_plan
+    - port_roles
+    - reference_state
+    - target_metrics
+    - limits
+    - roles
+    - expected_datasets
+    - hfss_setup
+  frequency_plan: "center/passband/stopband/band 与频率网格必须冻结；移相器另需 evaluation_band 与 simulation_sweep 分离"
+  reference_state: "移相器必填，必须指向 states 中的冻结状态；缺失/未声明一律 INVALID，不做回退"
+  target_metrics: "移相目标相位、功分比、耦合度、相位目标等"
+  expected_datasets: "每类器件至少 expected_pass / expected_fail / boundary 三组"
+  hfss_setup: "基板、铜厚、端口映射、求解设置、参考阻抗与收敛判据"
+  note: >
+    任务卡冻结后不得在评测阶段改动频率区间、端口角色、参考态或目标功率份额。
+    HFSS 未跑通前，任务卡的 hfss_status 必须为 pending，不得写 PASS。
+
+# ===========================================================================
+# 2. 命名评测范围（避免每个指标重复写频率/端口/状态）
+# ===========================================================================
+evaluation_scopes:
+  scalar_task:
+    frequency: task_card.evaluation_frequency
+    ports: task_card.ports
+    states: task_card.states
+    robustness_trials: all
+
+  # ---- 滤波器 ----
+  filter_center_frequency:
+    frequency: extracted_center_frequency
+    ports: [S21]
+    states: [nominal]
+    robustness_trials: all
+  filter_multi_band:
+    applies_to_subtype: multi_band
+    frequency: task_card.bands
+    ports: [S21]
+    states: [nominal]
+    robustness_trials: all
+  filter_3db_bandwidth:
+    extraction:
+      reference: peak_of_abs_S21
+      level: -3_dB
+      edges: first_crossing_low_and_high
+    frequency: derived_from_S21
+    ports: [S21]
+    states: [nominal]
+    robustness_trials: all
+    note: "3 dB 带宽只看 S21 峰值下降 3 dB 的两个边缘；该区间不用于通带 IL/RL 判定。"
+  filter_passband_il:
+    frequency: task_card.passband
+    constraint: "必须在仿真前冻结，且是 3 dB 带的子集"
+    ports: [S21]
+    states: [nominal]
+    robustness_trials: all
+  filter_passband_rl:
+    frequency: task_card.passband
+    constraint: "与 filter_passband_il 使用同一通带"
+    ports: [S11, S22]
+    states: [nominal]
+    robustness_trials: all
+  filter_stopband:
+    frequency:
+      default_low: "f0 - 3*BW_3dB <= f <= f0 - 1.5*BW_3dB"
+      default_high: "f0 + 1.5*BW_3dB <= f <= f0 + 3*BW_3dB"
+      override: task_card.stopbands
+    ports: [S21]
+    states: [nominal]
+    robustness_trials: all
+    note: "低频和高频阻带分别评估后取最差；任务卡可用绝对频点覆盖默认相对区间。"
+  filter_group_delay:
+    frequency: task_card.passband
+    ports: [S21]
+    states: [nominal]
+    robustness_trials: all
+
+  # ---- 电桥 / 耦合器 ----
+  coupler_all_ports:
+    frequency: task_card.band
+    ports: all
+    states: [nominal]
+    robustness_trials: all
+  coupler_outputs:
+    frequency: task_card.band
+    ports: task_card.output_ports
+    states: [nominal]
+    robustness_trials: all
+  coupler_isolation:
+    frequency: task_card.band
+    ports: task_card.isolation_pair
+    states: [nominal]
+    robustness_trials: all
+  coupler_phase_balance:
+    frequency: task_card.band
+    ports: task_card.output_ports
+    phase: "先跨频率解缠，再与 task_card.phase_target 比较（3 dB BLC 默认 90°，rat-race 按 0/180°）"
+    states: [nominal]
+    robustness_trials: all
+  coupler_fbw:
+    applies_to_subtype: [single_band, wideband]
+    frequency: task_card.band
+    ports: task_card.output_ports
+    states: [nominal]
+    robustness_trials: all
+    bandwidth_criterion: "task_card.fbw_criterion，默认全端口 return_loss_db >= 10 dB"
+  coupler_multi_band:
+    applies_to_subtype: multi_band
+    frequency: task_card.bands
+    ports: task_card.output_ports
+    states: [nominal]
+    robustness_trials: all
+
+  # ---- 移相器 ----
+  ps_all_states:
+    frequency: task_card.evaluation_band
+    ports: [S21]
+    states: all_specified_control_states
+    control_sweep: full_allowed_range
+    robustness_trials: all
+    note: "只评价传输端口；回波损耗另用 ps_matching。evaluation_band 与 simulation_sweep 分开冻结。"
+  ps_matching:
+    frequency: task_card.evaluation_band
+    ports: [S11, S22]
+    states: all_specified_control_states
+    robustness_trials: all
+  ps_reference_state:
+    frequency: task_card.evaluation_band
+    ports: [S21]
+    states: all_specified_control_states
+    reference_state: "task_card.reference_state；必填且必须在 states 中冻结"
+    phase_delta: "Delta_phi_m(f) = angle(S21_m(f)) - angle(S21_ref(f))，同一频率下比较"
+    robustness_trials: all
+  ps_rms:
+    frequency: task_card.evaluation_band
+    ports: [S21]
+    states: all_specified_control_states
+    reference_state: "task_card.reference_state；缺失或未声明即 INVALID，不得回退"
+    error: "wrap_180(Delta_phi_m(f) - Delta_phi_star_m(f))"
+    robustness_trials: all
+  ps_digital:
+    applies_to_subtype: digital
+    frequency: task_card.evaluation_band
+    ports: [S21]
+    states: all_specified_control_states
+  ps_analog:
+    applies_to_subtype: analog
+    frequency: task_card.evaluation_band
+    ports: [S21]
+    states: all_specified_control_states
+
+  # ---- 功分器 ----
+  div_all_ports:
+    frequency: task_card.band
+    ports: all
+    states: [nominal]
+    robustness_trials: all
+  div_outputs:
+    frequency: task_card.band
+    ports: task_card.output_ports
+    states: [nominal]
+    robustness_trials: all
+  div_isolation:
+    frequency: task_card.band
+    ports: task_card.isolation_pair
+    states: [nominal]
+    robustness_trials: all
+  div_ratio:
+    frequency: task_card.band
+    ports: task_card.output_ports
+    target: "task_card.target_power_share eta_k，且 sum(eta_k)=1"
+    states: [nominal]
+    robustness_trials: all
+
+# ===========================================================================
+# 3. 命名聚合（按频率 → 端口 → 状态 → 同任务重复试验）
+# ===========================================================================
+aggregations:
+  scalar_worst_trial:
+    order: [robustness_trial]
+    function: worst
+  worst_frequency:
+    order: [frequency, robustness_trial]
+    function: worst
+  worst_frequency_port:
+    order: [frequency, port, robustness_trial]
+    function: worst
+  worst_frequency_state_trial:
+    order: [frequency, state, robustness_trial]
+    function: worst
+  worst_frequency_port_state_trial:
+    order: [frequency, port, state, robustness_trial]
+    function: worst
+  phase_range:
+    order: [state, frequency, robustness_trial]
+    function: "先对状态取 max-min，再对频率取 min，最后对同任务重复试验取 worst"
+  rms_state_then_worst_frequency_trial:
+    order: [state, frequency, robustness_trial]
+    function: "先对状态取 RMS，再对频率取 worst，最后对同任务重复试验取 worst"
+  mean_state_then_worst_frequency_trial:
+    order: [state, frequency, robustness_trial]
+    function: "先对状态取 mean，再对频率取 worst，最后对同任务重复试验取 worst"
+  range_state_then_worst_frequency_trial:
+    order: [state, frequency, robustness_trial]
+    function: "先对状态取 max-min，再对频率取 worst，最后对同任务重复试验取 worst"
+
+# ===========================================================================
+# 4. 器件阈值
+# ===========================================================================
+devices:
+
+  # =========================================================================
+  # 滤波器 / bandpass filter（2 端口）
+  # =========================================================================
+  filter:
+    display_name: 微带带通滤波器
+    ports: 2
+    anchor_band_GHz: [2.4, 5.8]
+    subtypes:
+      single_band:
+        required_metrics: [center_freq_error_pct, bw_3db_pct, passband_il_max_db,
+                           passband_rl_min_db, stopband_attenuation_min_db]
+        band_count: 1
+      multi_band:
+        required_metrics: [band_count, center_freq_error_pct, passband_il_max_db,
+                           passband_rl_min_db, stopband_attenuation_min_db]
+        role_overrides:
+          bw_3db_pct: soft
+        note: "多频任务的每个频带都要单独满足通带与阻带指标，取最差频带。"
+    notes:
+      - "3 dB 带宽与通带 IL 分开评价：前者由 S21 峰值下降 3 dB 提取，后者只在 task_card.passband 内检查。"
+      - "带外抑制必须给出低频和高频阻带区间；默认 f0±[1.5,3.0]×BW_3dB，任务卡可覆盖。"
+      - "毫米波（>=24 GHz）实例：IL 上限放宽 0.5 dB、RL 下限放宽 3 dB，并在任务卡注明工艺。"
+    evidence:
+      - doi: "10.1038/s41598-024-77818-4"
+        venue: Scientific Reports
+        year: 2024
+        license: CC-BY-NC-ND-4.0
+        measured: "IL < 0.57 dB, RL > 30 dB"
+        simulated: "IL < 1.0 dB, RL 23–32 dB"
+      - doi: "10.3390/electronics11050807"
+        venue: Electronics
+        year: 2022
+        license: CC-BY-4.0
+        measured: "IL 1.9–3.4 dB, RL 19–35 dB, TZ rejection 72/47 dB"
+        simulated: "双传输零点可调"
+      - doi: "10.3390/electronics13153037"
+        venue: Electronics
+        year: 2024
+        license: CC-BY-4.0
+        measured: "RL 25.81/25.34 dB, in-band >21.26 dB, out-of-band >20.73 dB, group delay <0.72 ns"
+        simulated: "3 dB FBW 19.2–51.6%"
+      - doi: "10.3390/electronics15204843"
+        venue: Electronics
+        year: 2026
+        license: CC-BY-4.0
+        measured: "tuning 2.32–2.49 GHz, |S11| < -10 dB, IL 3.5 dB"
+        simulated: "IL ≈ 0.5 dB, 3 dB FBW 10.99%"
+      - doi: "10.3390/electronics13101841"
+        venue: Electronics
+        year: 2024
+        license: CC-BY-4.0
+        measured: "30% FBW, IL 0.83 dB, RL > 10 dB from DC to 12.88 GHz"
+        simulated: "quasi-elliptic absorptive BPF at 2.45 GHz, reflectionless RL > 10 dB"
+      - doi: "10.1038/s41598-025-25757-z"
+        venue: Scientific Reports
+        year: 2025
+        license: CC-BY-4.0
+        measured: "IL 0.4/0.5/0.6/1.0 dB at 2.18/3.68/4.78/5.82 GHz, S11 25.5/23.3/17.3/15.1 dB"
+        simulated: "quad-band 5G BPF, measured and simulated responses compared"
+    metrics:
+      center_freq_error_pct:
+        unit: pct
+        direction: lower_is_better
+        limit: {easy: 3.0, medium: 1.5, hard: 0.5}
+        role: hard
+        evaluation_scope: filter_center_frequency
+        aggregation: scalar_worst_trial
+        provenance: literature_calibrated
+        note: "以 |S21| 峰值提取中心频率；多频任务逐带评估后取最差。"
+      bw_3db_pct:
+        unit: pct
+        direction: higher_is_better
+        limit: {easy: 5.0, medium: 10.0, hard: 20.0}
+        role: hard
+        evaluation_scope: filter_3db_bandwidth
+        aggregation: scalar_worst_trial
+        provenance: literature_calibrated
+        note: "该指标只描述 3 dB 带宽；multi_band 子类型下降为 soft，Hard 由 band_count 约束。"
+      passband_il_max_db:
+        unit: db
+        direction: lower_is_better
+        limit: {easy: 2.0, medium: 1.2, hard: 0.7}
+        role: hard
+        evaluation_scope: filter_passband_il
+        aggregation: worst_frequency
+        provenance: literature_calibrated
+        note: "只在 task_card.passband 内取最大 IL；不得与 3 dB 带宽共用同一评价区间。"
+      passband_rl_min_db:
+        unit: db
+        direction: higher_is_better
+        limit: {easy: 10.0, medium: 15.0, hard: 20.0}
+        role: hard
+        evaluation_scope: filter_passband_rl
+        aggregation: worst_frequency_port
+        provenance: literature_calibrated
+        note: "S11/S22 取最差，与 passband_il_max_db 使用同一通带。"
+      stopband_attenuation_min_db:
+        unit: db
+        direction: higher_is_better
+        limit: {easy: 15.0, medium: 20.0, hard: 30.0}
+        role: hard
+        evaluation_scope: filter_stopband
+        aggregation: worst_frequency
+        provenance: literature_calibrated
+        note: "低频/高频阻带分别评估后取最差；阻带区间必须在任务卡中冻结。"
+      passband_ripple_db:
+        unit: db
+        direction: lower_is_better
+        limit: {easy: 1.0, medium: 0.7, hard: 0.5}
+        role: soft
+        evaluation_scope: filter_passband_il
+        aggregation: worst_frequency
+        provenance: literature_calibrated
+      group_delay_variation_ns:
+        unit: ns
+        direction: lower_is_better
+        limit: {easy: 2.0, medium: 1.0, hard: 0.7}
+        role: record
+        evaluation_scope: filter_group_delay
+        aggregation: worst_frequency
+        provenance: literature_calibrated
+      band_count:
+        unit: count
+        direction: higher_is_better
+        limit: {easy: 1, medium: 2, hard: 3}
+        role: hard
+        evaluation_scope: filter_multi_band
+        aggregation: scalar_worst_trial
+        provenance: project_definition
+        applies_to: multi_band
+        note: "仅 multi_band 子类型参与判定；single_band 固定为 1。"
+
+  # =========================================================================
+  # 电桥 / 耦合器 / hybrid coupler（4 端口）
+  # =========================================================================
+  coupler:
+    display_name: 3 dB 正交电桥 / 定向耦合器
+    ports: 4
+    anchor_band_GHz: [2.4, 5.8]
+    subtypes:
+      single_band:
+        required_metrics: [coupling_error_db, return_loss_db, isolation_db,
+                           amplitude_imbalance_db, phase_imbalance_deg, fbw_pct]
+        note: "单频 3 dB 正交电桥基准；FBW 仍按任务卡冻结的判定条件提取。"
+      wideband:
+        required_metrics: [coupling_error_db, return_loss_db, isolation_db,
+                           amplitude_imbalance_db, phase_imbalance_deg, fbw_pct]
+        note: "Hard 的宽带要求由 fbw_pct >= 40% 承担。"
+      multi_band:
+        required_metrics: [band_count, coupling_error_db, return_loss_db, isolation_db,
+                           amplitude_imbalance_db, phase_imbalance_deg]
+        role_overrides:
+          fbw_pct: record
+        note: "Hard 的多频要求由 band_count >= 3 承担；不得用单频 40% 带宽替代多频验收。"
+    notes:
+      - "端口角色必须在任务卡中冻结（P1 输入、P2/P3 输出、P4 隔离）。"
+      - "single_band 与 wideband 用 fbw_pct 判定带宽；multi_band 用 band_count 判定，FBW 只记录。"
+      - "耦合度与隔离度按 worst case 报告；定向耦合器另报方向性。"
+      - "相位不平衡先对相位解缠，再与任务卡给定的 phase_target 比较。"
+    evidence:
+      - doi: "10.3390/mi15010142"
+        venue: Micromachines
+        year: 2024
+        license: CC-BY-4.0
+        measured: "transmission -3.1 to -3.5 dB, isolation -13 dB, amplitude imbalance 0.45–0.55 dB, RL -18 to -38 dB"
+        simulated: "relative bandwidth 73.9% (4.6–10 GHz), double-layered quasi-twisted BLC"
+      - doi: "10.1038/s41598-025-10560-7"
+        venue: Scientific Reports
+        year: 2025
+        license: CC-BY-NC-ND-4.0
+        measured: "RL ≈ -15 dB, phase balance 90 deg, amplitude imbalance <1 dB"
+        simulated: "FBW 10.5% (27.2% within 1 dB amplitude imbalance)"
+      - doi: "10.1590/2179-10742019v18i21521"
+        venue: JMOe
+        year: 2019
+        license: CC-BY-4.0
+        measured: "coupling 17 dB, directivity >30 dB (up to 35 dB), RL < -30 dB, coupling deviation ±0.5 dB"
+        simulated: "0.4–4.6 GHz"
+      - doi: "10.3390/electronics14173565"
+        venue: Electronics
+        year: 2025
+        license: CC-BY-4.0
+        measured: "6.5 GHz all ports RL < -10 dB, isolation better than -20 dB, output phase steps within ±10 deg"
+        simulated: "quasi-twisted BLC beamforming network"
+      - doi: "10.3390/electronics14234737"
+        venue: Electronics
+        year: 2025
+        license: CC-BY-4.0
+        measured: "IL 0.8–1.0 dB, RL > 20 dB at 2.4 GHz, isolation > 30 dB over 2.1–2.75 GHz"
+        simulated: "planar microstrip crossover coupler, 1.5–3.0 GHz design sweep"
+      - doi: "10.3390/electronics11244115"
+        venue: Electronics
+        year: 2022
+        license: CC-BY-4.0
+        measured: "20 dB coupler, directivity 20 dB over 12.8–14.8 GHz, peak about 45 dB"
+        simulated: "contra-directional coupler, 25 dB coupling design and 60 deg electrical length"
+    metrics:
+      coupling_error_db:
+        unit: db
+        direction: lower_is_better
+        limit: {easy: 1.0, medium: 0.7, hard: 0.5}
+        role: hard
+        evaluation_scope: coupler_outputs
+        aggregation: worst_frequency_port
+        provenance: literature_calibrated
+        note: "|实际耦合度 - 目标耦合度| 的带内最大值；多频任务逐带评估。"
+      return_loss_db:
+        unit: db
+        direction: higher_is_better
+        limit: {easy: 10.0, medium: 15.0, hard: 20.0}
+        role: hard
+        evaluation_scope: coupler_all_ports
+        aggregation: worst_frequency_port
+        provenance: literature_calibrated
+        note: "全部端口取最差。"
+      isolation_db:
+        unit: db
+        direction: higher_is_better
+        limit: {easy: 15.0, medium: 20.0, hard: 25.0}
+        role: hard
+        evaluation_scope: coupler_isolation
+        aggregation: worst_frequency
+        provenance: literature_calibrated
+      amplitude_imbalance_db:
+        unit: db
+        direction: lower_is_better
+        limit: {easy: 1.0, medium: 0.5, hard: 0.3}
+        role: hard
+        evaluation_scope: coupler_outputs
+        aggregation: worst_frequency
+        provenance: literature_calibrated
+      phase_imbalance_deg:
+        unit: deg
+        direction: lower_is_better
+        limit: {easy: 10.0, medium: 5.0, hard: 3.0}
+        role: hard
+        evaluation_scope: coupler_phase_balance
+        aggregation: worst_frequency
+        provenance: literature_calibrated
+        note: "相对 task_card.phase_target 的偏差，全带取最大。"
+      fbw_pct:
+        unit: pct
+        direction: higher_is_better
+        limit: {easy: 10.0, medium: 20.0, hard: 40.0}
+        role: hard
+        evaluation_scope: coupler_fbw
+        aggregation: scalar_worst_trial
+        provenance: literature_calibrated
+        applies_to: [single_band, wideband]
+        note: "single_band/wideband 子类型用 fbw_pct；multi_band 子类型改为 band_count，FBW 只记录。"
+      directivity_db:
+        unit: db
+        direction: higher_is_better
+        limit: {easy: 15.0, medium: 20.0, hard: 25.0}
+        role: record
+        evaluation_scope: coupler_isolation
+        aggregation: worst_frequency
+        provenance: literature_calibrated
+      band_count:
+        unit: count
+        direction: higher_is_better
+        limit: {easy: 1, medium: 2, hard: 3}
+        role: hard
+        evaluation_scope: coupler_multi_band
+        aggregation: scalar_worst_trial
+        provenance: project_definition
+        applies_to: multi_band
+
+  # =========================================================================
+  # 移相器 / phase shifter（2 端口，多状态）
+  # =========================================================================
+  phase_shifter:
+    display_name: 微带 / 反射负载移相器
+    ports: 2
+    anchor_band_GHz: [2.4, 5.8]
+    subtypes:
+      analog:
+        required_metrics: [phase_range_deg, phase_control_continuity, rms_phase_error_deg,
+                           mean_il_db, il_variation_db, return_loss_db, fbw_pct]
+        record_metrics: [amplitude_imbalance_db]
+        resolution: continuous
+      digital:
+        required_metrics: [phase_range_deg, phase_bits_min, phase_states_min,
+                           rms_phase_error_deg, mean_il_db, il_variation_db,
+                           return_loss_db, fbw_pct]
+        record_metrics: [amplitude_imbalance_db]
+        resolution: bits
+    notes:
+      - "参考状态必须在任务卡中冻结；缺失或不在 states 中即 INVALID，评测阶段不得静默改选。"
+      - "evaluation_band_GHz 是相移/RMS/IL/RL 的判定区间；simulation_GHz 可以更宽，仅用于连续带宽提取与边缘余量。"
+      - "Easy 的 fbw_pct >= 20%，因此 evaluation_band 的相对带宽不得小于 20%；现有基准为 3.15-3.85 GHz。"
+      - "相移范围按解缠后的 max Δφ - min Δφ 计算，不用展开跨度替代可用码覆盖。"
+      - "RMS 相位误差与相移范围分开评价；前者不能替代后者。"
+      - "数字型按 bit 评价，模拟型按连续覆盖评价，二者不共用同一分辨率门槛。"
+      - "模拟连续性条件：声明目标间隔 <= control_step_max_deg；同一频率下实测相位排序后的最大相邻空洞 <= max_phase_gap_deg；coverage = 所有 <= max_phase_gap_deg 的相邻间隔之和 / 目标跨度，且 >= coverage_min_pct。声明采样过粗判 INVALID，实测出现空洞判 Hard FAIL。"
+      - "参考 IEC 60747-16-9:2024 的分项思路（参考状态、相移范围、RMS 相位精度分别定义）；条款以标准原文为准。"
+    evidence:
+      - doi: "10.3390/electronics13245006"
+        venue: Electronics
+        year: 2024
+        license: CC-BY-4.0
+        measured: "90 deg ± 1.2 deg, RL > 16.5 dB"
+        simulated: "FBW 60.8%, Y-resonator microstrip phase shifter"
+      - doi: "10.3390/electronics12020421"
+        venue: Electronics
+        year: 2023
+        license: CC-BY-4.0
+        measured: "IL 1.46–1.74 dB for 0–pi (54–67 GHz), 2.74–3.33 dB for 0–2pi"
+        simulated: "IL < 2 dB, 1–67 GHz liquid-crystal phase shifter"
+      - doi: "10.3390/mi14091692"
+        venue: Micromachines
+        year: 2023
+        license: CC-BY-4.0
+        measured: "IL < 2 dB, RL > 12 dB, max phase error < 0.6 deg, amplitude difference < 0.1 dB"
+        simulated: "10–20 GHz, edge-coupled artificial transmission line"
+      - doi: "10.3390/mi14081569"
+        venue: Micromachines
+        year: 2023
+        license: CC-BY-4.0
+        measured: "IL 1.3–2.6 dB, phase error ±1.5 deg"
+        simulated: "S11/S22 < -8 dB, 8–18 GHz 90 deg switched T-type"
+      - doi: "10.3390/electronics12204368"
+        venue: Electronics
+        year: 2023
+        license: CC-BY-4.0
+        measured: "phase error within 0.87 deg over 21.5–40.0 GHz, 20 deg unit bit"
+        simulated: "L-C-L T-type wideband CMOS phase shifter, 5/10/15/20 deg design examples"
+      - doi: "10.3390/app12010492"
+        venue: Applied Sciences
+        year: 2022
+        license: CC-BY-4.0
+        measured: "IL < 1.87/1.98 dB, RL > 17.2 dB, phase shift 114.0 deg ± 5.4 deg at fH"
+        simulated: "reflection-type dual-band phase shifter with independently tunable bands"
+    metrics:
+      phase_range_deg:
+        unit: deg
+        direction: higher_is_better
+        limit: {easy: 90.0, medium: 180.0, hard: 360.0}
+        role: hard
+        evaluation_scope: ps_all_states
+        aggregation: phase_range
+        provenance: literature_calibrated
+        note: "Medium 若实现完整 360° 连续覆盖，也视为满足；与 RMS 误差分开评价。"
+      phase_bits_min:
+        unit: bit
+        direction: higher_is_better
+        limit: {easy: 0, medium: 4, hard: 5}
+        role: hard
+        evaluation_scope: ps_digital
+        aggregation: scalar_worst_trial
+        provenance: literature_calibrated
+        applies_to: digital
+        note: "仅数字型；0 表示 Easy 不强制 bit 数，具体状态数由 phase_states_min 约束。模拟型改用 phase_control_continuity。"
+      phase_states_min:
+        unit: count
+        direction: higher_is_better
+        limit: {easy: 2, medium: 16, hard: 32}
+        role: hard
+        evaluation_scope: ps_digital
+        aggregation: scalar_worst_trial
+        provenance: project_definition
+        applies_to: digital
+        note: "与 v0.1 的“Easy 2–3 状态”对齐，下界取 2；4 bit=16 状态；5 bit=32 状态。"
+      phase_control_continuity:
+        unit: boolean
+        direction: exact
+        limit: {easy: true, medium: true, hard: true}
+        role: hard
+        evaluation_scope: ps_analog
+        aggregation: scalar_worst_trial
+        provenance: project_definition
+        applies_to: analog
+        note: "模拟型要求在目标相移范围内连续可调，不可出现无法覆盖的相位空洞。任务卡必须冻结 control_step_max_deg、max_phase_gap_deg、coverage_min_pct；声明采样过粗为 INVALID，实测出现空洞为 FAIL。"
+      rms_phase_error_deg:
+        unit: deg
+        direction: lower_is_better
+        limit: {easy: 10.0, medium: 5.0, hard: 3.0}
+        role: hard
+        evaluation_scope: ps_rms
+        aggregation: rms_state_then_worst_frequency_trial
+        provenance: literature_calibrated
+        note: "E_RMS = max_f sqrt(mean_m(wrap_180(Delta_phi_m(f)-Delta_phi_star_m(f))^2))；先按频率算 RMS，再取频带最差。"
+      mean_il_db:
+        unit: db
+        direction: lower_is_better
+        limit: {easy: 3.0, medium: 2.5, hard: 2.0}
+        role: hard
+        evaluation_scope: ps_all_states
+        aggregation: mean_state_then_worst_frequency_trial
+        provenance: literature_calibrated
+        note: "先对同一频率下所有状态取平均，再对频率取最差；与 il_variation_db 分开报告。"
+      il_variation_db:
+        unit: db
+        direction: lower_is_better
+        limit: {easy: 1.5, medium: 1.0, hard: 0.7}
+        role: hard
+        evaluation_scope: ps_all_states
+        aggregation: range_state_then_worst_frequency_trial
+        provenance: literature_calibrated
+        note: "同一频率下所有状态 IL 的 max-min，再对频率取最差。"
+      return_loss_db:
+        unit: db
+        direction: higher_is_better
+        limit: {easy: 10.0, medium: 12.0, hard: 15.0}
+        role: hard
+        evaluation_scope: ps_matching
+        aggregation: worst_frequency_port_state_trial
+        provenance: literature_calibrated
+      amplitude_imbalance_db:
+        unit: db
+        direction: lower_is_better
+        limit: {easy: 0.7, medium: 0.4, hard: 0.2}
+        role: record
+        evaluation_scope: ps_all_states
+        aggregation: range_state_then_worst_frequency_trial
+        provenance: literature_calibrated
+        note: "状态间 S21 幅度极差；若任务卡未定义双路径/双态平衡，则由 il_variation_db 覆盖，本指标只记录。"
+      fbw_pct:
+        unit: pct
+        direction: higher_is_better
+        limit: {easy: 20.0, medium: 50.0, hard: 60.0}
+        role: hard
+        evaluation_scope: ps_all_states
+        aggregation: scalar_worst_trial
+        provenance: literature_calibrated
+
+  # =========================================================================
+  # 功分器 / Wilkinson power divider（3 端口）
+  # =========================================================================
+  power_divider:
+    display_name: Wilkinson 功分器
+    ports: 3
+    anchor_band_GHz: [2.4, 5.8]
+    subtypes:
+      equal:
+        target_power_share: [0.5, 0.5]
+        required_metrics: [excess_il_db, return_loss_db, isolation_db,
+                           split_ratio_error_db, phase_imbalance_deg, fbw_pct]
+      unequal:
+        target_power_share: "task_card.target_power_share，sum(eta_k)=1"
+        required_metrics: [excess_il_db, return_loss_db, isolation_db,
+                           split_ratio_error_db, phase_imbalance_deg, fbw_pct]
+        note: "不等分时所有幅度指标都相对目标功分比 η_k 评价，不使用绝对 3 dB 基准。"
+    notes:
+      - "理论分功损耗为 10log10(1/eta_k)；等分二功分为 3.0103 dB，额外插损必须扣除它。"
+      - "额外插损按 IL_extra,k(f)=10log10(eta_k/|S_k1(f)|^2) 计算，再对输出端口取最差。"
+      - "隔离度指两个输出端口之间；相位不平衡对同相功分器以 0° 为目标。"
+      - "谐波抑制只在任务卡显式要求时评分。"
+    evidence:
+      - doi: "10.3390/electronics13020424"
+        venue: Electronics
+        year: 2024
+        license: CC-BY-4.0
+        measured: "IL 3.2 dB (excess 0.2 dB), RL 27.9/24.6 dB, isolation 29.2 dB, 2nd/3rd harmonic suppression 21.0/25.8 dB"
+        simulated: "3 dB bandwidth 129%"
+      - doi: "10.3390/electronics15091839"
+        venue: Electronics
+        year: 2026
+        license: CC-BY-4.0
+        measured: "IL -3.73 ± 0.42 dB (excess 0.73 dB), isolation -25 dB, amplitude 0 ± 0.2 dB, phase 0 ± 0.8 deg"
+        simulated: "input RL < -10 dB, output RL < -15 dB, 2.5 GHz stepped-impedance WPD"
+      - doi: "10.3390/electronics10172168"
+        venue: Electronics
+        year: 2021
+        license: CC-BY-4.0
+        measured: "RL > 10 dB, isolation > 12 dB, IL -3.0 ± 0.4 dB"
+        simulated: "1–3 GHz two-stage wideband WPD"
+      - doi: "10.3390/electronics12173578"
+        venue: Electronics
+        year: 2023
+        license: CC-BY-4.0
+        measured: "RL > 15 dB, isolation > 15 dB, IL 4.02 dB (excess 1.02 dB)"
+        simulated: "passband 1.85–2.33 GHz Gysel filtering divider"
+      - doi: "10.3390/electronics14010061"
+        venue: Electronics
+        year: 2024
+        license: CC-BY-4.0
+        measured: "RL > 20 dB, in-band IL about 0.6 dB (paper definition), FBW 97%"
+        simulated: "dual-band Gysel filtering power divider at 1.4/1.7 GHz"
+      - doi: "10.3390/mi15030358"
+        venue: Micromachines
+        year: 2024
+        license: CC-BY-4.0
+        measured: "FBW 52.31%, isolation > 14.25 dB, min IL 1.00 dB excluding 3 dB split, amplitude diff 0.16 dB, phase diff 1.1 deg"
+        simulated: "balanced-to-balanced filtering power divider using HMSIW-SSPP"
+    metrics:
+      split_ratio:
+        unit: ratio
+        direction: exact
+        limit: {easy: "equal", medium: "equal or 2:1", hard: "arbitrary + multi-band"}
+        role: record
+        evaluation_scope: div_ratio
+        aggregation: scalar_worst_trial
+        provenance: project_definition
+        note: "任务定义字段；实际判定使用 split_ratio_error_db。"
+      excess_il_db:
+        unit: db
+        direction: lower_is_better
+        limit: {easy: 1.0, medium: 0.6, hard: 0.4}
+        role: hard
+        evaluation_scope: div_outputs
+        aggregation: worst_frequency_port
+        provenance: literature_calibrated
+        formula: "IL_extra,k(f) = 10*log10(eta_k / |S_k1(f)|^2)"
+        note: "等分二功分理想值 3.0103 dB；实测 -3.4 dB 对应额外插损约 0.39 dB，不是 3.4 dB。"
+      return_loss_db:
+        unit: db
+        direction: higher_is_better
+        limit: {easy: 10.0, medium: 15.0, hard: 20.0}
+        role: hard
+        evaluation_scope: div_all_ports
+        aggregation: worst_frequency_port
+        provenance: literature_calibrated
+        note: "三个端口取最差。"
+      isolation_db:
+        unit: db
+        direction: higher_is_better
+        limit: {easy: 15.0, medium: 20.0, hard: 25.0}
+        role: hard
+        evaluation_scope: div_isolation
+        aggregation: worst_frequency
+        provenance: literature_calibrated
+      split_ratio_error_db:
+        unit: db
+        direction: lower_is_better
+        limit: {easy: 0.7, medium: 0.4, hard: 0.2}
+        role: hard
+        evaluation_scope: div_ratio
+        aggregation: worst_frequency
+        provenance: literature_calibrated
+        formula: "|20*log10(|S_out1|/|S_out2|) - 10*log10(eta_out1/eta_out2)|；N 路取最大两两偏差"
+        note: "eta_out1 对应第一输出端口（默认 S21），eta_out2 对应第二输出端口（默认 S31）；等分时退化为幅度不平衡；不等分时相对目标功分比，不再用绝对幅度差。"
+      phase_imbalance_deg:
+        unit: deg
+        direction: lower_is_better
+        limit: {easy: 5.0, medium: 3.0, hard: 2.0}
+        role: soft
+        evaluation_scope: div_outputs
+        aggregation: worst_frequency
+        provenance: literature_calibrated
+        note: "同相功分器以 0° 为目标；先解缠再比较。"
+      fbw_pct:
+        unit: pct
+        direction: higher_is_better
+        limit: {easy: 10.0, medium: 30.0, hard: 50.0}
+        role: hard
+        evaluation_scope: div_all_ports
+        aggregation: scalar_worst_trial
+        provenance: literature_calibrated
+      harmonic_suppression_db:
+        unit: db
+        direction: higher_is_better
+        limit: {easy: null, medium: 20.0, hard: 25.0}
+        role: record
+        evaluation_scope: div_outputs
+        aggregation: worst_frequency
+        provenance: literature_calibrated
+        optional: true
+
+  # =========================================================================
+  # 旗舰案例：三频独立可调移相器（Challenge Track，不计入基础 TSR）
+  # =========================================================================
+  tri_band_phase_shifter:
+    display_name: 三频共用耦合器独立调相移相器
+    ports: 2
+    kind: project-goal
+    bands_GHz: [2.4, 3.5, 5.8]
+    note: "来自研发规划的 Go/No-Go 门槛，不是文献阈值，也不计入 4 类基础任务的 TSR。"
+    targets:
+      coupler_coupling_db: -3.0
+      coupler_coupling_tolerance_db: 1.0
+      coupler_phase_deg: 90.0
+      coupler_phase_tolerance_deg: 10.0
+      input_return_loss_db_min: 15.0
+      phase_range_per_band_deg_min: 90.0
+      phase_range_stretch_goal_deg: 180.0
+      insertion_loss_db_max: 2.0
+      cross_band_phase_shift_deg_max: 10.0
+      joint_reachability_ratio_min: 0.8
+      joint_grid_size: 27
+      independent_fullwave_revalidation: true
+    stages:
+      F1_coupling_core:
+        requirements:
+          - "三频各自满足耦合 -3 ± 1 dB"
+          - "三频输出相位差 90° ± 10°"
+          - "三频各端口回波损耗 >= 15 dB"
+          - "三频隔离满足任务卡冻结值"
+        note: "只证明三频耦合核心，不宣称三频独立可调。"
+      F2_tri_band_phase:
+        requirements:
+          - "三个频段均获得 >= 90° 连续可用调相范围"
+          - "插损 <= 2 dB"
+          - "匹配、所有控制状态与传输损耗完整记录"
+        note: "未达到此阶段前，不宣称“三频移相器已成型”。"
+      F3_independent_tuning:
+        requirements:
+          - "单路控制全范围扫描时，其他两频段相位扰动 <= 10°"
+          - "3x3x3=27 组联合目标至少通过 22 组（>=80%）"
+          - "关键状态由独立全波仿真复验"
+        note: "ADS 电路仿真不能替代独立全波复验；搜索未找到不直接判定物理不可达。"
+
+# ===========================================================================
+# 5. 评测结构与六维难度的关系
+# ===========================================================================
+benchmark_evaluation:
+  pipeline:
+    - name: device_task
+      inputs: [subtype, frequency, material, topology, objectives]
+    - name: hfss_fullwave
+      outputs: [S_parameters, state_sweep, frequency_response, solver_validity]
+    - name: classification
+      hard: pass_fail
+      soft: quality_score
+      record: statistics
+      invalid: data_or_solver_defect
+    - name: task_report
+      outputs: [task_status, hard_failures, constraint_violation, simulation_calls, runtime_s, design_trace]
+    - name: suite_report
+      outputs: [pass_count, fail_count, invalid_count, success_rate, invalid_rate]
+  difficulty_dimensions:
+    performance: "由 hard/soft 指标体现的工程要求"
+    Q_quantitative: "阻抗、电长度、S 参数、相移、谐振条件与多目标计算"
+    R_robustness: "尺寸、介质、元件偏差下的 worst-case 保持能力"
+    M_scale: "电尺寸、几何单元数、端口数、可调参数与频带跨度"
+    C_composition: "谐振器、耦合器、匹配单元、反射支路的层级连接"
+    P_precision: "微带间隙、走线、过孔、端口和仿真设置精度"
+    A_ambiguity: "拓扑、基板、尺寸、初始方案与实现步骤的缺失程度"
+  note: >
+    性能指标体现任务的工程要求；Q/R/M/C/P/A 体现 Agent 需要解决的问题难度。
+    不能仅靠提高 S11、隔离度或带宽要求来定义所有 Hard 任务。
+    任务级 Pass/Fail 与套件成功率分开统计；INVALID 不得折算成 FAIL。
+
+# ===========================================================================
+# 6. v0.2 冻结前置条件
+# ===========================================================================
+validation_status:
+  protocol: candidate
+  synthetic_metric_tests: "pass_89_of_89_2026-10-28"
+  hfss_benchmarks: pending
+  independent_review: pending
+  hard_constraint_acknowledgement: "accepted_with_conditions_2026-10-26"
+  frozen: false
+  report: "../../metric_validation_report.json"
+  note: >
+    只有 synthetic_metric_tests 与四类 HFSS 基准都完成独立复核后，
+    才能把 v0.1.1 升级为 v0.2 并冻结。基准可以是 VALID_PASS 或 VALID_FAIL；
+    不允许把 INVALID 仿真当作有效证据。
+
+freeze_checklist:
+  - "四类器件各至少一个可复现的 HFSS 基准器件"
+  - "所有指标提取程序通过单元测试，覆盖 3 dB 带宽/通带 IL 分离、阻带区间、RMS 参考态、功分比误差与聚合顺序"
+  - "每个基准达到 VALID_PASS 或 VALID_FAIL：求解收敛、数据完整、独立复核一致；INVALID 不能作为验收证据"
+  - "基准器件上不存在误判：不把求解失败当性能差，不把最佳状态当 worst case"
+  - "任务级 Pass/Fail 与套件成功率分开统计；INVALID 与 FAIL 分开报告"
+  - "记录 HFSS 版本、求解设置、端口映射、参考阻抗、Touchstone 哈希与设计版本"
+  - "冻结后任何阈值或口径修改都必须升版本并重跑受影响基线"

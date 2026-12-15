@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rfdesignbench.local/schema/SimulationResult/0.1.1",
+  "type": "object",
+  "required": ["schema_version", "id", "data_origin", "design_id", "geometry_id", "run_id", "solver", "solver_version", "status", "model_artifact", "touchstone", "ports", "frequency_range_ghz", "frequency_points", "mesh_convergence", "setup", "sweep", "provenance"],
+  "properties": {
+    "schema_version": {"const": "0.1.1"},
+    "id": {"type": "string", "minLength": 1},
+    "data_origin": {"const": "fullwave_simulation"},
+    "design_id": {"type": "string"},
+    "geometry_id": {"type": "string"},
+    "run_id": {"type": "string"},
+    "solver": {"const": "HFSS"},
+    "solver_version": {"type": "string"},
+    "status": {"enum": ["completed", "failed", "cancelled"]},
+    "model_artifact": {"type": "object", "required": ["path", "sha256", "format"], "properties": {"path": {"type": "string"}, "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}, "format": {"const": "aedt"}}, "additionalProperties": false},
+    "touchstone": {"type": "object", "required": ["path", "sha256", "format", "ports", "reference_impedance_ohm"], "properties": {"path": {"type": "string"}, "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}, "format": {"const": "s4p"}, "ports": {"const": 4}, "reference_impedance_ohm": {"const": 50}}, "additionalProperties": false},
+    "ports": {"type": "array", "minItems": 4, "items": {"$ref": "common.schema.json#/$defs/port"}},
+    "frequency_range_ghz": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "number", "minimum": 0}},
+    "frequency_points": {"type": "integer", "minimum": 1},
+    "mesh_convergence": {"enum": ["passed", "failed", "unknown", "not_applicable"]},
+    "setup": {"type": "string"},
+    "sweep": {"type": "string"},
+    "execution": {"type": "object"},
+    "provenance": {"$ref": "common.schema.json#/$defs/provenance"},
+    "notes": {"type": "string"}
+  },
+  "additionalProperties": false
+}

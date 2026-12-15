@@ -1,0 +1,84 @@
+{
+  "id": "dual35-hfss-bypass-line-coupons-76-89",
+  "kind": "hfss_trace",
+  "layer": "L3",
+  "status": "published",
+  "title": "RO4350B 隔离微带补偿线的 7.6 mm 与 8.9 mm 全波提取",
+  "summary": "两条同叠层、1.6 mm 线宽的试片各自收敛并导出两端口 Touchstone。51 点插值扫频另用三处直接求解交叉核验。",
+  "tags": "RO4350B HFSS 旁路 补偿线 微带线 7.6 mm 8.9 mm S2P RFSW1012 隔离试片",
+  "locator": "两份 BypassLine HFSS 工程、同会话磁盘读回、收敛、51 点扫频与三处直接解",
+  "source": "runs/rf_agent/dual-hybrid-35/dual_spdt_hfss_line_feedback_20261129/hfss/coupon_index.json",
+  "details": {
+    "topic": "passive_rf",
+    "scope": "只适用于两条隔离试片端面间的全波双口。板体、开关、连接焊盘和芯片的加载另行评估。",
+    "project": "runs/rf_agent/dual-hybrid-35/dual_spdt_hfss_line_feedback_20261129/hfss/center76/line.aedt",
+    "log": "runs/rf_agent/dual-hybrid-35/dual_spdt_hfss_line_feedback_20261129/hfss/center76/archive_session.json",
+    "exports": [
+      "runs/rf_agent/dual-hybrid-35/dual_spdt_hfss_line_feedback_20261129/hfss/center76/line.s2p",
+      "runs/rf_agent/dual-hybrid-35/dual_spdt_hfss_line_feedback_20261129/hfss/band89/line.s2p"
+    ],
+    "native_runs": [
+      {
+        "arm": "Qorvo_line_7p6",
+        "design": "BypassLine",
+        "project": "runs/rf_agent/dual-hybrid-35/dual_spdt_hfss_line_feedback_20261129/hfss/center76/line.aedt",
+        "export": "runs/rf_agent/dual-hybrid-35/dual_spdt_hfss_line_feedback_20261129/hfss/center76/line.s2p",
+        "readback": "runs/rf_agent/dual-hybrid-35/dual_spdt_hfss_line_feedback_20261129/hfss/center76/archive_readback.json",
+        "log": "runs/rf_agent/dual-hybrid-35/dual_spdt_hfss_line_feedback_20261129/hfss/center76/archive_session.json",
+        "convergence": "runs/rf_agent/dual-hybrid-35/dual_spdt_hfss_line_feedback_20261129/hfss/center76/solve.conv",
+        "profile": "runs/rf_agent/dual-hybrid-35/dual_spdt_hfss_line_feedback_20261129/hfss/center76/solve.prof",
+        "original_project": "D:/rf35cm/bypass_coupon/center76/line.aedt"
+      },
+      {
+        "arm": "Qorvo_line_8p9",
+        "design": "BypassLine",
+        "project": "runs/rf_agent/dual-hybrid-35/dual_spdt_hfss_line_feedback_20261129/hfss/band89/line.aedt",
+        "export": "runs/rf_agent/dual-hybrid-35/dual_spdt_hfss_line_feedback_20261129/hfss/band89/line.s2p",
+        "readback": "runs/rf_agent/dual-hybrid-35/dual_spdt_hfss_line_feedback_20261129/hfss/band89/archive_readback.json",
+        "log": "runs/rf_agent/dual-hybrid-35/dual_spdt_hfss_line_feedback_20261129/hfss/band89/archive_session.json",
+        "convergence": "runs/rf_agent/dual-hybrid-35/dual_spdt_hfss_line_feedback_20261129/hfss/band89/solve.conv",
+        "profile": "runs/rf_agent/dual-hybrid-35/dual_spdt_hfss_line_feedback_20261129/hfss/band89/solve.prof",
+        "original_project": "D:/rf35cm/bypass_coupon/band89/line.aedt"
+      }
+    ],
+    "files": [
+      "runs/rf_agent/dual-hybrid-35/dual_spdt_hfss_line_feedback_20261129/hfss/band89/archive_readback.json",
+      "runs/rf_agent/dual-hybrid-35/dual_spdt_hfss_line_feedback_20261129/hfss/band89/archive_session.json",
+      "runs/rf_agent/dual-hybrid-35/dual_spdt_hfss_line_feedback_20261129/hfss/band89/direct.s2p",
+      "runs/rf_agent/dual-hybrid-35/dual_spdt_hfss_line_feedback_20261129/hfss/band89/geometry.json",
+      "runs/rf_agent/dual-hybrid-35/dual_spdt_hfss_line_feedback_20261129/hfss/band89/isometric.png",
+      "runs/rf_agent/dual-hybrid-35/dual_spdt_hfss_line_feedback_20261129/hfss/band89/line.aedt",
+      "runs/rf_agent/dual-hybrid-35/dual_spdt_hfss_line_feedback_20261129/hfss/band89/line.s2p",
+      "runs/rf_agent/dual-hybrid-35/dual_spdt_hfss_line_feedback_20261129/hfss/band89/presolve.aedt",
+      "runs/rf_agent/dual-hybrid-35/dual_spdt_hfss_line_feedback_20261129/hfss/band89/readback.json",
+      "runs/rf_agent/dual-hybrid-35/dual_spdt_hfss_line_feedback_20261129/hfss/band89/release.json",
+      "runs/rf_agent/dual-hybrid-35/dual_spdt_hfss_line_feedback_20261129/hfss/band89/section.png",
+      "runs/rf_agent/dual-hybrid-35/dual_spdt_hfss_line_feedback_20261129/hfss/band89/session.json",
+      "runs/rf_agent/dual-hybrid-35/dual_spdt_hfss_line_feedback_20261129/hfss/band89/solve.conv",
+      "runs/rf_agent/dual-hybrid-35/dual_spdt_hfss_line_feedback_20261129/hfss/band89/solve.prof",
+      "runs/rf_agent/dual-hybrid-35/dual_spdt_hfss_line_feedback_20261129/hfss/band89/top.png",
+      "runs/rf_agent/dual-hybrid-35/dual_spdt_hfss_line_feedback_20261129/hfss/band89/verified.json",
+      "runs/rf_agent/dual-hybrid-35/dual_spdt_hfss_line_feedback_20261129/hfss/center76/archive_readback.json",
+      "runs/rf_agent/dual-hybrid-35/dual_spdt_hfss_line_feedback_20261129/hfss/center76/archive_session.json",
+      "runs/rf_agent/dual-hybrid-35/dual_spdt_hfss_line_feedback_20261129/hfss/center76/direct.s2p",
+      "runs/rf_agent/dual-hybrid-35/dual_spdt_hfss_line_feedback_20261129/hfss/center76/geometry.json",
+      "runs/rf_agent/dual-hybrid-35/dual_spdt_hfss_line_feedback_20261129/hfss/center76/isometric.png",
+      "runs/rf_agent/dual-hybrid-35/dual_spdt_hfss_line_feedback_20261129/hfss/center76/line.aedt",
+      "runs/rf_agent/dual-hybrid-35/dual_spdt_hfss_line_feedback_20261129/hfss/center76/line.s2p",
+      "runs/rf_agent/dual-hybrid-35/dual_spdt_hfss_line_feedback_20261129/hfss/center76/presolve.aedt",
+      "runs/rf_agent/dual-hybrid-35/dual_spdt_hfss_line_feedback_20261129/hfss/center76/readback.json",
+      "runs/rf_agent/dual-hybrid-35/dual_spdt_hfss_line_feedback_20261129/hfss/center76/release.json",
+      "runs/rf_agent/dual-hybrid-35/dual_spdt_hfss_line_feedback_20261129/hfss/center76/section.png",
+      "runs/rf_agent/dual-hybrid-35/dual_spdt_hfss_line_feedback_20261129/hfss/center76/session.json",
+      "runs/rf_agent/dual-hybrid-35/dual_spdt_hfss_line_feedback_20261129/hfss/center76/solve.conv",
+      "runs/rf_agent/dual-hybrid-35/dual_spdt_hfss_line_feedback_20261129/hfss/center76/solve.prof",
+      "runs/rf_agent/dual-hybrid-35/dual_spdt_hfss_line_feedback_20261129/hfss/center76/top.png",
+      "runs/rf_agent/dual-hybrid-35/dual_spdt_hfss_line_feedback_20261129/hfss/center76/verified.json",
+      "runs/rf_agent/dual-hybrid-35/dual_spdt_hfss_line_feedback_20261129/hfss/coupon_index.json"
+    ],
+    "related": [
+      "dual35-printed-tandem-six-board01",
+      "dual35-method-dual-spdt-phase-reference"
+    ]
+  }
+}

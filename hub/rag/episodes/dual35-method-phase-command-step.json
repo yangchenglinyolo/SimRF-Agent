@@ -1,0 +1,36 @@
+{
+  "id": "dual35-method-phase-command-step",
+  "layer": "L2",
+  "kind": "method",
+  "status": "published",
+  "title": "固定幅相指令表的真实单步与锚点预算",
+  "summary": "将整机移相的单位相邻码步进、跨缺码下界、带内多个频点共用的步数预算和局部细分分别验证。",
+  "locator": "相位步进复算和 6.90–7.00 V 的完整板对照",
+  "source": "runs/rf_agent/dual-hybrid-35/phase_step_method/step_probe_result.json",
+  "tags": "步进 三度 128码 分辨率 非均匀偏压 共用码表",
+  "details": {
+    "topic": "passive_rf",
+    "scope": "功率档保持固定，所有频点沿用一张有序表。",
+    "principle": "128 态含 127 个区间。已求解的真实相邻码以复传输之比的主值计步；缺码时用端点最短相角距离除以缺码间隔给出单步下界。",
+    "initialize": "确定移相目标、参考方向和相同的电压锚点，再取各锚点区间的最大带内相角距离。",
+    "geometry": "直接复核局部步进时保持器件模型、铜几何、端口及 B 侧偏压一致。",
+    "validation": "向上取整各区间最低步数并求和。权衡中心密集模型与已测稀疏锚点后锁定 128 码，逐码检查带内最大步、回退和输出功率。",
+    "repair": "在实测跳步区域插入可实现的电压，使用重算端点与全部中间态区分实际改善和模型假象。",
+    "cases": [
+      "dual35-phase-step-reallocation",
+      "dual35-phase-step-native-bracket",
+      "dual35-phase-first-l1-screen"
+    ],
+    "files": [
+      "runs/rf_agent/dual-hybrid-35/phase_step_method/phase_steps_baseline_allocation.json",
+      "runs/rf_agent/dual-hybrid-35/phase_step_method/step_voltage_candidate.json",
+      "runs/rf_agent/dual-hybrid-35/phase_step_method/step_center_balanced.json",
+      "runs/rf_agent/dual-hybrid-35/phase_step_method/step_probe_plan.json",
+      "runs/rf_agent/dual-hybrid-35/phase_step_method/step_probe_result.json",
+      "runs/rf_agent/dual-hybrid-35/phase_step_method/step_center_guard_middle/step_center_guard_middle.ds",
+      "runs/rf_agent/dual-hybrid-35/phase_step_method/step_center_guard_middle/generated.net",
+      "runs/rf_agent/dual-hybrid-35/phase_step_method/step_center_guard_high/step_center_guard_high.ds",
+      "runs/rf_agent/dual-hybrid-35/phase_step_method/step_center_guard_high/generated.net"
+    ]
+  }
+}

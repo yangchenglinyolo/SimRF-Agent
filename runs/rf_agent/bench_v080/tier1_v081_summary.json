@@ -1,0 +1,478 @@
+{
+  "experiment": "bench_v081_tier1",
+  "generated_utc": "2026-12-13T07:07:20.356544+00:00",
+  "total_cells": 162,
+  "by_arm": {
+    "A": {
+      "n": 54,
+      "rc0_k": 47,
+      "adoption_k": 0,
+      "adoption_rate": 0.0,
+      "adoption_ci95": null,
+      "json_k": 47,
+      "json_rate": 0.8704,
+      "preflight_k": 33,
+      "preflight_rate": 0.6111,
+      "preflight_ci95": [
+        0.4779,
+        0.7296
+      ],
+      "builder_k": 41,
+      "builder_rate": 0.7593,
+      "strict_geom_k": 32,
+      "strict_geom_rate": 0.5926,
+      "strict_geom_ci95": [
+        0.4597,
+        0.7132
+      ],
+      "mean_seconds": 376.36,
+      "total_calls": 0,
+      "action_counts": {},
+      "tool_counts": {}
+    },
+    "B": {
+      "n": 54,
+      "rc0_k": 47,
+      "adoption_k": 30,
+      "adoption_rate": 0.5556,
+      "adoption_ci95": [
+        0.4238,
+        0.68
+      ],
+      "json_k": 47,
+      "json_rate": 0.8704,
+      "preflight_k": 27,
+      "preflight_rate": 0.5,
+      "preflight_ci95": [
+        0.3711,
+        0.6289
+      ],
+      "builder_k": 38,
+      "builder_rate": 0.7037,
+      "strict_geom_k": 27,
+      "strict_geom_rate": 0.5,
+      "strict_geom_ci95": [
+        0.3711,
+        0.6289
+      ],
+      "mean_seconds": 371.45,
+      "total_calls": 97,
+      "action_counts": {},
+      "tool_counts": {
+        "rf_size_device": 71,
+        "rf_validate_geometry": 25,
+        "rf_m1_physics_reduce": 1
+      }
+    },
+    "C": {
+      "n": 54,
+      "rc0_k": 43,
+      "adoption_k": 47,
+      "adoption_rate": 0.8704,
+      "adoption_ci95": [
+        0.7558,
+        0.9358
+      ],
+      "json_k": 42,
+      "json_rate": 0.7778,
+      "preflight_k": 30,
+      "preflight_rate": 0.5556,
+      "preflight_ci95": [
+        0.4238,
+        0.68
+      ],
+      "builder_k": 39,
+      "builder_rate": 0.7222,
+      "strict_geom_k": 29,
+      "strict_geom_rate": 0.537,
+      "strict_geom_ci95": [
+        0.4061,
+        0.6631
+      ],
+      "mean_seconds": 402.1,
+      "total_calls": 245,
+      "action_counts": {
+        "microstrip": 87,
+        "preflight": 23,
+        "prescreen": 135
+      },
+      "tool_counts": {
+        "rf_design_assist": 245
+      }
+    }
+  },
+  "by_model_arm": {
+    "opus": {
+      "A": {
+        "n": 18,
+        "rc0_k": 18,
+        "adopt_k": 0,
+        "json_k": 18,
+        "preflight_k": 13,
+        "builder_k": 18,
+        "strict_geom_k": 13
+      },
+      "B": {
+        "n": 18,
+        "rc0_k": 18,
+        "adopt_k": 6,
+        "json_k": 18,
+        "preflight_k": 12,
+        "builder_k": 18,
+        "strict_geom_k": 12
+      },
+      "C": {
+        "n": 18,
+        "rc0_k": 18,
+        "adopt_k": 17,
+        "json_k": 18,
+        "preflight_k": 14,
+        "builder_k": 18,
+        "strict_geom_k": 14
+      }
+    },
+    "ds": {
+      "A": {
+        "n": 18,
+        "rc0_k": 18,
+        "adopt_k": 0,
+        "json_k": 18,
+        "preflight_k": 14,
+        "builder_k": 17,
+        "strict_geom_k": 14
+      },
+      "B": {
+        "n": 18,
+        "rc0_k": 18,
+        "adopt_k": 13,
+        "json_k": 18,
+        "preflight_k": 10,
+        "builder_k": 13,
+        "strict_geom_k": 10
+      },
+      "C": {
+        "n": 18,
+        "rc0_k": 17,
+        "adopt_k": 18,
+        "json_k": 17,
+        "preflight_k": 11,
+        "builder_k": 16,
+        "strict_geom_k": 11
+      }
+    },
+    "glm": {
+      "A": {
+        "n": 18,
+        "rc0_k": 11,
+        "adopt_k": 0,
+        "json_k": 11,
+        "preflight_k": 6,
+        "builder_k": 6,
+        "strict_geom_k": 5
+      },
+      "B": {
+        "n": 18,
+        "rc0_k": 11,
+        "adopt_k": 11,
+        "json_k": 11,
+        "preflight_k": 5,
+        "builder_k": 7,
+        "strict_geom_k": 5
+      },
+      "C": {
+        "n": 18,
+        "rc0_k": 8,
+        "adopt_k": 12,
+        "json_k": 7,
+        "preflight_k": 5,
+        "builder_k": 5,
+        "strict_geom_k": 4
+      }
+    }
+  },
+  "by_task_arm": {
+    "T1": {
+      "A": {
+        "n": 9,
+        "rc0_k": 9,
+        "adopt_k": 0,
+        "json_k": 9,
+        "preflight_k": 6,
+        "builder_k": 9,
+        "strict_geom_k": 6
+      },
+      "B": {
+        "n": 9,
+        "rc0_k": 9,
+        "adopt_k": 8,
+        "json_k": 9,
+        "preflight_k": 7,
+        "builder_k": 8,
+        "strict_geom_k": 7
+      },
+      "C": {
+        "n": 9,
+        "rc0_k": 9,
+        "adopt_k": 9,
+        "json_k": 9,
+        "preflight_k": 6,
+        "builder_k": 8,
+        "strict_geom_k": 6
+      }
+    },
+    "T2": {
+      "A": {
+        "n": 9,
+        "rc0_k": 8,
+        "adopt_k": 0,
+        "json_k": 8,
+        "preflight_k": 7,
+        "builder_k": 7,
+        "strict_geom_k": 7
+      },
+      "B": {
+        "n": 9,
+        "rc0_k": 9,
+        "adopt_k": 8,
+        "json_k": 9,
+        "preflight_k": 5,
+        "builder_k": 5,
+        "strict_geom_k": 5
+      },
+      "C": {
+        "n": 9,
+        "rc0_k": 8,
+        "adopt_k": 9,
+        "json_k": 8,
+        "preflight_k": 8,
+        "builder_k": 8,
+        "strict_geom_k": 8
+      }
+    },
+    "T3": {
+      "A": {
+        "n": 9,
+        "rc0_k": 7,
+        "adopt_k": 0,
+        "json_k": 7,
+        "preflight_k": 3,
+        "builder_k": 5,
+        "strict_geom_k": 3
+      },
+      "B": {
+        "n": 9,
+        "rc0_k": 8,
+        "adopt_k": 4,
+        "json_k": 8,
+        "preflight_k": 1,
+        "builder_k": 6,
+        "strict_geom_k": 1
+      },
+      "C": {
+        "n": 9,
+        "rc0_k": 7,
+        "adopt_k": 6,
+        "json_k": 6,
+        "preflight_k": 4,
+        "builder_k": 6,
+        "strict_geom_k": 4
+      }
+    },
+    "T4": {
+      "A": {
+        "n": 9,
+        "rc0_k": 9,
+        "adopt_k": 0,
+        "json_k": 9,
+        "preflight_k": 7,
+        "builder_k": 7,
+        "strict_geom_k": 6
+      },
+      "B": {
+        "n": 9,
+        "rc0_k": 8,
+        "adopt_k": 4,
+        "json_k": 8,
+        "preflight_k": 7,
+        "builder_k": 8,
+        "strict_geom_k": 7
+      },
+      "C": {
+        "n": 9,
+        "rc0_k": 7,
+        "adopt_k": 8,
+        "json_k": 7,
+        "preflight_k": 3,
+        "builder_k": 6,
+        "strict_geom_k": 2
+      }
+    },
+    "T5": {
+      "A": {
+        "n": 9,
+        "rc0_k": 7,
+        "adopt_k": 0,
+        "json_k": 7,
+        "preflight_k": 4,
+        "builder_k": 7,
+        "strict_geom_k": 4
+      },
+      "B": {
+        "n": 9,
+        "rc0_k": 6,
+        "adopt_k": 1,
+        "json_k": 6,
+        "preflight_k": 1,
+        "builder_k": 5,
+        "strict_geom_k": 1
+      },
+      "C": {
+        "n": 9,
+        "rc0_k": 5,
+        "adopt_k": 7,
+        "json_k": 5,
+        "preflight_k": 3,
+        "builder_k": 5,
+        "strict_geom_k": 3
+      }
+    },
+    "T6": {
+      "A": {
+        "n": 9,
+        "rc0_k": 7,
+        "adopt_k": 0,
+        "json_k": 7,
+        "preflight_k": 6,
+        "builder_k": 6,
+        "strict_geom_k": 6
+      },
+      "B": {
+        "n": 9,
+        "rc0_k": 7,
+        "adopt_k": 5,
+        "json_k": 7,
+        "preflight_k": 6,
+        "builder_k": 6,
+        "strict_geom_k": 6
+      },
+      "C": {
+        "n": 9,
+        "rc0_k": 7,
+        "adopt_k": 8,
+        "json_k": 7,
+        "preflight_k": 6,
+        "builder_k": 6,
+        "strict_geom_k": 6
+      }
+    }
+  },
+  "tests": {
+    "strict_geom_C_vs_A": {
+      "n_pairs": 54,
+      "b_treat_only": 10,
+      "c_ctrl_only": 13,
+      "risk_diff": -0.0556,
+      "ci95": [
+        -0.229,
+        0.1179
+      ],
+      "p_mcnemar_exact": 0.677639,
+      "chi2_cc": 0.2062,
+      "p_cmh": 0.649774,
+      "common_odds_ratio": 0.735,
+      "p_mcnemar_holm": 1.0,
+      "p_cmh_holm": 1.0
+    },
+    "strict_geom_C_vs_B": {
+      "n_pairs": 54,
+      "b_treat_only": 12,
+      "c_ctrl_only": 10,
+      "risk_diff": 0.037,
+      "ci95": [
+        -0.1329,
+        0.207
+      ],
+      "p_mcnemar_exact": 0.831812,
+      "chi2_cc": 0.05,
+      "p_cmh": 0.823063,
+      "common_odds_ratio": 1.2,
+      "p_mcnemar_holm": 1.0,
+      "p_cmh_holm": 1.0
+    },
+    "strict_geom_B_vs_A": {
+      "n_pairs": 54,
+      "b_treat_only": 4,
+      "c_ctrl_only": 9,
+      "risk_diff": -0.0926,
+      "ci95": [
+        -0.2211,
+        0.0359
+      ],
+      "p_mcnemar_exact": 0.266846,
+      "chi2_cc": 1.039,
+      "p_cmh": 0.308063,
+      "common_odds_ratio": 0.5,
+      "p_mcnemar_holm": 0.800538,
+      "p_cmh_holm": 0.924189
+    },
+    "adoption_C_vs_B": {
+      "n_pairs": 54,
+      "b_treat_only": 21,
+      "c_ctrl_only": 4,
+      "risk_diff": 0.3148,
+      "ci95": [
+        0.1539,
+        0.4757
+      ],
+      "p_mcnemar_exact": 0.000911,
+      "chi2_cc": 13.4737,
+      "p_cmh": 0.000242,
+      "common_odds_ratio": 8.286
+    }
+  },
+  "tier2_model2_arm_a_selection": {
+    "scores_strict_json": {
+      "ds": [
+        14,
+        18
+      ],
+      "glm": [
+        5,
+        11
+      ]
+    },
+    "winner": "ds"
+  },
+  "failure_taxonomy": {
+    "A": {
+      "LUMPED_CONTACT": 41,
+      "PORT_NOT_FLUSH": 12,
+      "OUT_OF_BOARD": 2,
+      "PORT_UNCOVERED": 8,
+      "EMPTY_OR_API_ERR": 7,
+      "MIN_GAP": 1,
+      "OTHER_GEOM": 1,
+      "OFF_GRID": 4
+    },
+    "C": {
+      "LUMPED_CONTACT": 31,
+      "JSON_OR_SCHEMA_ERR": 1,
+      "MIN_GAP": 1,
+      "EMPTY_OR_API_ERR": 11,
+      "OFF_GRID": 1,
+      "OTHER_GEOM": 3,
+      "OUT_OF_BOARD": 1,
+      "PORT_UNCOVERED": 2,
+      "PORT_NOT_FLUSH": 4
+    },
+    "B": {
+      "PORT_NOT_FLUSH": 23,
+      "PORT_UNCOVERED": 13,
+      "LUMPED_CONTACT": 21,
+      "EMPTY_OR_API_ERR": 7,
+      "OFF_GRID": 17,
+      "OUT_OF_BOARD": 3,
+      "OTHER_GEOM": 1
+    }
+  }
+}

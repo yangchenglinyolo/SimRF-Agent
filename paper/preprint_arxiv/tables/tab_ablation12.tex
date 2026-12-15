@@ -1,0 +1,25 @@
+\begin{table*}[t]
+\centering\scriptsize\setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccll@{}}
+\toprule
+\textbf{Case} & \textbf{Model} & \textbf{Grp} & \textbf{Calls} & \textbf{Exec.} & \textbf{Invoked Tools} & \textbf{Preflight Status / Key Issue} \\
+\midrule
+H01 & \texttt{opus} & A & 0 & No & --- & Parse err: \texttt{board\_mm must be [xmin, ymin, xmax, ymax] } \\
+H01 & \texttt{opus} & B & 0 & No & --- & Parse err: \texttt{board\_mm must be [xmin, ymin, xmax, ymax] } \\
+H01 & \texttt{opus} & C & 4 & Yes & \texttt{rf\_microstrip\_calc}$\times$4 & Fail (7 issues; e.g., \texttt{trace A2a\_99 off-grid coords}) \\
+H04 & \texttt{opus} & A & 0 & No & --- & Empty response (0 chars; empty G5 event) \\
+H04 & \texttt{opus} & B & 0 & No & --- & Parse err: \texttt{board\_mm must be [xmin, ymin, xmax, ymax] } \\
+H04 & \texttt{opus} & C & 6 & Yes & \texttt{rf\_microstrip\_calc}$\times$5, \texttt{rf\_layout\_preflight}$\times$1 & Fail (1 issue; e.g., \texttt{Lumped element x0/y0/x1/y1}) \\
+H01 & \texttt{sol} & A & 0 & No & --- & Parse err: \texttt{could not convert string to float: 'length'} \\
+H01 & \texttt{sol} & B & 0 & No & --- & Parse err: \texttt{Expecting ',' delimiter: line 1 column 2319} \\
+H01 & \texttt{sol} & C & 3 & No & \texttt{rf\_microstrip\_calc}$\times$3 & Parse err: \texttt{board\_mm must be [xmin, ymin, xmax, ymax] } \\
+H04 & \texttt{sol} & A & 0 & No & --- & Parse err: \texttt{board\_mm must be [xmin, ymin, xmax, ymax] } \\
+H04 & \texttt{sol} & B & 0 & No & --- & Parse err: \texttt{could not convert string to float: 'x'} \\
+H04 & \texttt{sol} & C & 3 & No & \texttt{rf\_microstrip\_calc}$\times$3 & Parse err: \texttt{board\_mm must be [xmin, ymin, xmax, ymax] } \\
+\bottomrule
+\end{tabular}%
+}
+\caption{Complete 12-run breakdown for Ablation v2 (\texttt{runs/rf\_agent/hard1212\_ablation\_v2/summary.json}). All Group~C runs invoked optional general tools under zero-coercion prompts; 2/4 Group~C outputs parsed as executable geometry and 0/12 passed preflight.}
+\label{tab:ablation12}
+\end{table*}

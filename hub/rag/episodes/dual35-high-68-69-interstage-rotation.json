@@ -1,0 +1,236 @@
+{
+  "id": "dual35-high-68-69-interstage-rotation",
+  "layer": "L3",
+  "kind": "hfss_trace",
+  "status": "published",
+  "title": "高档码 68 到 69 的反向旋转在两桥连接线中点已可见",
+  "source": "runs/rf_agent/dual-hybrid-35/command_changes/fields/result.json",
+  "tags": "双电桥 历史高档码68 69 6.9伏 7伏 连接线电流 表面电流 A侧电感 单变量 端口相位",
+  "summary": "调节同一对固定偏压码，核对两种 A 侧电感的原生端口相位和连接线表面电流。比较连接线三个截面和地平面。",
+  "locator": "四个原生求解工程、对应全带或离散 S2P、相同 3.5 GHz 自适应解上新导出的自适应 S2P 与复表面场。",
+  "details": {
+    "topic": "passive_rf",
+    "scope": "历史 SMV1232 高档，B 偏压 6 V，A 偏压 6.9、7 V。P1 入射 1 W，P2 匹配 50 Ω。原网格场按相同激励和坐标读出。",
+    "project": "runs/rf_agent/dual-hybrid-35/command_changes/fields/la2_c068/la2_c068.aedt",
+    "log": "runs/rf_agent/dual-hybrid-35/la2_c068/session.json",
+    "native_runs": [
+      {
+        "arm": "la2_c068",
+        "project": "runs/rf_agent/dual-hybrid-35/command_changes/fields/la2_c068/la2_c068.aedt",
+        "export": "runs/rf_agent/dual-hybrid-35/command_changes/fields/la2_c068/adaptive.s2p",
+        "log": "runs/rf_agent/dual-hybrid-35/la2_c068/session.json",
+        "readback": "runs/rf_agent/dual-hybrid-35/la2_c068/readback_review.json",
+        "convergence": "runs/rf_agent/dual-hybrid-35/la2_c068/solve.conv",
+        "profile": "runs/rf_agent/dual-hybrid-35/la2_c068/solve.prof",
+        "original_project": "D:/rf35cm/phase_gaps/changes/fields/la2_c068/la2_c068.aedt",
+        "design": "la2_c068"
+      },
+      {
+        "arm": "la2_c069",
+        "project": "runs/rf_agent/dual-hybrid-35/command_changes/fields/la2_c069/la2_c069.aedt",
+        "export": "runs/rf_agent/dual-hybrid-35/command_changes/fields/la2_c069/adaptive.s2p",
+        "log": "runs/rf_agent/dual-hybrid-35/la2_c069/session.json",
+        "readback": "runs/rf_agent/dual-hybrid-35/la2_c069/readback_review.json",
+        "convergence": "runs/rf_agent/dual-hybrid-35/la2_c069/solve.conv",
+        "profile": "runs/rf_agent/dual-hybrid-35/la2_c069/solve.prof",
+        "original_project": "D:/rf35cm/phase_gaps/changes/fields/la2_c069/la2_c069.aedt",
+        "design": "la2_c069"
+      },
+      {
+        "arm": "wi_h068",
+        "project": "runs/rf_agent/dual-hybrid-35/command_changes/fields/wi_h068/wi_h068.aedt",
+        "export": "runs/rf_agent/dual-hybrid-35/command_changes/fields/wi_h068/adaptive.s2p",
+        "log": "runs/rf_agent/dual-hybrid-35/phase_winding/wi_h068/session.json",
+        "readback": "runs/rf_agent/dual-hybrid-35/phase_winding/wi_h068/readback_review.json",
+        "convergence": "runs/rf_agent/dual-hybrid-35/phase_winding/wi_h068/solve.conv",
+        "profile": "runs/rf_agent/dual-hybrid-35/phase_winding/wi_h068/solve.prof",
+        "original_project": "D:/rf35cm/phase_gaps/changes/fields/wi_h068/wi_h068.aedt",
+        "design": "wi_h068"
+      },
+      {
+        "arm": "wi_h069",
+        "project": "runs/rf_agent/dual-hybrid-35/command_changes/fields/wi_h069/wi_h069.aedt",
+        "export": "runs/rf_agent/dual-hybrid-35/command_changes/fields/wi_h069/adaptive.s2p",
+        "log": "runs/rf_agent/dual-hybrid-35/phase_winding/wi_h069/session.json",
+        "readback": "runs/rf_agent/dual-hybrid-35/phase_winding/wi_h069/readback_review.json",
+        "convergence": "runs/rf_agent/dual-hybrid-35/phase_winding/wi_h069/solve.conv",
+        "profile": "runs/rf_agent/dual-hybrid-35/phase_winding/wi_h069/solve.prof",
+        "original_project": "D:/rf35cm/phase_gaps/changes/fields/wi_h069/wi_h069.aedt",
+        "design": "wi_h069"
+      }
+    ],
+    "exports": [
+      "runs/rf_agent/dual-hybrid-35/command_changes/fields/la2_c068/adaptive.s2p",
+      "runs/rf_agent/dual-hybrid-35/command_changes/fields/la2_c069/adaptive.s2p",
+      "runs/rf_agent/dual-hybrid-35/command_changes/fields/wi_h068/adaptive.s2p",
+      "runs/rf_agent/dual-hybrid-35/command_changes/fields/wi_h069/adaptive.s2p"
+    ],
+    "fixed_command_field_change": {
+      "cases": {
+        "reference/68": {
+          "arm": "la2_c068",
+          "configuration": "runs/rf_agent/dual-hybrid-35/la2_c068/design.json",
+          "solved_project": "runs/rf_agent/dual-hybrid-35/la2_c068/la2_c068.aedt",
+          "solved_export": "runs/rf_agent/dual-hybrid-35/la2_c068/native.s2p",
+          "passes": [
+            "runs/rf_agent/dual-hybrid-35/command_changes/method/passes/la2_c068/DV98_SOL96_M8_V0.sd",
+            "runs/rf_agent/dual-hybrid-35/command_changes/method/passes/la2_c068/DV98_SOL96_M9_V0.sd",
+            "runs/rf_agent/dual-hybrid-35/command_changes/method/passes/la2_c068/DV98_SOL96_M10_V0.sd"
+          ],
+          "receipt": "runs/rf_agent/dual-hybrid-35/command_changes/fields/la2_c068/field_export.json",
+          "surfaces": {
+            "CopperXReal_3500.aedtplt": "runs/rf_agent/dual-hybrid-35/command_changes/fields/la2_c068/CopperXReal.aedtplt",
+            "CopperXImag_3500.aedtplt": "runs/rf_agent/dual-hybrid-35/command_changes/fields/la2_c068/CopperXImag.aedtplt",
+            "CopperYReal_3500.aedtplt": "runs/rf_agent/dual-hybrid-35/command_changes/fields/la2_c068/CopperYReal.aedtplt",
+            "CopperYImag_3500.aedtplt": "runs/rf_agent/dual-hybrid-35/command_changes/fields/la2_c068/CopperYImag.aedtplt",
+            "PortZReal_3500.aedtplt": "runs/rf_agent/dual-hybrid-35/command_changes/fields/la2_c068/PortZReal.aedtplt",
+            "PortZImag_3500.aedtplt": "runs/rf_agent/dual-hybrid-35/command_changes/fields/la2_c068/PortZImag.aedtplt"
+          }
+        },
+        "reference/69": {
+          "arm": "la2_c069",
+          "configuration": "runs/rf_agent/dual-hybrid-35/la2_c069/design.json",
+          "solved_project": "runs/rf_agent/dual-hybrid-35/la2_c069/la2_c069.aedt",
+          "solved_export": "runs/rf_agent/dual-hybrid-35/la2_c069/native.s2p",
+          "passes": [
+            "runs/rf_agent/dual-hybrid-35/command_changes/method/passes/la2_c069/DV98_SOL96_M6_V0.sd",
+            "runs/rf_agent/dual-hybrid-35/command_changes/method/passes/la2_c069/DV98_SOL96_M7_V0.sd",
+            "runs/rf_agent/dual-hybrid-35/command_changes/method/passes/la2_c069/DV98_SOL96_M8_V0.sd"
+          ],
+          "receipt": "runs/rf_agent/dual-hybrid-35/command_changes/fields/la2_c069/field_export.json",
+          "surfaces": {
+            "CopperXReal_3500.aedtplt": "runs/rf_agent/dual-hybrid-35/command_changes/fields/la2_c069/CopperXReal.aedtplt",
+            "CopperXImag_3500.aedtplt": "runs/rf_agent/dual-hybrid-35/command_changes/fields/la2_c069/CopperXImag.aedtplt",
+            "CopperYReal_3500.aedtplt": "runs/rf_agent/dual-hybrid-35/command_changes/fields/la2_c069/CopperYReal.aedtplt",
+            "CopperYImag_3500.aedtplt": "runs/rf_agent/dual-hybrid-35/command_changes/fields/la2_c069/CopperYImag.aedtplt",
+            "PortZReal_3500.aedtplt": "runs/rf_agent/dual-hybrid-35/command_changes/fields/la2_c069/PortZReal.aedtplt",
+            "PortZImag_3500.aedtplt": "runs/rf_agent/dual-hybrid-35/command_changes/fields/la2_c069/PortZImag.aedtplt"
+          }
+        },
+        "trial/68": {
+          "arm": "wi_h068",
+          "configuration": "runs/rf_agent/dual-hybrid-35/phase_winding/wi_h068/design.json",
+          "solved_project": "runs/rf_agent/dual-hybrid-35/phase_winding/wi_h068/wi_h068.aedt",
+          "solved_export": "runs/rf_agent/dual-hybrid-35/phase_winding/wi_h068/native.s2p",
+          "passes": [
+            "runs/rf_agent/dual-hybrid-35/command_changes/method/passes/wi_h068/DV99_SOL97_M2_V0.sd",
+            "runs/rf_agent/dual-hybrid-35/command_changes/method/passes/wi_h068/DV99_SOL97_M3_V0.sd",
+            "runs/rf_agent/dual-hybrid-35/command_changes/method/passes/wi_h068/DV99_SOL97_M4_V0.sd"
+          ],
+          "receipt": "runs/rf_agent/dual-hybrid-35/command_changes/fields/wi_h068/field_export.json",
+          "surfaces": {
+            "CopperXReal_3500.aedtplt": "runs/rf_agent/dual-hybrid-35/command_changes/fields/wi_h068/CopperXReal.aedtplt",
+            "CopperXImag_3500.aedtplt": "runs/rf_agent/dual-hybrid-35/command_changes/fields/wi_h068/CopperXImag.aedtplt",
+            "CopperYReal_3500.aedtplt": "runs/rf_agent/dual-hybrid-35/command_changes/fields/wi_h068/CopperYReal.aedtplt",
+            "CopperYImag_3500.aedtplt": "runs/rf_agent/dual-hybrid-35/command_changes/fields/wi_h068/CopperYImag.aedtplt",
+            "PortZReal_3500.aedtplt": "runs/rf_agent/dual-hybrid-35/command_changes/fields/wi_h068/PortZReal.aedtplt",
+            "PortZImag_3500.aedtplt": "runs/rf_agent/dual-hybrid-35/command_changes/fields/wi_h068/PortZImag.aedtplt"
+          }
+        },
+        "trial/69": {
+          "arm": "wi_h069",
+          "configuration": "runs/rf_agent/dual-hybrid-35/phase_winding/wi_h069/design.json",
+          "solved_project": "runs/rf_agent/dual-hybrid-35/phase_winding/wi_h069/wi_h069.aedt",
+          "solved_export": "runs/rf_agent/dual-hybrid-35/phase_winding/wi_h069/native.s2p",
+          "passes": [
+            "runs/rf_agent/dual-hybrid-35/command_changes/method/passes/wi_h069/DV98_SOL96_M21_V0.sd",
+            "runs/rf_agent/dual-hybrid-35/command_changes/method/passes/wi_h069/DV98_SOL96_M22_V0.sd",
+            "runs/rf_agent/dual-hybrid-35/command_changes/method/passes/wi_h069/DV98_SOL96_M23_V0.sd"
+          ],
+          "receipt": "runs/rf_agent/dual-hybrid-35/command_changes/fields/wi_h069/field_export.json",
+          "surfaces": {
+            "CopperXReal_3500.aedtplt": "runs/rf_agent/dual-hybrid-35/command_changes/fields/wi_h069/CopperXReal.aedtplt",
+            "CopperXImag_3500.aedtplt": "runs/rf_agent/dual-hybrid-35/command_changes/fields/wi_h069/CopperXImag.aedtplt",
+            "CopperYReal_3500.aedtplt": "runs/rf_agent/dual-hybrid-35/command_changes/fields/wi_h069/CopperYReal.aedtplt",
+            "CopperYImag_3500.aedtplt": "runs/rf_agent/dual-hybrid-35/command_changes/fields/wi_h069/CopperYImag.aedtplt",
+            "PortZReal_3500.aedtplt": "runs/rf_agent/dual-hybrid-35/command_changes/fields/wi_h069/PortZReal.aedtplt",
+            "PortZImag_3500.aedtplt": "runs/rf_agent/dual-hybrid-35/command_changes/fields/wi_h069/PortZImag.aedtplt"
+          }
+        }
+      }
+    },
+    "files": [
+      "runs/rf_agent/dual-hybrid-35/command_changes/fields/export_center.py",
+      "runs/rf_agent/dual-hybrid-35/command_changes/fields/fixed_command_field_change.py",
+      "runs/rf_agent/dual-hybrid-35/command_changes/fields/la2_c068/CopperXImag.aedtplt",
+      "runs/rf_agent/dual-hybrid-35/command_changes/fields/la2_c068/CopperXReal.aedtplt",
+      "runs/rf_agent/dual-hybrid-35/command_changes/fields/la2_c068/CopperYImag.aedtplt",
+      "runs/rf_agent/dual-hybrid-35/command_changes/fields/la2_c068/CopperYReal.aedtplt",
+      "runs/rf_agent/dual-hybrid-35/command_changes/fields/la2_c068/PortZImag.aedtplt",
+      "runs/rf_agent/dual-hybrid-35/command_changes/fields/la2_c068/PortZReal.aedtplt",
+      "runs/rf_agent/dual-hybrid-35/command_changes/fields/la2_c068/adaptive.s2p",
+      "runs/rf_agent/dual-hybrid-35/command_changes/fields/la2_c068/field_export.json",
+      "runs/rf_agent/dual-hybrid-35/command_changes/fields/la2_c068/la2_c068.aedt",
+      "runs/rf_agent/dual-hybrid-35/command_changes/fields/la2_c069/CopperXImag.aedtplt",
+      "runs/rf_agent/dual-hybrid-35/command_changes/fields/la2_c069/CopperXReal.aedtplt",
+      "runs/rf_agent/dual-hybrid-35/command_changes/fields/la2_c069/CopperYImag.aedtplt",
+      "runs/rf_agent/dual-hybrid-35/command_changes/fields/la2_c069/CopperYReal.aedtplt",
+      "runs/rf_agent/dual-hybrid-35/command_changes/fields/la2_c069/PortZImag.aedtplt",
+      "runs/rf_agent/dual-hybrid-35/command_changes/fields/la2_c069/PortZReal.aedtplt",
+      "runs/rf_agent/dual-hybrid-35/command_changes/fields/la2_c069/adaptive.s2p",
+      "runs/rf_agent/dual-hybrid-35/command_changes/fields/la2_c069/field_export.json",
+      "runs/rf_agent/dual-hybrid-35/command_changes/fields/la2_c069/la2_c069.aedt",
+      "runs/rf_agent/dual-hybrid-35/command_changes/fields/protocol.json",
+      "runs/rf_agent/dual-hybrid-35/command_changes/fields/result.json",
+      "runs/rf_agent/dual-hybrid-35/command_changes/fields/tandem_change_fields.py",
+      "runs/rf_agent/dual-hybrid-35/command_changes/fields/wi_h068/CopperXImag.aedtplt",
+      "runs/rf_agent/dual-hybrid-35/command_changes/fields/wi_h068/CopperXReal.aedtplt",
+      "runs/rf_agent/dual-hybrid-35/command_changes/fields/wi_h068/CopperYImag.aedtplt",
+      "runs/rf_agent/dual-hybrid-35/command_changes/fields/wi_h068/CopperYReal.aedtplt",
+      "runs/rf_agent/dual-hybrid-35/command_changes/fields/wi_h068/PortZImag.aedtplt",
+      "runs/rf_agent/dual-hybrid-35/command_changes/fields/wi_h068/PortZReal.aedtplt",
+      "runs/rf_agent/dual-hybrid-35/command_changes/fields/wi_h068/adaptive.s2p",
+      "runs/rf_agent/dual-hybrid-35/command_changes/fields/wi_h068/field_export.json",
+      "runs/rf_agent/dual-hybrid-35/command_changes/fields/wi_h068/wi_h068.aedt",
+      "runs/rf_agent/dual-hybrid-35/command_changes/fields/wi_h069/CopperXImag.aedtplt",
+      "runs/rf_agent/dual-hybrid-35/command_changes/fields/wi_h069/CopperXReal.aedtplt",
+      "runs/rf_agent/dual-hybrid-35/command_changes/fields/wi_h069/CopperYImag.aedtplt",
+      "runs/rf_agent/dual-hybrid-35/command_changes/fields/wi_h069/CopperYReal.aedtplt",
+      "runs/rf_agent/dual-hybrid-35/command_changes/fields/wi_h069/PortZImag.aedtplt",
+      "runs/rf_agent/dual-hybrid-35/command_changes/fields/wi_h069/PortZReal.aedtplt",
+      "runs/rf_agent/dual-hybrid-35/command_changes/fields/wi_h069/adaptive.s2p",
+      "runs/rf_agent/dual-hybrid-35/command_changes/fields/wi_h069/field_export.json",
+      "runs/rf_agent/dual-hybrid-35/command_changes/fields/wi_h069/wi_h069.aedt",
+      "runs/rf_agent/dual-hybrid-35/command_changes/method/passes/la2_c068/DV98_SOL96_M10_V0.sd",
+      "runs/rf_agent/dual-hybrid-35/command_changes/method/passes/la2_c068/DV98_SOL96_M8_V0.sd",
+      "runs/rf_agent/dual-hybrid-35/command_changes/method/passes/la2_c068/DV98_SOL96_M9_V0.sd",
+      "runs/rf_agent/dual-hybrid-35/command_changes/method/passes/la2_c069/DV98_SOL96_M6_V0.sd",
+      "runs/rf_agent/dual-hybrid-35/command_changes/method/passes/la2_c069/DV98_SOL96_M7_V0.sd",
+      "runs/rf_agent/dual-hybrid-35/command_changes/method/passes/la2_c069/DV98_SOL96_M8_V0.sd",
+      "runs/rf_agent/dual-hybrid-35/command_changes/method/passes/wi_h068/DV99_SOL97_M2_V0.sd",
+      "runs/rf_agent/dual-hybrid-35/command_changes/method/passes/wi_h068/DV99_SOL97_M3_V0.sd",
+      "runs/rf_agent/dual-hybrid-35/command_changes/method/passes/wi_h068/DV99_SOL97_M4_V0.sd",
+      "runs/rf_agent/dual-hybrid-35/command_changes/method/passes/wi_h069/DV98_SOL96_M21_V0.sd",
+      "runs/rf_agent/dual-hybrid-35/command_changes/method/passes/wi_h069/DV98_SOL96_M22_V0.sd",
+      "runs/rf_agent/dual-hybrid-35/command_changes/method/passes/wi_h069/DV98_SOL96_M23_V0.sd",
+      "runs/rf_agent/dual-hybrid-35/la2_c068/design.json",
+      "runs/rf_agent/dual-hybrid-35/la2_c068/la2_c068.aedt",
+      "runs/rf_agent/dual-hybrid-35/la2_c068/native.s2p",
+      "runs/rf_agent/dual-hybrid-35/la2_c068/readback_review.json",
+      "runs/rf_agent/dual-hybrid-35/la2_c068/session.json",
+      "runs/rf_agent/dual-hybrid-35/la2_c068/solve.conv",
+      "runs/rf_agent/dual-hybrid-35/la2_c068/solve.prof",
+      "runs/rf_agent/dual-hybrid-35/la2_c069/design.json",
+      "runs/rf_agent/dual-hybrid-35/la2_c069/la2_c069.aedt",
+      "runs/rf_agent/dual-hybrid-35/la2_c069/native.s2p",
+      "runs/rf_agent/dual-hybrid-35/la2_c069/readback_review.json",
+      "runs/rf_agent/dual-hybrid-35/la2_c069/session.json",
+      "runs/rf_agent/dual-hybrid-35/la2_c069/solve.conv",
+      "runs/rf_agent/dual-hybrid-35/la2_c069/solve.prof",
+      "runs/rf_agent/dual-hybrid-35/phase_winding/wi_h068/design.json",
+      "runs/rf_agent/dual-hybrid-35/phase_winding/wi_h068/native.s2p",
+      "runs/rf_agent/dual-hybrid-35/phase_winding/wi_h068/readback_review.json",
+      "runs/rf_agent/dual-hybrid-35/phase_winding/wi_h068/session.json",
+      "runs/rf_agent/dual-hybrid-35/phase_winding/wi_h068/solve.conv",
+      "runs/rf_agent/dual-hybrid-35/phase_winding/wi_h068/solve.prof",
+      "runs/rf_agent/dual-hybrid-35/phase_winding/wi_h068/wi_h068.aedt",
+      "runs/rf_agent/dual-hybrid-35/phase_winding/wi_h069/design.json",
+      "runs/rf_agent/dual-hybrid-35/phase_winding/wi_h069/native.s2p",
+      "runs/rf_agent/dual-hybrid-35/phase_winding/wi_h069/readback_review.json",
+      "runs/rf_agent/dual-hybrid-35/phase_winding/wi_h069/session.json",
+      "runs/rf_agent/dual-hybrid-35/phase_winding/wi_h069/solve.conv",
+      "runs/rf_agent/dual-hybrid-35/phase_winding/wi_h069/solve.prof",
+      "runs/rf_agent/dual-hybrid-35/phase_winding/wi_h069/wi_h069.aedt"
+    ]
+  }
+}

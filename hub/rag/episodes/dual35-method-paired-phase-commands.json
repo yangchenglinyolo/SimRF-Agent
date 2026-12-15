@@ -1,0 +1,29 @@
+{
+  "id": "dual35-method-paired-phase-commands",
+  "layer": "L2",
+  "kind": "method",
+  "status": "published",
+  "title": "同码切档的移相电感、功率与相位联合复核",
+  "summary": "在实物料号模型与直接加载参考板上选择移相支路的串联电感。用同一套电压码分别求解高、低偏压，检验相位范围、功率下陷和同码切档相位偏移。",
+  "source": "runs/rf_agent/dual-hybrid-35/methods/la2_low_outcome.json",
+  "locator": "高低档逐码 HFSS 工程、Touchstone 与正式覆盖工具复算",
+  "tags": "同码切档 共同相位 功率范围 移相支路 绝对参考面",
+  "details": {
+    "topic": "passive_rf",
+    "scope": "反射式双电桥小信号模型，外部 P1、P2 参考面和 50 Ω 端接相同，两组偏压在频带内保持固定。",
+    "initialize": "在可编辑 ADS 原理图中扫描相同的 128 个 A 侧反偏值。在中心频率用原生实算参考与十端口响应选择第二条支路的电感及后续检验码。",
+    "geometry": "两条对称 A 负载同步改变第二支路的物理串联电感，另一个 A 电感、B 电感、固定电阻、板材与铜保持原值。核对全部盒体、外部积分线、存储于边界的串联电感和分散器件曲线。",
+    "principle": "每个功率档按同一电压顺序从复数 S21 展开相位。计算相同指令切换 B 侧偏压时的主值相位偏移，同时逐频比较输出功率。对可展开的单调样点，允许整圈平移后取两条绝对相位区间的最大连续交集。",
+    "validation": "以直接求解的两行原生 S2P 配对，按基板、元件、A 侧控制设置和散射数据网格核验来源。标明总码数、已算码数、最大观测步长及逆向步数。",
+    "repair": "急转、可能跳圈或电压间隔大时，在原中心冻结表中补充中间码以复核。两个功率档使用同一批码，继续区分采样范围和完整指令覆盖。",
+    "cases": [
+      "dual35-phase-inductance-screen",
+      "dual35-series-la2arc",
+      "dual35-series-la2pair"
+    ],
+    "files": [
+      "runs/rf_agent/dual-hybrid-35/methods/la2_outcome.json",
+      "runs/rf_agent/dual-hybrid-35/methods/la2_low_outcome.json"
+    ]
+  }
+}

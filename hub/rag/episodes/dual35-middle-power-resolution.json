@@ -1,0 +1,78 @@
+{
+  "id": "dual35-middle-power-resolution",
+  "layer": "L3",
+  "kind": "hfss_trace",
+  "status": "published",
+  "title": "中间功率最大偏差码的双网格偏压复验",
+  "summary": "在相同相位指令上独立重算原偏压和修正偏压，核对中心及全带绝对功率误差。",
+  "source": "runs/rf_agent/dual-hybrid-35/manifests/midpower_outcome.json",
+  "locator": "最偏离中档指令的母板、修正版以及两份更细网格原生轨迹",
+  "tags": "中间功率 偏压修正 网格分辨 最大误差",
+  "details": {
+    "topic": "passive_rf",
+    "scope": "3.1–3.9 GHz、同一原厂器件模型和相位指令，比较 ΔS 0.02 与 0.01。",
+    "middle_resolution": "runs/rf_agent/dual-hybrid-35/manifests/midpower_outcome.json",
+    "reference_case": "dual35-intermediate-power-corrected",
+    "native_runs": [
+      {
+        "arm": "mp5fo_c069",
+        "design": "mp5fo_c069",
+        "original_project": "D:/Users/admin/Desktop/com/Dual_Hybrid_All/validation_35/hfss/mp5fo_c069/mp5fo_c069.aedt",
+        "project": "runs/rf_agent/dual-hybrid-35/mp5fo_c069/mp5fo_c069.aedt",
+        "export": "runs/rf_agent/dual-hybrid-35/mp5fo_c069/native.s2p",
+        "log": "runs/rf_agent/dual-hybrid-35/mp5fo_c069/session.json",
+        "readback": "runs/rf_agent/dual-hybrid-35/mp5fo_c069/readback_review.json",
+        "convergence": "runs/rf_agent/dual-hybrid-35/mp5fo_c069/solve.conv",
+        "profile": "runs/rf_agent/dual-hybrid-35/mp5fo_c069/solve.prof",
+        "release": "runs/rf_agent/dual-hybrid-35/mp5fo_c069/release.json",
+        "configuration": "runs/rf_agent/dual-hybrid-35/mp5fo_c069/design.json",
+        "presolve": "runs/rf_agent/dual-hybrid-35/mp5fo_c069/presolve.aedt"
+      },
+      {
+        "arm": "mp5fr_c069",
+        "design": "mp5fr_c069",
+        "original_project": "D:/Users/admin/Desktop/com/Dual_Hybrid_All/validation_35/hfss/mp5fr_c069/mp5fr_c069.aedt",
+        "project": "runs/rf_agent/dual-hybrid-35/mp5fr_c069/mp5fr_c069.aedt",
+        "export": "runs/rf_agent/dual-hybrid-35/mp5fr_c069/native.s2p",
+        "log": "runs/rf_agent/dual-hybrid-35/mp5fr_c069/session.json",
+        "readback": "runs/rf_agent/dual-hybrid-35/mp5fr_c069/readback_review.json",
+        "convergence": "runs/rf_agent/dual-hybrid-35/mp5fr_c069/solve.conv",
+        "profile": "runs/rf_agent/dual-hybrid-35/mp5fr_c069/solve.prof",
+        "release": "runs/rf_agent/dual-hybrid-35/mp5fr_c069/release.json",
+        "configuration": "runs/rf_agent/dual-hybrid-35/mp5fr_c069/design.json",
+        "presolve": "runs/rf_agent/dual-hybrid-35/mp5fr_c069/presolve.aedt"
+      }
+    ],
+    "files": [
+      "runs/rf_agent/dual-hybrid-35/device_inputs/component_candidates/SMV123x/Skyworks_SMV123x.pdf",
+      "runs/rf_agent/dual-hybrid-35/device_inputs/device_models.py",
+      "runs/rf_agent/dual-hybrid-35/manifests/midpower_outcome.json",
+      "runs/rf_agent/dual-hybrid-35/manifests/mp5_c069.json",
+      "runs/rf_agent/dual-hybrid-35/manifests/mp5r_c069.json",
+      "runs/rf_agent/dual-hybrid-35/mp5fo_c069/design.json",
+      "runs/rf_agent/dual-hybrid-35/mp5fo_c069/mp5fo_c069.aedt",
+      "runs/rf_agent/dual-hybrid-35/mp5fo_c069/native.s2p",
+      "runs/rf_agent/dual-hybrid-35/mp5fo_c069/presolve.aedt",
+      "runs/rf_agent/dual-hybrid-35/mp5fo_c069/readback_review.json",
+      "runs/rf_agent/dual-hybrid-35/mp5fo_c069/release.json",
+      "runs/rf_agent/dual-hybrid-35/mp5fo_c069/session.json",
+      "runs/rf_agent/dual-hybrid-35/mp5fo_c069/solve.conv",
+      "runs/rf_agent/dual-hybrid-35/mp5fo_c069/solve.prof",
+      "runs/rf_agent/dual-hybrid-35/mp5fr_c069/design.json",
+      "runs/rf_agent/dual-hybrid-35/mp5fr_c069/mp5fr_c069.aedt",
+      "runs/rf_agent/dual-hybrid-35/mp5fr_c069/native.s2p",
+      "runs/rf_agent/dual-hybrid-35/mp5fr_c069/presolve.aedt",
+      "runs/rf_agent/dual-hybrid-35/mp5fr_c069/readback_review.json",
+      "runs/rf_agent/dual-hybrid-35/mp5fr_c069/release.json",
+      "runs/rf_agent/dual-hybrid-35/mp5fr_c069/session.json",
+      "runs/rf_agent/dual-hybrid-35/mp5fr_c069/solve.conv",
+      "runs/rf_agent/dual-hybrid-35/mp5fr_c069/solve.prof"
+    ],
+    "project": "runs/rf_agent/dual-hybrid-35/mp5fo_c069/mp5fo_c069.aedt",
+    "log": "runs/rf_agent/dual-hybrid-35/mp5fo_c069/session.json",
+    "exports": [
+      "runs/rf_agent/dual-hybrid-35/mp5fo_c069/native.s2p",
+      "runs/rf_agent/dual-hybrid-35/mp5fr_c069/native.s2p"
+    ]
+  }
+}

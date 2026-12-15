@@ -49,7 +49,7 @@ def main(argv=None):
     parser.add_argument("--write-scope", help="Use stock DSH Web with a named RF job budget shared by retries")
     parser.add_argument("--solve-budget", type=int)
     parser.add_argument("--use-desktop-credentials", action="store_true",
-                        help="Mount DSH Desktop home + credentials for configured DSH models")
+                        help="Mount DSH Desktop home + credentials for web models (magpie)")
     args = parser.parse_args(argv)
     if args.port is not None and not 0 <= args.port <= 65535:
         parser.error("port must be 0–65535")

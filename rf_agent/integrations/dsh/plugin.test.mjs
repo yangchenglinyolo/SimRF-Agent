@@ -20,7 +20,9 @@ test('write tools honor DSH workspace roots at admission and recheck permission 
     sandboxPolicy: { resolve({ session }) { return session } },
   }
   apply(ctx)
-  assert.equal(tools.size, 42)
+  assert.equal(tools.size, 46)
+  assert.deepEqual(tools.get('rf_design_assist').tool.parameters.properties.action.enum,
+    ['microstrip', 'preflight', 'prescreen', 'diagnose', 'calibrate'])
   assert.deepEqual(tools.get('rf_size_device').tool.output.schema.properties.status, { type: 'string', const: 'CANDIDATE' })
   assert.equal(tools.get('rf_job_status').tool.output.schema.properties.state.type, 'string')
   const shortStubSchema = tools.get('rf_submit_a_short_match').tool.parameters.properties.stub_length_mm
@@ -38,14 +40,15 @@ test('write tools honor DSH workspace roots at admission and recheck permission 
     'rf_validate_geometry', 'rf_synthesize_geometry', 'rf_job_status',
     'rf_query_knowledge', 'rf_find_cases', 'rf_get_case', 'rf_plan_tandem_coupon',
     'rf_dual_hybrid_feedback', 'rf_dual_hybrid_coverage',
-    'rf_stage_status', 'rf_stage_handoff', 'rf_stage_workflow_audit', 'rf_stage_gate_template',
+    'rf_trial_advice', 'rf_field_compare', 'rf_stage_status', 'rf_stage_handoff', 'rf_stage_workflow_audit', 'rf_stage_gate_template',
     'rf_m4_list_devices', 'rf_m1_validity_gate', 'rf_trial_digest', 'rf_m2_diagnose', 'rf_m3_eval_audit',
+    'rf_design_assist',
   ]
   for (const name of readOnlyTools) {
     assert.equal(tools.get(name).options.when, undefined)
   }
   const writeTools = [
-    'rf_submit_build', 'rf_submit_repair', 'rf_submit_design', 'rf_submit_model_audit',
+    'rf_field_export', 'rf_submit_build', 'rf_submit_repair', 'rf_submit_design', 'rf_submit_model_audit',
     'rf_submit_a_short_match', 'rf_m4_submit_reproduce', 'rf_m4_submit_audit_3d', 'rf_m4_submit_trial',
   ]
   for (const name of writeTools) {
@@ -57,7 +60,7 @@ test('write tools honor DSH workspace roots at admission and recheck permission 
     assert.equal(options.when({ agent: { session: { mode: 'workspace-write', workspaceRoot: project } } }), false)
     const narrowRoots = [solverDir, join(project, 'runs', 'rf_jobs'), join(project, 'runs', 'rf_agent'), join(project, 'hub', 'rag')]
     assert.equal(options.when({ agent: { session: { mode: 'workspace-write', workspaceRoot: solverDir,
-      additionalWritableRoots: narrowRoots } } }), ['rf_submit_build', 'rf_submit_repair', 'rf_submit_a_short_match', 'rf_m4_submit_reproduce', 'rf_m4_submit_trial'].includes(name))
+      additionalWritableRoots: narrowRoots } } }), ['rf_field_export', 'rf_submit_build', 'rf_submit_repair', 'rf_submit_a_short_match', 'rf_m4_submit_reproduce', 'rf_m4_submit_trial'].includes(name))
     assert.equal(options.when({ agent: { session: { mode: 'workspace-write', workspaceRoot: join(project, 'runs_backup'),
       additionalWritableRoots: [solverDir] } } }), false)
     writable.agent.session.mode = 'read-only'

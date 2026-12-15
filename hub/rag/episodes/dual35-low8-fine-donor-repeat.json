@@ -1,0 +1,91 @@
+{
+  "id": "dual35-low8-fine-donor-repeat",
+  "title": "低档码 8 保持偏压并加密网格后的幅相变化",
+  "layer": "L3",
+  "kind": "hfss_trace",
+  "status": "published",
+  "source": "runs/rf_agent/dual-hybrid-35/donor_repeat/result.json",
+  "tags": "低功率码 同偏压 数值分辨率 网格收敛 端口相位 复数 S21",
+  "summary": "对齐同一码 8 的两个原生 HFSS 收敛工程，比较三个离散频点的复传输变化，并以原始矩阵检验细网格的末三轮。",
+  "locator": "两个完整 HFSS 工程、离散 S2P 和细网格源工程的七份原始自适应矩阵。",
+  "details": {
+    "topic": "passive_rf",
+    "scope": "低档码 8。3.4 GHz 有逐轮历史，3.5 和 3.6 GHz 有离散端点。",
+    "project": "runs/rf_agent/dual-hybrid-35/donor_repeat/F8/F8.aedt",
+    "log": "runs/rf_agent/dual-hybrid-35/donor_repeat/F8/session.json",
+    "native_runs": [
+      {
+        "project": "runs/rf_agent/dual-hybrid-35/tandem_em/loaded_step/load08b/loaded.aedt",
+        "export": "runs/rf_agent/dual-hybrid-35/tandem_em/loaded_step/load08b/direct.s2p",
+        "readback": "runs/rf_agent/dual-hybrid-35/tandem_em/loaded_step/load08b/readback_review.json",
+        "log": "runs/rf_agent/dual-hybrid-35/tandem_em/loaded_step/load08b/session.json",
+        "convergence": "runs/rf_agent/dual-hybrid-35/tandem_em/loaded_step/load08b/solve.conv",
+        "profile": "runs/rf_agent/dual-hybrid-35/tandem_em/loaded_step/load08b/solve.prof",
+        "presolve": "runs/rf_agent/dual-hybrid-35/tandem_em/loaded_step/load08b/presolve.aedt",
+        "configuration": "runs/rf_agent/dual-hybrid-35/tandem_em/loaded_step/load08b/command.json",
+        "release": "runs/rf_agent/dual-hybrid-35/tandem_em/loaded_step/load08b/release.json",
+        "code": 8,
+        "design": "Tandem",
+        "original_project": "D:/Users/admin/Desktop/com/Dual_Hybrid_All/validation_35/tandem_em/load08b/loaded.aedt"
+      },
+      {
+        "project": "runs/rf_agent/dual-hybrid-35/donor_repeat/F8/F8.aedt",
+        "export": "runs/rf_agent/dual-hybrid-35/donor_repeat/F8/direct.s2p",
+        "convergence": "runs/rf_agent/dual-hybrid-35/donor_repeat/F8/solve.conv",
+        "profile": "runs/rf_agent/dual-hybrid-35/donor_repeat/F8/solve.prof",
+        "presolve": "runs/rf_agent/dual-hybrid-35/donor_repeat/F8/presolve.aedt",
+        "log": "runs/rf_agent/dual-hybrid-35/donor_repeat/F8/session.json",
+        "release": "runs/rf_agent/dual-hybrid-35/donor_repeat/F8/release.json",
+        "readback": "runs/rf_agent/dual-hybrid-35/donor_repeat/F8/readback_review.json",
+        "design": "Tandem",
+        "configuration": "runs/rf_agent/dual-hybrid-35/tandem_em/loaded_step/load08b/command.json",
+        "original_project": "D:/rf35cm/F8/F8.aedt"
+      }
+    ],
+    "exports": [
+      "runs/rf_agent/dual-hybrid-35/tandem_em/loaded_step/load08b/direct.s2p",
+      "runs/rf_agent/dual-hybrid-35/donor_repeat/F8/direct.s2p"
+    ],
+    "adaptive_donor_repeat": {
+      "matrices": [
+        "runs/rf_agent/dual-hybrid-35/donor_repeat/F8/passes/DV435_SOL448_M1_V0.sd",
+        "runs/rf_agent/dual-hybrid-35/donor_repeat/F8/passes/DV435_SOL448_M2_V0.sd",
+        "runs/rf_agent/dual-hybrid-35/donor_repeat/F8/passes/DV435_SOL448_M3_V0.sd",
+        "runs/rf_agent/dual-hybrid-35/donor_repeat/F8/passes/DV435_SOL448_M4_V0.sd",
+        "runs/rf_agent/dual-hybrid-35/donor_repeat/F8/passes/DV435_SOL448_M5_V0.sd",
+        "runs/rf_agent/dual-hybrid-35/donor_repeat/F8/passes/DV435_SOL448_M6_V0.sd",
+        "runs/rf_agent/dual-hybrid-35/donor_repeat/F8/passes/DV435_SOL448_M7_V0.sd"
+      ],
+      "disk_registration": "runs/rf_agent/dual-hybrid-35/donor_repeat/disk_protocol.json"
+    },
+    "files": [
+      "runs/rf_agent/dual-hybrid-35/donor_repeat/F8/F8.aedt",
+      "runs/rf_agent/dual-hybrid-35/donor_repeat/F8/direct.s2p",
+      "runs/rf_agent/dual-hybrid-35/donor_repeat/F8/measure.py",
+      "runs/rf_agent/dual-hybrid-35/donor_repeat/F8/passes/DV435_SOL448_M1_V0.sd",
+      "runs/rf_agent/dual-hybrid-35/donor_repeat/F8/passes/DV435_SOL448_M2_V0.sd",
+      "runs/rf_agent/dual-hybrid-35/donor_repeat/F8/passes/DV435_SOL448_M3_V0.sd",
+      "runs/rf_agent/dual-hybrid-35/donor_repeat/F8/passes/DV435_SOL448_M4_V0.sd",
+      "runs/rf_agent/dual-hybrid-35/donor_repeat/F8/passes/DV435_SOL448_M5_V0.sd",
+      "runs/rf_agent/dual-hybrid-35/donor_repeat/F8/passes/DV435_SOL448_M6_V0.sd",
+      "runs/rf_agent/dual-hybrid-35/donor_repeat/F8/passes/DV435_SOL448_M7_V0.sd",
+      "runs/rf_agent/dual-hybrid-35/donor_repeat/F8/presolve.aedt",
+      "runs/rf_agent/dual-hybrid-35/donor_repeat/F8/readback_review.json",
+      "runs/rf_agent/dual-hybrid-35/donor_repeat/F8/release.json",
+      "runs/rf_agent/dual-hybrid-35/donor_repeat/F8/session.json",
+      "runs/rf_agent/dual-hybrid-35/donor_repeat/F8/solve.conv",
+      "runs/rf_agent/dual-hybrid-35/donor_repeat/F8/solve.prof",
+      "runs/rf_agent/dual-hybrid-35/donor_repeat/disk_protocol.json",
+      "runs/rf_agent/dual-hybrid-35/donor_repeat/result.json",
+      "runs/rf_agent/dual-hybrid-35/tandem_em/loaded_step/load08b/command.json",
+      "runs/rf_agent/dual-hybrid-35/tandem_em/loaded_step/load08b/direct.s2p",
+      "runs/rf_agent/dual-hybrid-35/tandem_em/loaded_step/load08b/loaded.aedt",
+      "runs/rf_agent/dual-hybrid-35/tandem_em/loaded_step/load08b/presolve.aedt",
+      "runs/rf_agent/dual-hybrid-35/tandem_em/loaded_step/load08b/readback_review.json",
+      "runs/rf_agent/dual-hybrid-35/tandem_em/loaded_step/load08b/release.json",
+      "runs/rf_agent/dual-hybrid-35/tandem_em/loaded_step/load08b/session.json",
+      "runs/rf_agent/dual-hybrid-35/tandem_em/loaded_step/load08b/solve.conv",
+      "runs/rf_agent/dual-hybrid-35/tandem_em/loaded_step/load08b/solve.prof"
+    ]
+  }
+}

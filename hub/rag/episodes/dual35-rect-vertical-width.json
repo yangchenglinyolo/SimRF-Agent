@@ -1,0 +1,72 @@
+{
+  "id": "dual35-rect-vertical-width",
+  "layer": "L3",
+  "kind": "hfss_trace",
+  "status": "published",
+  "title": "双电桥纵臂线宽单变量全波复验 · 加宽",
+  "summary": "从两个原生工程的历史参数读回四条纵臂的线宽、中心位置和其余实体尺寸，再以匹配六端口在全带同时比较功分不平衡、正交相位误差及最小正交模功率。",
+  "source": "runs/rf_agent/dual-hybrid-35/manifests/vw_fixture_selection.json",
+  "locator": "求解前保存的 CAD 几何与 201 点六端口导出",
+  "tags": "双电桥 纵臂 线宽 功分 正交相位 带边",
+  "details": {
+    "topic": "passive_rf",
+    "scope": "四个负载位置独立匹配",
+    "vertical_linewidth": {
+      "parent": "ht_open_rect_h131",
+      "candidate": "vw_open_19"
+    },
+    "native_runs": [
+      {
+        "arm": "ht_open_rect_h131",
+        "design": "ht_open_rect_h131",
+        "original_project": "D:/Users/admin/Desktop/com/Dual_Hybrid_All/validation_35/hfss/ht_open_rect_h131/ht_open_rect_h131.aedt",
+        "project": "runs/rf_agent/dual-hybrid-35/ht_open_rect_h131/ht_open_rect_h131.aedt",
+        "export": "runs/rf_agent/dual-hybrid-35/ht_open_rect_h131/native.s6p",
+        "configuration": "runs/rf_agent/dual-hybrid-35/ht_open_rect_h131/design.json",
+        "readback": "runs/rf_agent/dual-hybrid-35/ht_open_rect_h131/readback_review.json",
+        "log": "runs/rf_agent/dual-hybrid-35/ht_open_rect_h131/session.json",
+        "convergence": "runs/rf_agent/dual-hybrid-35/ht_open_rect_h131/solve.conv",
+        "profile": "runs/rf_agent/dual-hybrid-35/ht_open_rect_h131/solve.prof"
+      },
+      {
+        "arm": "vw_open_19",
+        "design": "vw_open_19",
+        "original_project": "D:/Users/admin/Desktop/com/Dual_Hybrid_All/validation_35/hfss/vw_open_19/vw_open_19.aedt",
+        "project": "runs/rf_agent/dual-hybrid-35/vw_open_19/vw_open_19.aedt",
+        "export": "runs/rf_agent/dual-hybrid-35/vw_open_19/native.s6p",
+        "configuration": "runs/rf_agent/dual-hybrid-35/vw_open_19/design.json",
+        "readback": "runs/rf_agent/dual-hybrid-35/vw_open_19/readback_review.json",
+        "log": "runs/rf_agent/dual-hybrid-35/vw_open_19/session.json",
+        "convergence": "runs/rf_agent/dual-hybrid-35/vw_open_19/solve.conv",
+        "profile": "runs/rf_agent/dual-hybrid-35/vw_open_19/solve.prof"
+      }
+    ],
+    "project": "runs/rf_agent/dual-hybrid-35/ht_open_rect_h131/ht_open_rect_h131.aedt",
+    "log": "runs/rf_agent/dual-hybrid-35/ht_open_rect_h131/session.json",
+    "exports": [
+      "runs/rf_agent/dual-hybrid-35/ht_open_rect_h131/native.s6p",
+      "runs/rf_agent/dual-hybrid-35/vw_open_19/native.s6p"
+    ],
+    "files": [
+      "runs/rf_agent/dual-hybrid-35/ht_open_rect_h131/design.json",
+      "runs/rf_agent/dual-hybrid-35/ht_open_rect_h131/ht_open_rect_h131.aedt",
+      "runs/rf_agent/dual-hybrid-35/ht_open_rect_h131/native.s6p",
+      "runs/rf_agent/dual-hybrid-35/ht_open_rect_h131/presolve.aedt",
+      "runs/rf_agent/dual-hybrid-35/ht_open_rect_h131/readback_review.json",
+      "runs/rf_agent/dual-hybrid-35/ht_open_rect_h131/release.json",
+      "runs/rf_agent/dual-hybrid-35/ht_open_rect_h131/session.json",
+      "runs/rf_agent/dual-hybrid-35/ht_open_rect_h131/solve.conv",
+      "runs/rf_agent/dual-hybrid-35/ht_open_rect_h131/solve.prof",
+      "runs/rf_agent/dual-hybrid-35/manifests/vw_fixture_selection.json",
+      "runs/rf_agent/dual-hybrid-35/vw_open_19/design.json",
+      "runs/rf_agent/dual-hybrid-35/vw_open_19/native.s6p",
+      "runs/rf_agent/dual-hybrid-35/vw_open_19/presolve.aedt",
+      "runs/rf_agent/dual-hybrid-35/vw_open_19/readback_review.json",
+      "runs/rf_agent/dual-hybrid-35/vw_open_19/release.json",
+      "runs/rf_agent/dual-hybrid-35/vw_open_19/session.json",
+      "runs/rf_agent/dual-hybrid-35/vw_open_19/solve.conv",
+      "runs/rf_agent/dual-hybrid-35/vw_open_19/solve.prof",
+      "runs/rf_agent/dual-hybrid-35/vw_open_19/vw_open_19.aedt"
+    ]
+  }
+}

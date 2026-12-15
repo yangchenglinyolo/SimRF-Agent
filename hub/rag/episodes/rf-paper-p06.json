@@ -12,7 +12,7 @@
     "scope": "论文尺寸核验与准静态复算，另附未求解的原生 HFSS 候选和验收方法。实际导波波长、远场性能和制造公差待验证。",
     "paper_doi": "10.1109/TAP.2014.2321380",
     "paper_sha256": "9ed8910b10a80350a1cf4a20730a03cef60039d9a2cb37caf4e0b0c21c7a1fd4",
-    "workspace": "<HFSS_WORK_DIR>/paper-reproduction/P06_CP_Array",
+    "workspace": "D:/Users/admin/Desktop/com/test/paper-reproduction/P06_CP_Array",
     "claims": [
       "有效介电常数近似给出 41.204 mm，与论文的几何换算值 41.2 mm 一致。",
       "方环平均周长 41.80 mm = 1.015λg，符合一环波长模式",

@@ -1,0 +1,116 @@
+{
+  "id": "dual35-method-crossed-code0-loads",
+  "layer": "L2",
+  "kind": "method",
+  "status": "published",
+  "title": "切档时分别改变两侧负载电容的单变量对照",
+  "source": "runs/rf_agent/dual-hybrid-35/crossed_code0_loads/crossed_load_feedback.py",
+  "tags": "双电桥 调幅 切档 焊盘 负载电容 单变量 端点反证 带内最低功率",
+  "summary": "用旧板两个直接加载的整板指令核对模型能否预测带边与带内最低功率的变化方向。交叉设置只改变一侧电容，待整板复验。",
+  "locator": "历史双单节分支线电桥。基线和双侧改动有 HFSS 数据，单侧改动是候选。",
+  "details": {
+    "topic": "passive_rf",
+    "scope": "历史谐振加载版，固定相位码 0，P1、P2 参考阻抗 50 Ω。",
+    "principle": "先验证两个已求解端点的变化方向，再登记两个模型给出不同预测的单变量指令。",
+    "initialize": "在 3.4–3.6 GHz 使用同一组偏压。直接求解的 3.6 GHz 带边和 51 点最低功率分别评分。",
+    "geometry": "保持两座电桥、互连、端口、地回路和所有电感及电阻，B 两片共用一个电容参数。",
+    "validation": "分别记录功率比、最差频率和切档复相位；小于数值分辨能力的功率变化留待共网格复核。",
+    "repair": "比较仅改 B 的原生整板量与两个已求解端点，保留其适用频带和调节顺序。",
+    "crossed_code0_loads": {
+      "mapping": "runs/rf_agent/dual-hybrid-35/open_ten/mapping.json",
+      "fixture": {
+        "arm": "open_ten",
+        "configuration": "runs/rf_agent/dual-hybrid-35/open_ten/design.json",
+        "project": "runs/rf_agent/dual-hybrid-35/open_ten/open_ten.aedt",
+        "export": "runs/rf_agent/dual-hybrid-35/open_ten/native.s10p",
+        "convergence": "runs/rf_agent/dual-hybrid-35/open_ten/solve.conv",
+        "readback": "runs/rf_agent/dual-hybrid-35/open_ten/readback_review.json",
+        "session": "runs/rf_agent/dual-hybrid-35/open_ten/session.json"
+      },
+      "baseline": {
+        "arm": "res_p0_c000",
+        "configuration": "runs/rf_agent/dual-hybrid-35/res_p0_c000/design.json",
+        "project": "runs/rf_agent/dual-hybrid-35/res_p0_c000/res_p0_c000.aedt",
+        "export": "runs/rf_agent/dual-hybrid-35/res_p0_c000/native.s2p",
+        "convergence": "runs/rf_agent/dual-hybrid-35/res_p0_c000/solve.conv",
+        "readback": "runs/rf_agent/dual-hybrid-35/res_p0_c000/readback_review.json",
+        "session": "runs/rf_agent/dual-hybrid-35/res_p0_c000/session.json"
+      },
+      "both": {
+        "arm": "res_p1_c000",
+        "configuration": "runs/rf_agent/dual-hybrid-35/res_p1_c000/design.json",
+        "project": "runs/rf_agent/dual-hybrid-35/res_p1_c000/res_p1_c000.aedt",
+        "export": "runs/rf_agent/dual-hybrid-35/res_p1_c000/native.s2p",
+        "convergence": "runs/rf_agent/dual-hybrid-35/res_p1_c000/solve.conv",
+        "readback": "runs/rf_agent/dual-hybrid-35/res_p1_c000/readback_review.json",
+        "session": "runs/rf_agent/dual-hybrid-35/res_p1_c000/session.json"
+      },
+      "candidate": {
+        "project": "runs/rf_agent/dual-hybrid-35/crossed_code0_loads/candidate/res_code0_B.aedt",
+        "readback": "runs/rf_agent/dual-hybrid-35/crossed_code0_loads/candidate/readback_review.json",
+        "configuration": "runs/rf_agent/dual-hybrid-35/crossed_code0_loads/candidate/design.json"
+      },
+      "ads": {
+        "baseline": {
+          "ca_pf": 0.20009,
+          "cb_pf": 1.72,
+          "matrix": "runs/rf_agent/dual-hybrid-35/crossed_code0_loads/baseline/matrix.npz"
+        },
+        "b_only": {
+          "ca_pf": 0.20009,
+          "cb_pf": 1.516,
+          "matrix": "runs/rf_agent/dual-hybrid-35/crossed_code0_loads/b_only/matrix.npz"
+        },
+        "a_only": {
+          "ca_pf": 0.25575,
+          "cb_pf": 1.72,
+          "matrix": "runs/rf_agent/dual-hybrid-35/crossed_code0_loads/a_only/matrix.npz"
+        },
+        "both": {
+          "ca_pf": 0.25575,
+          "cb_pf": 1.516,
+          "matrix": "runs/rf_agent/dual-hybrid-35/crossed_code0_loads/both/matrix.npz"
+        }
+      }
+    },
+    "files": [
+      "runs/rf_agent/dual-hybrid-35/crossed_code0_loads/a_only/a_only.ds",
+      "runs/rf_agent/dual-hybrid-35/crossed_code0_loads/a_only/generated.net",
+      "runs/rf_agent/dual-hybrid-35/crossed_code0_loads/a_only/matrix.npz",
+      "runs/rf_agent/dual-hybrid-35/crossed_code0_loads/ads_cross.json",
+      "runs/rf_agent/dual-hybrid-35/crossed_code0_loads/b_only/b_only.ds",
+      "runs/rf_agent/dual-hybrid-35/crossed_code0_loads/b_only/generated.net",
+      "runs/rf_agent/dual-hybrid-35/crossed_code0_loads/b_only/matrix.npz",
+      "runs/rf_agent/dual-hybrid-35/crossed_code0_loads/baseline/baseline.ds",
+      "runs/rf_agent/dual-hybrid-35/crossed_code0_loads/baseline/generated.net",
+      "runs/rf_agent/dual-hybrid-35/crossed_code0_loads/baseline/matrix.npz",
+      "runs/rf_agent/dual-hybrid-35/crossed_code0_loads/both/both.ds",
+      "runs/rf_agent/dual-hybrid-35/crossed_code0_loads/both/generated.net",
+      "runs/rf_agent/dual-hybrid-35/crossed_code0_loads/both/matrix.npz",
+      "runs/rf_agent/dual-hybrid-35/crossed_code0_loads/candidate/design.json",
+      "runs/rf_agent/dual-hybrid-35/crossed_code0_loads/candidate/readback_review.json",
+      "runs/rf_agent/dual-hybrid-35/crossed_code0_loads/candidate/res_code0_B.aedt",
+      "runs/rf_agent/dual-hybrid-35/crossed_code0_loads/crossed_load_feedback.py",
+      "runs/rf_agent/dual-hybrid-35/crossed_code0_loads/preflight.json",
+      "runs/rf_agent/dual-hybrid-35/open_ten/design.json",
+      "runs/rf_agent/dual-hybrid-35/open_ten/mapping.json",
+      "runs/rf_agent/dual-hybrid-35/open_ten/native.s10p",
+      "runs/rf_agent/dual-hybrid-35/open_ten/open_ten.aedt",
+      "runs/rf_agent/dual-hybrid-35/open_ten/readback_review.json",
+      "runs/rf_agent/dual-hybrid-35/open_ten/session.json",
+      "runs/rf_agent/dual-hybrid-35/open_ten/solve.conv",
+      "runs/rf_agent/dual-hybrid-35/res_p0_c000/design.json",
+      "runs/rf_agent/dual-hybrid-35/res_p0_c000/native.s2p",
+      "runs/rf_agent/dual-hybrid-35/res_p0_c000/readback_review.json",
+      "runs/rf_agent/dual-hybrid-35/res_p0_c000/res_p0_c000.aedt",
+      "runs/rf_agent/dual-hybrid-35/res_p0_c000/session.json",
+      "runs/rf_agent/dual-hybrid-35/res_p0_c000/solve.conv",
+      "runs/rf_agent/dual-hybrid-35/res_p1_c000/design.json",
+      "runs/rf_agent/dual-hybrid-35/res_p1_c000/native.s2p",
+      "runs/rf_agent/dual-hybrid-35/res_p1_c000/readback_review.json",
+      "runs/rf_agent/dual-hybrid-35/res_p1_c000/res_p1_c000.aedt",
+      "runs/rf_agent/dual-hybrid-35/res_p1_c000/session.json",
+      "runs/rf_agent/dual-hybrid-35/res_p1_c000/solve.conv"
+    ]
+  }
+}

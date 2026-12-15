@@ -1,0 +1,30 @@
+{
+  "id": "dual35-method-compact-8dtc-vm",
+  "layer": "L2",
+  "kind": "method",
+  "status": "published",
+  "title": "小信号紧凑双桥 8-DTC 无源矢量调制器设计、去嵌入调谐与泄漏相消方法",
+  "summary": "以单座 BLC+双 DTC 近 λ/4 移相臂完成 360° 相位合成、配垂直二节 45° 梯形 BLC 双零点吸收级实现双桥紧凑矢量调制器：(1) BLC2 120.71 Ω 外支路用 d_clr>2h 的 45° 梯形避免与 35.36 Ω 宽边耦合；(2) Stage 1 将集总电感/电阻设为 Touchstone 端口应对 C_eff=C/(1-ω²L_par C) 寄生放大并在 Python 中全 E24 重扫；(3) 以多端口内波量算片上应力并严格限定功率与非线性边界；(4) 主动泄漏相消必须核查收敛 ΔS 远小于残差、离散扫频覆盖非基点极值、Monte-Carlo 良率与逐板校准。",
+  "locator": "DUAL_BRIDGE_DESIGN_REPORT.md §1-§5 与 DSH_FABLE_DUAL_BRIDGE_AUDIT.md §3 可沉淀方法规则",
+  "tags": "紧凑双桥 垂直二节电桥 45度梯形 去耦合 寄生电感 去嵌入 E24 主动泄漏相消 功率边界 容差 Monte-Carlo 矢量调制器 8-DTC BLC2",
+  "source": "runs/rf_agent/dual-hybrid-35/compact_dual_bridge_10port/DUAL_BRIDGE_DESIGN_REPORT.md",
+  "details": {
+    "topic": "passive_rf",
+    "scope": "适用于中频微带双正交桥反射式幅相控制电路与小信号无源矢量调制器综合；单级全 360° 移相将驻波与功率集中到终端 DTC，线性模型热/电压评估不得省略非线性 IIP3/P1dB 实测，大功率 (>=1 W) 场景应分级分担驻波应力。",
+    "principle": "1) 垂直二节三支路 Butterworth BLC 阻抗关系为外支路 Z_0/(sqrt(2)-1)、中支路与串臂 Z_0/sqrt(2)；2) 高阻外支路紧邻宽 35 Ω 臂时会因并行边耦合破坏功分与隔离，需 d_clr >= 2h 配合 45° 梯形外扩；3) LGA-8 焊盘与地过孔串联电感 L_par 按 C_eff = C / (1 - ω² L_par C) 放大等效电容，需按过孔寄生向下重扫匹配电感；4) 主动泄漏相消残差 ≈ 泄漏×sqrt(δ²+θ²)，可由可调谐双零点抵消耦合器有限隔离度，但对亚纳亨电感、实部电阻和细线刻蚀极其敏感。",
+    "initialize": "1) 确认功率额定值决定桥数：小信号紧凑前端优先评估双桥（1 节 BLC 移相 + 二节 BLC 吸收）；2) 对高阻外支路预留 d_clr >= 2h，确保输入与隔离输出共线而吸收双臂对称外延；3) Stage 1 建立全端口去嵌入单元模型，所有 0402 电感/电阻设为独立 Touchstone 端口。",
+    "geometry": "1) DTC 接地岛与 0402 无源器件接地岛分开布置，每岛使用双 3D 铜过孔降低公共回路地电感；2) 高阻外支路采用 45° 梯形缓凸取代直角 U 形弯折；3) 若选 0.20 mm 等窄线宽，优先 0.5 oz 基铜并规定 ±0.015 mm 阻抗控制刻蚀；4) 两桥之间设接地过孔隔离墙，实板建议升级 4 层叠层隔离直流与 MIPI 走线。",
+    "validation": "1) Stage 1 在 Python 中计入 0402 寄生 C_p 与 Q_L 重扫全 E24 组合，相位间隙裕量优先于极限门槛插损；2) 整板多端口 Schur 验证需同时报告 LUT 唯一码字、gap/DNL/INL、RMSE、中心与带内 RL 及多频自适应全通过起点；3) 主动相消关断必须同时报告绝对 |S21| 与相对开关比两套口径，EM 收敛目标 MaxDeltaS 应远小于残差幅度，且离散扫频须抽样非插值基点覆盖带内极值；4) 用多端口内波量 (a_int, b_int) 按芯片提取峰值功率 P 和电压 V_peak（标注线性外推不代表 IIP3/P1dB）。",
+    "repair": "1) 若 BLC2 出现高失衡与低隔离，查宽边耦合间隙并用 d_clr > 2h 的 45° 梯形替代直角 U 形走线；2) 若实测或 3D 单元谐振偏低、高态锁死，检查过孔串联电感并用多端口去嵌入向更低 E24 电感重扫；3) 若关断或高频边 21 频点自适应失配，核查离散星座图空洞与电感/电阻/细线宽容差；对 500 次 Monte-Carlo 良率不足的工况，紧缩至 ±0.5% 薄膜电阻/精密电感并实施逐板出厂 LUT 校准。",
+    "files": [
+      "runs/rf_agent/dual-hybrid-35/compact_dual_bridge_10port/DUAL_BRIDGE_DESIGN_REPORT.md",
+      "runs/rf_agent/dual-hybrid-35/compact_dual_bridge_10port/DSH_FABLE_DUAL_BRIDGE_AUDIT.md",
+      "runs/rf_agent/dual-hybrid-35/compact_dual_bridge_10port/dual_bridge_cell_tuning.json",
+      "runs/rf_agent/dual-hybrid-35/compact_dual_bridge_10port/comparison_2bridge_vs_4bridge.json",
+      "runs/rf_agent/dual-hybrid-35/compact_dual_bridge_10port/dual_bridge_audit_addendum.json"
+    ],
+    "related": [
+      "dual35-compact-8dtc-10port"
+    ]
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "id": "dual35-high02-eight-load-flux",
+  "layer": "L3",
+  "kind": "hfss_trace",
+  "status": "published",
+  "title": "串联双电桥高档码二在三个频点的八处负载邻域功率",
+  "source": "runs/rf_agent/dual-hybrid-35/high02_load_site_flux/result.json",
+  "summary": "从同一块完整加载整板的已存复场重算八处负载周围的净能流，用两个外部端口、三种盒尺寸和两阶积分复核每组读数。",
+  "locator": "完整加载的 HFSS 工程、三频直接求解的 S2P、原生坡印廷矢量和闭合面净流入",
+  "tags": "串联双电桥 幅相调控 高档 八个负载 电阻 变容器 能流 损耗分布",
+  "details": {
+    "topic": "passive_rf",
+    "scope": "15.4 mm 折返版，高档码 2，A 0.98 V，B 4.20 V。P1 入射 1 W，P2 接 50 Ω。有限邻域包含局部铜与介质。",
+    "project": "runs/rf_agent/dual-hybrid-35/tandem_em/high02/loaded.aedt",
+    "log": "runs/rf_agent/dual-hybrid-35/tandem_em/high02/session.json",
+    "native_runs": [
+      {
+        "configuration": "runs/rf_agent/dual-hybrid-35/tandem_em/high02/command.json",
+        "convergence": "runs/rf_agent/dual-hybrid-35/tandem_em/high02/solve.conv",
+        "design": "Tandem",
+        "export": "runs/rf_agent/dual-hybrid-35/tandem_em/high02/native.s2p",
+        "log": "runs/rf_agent/dual-hybrid-35/tandem_em/high02/session.json",
+        "original_project": "D:/Users/admin/Desktop/com/Dual_Hybrid_All/validation_35/tandem_em/high02/loaded.aedt",
+        "presolve": "runs/rf_agent/dual-hybrid-35/tandem_em/high02/presolve.aedt",
+        "profile": "runs/rf_agent/dual-hybrid-35/tandem_em/high02/solve.prof",
+        "project": "runs/rf_agent/dual-hybrid-35/tandem_em/high02/loaded.aedt",
+        "readback": "runs/rf_agent/dual-hybrid-35/tandem_em/high02/readback_review.json",
+        "release": "runs/rf_agent/dual-hybrid-35/tandem_em/high02/release.json"
+      }
+    ],
+    "exports": [
+      "runs/rf_agent/dual-hybrid-35/tandem_em/high02/native.s2p"
+    ],
+    "files": [
+      "runs/rf_agent/dual-hybrid-35/high02_load_site_flux/field_session.json",
+      "runs/rf_agent/dual-hybrid-35/high02_load_site_flux/native_field_storage.py",
+      "runs/rf_agent/dual-hybrid-35/high02_load_site_flux/paired.s2p",
+      "runs/rf_agent/dual-hybrid-35/high02_load_site_flux/pillbox_power.py",
+      "runs/rf_agent/dual-hybrid-35/high02_load_site_flux/protocol.json",
+      "runs/rf_agent/dual-hybrid-35/high02_load_site_flux/result.json",
+      "runs/rf_agent/dual-hybrid-35/high02_load_site_flux/tandem_load_flux.py",
+      "runs/rf_agent/dual-hybrid-35/high02_load_site_flux/tandem_load_flux_evidence.py",
+      "runs/rf_agent/dual-hybrid-35/high02_load_site_flux/tandem_load_flux_export.py",
+      "runs/rf_agent/dual-hybrid-35/high02_load_site_flux/tandem_load_flux_run.py",
+      "runs/rf_agent/dual-hybrid-35/high02_load_site_flux/vectors.npz",
+      "runs/rf_agent/dual-hybrid-35/tandem_em/high02/command.json",
+      "runs/rf_agent/dual-hybrid-35/tandem_em/high02/loaded.aedt",
+      "runs/rf_agent/dual-hybrid-35/tandem_em/high02/native.s2p",
+      "runs/rf_agent/dual-hybrid-35/tandem_em/high02/presolve.aedt",
+      "runs/rf_agent/dual-hybrid-35/tandem_em/high02/readback_review.json",
+      "runs/rf_agent/dual-hybrid-35/tandem_em/high02/release.json",
+      "runs/rf_agent/dual-hybrid-35/tandem_em/high02/session.json",
+      "runs/rf_agent/dual-hybrid-35/tandem_em/high02/solve.conv",
+      "runs/rf_agent/dual-hybrid-35/tandem_em/high02/solve.prof"
+    ],
+    "load_site_flux": {
+      "parent_case": "dual35-intact-tandem-high-power-anchor",
+      "bank": "runs/rf_agent/dual-hybrid-35/high02_load_site_flux/vectors.npz",
+      "protocol": "runs/rf_agent/dual-hybrid-35/high02_load_site_flux/protocol.json",
+      "session": "runs/rf_agent/dual-hybrid-35/high02_load_site_flux/field_session.json",
+      "result": "runs/rf_agent/dual-hybrid-35/high02_load_site_flux/result.json",
+      "field_s2p": "runs/rf_agent/dual-hybrid-35/high02_load_site_flux/paired.s2p"
+    }
+  }
+}

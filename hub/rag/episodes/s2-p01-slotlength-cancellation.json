@@ -1,0 +1,46 @@
+{
+  "id": "s2-p01-slotlength-cancellation",
+  "status": "candidate",
+  "layer": "L3",
+  "kind": "hfss_trace",
+  "title": "S2 P01 主槽长度对照与偶奇模相消预算",
+  "summary": "基线与缩槽版原生几何只改变主槽纵向长度 7.12→6.75 mm。10.60 GHz 隔离泄漏功率净增 0.004140。S2 机制判定 indeterminate。",
+  "tags": "P01 Abbosh S2 主槽 槽长 偶奇模 相消 归因 10.60 GHz",
+  "source": "runs/rf_agent/paper-reproduction/S2-case-p01-slotlength/FOLLOWUP.md",
+  "locator": "原生差分、33 个共同频点及 10.60 GHz 分因子读数",
+  "details": {
+    "scope": "历史两版 HFSS S4P 上的代数分解和原生几何对照。",
+    "workspace": "D:/Users/admin/Desktop/com/test/paper-reproduction/S2-case-p01-slotlength",
+    "claims": [
+      "在选定相量表示下，10.60 GHz 隔离增量中，幅值差平方为 +0.000266，幅值乘积为 −0.001101，相角因子为 +0.004975。",
+      "9.00–10.60 GHz 33 个共用采样点的固定相量分解中，相位项在输入反射和输出隔离两项观测均大于两幅度项绝对和；S3 干预待执行。"
+    ],
+    "misuse_warnings": [
+      "代数分解适用于保存的端口矩阵及其参考面。不能用作受控场证据或单独支持任一物理机制。"
+    ],
+    "files": [
+      "runs/rf_agent/paper-reproduction/S2-case-p01-slotlength/FOLLOWUP.md",
+      "runs/rf_agent/paper-reproduction/S2-case-p01-slotlength/check_native_pair.py",
+      "runs/rf_agent/paper-reproduction/S2-case-p01-slotlength/native-pair.json",
+      "runs/rf_agent/paper-reproduction/S2-case-p01-slotlength/check_cancellation_budget.py",
+      "runs/rf_agent/paper-reproduction/S2-case-p01-slotlength/cancellation-budget.json",
+      "runs/rf_agent/paper-reproduction/S2-case-p01-slotlength/cancellation-factors.json",
+      "runs/rf_agent/paper-reproduction/S2-case-p01-slotlength/stage-transition.json",
+      "runs/rf_agent/paper-reproduction/S2-case-p01-slotlength/s2-case.json",
+      "runs/rf_agent/paper-reproduction/S2-case-p01-slotlength/check_cancellation_band.py",
+      "runs/rf_agent/paper-reproduction/S2-case-p01-slotlength/CANCELLATION-BAND-CHECK.md"
+    ],
+    "evidence_sha256": {
+      "runs/rf_agent/paper-reproduction/S2-case-p01-slotlength/FOLLOWUP.md": "687311fb8cb099577ae6cb4c7f598790672f05048b49a9cde0fdf8a6a88bf06e",
+      "runs/rf_agent/paper-reproduction/S2-case-p01-slotlength/check_native_pair.py": "d7cdd30829f15710532897c09ecac12fd5c90ab444122bb84be02cad0145227d",
+      "runs/rf_agent/paper-reproduction/S2-case-p01-slotlength/native-pair.json": "cfdd6bc68dd187cc0e1452e653b2444dc70da54b2aeecd192e78891b8bc2b8ab",
+      "runs/rf_agent/paper-reproduction/S2-case-p01-slotlength/check_cancellation_budget.py": "91a158f0c4b57c340a55edf555ce5b79f851a07daa66f8e0bc3e84d6f520a1a1",
+      "runs/rf_agent/paper-reproduction/S2-case-p01-slotlength/cancellation-budget.json": "90008ab507b74b0f2e43eff41997ffa36489a06f03588ce52d1a80c213622bec",
+      "runs/rf_agent/paper-reproduction/S2-case-p01-slotlength/cancellation-factors.json": "ec15e4bc8c05c0ba23397a9ffd2f0be78913270fd597deb2670fdd9b4adb97ba",
+      "runs/rf_agent/paper-reproduction/S2-case-p01-slotlength/stage-transition.json": "bcfec61827d64a6af8339356bfebbb1663e4fb80b830df74a17f58f75357d451",
+      "runs/rf_agent/paper-reproduction/S2-case-p01-slotlength/s2-case.json": "fc167bba28010aa3313a26ed07663da18247df112a9545ed9631911eada6a8fa",
+      "runs/rf_agent/paper-reproduction/S2-case-p01-slotlength/check_cancellation_band.py": "af94e6bd01d0c04b72e3e67bab79ba1d6b4eb2d0ebad6c70a0fe3fe6c1fb3a11",
+      "runs/rf_agent/paper-reproduction/S2-case-p01-slotlength/CANCELLATION-BAND-CHECK.md": "57a71ab920e4af3320b3f182715439f401406135a2407b6c8ad4a23b4bb3a836"
+    }
+  }
+}

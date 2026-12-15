@@ -1,0 +1,20 @@
+{
+  "id": "tandem-mitre",
+  "layer": "L3",
+  "kind": "hfss_trace",
+  "status": "published",
+  "title": "串联耦合器切角的 HFSS 基线与变体",
+  "summary": "历史扫描把 MITRE 作为对照变量。两次求解在同一项目中保留不同设计名，各有独立的导出和日志。可复用这组对照检查切角影响。",
+  "tags": "tandem 耦合器 切角 MITRE 倒角 HFSS 工程经验 基线 变体 对照 S4P",
+  "source": "designs/20261030_ps_rtps_128/hfss/cases_t10.json",
+  "locator": "name=s15_c10_base、s15_c10_mitre045",
+  "details": {
+    "scope": "仅登记求解轨迹。历史扫描含非交付栅格的几何，修复效果、因果关系和当前任务达标情况均待复核。",
+    "project": "designs/20261030_ps_rtps_128/hfss/em_tandem_v10/sweep.aedt",
+    "log": "designs/20261030_ps_rtps_128/hfss/tandem_v10.log",
+    "exports": [
+      "designs/20261030_ps_rtps_128/hfss/em_tandem_v10/t00_s15_c10_base/t.s4p",
+      "designs/20261030_ps_rtps_128/hfss/em_tandem_v10/t01_s15_c10_mitre045/t.s4p"
+    ]
+  }
+}

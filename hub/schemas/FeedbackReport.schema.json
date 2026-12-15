@@ -1,0 +1,174 @@
+{
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "id": {
+      "type": "string"
+    },
+    "data_origin": {
+      "type": "string",
+      "enum": [
+        "synthetic",
+        "circuit_simulation",
+        "fullwave_simulation",
+        "measurement",
+        "reference"
+      ]
+    },
+    "source_ref": {
+      "type": "string"
+    },
+    "design_id": {
+      "type": "string"
+    },
+    "result_id": {
+      "type": "string"
+    },
+    "verified_by": {
+      "type": "string"
+    },
+    "pvs": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "all_constraints_passed": {
+      "type": "boolean"
+    },
+    "metrics": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "metric": {
+            "type": "string"
+          },
+          "worst_value": {
+            "type": "number"
+          },
+          "threshold": {
+            "type": "number"
+          },
+          "unit": {
+            "type": "string"
+          },
+          "passed": {
+            "type": "boolean"
+          },
+          "violation": {
+            "type": "number",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "metric",
+          "worst_value",
+          "threshold",
+          "unit",
+          "passed",
+          "violation"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "diagnoses": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "hypothesis": {
+            "type": "string"
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1
+          },
+          "confidence": {
+            "type": "number",
+            "minimum": 0
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "unverified",
+              "supported",
+              "rejected"
+            ]
+          }
+        },
+        "required": [
+          "hypothesis",
+          "evidence",
+          "confidence",
+          "status"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0
+    },
+    "proposed_actions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string"
+          },
+          "parameter": {
+            "type": "string"
+          },
+          "delta": {
+            "type": "number"
+          },
+          "unit": {
+            "type": "string"
+          },
+          "verification_status": {
+            "type": "string",
+            "enum": [
+              "unverified",
+              "verified",
+              "rejected"
+            ]
+          }
+        },
+        "required": [
+          "action",
+          "parameter",
+          "delta",
+          "unit",
+          "verification_status"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "id",
+    "data_origin",
+    "source_ref",
+    "design_id",
+    "result_id",
+    "verified_by",
+    "pvs",
+    "all_constraints_passed",
+    "metrics",
+    "diagnoses",
+    "proposed_actions",
+    "notes"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/rfagent/schema/FeedbackReport/v0.1"
+}

@@ -1,0 +1,58 @@
+{
+  "id": "dual35-method-both-bridges-double",
+  "layer": "L2",
+  "kind": "method",
+  "status": "published",
+  "title": "两侧均用双节分支线桥的同板框几何对照",
+  "tags": "双节 分支线 两侧 板框 电桥 控制变量 3.5GHz",
+  "source": "runs/rf_agent/dual-hybrid-35/both_sections_ads/seven_edge_b_topology.json",
+  "locator": "包含 A 双节 B 单节对照和三种双节 B 的 ADS 工程",
+  "summary": "固定移相桥及其电感，比较在吸收侧增加第二节后的四种电路。电路级预测，未经 HFSS 验证。",
+  "details": {
+    "topic": "passive_rf",
+    "scope": "3.4–3.6 GHz，中心冻结 A 指令，B 侧几何单独改变。",
+    "principle": "将板框延长与新增传输线分开，保留两版相同的端口位置和回流边界。",
+    "initialize": "从已有直接求解的相邻 A 控制码确定两个完整加载测试状态。",
+    "geometry": "A 用双节。先在同一加长板框上保留单节 B，再在 B 加第二段与中纵臂，接回同一器件模型。",
+    "validation": "ADS 四个原生网表逐项复核，再按 M3 提议在相同参考面与板框上比较整板原生数据。",
+    "repair": "若高档候选的功率上限改善而步进恶化，以原冻结指令检查相邻步进并与旧几何对照。",
+    "b_section_screen": "runs/rf_agent/dual-hybrid-35/both_sections_ads/seven_edge_b_topology.json",
+    "bias_plan": "runs/rf_agent/dual-hybrid-35/both_sections_ads/seven_edge_l1_plan_mcp.json",
+    "ads_files": {
+      "a_double_b_single": {
+        "dataset": "runs/rf_agent/dual-hybrid-35/both_sections_ads/absorber_two_section_wrk/data/a_double_b_single/a_double_b_single.ds",
+        "netlist": "runs/rf_agent/dual-hybrid-35/both_sections_ads/absorber_two_section_wrk/data/a_double_b_single/generated.net"
+      },
+      "b_double_w08": {
+        "dataset": "runs/rf_agent/dual-hybrid-35/both_sections_ads/absorber_two_section_wrk/data/b_double_w08/b_double_w08.ds",
+        "netlist": "runs/rf_agent/dual-hybrid-35/both_sections_ads/absorber_two_section_wrk/data/b_double_w08/generated.net"
+      },
+      "b_double_w14": {
+        "dataset": "runs/rf_agent/dual-hybrid-35/both_sections_ads/absorber_two_section_wrk/data/b_double_w14/b_double_w14.ds",
+        "netlist": "runs/rf_agent/dual-hybrid-35/both_sections_ads/absorber_two_section_wrk/data/b_double_w14/generated.net"
+      },
+      "b_double_w20": {
+        "dataset": "runs/rf_agent/dual-hybrid-35/both_sections_ads/absorber_two_section_wrk/data/b_double_w20/b_double_w20.ds",
+        "netlist": "runs/rf_agent/dual-hybrid-35/both_sections_ads/absorber_two_section_wrk/data/b_double_w20/generated.net"
+      }
+    },
+    "cases": [
+      "dual35-seven-double-adjacent"
+    ],
+    "files": [
+      "runs/rf_agent/dual-hybrid-35/both_sections_ads/absorber_two_section_wrk/data/a_double_b_single/a_double_b_single.ds",
+      "runs/rf_agent/dual-hybrid-35/both_sections_ads/absorber_two_section_wrk/data/a_double_b_single/generated.net",
+      "runs/rf_agent/dual-hybrid-35/both_sections_ads/absorber_two_section_wrk/data/b_double_w08/b_double_w08.ds",
+      "runs/rf_agent/dual-hybrid-35/both_sections_ads/absorber_two_section_wrk/data/b_double_w08/generated.net",
+      "runs/rf_agent/dual-hybrid-35/both_sections_ads/absorber_two_section_wrk/data/b_double_w14/b_double_w14.ds",
+      "runs/rf_agent/dual-hybrid-35/both_sections_ads/absorber_two_section_wrk/data/b_double_w14/generated.net",
+      "runs/rf_agent/dual-hybrid-35/both_sections_ads/absorber_two_section_wrk/data/b_double_w20/b_double_w20.ds",
+      "runs/rf_agent/dual-hybrid-35/both_sections_ads/absorber_two_section_wrk/data/b_double_w20/generated.net",
+      "runs/rf_agent/dual-hybrid-35/both_sections_ads/seven_edge_b_topology.json",
+      "runs/rf_agent/dual-hybrid-35/both_sections_ads/seven_edge_b_topology.py",
+      "runs/rf_agent/dual-hybrid-35/both_sections_ads/seven_edge_l1_plan_mcp.json",
+      "runs/rf_agent/dual-hybrid-35/both_sections_ads/seven_edge_power_bank.npz"
+    ],
+    "notice": "电路级预测，未经 HFSS 验证"
+  }
+}

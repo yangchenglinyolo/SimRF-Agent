@@ -99,7 +99,7 @@
     const headerBar = `
       <div class="dsh-session-meta">
         <span><strong>会话</strong> <code class="mono">${esc(sessionData.session_id)}</code></span>
-        <span><strong>模型</strong> <span class="chip">${esc(meta.model || 'default')}</span></span>
+        <span><strong>模型</strong> <span class="chip">${esc(meta.model || 'magpie')}</span></span>
         ${meta.device_id ? `<span><strong>器件</strong> <code class="mono">${esc(meta.device_id)}</code></span>` : ''}
         <span><strong>状态</strong> <span class="${badgeClass(meta.status)}">${esc(meta.status || 'running')}</span></span>
         ${meta.job_id ? `<span><strong>HFSS 作业</strong> <code class="mono">${esc(meta.job_id)} (${esc(meta.job_state || 'queued')})</code></span>` : ''}

@@ -1,0 +1,138 @@
+{
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "id": {
+      "type": "string"
+    },
+    "data_origin": {
+      "type": "string",
+      "enum": [
+        "synthetic",
+        "circuit_simulation",
+        "fullwave_simulation",
+        "measurement",
+        "reference"
+      ]
+    },
+    "source_ref": {
+      "type": "string"
+    },
+    "design_id": {
+      "type": "string"
+    },
+    "topology": {
+      "type": "string"
+    },
+    "parametric_template": {
+      "type": "string"
+    },
+    "parameters": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "number"
+          },
+          "unit": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value",
+          "unit"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "elements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "element_id": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "net": {
+            "type": "string"
+          },
+          "parameters": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 0
+          }
+        },
+        "required": [
+          "element_id",
+          "kind",
+          "net",
+          "parameters"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "connections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "from": {
+            "type": "string"
+          },
+          "to": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "from",
+          "to"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0
+    },
+    "port_count": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "geometry_status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "generated",
+        "validated"
+      ]
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "id",
+    "data_origin",
+    "source_ref",
+    "design_id",
+    "topology",
+    "parametric_template",
+    "parameters",
+    "elements",
+    "connections",
+    "port_count",
+    "geometry_status",
+    "notes"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/rfagent/schema/GeometrySpec/v0.1"
+}

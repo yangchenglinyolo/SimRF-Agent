@@ -1,0 +1,155 @@
+{
+  "id": "dual35-native-sweep-support",
+  "title": "离散求解与插值基点的原生证据核对",
+  "layer": "L3",
+  "kind": "hfss_trace",
+  "status": "published",
+  "source": "runs/rf_agent/dual-hybrid-35/paired_mesh/F8R/solve.prof",
+  "tags": "HFSS 离散 复用 插值基点 留出频点 细网格 共网格",
+  "summary": "从求解日志和 AEDT 解索引核对新求解频点及复用频点，再从工程导出的 S2P 检查同码相位变化。",
+  "locator": "四个工程、求解日志与 .asol，细网格码 8 的三份 S2P",
+  "details": {
+    "topic": "passive_rf",
+    "scope": "3.4 至 3.6 GHz，低档码 8 的四个带内频点，及粗网格两码插值支持点。",
+    "project": "runs/rf_agent/dual-hybrid-35/paired_mesh/F8/F8.aedt",
+    "log": "runs/rf_agent/dual-hybrid-35/paired_mesh/F8/session.json",
+    "native_runs": [
+      {
+        "arm": "F8",
+        "design": "Tandem",
+        "original_project": "D:/rf35cm/F8/F8.aedt",
+        "project": "runs/rf_agent/dual-hybrid-35/paired_mesh/F8/F8.aedt",
+        "log": "runs/rf_agent/dual-hybrid-35/paired_mesh/F8/session.json",
+        "profile": "runs/rf_agent/dual-hybrid-35/paired_mesh/F8/solve.prof",
+        "convergence": "runs/rf_agent/dual-hybrid-35/paired_mesh/F8/solve.conv",
+        "readback": "runs/rf_agent/dual-hybrid-35/paired_mesh/F8/readback_review.json",
+        "release": "runs/rf_agent/dual-hybrid-35/paired_mesh/F8/release.json",
+        "export": "runs/rf_agent/dual-hybrid-35/paired_mesh/F8/native.s2p",
+        "signals": {
+          "Band": "runs/rf_agent/dual-hybrid-35/paired_mesh/F8/native.s2p",
+          "Direct": "runs/rf_agent/dual-hybrid-35/paired_mesh/F8/direct.s2p"
+        },
+        "index": "runs/rf_agent/dual-hybrid-35/paired_mesh/F8/Tandem.asol"
+      }
+    ],
+    "exports": [
+      "runs/rf_agent/dual-hybrid-35/paired_mesh/F8/native.s2p"
+    ],
+    "sweep_support": {
+      "states": [
+        {
+          "arm": "C8",
+          "design": "Tandem",
+          "original_project": "D:/rf35cm/C8/C8.aedt",
+          "project": "runs/rf_agent/dual-hybrid-35/paired_mesh/C8/C8.aedt",
+          "log": "runs/rf_agent/dual-hybrid-35/paired_mesh/C8/session.json",
+          "profile": "runs/rf_agent/dual-hybrid-35/paired_mesh/C8/solve.prof",
+          "convergence": "runs/rf_agent/dual-hybrid-35/paired_mesh/C8/solve.conv",
+          "readback": "runs/rf_agent/dual-hybrid-35/paired_mesh/C8/readback_review.json",
+          "release": "runs/rf_agent/dual-hybrid-35/paired_mesh/C8/release.json",
+          "export": "runs/rf_agent/dual-hybrid-35/paired_mesh/C8/native.s2p",
+          "signals": {
+            "Band": "runs/rf_agent/dual-hybrid-35/paired_mesh/C8/native.s2p",
+            "Direct": "runs/rf_agent/dual-hybrid-35/paired_mesh/C8/direct.s2p"
+          },
+          "index": "runs/rf_agent/dual-hybrid-35/paired_mesh/C8/Tandem.asol"
+        },
+        {
+          "arm": "C9",
+          "design": "Tandem",
+          "original_project": "D:/rf35cm/C9/C9.aedt",
+          "project": "runs/rf_agent/dual-hybrid-35/paired_mesh/C9/C9.aedt",
+          "log": "runs/rf_agent/dual-hybrid-35/paired_mesh/C9/session.json",
+          "profile": "runs/rf_agent/dual-hybrid-35/paired_mesh/C9/solve.prof",
+          "convergence": "runs/rf_agent/dual-hybrid-35/paired_mesh/C9/solve.conv",
+          "readback": "runs/rf_agent/dual-hybrid-35/paired_mesh/C9/readback_review.json",
+          "release": "runs/rf_agent/dual-hybrid-35/paired_mesh/C9/release.json",
+          "export": "runs/rf_agent/dual-hybrid-35/paired_mesh/C9/native.s2p",
+          "signals": {
+            "Band": "runs/rf_agent/dual-hybrid-35/paired_mesh/C9/native.s2p",
+            "Direct": "runs/rf_agent/dual-hybrid-35/paired_mesh/C9/direct.s2p"
+          },
+          "index": "runs/rf_agent/dual-hybrid-35/paired_mesh/C9/Tandem.asol"
+        },
+        {
+          "arm": "F8",
+          "design": "Tandem",
+          "original_project": "D:/rf35cm/F8/F8.aedt",
+          "project": "runs/rf_agent/dual-hybrid-35/paired_mesh/F8/F8.aedt",
+          "log": "runs/rf_agent/dual-hybrid-35/paired_mesh/F8/session.json",
+          "profile": "runs/rf_agent/dual-hybrid-35/paired_mesh/F8/solve.prof",
+          "convergence": "runs/rf_agent/dual-hybrid-35/paired_mesh/F8/solve.conv",
+          "readback": "runs/rf_agent/dual-hybrid-35/paired_mesh/F8/readback_review.json",
+          "release": "runs/rf_agent/dual-hybrid-35/paired_mesh/F8/release.json",
+          "export": "runs/rf_agent/dual-hybrid-35/paired_mesh/F8/native.s2p",
+          "signals": {
+            "Band": "runs/rf_agent/dual-hybrid-35/paired_mesh/F8/native.s2p",
+            "Direct": "runs/rf_agent/dual-hybrid-35/paired_mesh/F8/direct.s2p"
+          },
+          "index": "runs/rf_agent/dual-hybrid-35/paired_mesh/F8/Tandem.asol"
+        },
+        {
+          "arm": "F8R",
+          "design": "Tandem",
+          "original_project": "D:/rf35cm/F8R/F8R.aedt",
+          "project": "runs/rf_agent/dual-hybrid-35/paired_mesh/F8R/F8R.aedt",
+          "log": "runs/rf_agent/dual-hybrid-35/paired_mesh/F8R/session.json",
+          "profile": "runs/rf_agent/dual-hybrid-35/paired_mesh/F8R/solve.prof",
+          "convergence": "runs/rf_agent/dual-hybrid-35/paired_mesh/F8R/solve.conv",
+          "readback": "runs/rf_agent/dual-hybrid-35/paired_mesh/F8R/readback_review.json",
+          "release": "runs/rf_agent/dual-hybrid-35/paired_mesh/F8R/release.json",
+          "export": "runs/rf_agent/dual-hybrid-35/paired_mesh/F8R/native.s2p",
+          "signals": {
+            "Band": "runs/rf_agent/dual-hybrid-35/paired_mesh/F8R/native.s2p",
+            "Direct": "runs/rf_agent/dual-hybrid-35/paired_mesh/F8R/direct.s2p",
+            "Interior": "runs/rf_agent/dual-hybrid-35/paired_mesh/F8R/interior.s2p"
+          },
+          "index": "runs/rf_agent/dual-hybrid-35/paired_mesh/F8R/Tandem.asol"
+        }
+      ],
+      "command8": "runs/rf_agent/dual-hybrid-35/paired_mesh/F8R/command.json",
+      "fine_import": "runs/rf_agent/dual-hybrid-35/paired_mesh/F8_F8R_import.json"
+    },
+    "files": [
+      "runs/rf_agent/dual-hybrid-35/paired_mesh/C8/C8.aedt",
+      "runs/rf_agent/dual-hybrid-35/paired_mesh/C8/Tandem.asol",
+      "runs/rf_agent/dual-hybrid-35/paired_mesh/C8/direct.s2p",
+      "runs/rf_agent/dual-hybrid-35/paired_mesh/C8/native.s2p",
+      "runs/rf_agent/dual-hybrid-35/paired_mesh/C8/readback_review.json",
+      "runs/rf_agent/dual-hybrid-35/paired_mesh/C8/release.json",
+      "runs/rf_agent/dual-hybrid-35/paired_mesh/C8/session.json",
+      "runs/rf_agent/dual-hybrid-35/paired_mesh/C8/solve.conv",
+      "runs/rf_agent/dual-hybrid-35/paired_mesh/C8/solve.prof",
+      "runs/rf_agent/dual-hybrid-35/paired_mesh/C9/C9.aedt",
+      "runs/rf_agent/dual-hybrid-35/paired_mesh/C9/Tandem.asol",
+      "runs/rf_agent/dual-hybrid-35/paired_mesh/C9/direct.s2p",
+      "runs/rf_agent/dual-hybrid-35/paired_mesh/C9/native.s2p",
+      "runs/rf_agent/dual-hybrid-35/paired_mesh/C9/readback_review.json",
+      "runs/rf_agent/dual-hybrid-35/paired_mesh/C9/release.json",
+      "runs/rf_agent/dual-hybrid-35/paired_mesh/C9/session.json",
+      "runs/rf_agent/dual-hybrid-35/paired_mesh/C9/solve.conv",
+      "runs/rf_agent/dual-hybrid-35/paired_mesh/C9/solve.prof",
+      "runs/rf_agent/dual-hybrid-35/paired_mesh/F8/F8.aedt",
+      "runs/rf_agent/dual-hybrid-35/paired_mesh/F8/Tandem.asol",
+      "runs/rf_agent/dual-hybrid-35/paired_mesh/F8/direct.s2p",
+      "runs/rf_agent/dual-hybrid-35/paired_mesh/F8/native.s2p",
+      "runs/rf_agent/dual-hybrid-35/paired_mesh/F8/readback_review.json",
+      "runs/rf_agent/dual-hybrid-35/paired_mesh/F8/release.json",
+      "runs/rf_agent/dual-hybrid-35/paired_mesh/F8/session.json",
+      "runs/rf_agent/dual-hybrid-35/paired_mesh/F8/solve.conv",
+      "runs/rf_agent/dual-hybrid-35/paired_mesh/F8/solve.prof",
+      "runs/rf_agent/dual-hybrid-35/paired_mesh/F8R/F8R.aedt",
+      "runs/rf_agent/dual-hybrid-35/paired_mesh/F8R/Tandem.asol",
+      "runs/rf_agent/dual-hybrid-35/paired_mesh/F8R/command.json",
+      "runs/rf_agent/dual-hybrid-35/paired_mesh/F8R/direct.s2p",
+      "runs/rf_agent/dual-hybrid-35/paired_mesh/F8R/interior.s2p",
+      "runs/rf_agent/dual-hybrid-35/paired_mesh/F8R/native.s2p",
+      "runs/rf_agent/dual-hybrid-35/paired_mesh/F8R/readback_review.json",
+      "runs/rf_agent/dual-hybrid-35/paired_mesh/F8R/release.json",
+      "runs/rf_agent/dual-hybrid-35/paired_mesh/F8R/session.json",
+      "runs/rf_agent/dual-hybrid-35/paired_mesh/F8R/solve.conv",
+      "runs/rf_agent/dual-hybrid-35/paired_mesh/F8R/solve.prof",
+      "runs/rf_agent/dual-hybrid-35/paired_mesh/F8_F8R_import.json"
+    ]
+  }
+}

@@ -1,0 +1,215 @@
+{
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "id": {
+      "type": "string"
+    },
+    "data_origin": {
+      "type": "string",
+      "enum": [
+        "synthetic",
+        "circuit_simulation",
+        "fullwave_simulation",
+        "measurement",
+        "reference"
+      ]
+    },
+    "source_ref": {
+      "type": "string"
+    },
+    "device_type": {
+      "type": "string",
+      "enum": [
+        "branch_line_coupler",
+        "coupled_line_coupler",
+        "filter",
+        "phase_shifter",
+        "power_divider"
+      ]
+    },
+    "geometry_id": {
+      "type": "string"
+    },
+    "frequency_bands_ghz": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "number",
+          "minimum": 0
+        },
+        "minItems": 2
+      },
+      "minItems": 1
+    },
+    "constraints": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "metric": {
+            "type": "string",
+            "enum": [
+              "s11_db",
+              "s41_db",
+              "amplitude_imbalance_db",
+              "quadrature_error_deg"
+            ]
+          },
+          "operator": {
+            "const": "lte"
+          },
+          "threshold": {
+            "type": "number"
+          },
+          "unit": {
+            "type": "string",
+            "enum": [
+              "dB",
+              "deg"
+            ]
+          },
+          "evaluation": {
+            "const": "worst_over_band"
+          },
+          "frequency_band_ghz": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": 0
+            },
+            "minItems": 2
+          }
+        },
+        "required": [
+          "metric",
+          "operator",
+          "threshold",
+          "unit",
+          "evaluation",
+          "frequency_band_ghz"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "substrate": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "relative_permittivity": {
+          "type": "number",
+          "minimum": 1
+        },
+        "loss_tangent": {
+          "type": "number",
+          "minimum": 0
+        },
+        "thickness_mm": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "name",
+        "relative_permittivity",
+        "loss_tangent",
+        "thickness_mm"
+      ],
+      "additionalProperties": false
+    },
+    "manufacturing_rules": {
+      "type": "object",
+      "properties": {
+        "min_trace_width_mm": {
+          "type": "number",
+          "minimum": 0
+        },
+        "min_trace_gap_mm": {
+          "type": "number",
+          "minimum": 0
+        },
+        "max_board_x_mm": {
+          "type": "number",
+          "minimum": 0
+        },
+        "max_board_y_mm": {
+          "type": "number",
+          "minimum": 0
+        },
+        "fab_source_url": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "min_trace_width_mm",
+        "min_trace_gap_mm",
+        "max_board_x_mm",
+        "max_board_y_mm",
+        "fab_source_url"
+      ],
+      "additionalProperties": false
+    },
+    "ports": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "port": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "name": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "input",
+              "through",
+              "coupled",
+              "isolated"
+            ]
+          },
+          "reference_ohm": {
+            "type": "number",
+            "minimum": 0.1
+          }
+        },
+        "required": [
+          "port",
+          "name",
+          "role",
+          "reference_ohm"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "id",
+    "data_origin",
+    "source_ref",
+    "device_type",
+    "geometry_id",
+    "frequency_bands_ghz",
+    "constraints",
+    "substrate",
+    "manufacturing_rules",
+    "ports",
+    "notes"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/rfagent/schema/DesignSpec/v0.1"
+}

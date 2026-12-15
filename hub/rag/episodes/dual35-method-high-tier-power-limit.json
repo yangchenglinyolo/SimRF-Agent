@@ -1,0 +1,26 @@
+{
+  "id": "dual35-method-high-tier-power-limit",
+  "layer": "L2",
+  "kind": "method",
+  "status": "published",
+  "title": "固定高档码在工作频带内能交付多少功率",
+  "tags": "功率比 上限 高档功率 瓶颈 保相调幅 两端口反射 固定码 带边 双电桥",
+  "summary": "用全部已求解高档码的共同矩阵频点定位供给功率最低处；独立计算最佳固定指令的最差带内传输及其切档相位。",
+  "source": "runs/rf_agent/dual-hybrid-35/high_tier_limits/high_tier_power.py",
+  "locator": "三份历史完整板的固定高档案例和 50 Ω 双端口 S2P。中间相位码的两网格对照按事先记录的方法复验。",
+  "details": {
+    "topic": "passive_rf",
+    "scope": "限于提供的高档指令、频带和 50 Ω 端接。历史表可引用同一物理状态。",
+    "principle": "以 |S21|² 计功率比。每个固定码跨频率取最小值。各码在同一频点的最大值给出这组状态的上限。",
+    "initialize": "固定中心校准的切档码，记录高档功率较强的固定对照码，以及共享原生矩阵的频点。",
+    "geometry": "核对端口、参考面、元件偏压、接触、同会话读回与实际矩阵频率。",
+    "validation": "分别报告共同求解频率与整段导出扫频；在限制频点列出传输、反射和两端口未收回的功率。",
+    "repair": "若目标在该频点超过所有已测高档码，优先检查高档硬件传输，再增加新的偏压态或结构试验。",
+    "files": [
+      "runs/rf_agent/dual-hybrid-35/high_tier_limits/tandem_high_tier_resonant_mcp.json",
+      "runs/rf_agent/dual-hybrid-35/high_tier_limits/tandem_high_tier_compensated_mcp.json",
+      "runs/rf_agent/dual-hybrid-35/high_tier_limits/tandem_high_tier_aligned_mcp.json",
+      "runs/rf_agent/dual-hybrid-35/high_tier_limits/high_tier_limits_protocol.json"
+    ]
+  }
+}

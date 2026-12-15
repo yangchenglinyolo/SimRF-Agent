@@ -1,0 +1,495 @@
+{
+  "schema_version": "pg_rf.matching_rules.v0.1",
+  "as_of": "2026-10-29",
+  "time_convention": "exp(j*omega*t)",
+  "reference_impedance": "positive real Z0 unless explicitly transformed",
+  "topology_order": "load_to_source",
+  "rules": [
+    {
+      "id": "series_L",
+      "provenance_kind": "book_summary",
+      "source": {
+        "source_id": "zhang_mobile_antennas_2e_2017",
+        "section": "2.2.1",
+        "printed_pages": [
+          33,
+          34,
+          35
+        ],
+        "pdf_pages": [
+          45,
+          46,
+          47
+        ]
+      },
+      "title": "串联电感",
+      "preconditions": [
+        "exp(j*omega*t)",
+        "positive real Z0",
+        "ideal reactive element at fixed frequency"
+      ],
+      "relationship": "Znew=Z+j*omega*L; R constant; positive delta X",
+      "candidate_hypothesis": "对应虚部补偿可能改善当前频点匹配",
+      "controlled_intervention": "固定参考面和其他条件，对元件进行小扰动，计算复阻抗/导纳差",
+      "falsification_or_limit": "寄生、有限Q、耦合或非均匀分布效应破坏理想不变量；不以屏幕上下方向否证",
+      "evidence_status": "source_checked_and_algebra_checked",
+      "runtime_effect": "retrieval_and_experiment_guidance_only"
+    },
+    {
+      "id": "series_C",
+      "provenance_kind": "book_summary",
+      "source": {
+        "source_id": "zhang_mobile_antennas_2e_2017",
+        "section": "2.2.1",
+        "printed_pages": [
+          33,
+          34,
+          35
+        ],
+        "pdf_pages": [
+          45,
+          46,
+          47
+        ]
+      },
+      "title": "串联电容",
+      "preconditions": [
+        "exp(j*omega*t)",
+        "positive real Z0",
+        "ideal reactive element at fixed frequency"
+      ],
+      "relationship": "Znew=Z-j/(omega*C); R constant; negative delta X",
+      "candidate_hypothesis": "对应虚部补偿可能改善当前频点匹配",
+      "controlled_intervention": "固定参考面和其他条件，对元件进行小扰动，计算复阻抗/导纳差",
+      "falsification_or_limit": "寄生、有限Q、耦合或非均匀分布效应破坏理想不变量；不以屏幕上下方向否证",
+      "evidence_status": "source_checked_and_algebra_checked",
+      "runtime_effect": "retrieval_and_experiment_guidance_only"
+    },
+    {
+      "id": "shunt_L",
+      "provenance_kind": "book_summary",
+      "source": {
+        "source_id": "zhang_mobile_antennas_2e_2017",
+        "section": "2.2.1",
+        "printed_pages": [
+          33,
+          34,
+          35
+        ],
+        "pdf_pages": [
+          45,
+          46,
+          47
+        ]
+      },
+      "title": "并联电感",
+      "preconditions": [
+        "exp(j*omega*t)",
+        "positive real Z0",
+        "ideal reactive element at fixed frequency"
+      ],
+      "relationship": "Ynew=Y-j/(omega*L); G constant; negative delta B",
+      "candidate_hypothesis": "对应虚部补偿可能改善当前频点匹配",
+      "controlled_intervention": "固定参考面和其他条件，对元件进行小扰动，计算复阻抗/导纳差",
+      "falsification_or_limit": "寄生、有限Q、耦合或非均匀分布效应破坏理想不变量；不以屏幕上下方向否证",
+      "evidence_status": "source_checked_and_algebra_checked",
+      "runtime_effect": "retrieval_and_experiment_guidance_only"
+    },
+    {
+      "id": "shunt_C",
+      "provenance_kind": "book_summary",
+      "source": {
+        "source_id": "zhang_mobile_antennas_2e_2017",
+        "section": "2.2.1",
+        "printed_pages": [
+          33,
+          34,
+          35
+        ],
+        "pdf_pages": [
+          45,
+          46,
+          47
+        ]
+      },
+      "title": "并联电容",
+      "preconditions": [
+        "exp(j*omega*t)",
+        "positive real Z0",
+        "ideal reactive element at fixed frequency"
+      ],
+      "relationship": "Ynew=Y+j*omega*C; G constant; positive delta B",
+      "candidate_hypothesis": "对应虚部补偿可能改善当前频点匹配",
+      "controlled_intervention": "固定参考面和其他条件，对元件进行小扰动，计算复阻抗/导纳差",
+      "falsification_or_limit": "寄生、有限Q、耦合或非均匀分布效应破坏理想不变量；不以屏幕上下方向否证",
+      "evidence_status": "source_checked_and_algebra_checked",
+      "runtime_effect": "retrieval_and_experiment_guidance_only"
+    },
+    {
+      "id": "L_order",
+      "provenance_kind": "book_summary",
+      "source": {
+        "source_id": "zhang_mobile_antennas_2e_2017",
+        "section": "2.2.2",
+        "printed_pages": [
+          36,
+          37,
+          38,
+          39
+        ],
+        "pdf_pages": [
+          48,
+          49,
+          50,
+          51
+        ]
+      },
+      "title": "两元件次序与多解",
+      "preconditions": [
+        "finite Re(Z)>0",
+        "load-to-source sequence",
+        "lossless ideal lumped model",
+        "target is the reference impedance Z0 (chart centre); r and g are normalised to that same Z0. For a source impedance other than Z0, normalise to ZS* and re-test"
+      ],
+      "relationship": "series_then_shunt requires r<=1; shunt_then_series requires g<=1; enumerate signed intersections",
+      "candidate_hypothesis": "当前固定次序可能选错或具有更差带外/容差表现",
+      "controlled_intervention": "枚举两个次序的可行分支，再以全频数据/真实器件比较",
+      "falsification_or_limit": "中心频点都匹配不能证明全带等价；边界解可重合或省略元件",
+      "evidence_status": "source_checked_and_algebra_checked",
+      "runtime_effect": "retrieval_and_experiment_guidance_only"
+    },
+    {
+      "id": "screen_direction",
+      "provenance_kind": "book_summary",
+      "source": {
+        "source_id": "zhang_mobile_antennas_2e_2017",
+        "section": "2.2.1",
+        "printed_pages": [
+          35
+        ],
+        "pdf_pages": [
+          47
+        ]
+      },
+      "title": "屏幕方向例外",
+      "preconditions": [
+        "Smith chart convention known"
+      ],
+      "relationship": "use delta X/delta B, not vertical projection",
+      "candidate_hypothesis": "上/下箭头导致元件类型误判",
+      "controlled_intervention": "在已知负载上回代四种复数更新并叠加轨迹",
+      "falsification_or_limit": "某一圆弧视觉上下反转不改变元件物理类型",
+      "evidence_status": "reviewed_summary_not_em_validated",
+      "runtime_effect": "retrieval_and_experiment_guidance_only"
+    },
+    {
+      "id": "line_phase",
+      "provenance_kind": "book_summary",
+      "source": {
+        "source_id": "zhang_mobile_antennas_2e_2017",
+        "section": "2.2.3",
+        "printed_pages": [
+          39,
+          40,
+          41
+        ],
+        "pdf_pages": [
+          51,
+          52,
+          53
+        ]
+      },
+      "title": "传输线旋转与阻抗变换",
+      "preconditions": [
+        "uniform single-mode lossless line",
+        "Zc=Z0 for constant-radius claim"
+      ],
+      "relationship": "Zin=Zc*(ZL+j*Zc*tan(theta))/(Zc+j*ZL*tan(theta)); Gamma_in=Gamma_L*exp(-2j*theta) when Zc=Z0",
+      "candidate_hypothesis": "馈线长度变化主要表现为参考面相位变化",
+      "controlled_intervention": "只改变均匀线长度，保持局部DUT和目标参考面，比较去嵌后复数结果",
+      "falsification_or_limit": "Zc differs from Z0, line loss, dispersion, modes or nonuniform mismatch invalidate pure-rotation simplification",
+      "evidence_status": "source_checked_and_algebra_checked",
+      "runtime_effect": "retrieval_and_experiment_guidance_only"
+    },
+    {
+      "id": "parallel_LC",
+      "provenance_kind": "book_summary",
+      "source": {
+        "source_id": "zhang_mobile_antennas_2e_2017",
+        "section": "2.2.4",
+        "printed_pages": [
+          43,
+          44
+        ],
+        "pdf_pages": [
+          55,
+          56
+        ]
+      },
+      "title": "并联谐振支路整形",
+      "preconditions": [
+        "ideal parallel LC at matching node",
+        "full frequency-dependent load available"
+      ],
+      "relationship": "B=omega*C-1/(omega*L); omega0=1/sqrt(L*C)",
+      "candidate_hypothesis": "带内两侧需要相反补偿可尝试频率选择支路",
+      "controlled_intervention": "固定LC乘积改变比值，比较带内阻抗轨迹与最差反射",
+      "falsification_or_limit": "固定谐振频率不固定斜率；实际元件损耗/寄生可能抵消改善",
+      "evidence_status": "reviewed_summary_not_em_validated",
+      "runtime_effect": "retrieval_and_experiment_guidance_only"
+    },
+    {
+      "id": "pi_T",
+      "provenance_kind": "book_summary",
+      "source": {
+        "source_id": "zhang_mobile_antennas_2e_2017",
+        "section": "2.2.4",
+        "printed_pages": [
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50
+        ],
+        "pdf_pages": [
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62
+        ]
+      },
+      "title": "π/T 与容差",
+      "preconditions": [
+        "frequency sweep and component tolerance models available"
+      ],
+      "relationship": "three-element networks add frequency-trajectory shaping freedom",
+      "candidate_hypothesis": "两元件中心匹配但带边差时可尝试增加自由度",
+      "controlled_intervention": "以同一带宽/损耗规格比较名义与容差响应",
+      "falsification_or_limit": "名义带宽更大不能证明良率更高或总效率更好",
+      "evidence_status": "reviewed_summary_not_em_validated",
+      "runtime_effect": "retrieval_and_experiment_guidance_only"
+    },
+    {
+      "id": "dualband",
+      "provenance_kind": "book_summary",
+      "source": {
+        "source_id": "zhang_mobile_antennas_2e_2017",
+        "section": "2.3",
+        "printed_pages": [
+          50,
+          51,
+          52,
+          53,
+          54
+        ],
+        "pdf_pages": [
+          62,
+          63,
+          64,
+          65,
+          66
+        ]
+      },
+      "title": "双频匹配",
+      "preconditions": [
+        "both bands evaluated jointly"
+      ],
+      "relationship": "series L and shunt C effects grow with frequency; series C and shunt L reactance/susceptance magnitudes fall with frequency",
+      "candidate_hypothesis": "不同频率权重可能帮助双频折衷",
+      "controlled_intervention": "对所有候选元件在两带同时计算灵敏度",
+      "falsification_or_limit": "不能把低频与高频调节视为完全解耦",
+      "evidence_status": "reviewed_summary_not_em_validated",
+      "runtime_effect": "retrieval_and_experiment_guidance_only"
+    },
+    {
+      "id": "reconfigurable",
+      "provenance_kind": "book_summary",
+      "source": {
+        "source_id": "zhang_mobile_antennas_2e_2017",
+        "section": "2.4",
+        "printed_pages": [
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62
+        ],
+        "pdf_pages": [
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74
+        ]
+      },
+      "title": "可重构匹配",
+      "preconditions": [
+        "explicit state and bias/switch model"
+      ],
+      "relationship": "different matching states can cover different bands",
+      "candidate_hypothesis": "固定无源方案无法覆盖状态需求时可考虑调谐",
+      "controlled_intervention": "记录每状态全带响应、损耗、偏置及功率相关性",
+      "falsification_or_limit": "多状态合并覆盖不等于单状态瞬时带宽",
+      "evidence_status": "reviewed_summary_not_em_validated",
+      "runtime_effect": "retrieval_and_experiment_guidance_only"
+    },
+    {
+      "id": "real_components",
+      "provenance_kind": "book_summary",
+      "source": {
+        "source_id": "zhang_mobile_antennas_2e_2017",
+        "section": "2.2.1",
+        "printed_pages": [
+          35,
+          36
+        ],
+        "pdf_pages": [
+          47,
+          48
+        ]
+      },
+      "title": "元件非理想性",
+      "preconditions": [
+        "frequency-specific vendor model available"
+      ],
+      "relationship": "Q, ESR/DCR, SRF, package parasitics depend on frequency/model",
+      "candidate_hypothesis": "理想匹配失效可能来自实际元件而非次序",
+      "controlled_intervention": "以实际器件模型替代理想元件并保持参考面一致",
+      "falsification_or_limit": "不能用低频Q或标称值直接证明9–10 GHz可用",
+      "evidence_status": "reviewed_summary_not_em_validated",
+      "runtime_effect": "retrieval_and_experiment_guidance_only"
+    },
+    {
+      "id": "port_reference",
+      "provenance_kind": "book_summary",
+      "source": {
+        "source_id": "zhang_mobile_antennas_2e_2017",
+        "section": "5.1.2.3",
+        "printed_pages": [
+          243,
+          244,
+          245
+        ],
+        "pdf_pages": [
+          255,
+          256,
+          257
+        ]
+      },
+      "title": "匹配前固定参考面",
+      "preconditions": [
+        "known uniform fixture propagation; no arbitrary mismatch correction"
+      ],
+      "relationship": "port extension changes reference plane; use roundtrip factor for reflection (see source_manifest issue); explicitly Gamma_in = Gamma_L*exp(-2*gamma*l) with l the one-way physical length (lossless: exp(-j*4*pi*l/lambda_g)); a transmission term takes the one-way factor exp(-gamma*l) per port",
+      "candidate_hypothesis": "原始圆图差异可能来自馈线相移",
+      "controlled_intervention": "增加均匀馈线并正确去嵌到同一平面，比较复数数据",
+      "falsification_or_limit": "式5.2符号定义疑点已单独登记；端口延伸不能消除非均匀结构失配",
+      "evidence_status": "reviewed_summary_not_em_validated",
+      "runtime_effect": "retrieval_and_experiment_guidance_only"
+    },
+    {
+      "id": "distributed_surrogate",
+      "provenance_kind": "independent_derivation",
+      "source": {
+        "basis": "uniform-line ABCD and open-stub input admittance",
+        "related_printed_pages": []
+      },
+      "title": "窄线与开路支线的近似",
+      "preconditions": [
+        "theta much less than 1",
+        "known Zc",
+        "geometry coupling assessed"
+      ],
+      "relationship": "short high-Z line: B_ABCD~j*Zc*theta, C_ABCD~j*theta/Zc; open stub Yin=j*tan(theta)/Zc",
+      "candidate_hypothesis": "短窄线和短开路stub可提供感性/容性方向",
+      "controlled_intervention": "小扰动单一几何并检查端口复数灵敏度与电流分布",
+      "falsification_or_limit": "长线、四分之一波长邻域、阶跃及耦合时不能按理想L/C解释",
+      "evidence_status": "reviewed_summary_not_em_validated",
+      "runtime_effect": "retrieval_and_experiment_guidance_only"
+    },
+    {
+      "id": "single_transition",
+      "provenance_kind": "project_protocol",
+      "source": {
+        "basis": "user single-SMA workflow",
+        "related_printed_pages": []
+      },
+      "title": "先隔离单过渡",
+      "preconditions": [
+        "retain complete local matching and continuous return path"
+      ],
+      "relationship": "SMA+pad+matching+uniform microstrip port",
+      "candidate_hypothesis": "双过渡多次反射掩盖单处根因",
+      "controlled_intervention": "在均匀段切分，固定参考面先研究单过渡",
+      "falsification_or_limit": "切分后边界/回流改变或存在强互耦时须进一步验证；最终回到完整系统",
+      "evidence_status": "reviewed_summary_not_em_validated",
+      "runtime_effect": "retrieval_and_experiment_guidance_only"
+    },
+    {
+      "id": "staged_sweep",
+      "provenance_kind": "project_protocol",
+      "source": {
+        "basis": "user controlled parameter sweep",
+        "related_printed_pages": []
+      },
+      "title": "分阶段扫参",
+      "preconditions": [
+        "fixed stack,pad,SMA,reference plane,clearance"
+      ],
+      "relationship": "compare topology order, coarse sweep, then local refinement",
+      "candidate_hypothesis": "盲扫未区分拓扑和尺寸作用",
+      "controlled_intervention": "map x_TR_w_Narrow,y_TR_l_Narrow,x_TR_l_OpenStub,y_TR_w_OpenStub to native objects and units",
+      "falsification_or_limit": "参数耦合、对象绑定错误或制造约束违例时不能仅看优化数值",
+      "evidence_status": "reviewed_summary_not_em_validated",
+      "runtime_effect": "retrieval_and_experiment_guidance_only"
+    },
+    {
+      "id": "band_acceptance",
+      "provenance_kind": "project_protocol",
+      "source": {
+        "basis": "user 9–10 GHz acceptance",
+        "related_printed_pages": []
+      },
+      "title": "全频带验收",
+      "preconditions": [
+        "new solved data and explicit task thresholds",
+        "converged frequency sweep"
+      ],
+      "relationship": "evaluate max(dB(S11)), max(dB(S22)), IL=-20log10(abs(S21)), convergence, feed-length invariance",
+      "candidate_hypothesis": "中心点优秀但带边/插损可能不合格",
+      "controlled_intervention": "带边加密并改变均匀馈线长度复核，最后验证完整系统",
+      "falsification_or_limit": "旧约-16.6dB与新长度模型不可混用；阈值缺失不能判PASS",
+      "evidence_status": "reviewed_summary_not_em_validated",
+      "runtime_effect": "retrieval_and_experiment_guidance_only"
+    },
+    {
+      "id": "Q_boundary",
+      "provenance_kind": "project_protocol",
+      "source": {
+        "basis": "user Q interpretation constraint; standard loss-model definitions",
+        "related_printed_pages": []
+      },
+      "title": "禁止从单点位置猜Q",
+      "preconditions": [
+        "explicit definition/model and frequency dependence"
+      ],
+      "relationship": "component Q, resonator Q and impedance-derivative estimates are distinct",
+      "candidate_hypothesis": "圆图远离中心可能是失配而不是Q增加",
+      "controlled_intervention": "获得频率扫描、损耗与必要能量信息后使用适用定义",
+      "falsification_or_limit": "仅R/X大小或一张圆图不足以识别Q",
+      "evidence_status": "reviewed_summary_not_em_validated",
+      "runtime_effect": "retrieval_and_experiment_guidance_only"
+    }
+  ]
+}

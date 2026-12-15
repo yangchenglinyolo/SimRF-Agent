@@ -1,0 +1,30 @@
+{
+  "task_id": "BPF-DEV-003",
+  "baseline": {
+    "model_path": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\passive-designs-20261126\\coupled_bpf_tuned\\coupled_bpf_tuned.aedt",
+    "model_sha256": "8a499e588f59389b89fc033ba5b603da0838d0350040be70cb64d5ba4b80ea49",
+    "touchstone_path": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\passive-designs-20261126\\coupled_bpf_tuned\\native.s2p",
+    "touchstone_sha256": "f1d416aba5539e1e6b10b088b5806a8ba559cce05e0beb4e7ab202f3b359a59d",
+    "geometry_ir": {
+      "design_id": "coupled_bpf_tuned",
+      "revision": 1,
+      "topology": "parallel_coupled_bpf_2p4",
+      "units": "mm",
+      "parameters": {
+        "resonator_length_mm": 39.8,
+        "coupling_gap_mm": 0.3
+      }
+    },
+    "convergence": {
+      "file": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\passive-designs-20261126\\coupled_bpf_tuned\\solve.conv",
+      "converged": true,
+      "passes": 9,
+      "delta_s": 0.019605,
+      "target": 0.02,
+      "consecutive": 2,
+      "required_consecutive": 2,
+      "gate_passed": true
+    }
+  },
+  "interventions": {}
+}

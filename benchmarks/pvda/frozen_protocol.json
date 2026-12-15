@@ -1,0 +1,20 @@
+{
+  "id": "RFDesignBench-PVDA-one-repair-v1",
+  "task": "Repair one detuned four-port single-section microstrip branchline coupler",
+  "metric_protocol": "RFDesignBench-Eval-v0.1",
+  "repairs_per_method": 1,
+  "baseline_shared": true,
+  "primary_endpoint": "Final delivered PVS minus shared starting PVS",
+  "secondary_endpoints": ["candidate_delta_pvs", "all_constraints_passed", "newly_failed_metrics", "budget_spent", "tool_attempts"],
+  "design_space": {"arm_length_mm_delta": [-1.3,1.3], "series_width_mm_delta": [-0.2,0.2], "grid_mm": 0.1, "changed_dimensions_per_proposal": 1},
+  "decision": "Only Full PVDA may see the candidate result before choosing the delivered revision. Other arms commit first. A blinded auditor independently scores all arms with HFSS. Full PVDA accepts only delta_pvs > 1e-6 with no newly failed constraints.",
+  "paired_active_verification": "The last two arms share exactly the same precommitted proposal and candidate HFSS evidence. Each arm is charged one candidate evaluation; unique physical executions are reported separately.",
+  "methods": [
+    {"id":"default","label":"DSH Default Agent","pvs":false,"rf_tool":false,"diagnosis":"none","directed":false,"active_verification":false},
+    {"id":"tools","label":"DSH + RF Tools","pvs":false,"rf_tool":true,"diagnosis":"none","directed":false,"active_verification":false},
+    {"id":"pvs","label":"DSH + PVS","pvs":true,"rf_tool":true,"diagnosis":"none","directed":false,"active_verification":false},
+    {"id":"rule","label":"DSH + Rule Diagnosis","pvs":true,"rf_tool":true,"diagnosis":"rule","directed":false,"active_verification":false},
+    {"id":"pvda_open","label":"PVDA without Active Verification","pvs":true,"rf_tool":true,"diagnosis":"hypotheses","directed":true,"active_verification":false},
+    {"id":"full","label":"Full PVDA","pvs":true,"rf_tool":true,"diagnosis":"hypotheses","directed":true,"active_verification":true}
+  ]
+}

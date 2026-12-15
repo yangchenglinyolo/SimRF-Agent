@@ -1,0 +1,28 @@
+{
+  "id": "dual35-method-resolve-near-half-turn",
+  "layer": "L2",
+  "kind": "method",
+  "status": "published",
+  "title": "用固定电压表的中间码实算分辨近半圈相位绕行",
+  "summary": "依据实际复传输在相邻已解命令之间的角度，在两档相同位置增加全波样点，核实相位绕行方向及遗漏的功率低谷。",
+  "source": "runs/rf_agent/dual-hybrid-35/methods/la2_m1_low_outcome.json",
+  "locator": "原 128 码控制表、两档补充 HFSS 工程及其联合复算",
+  "tags": "中间码实算 近半圈 相位绕行 采样加密 复传输",
+  "details": {
+    "topic": "passive_rf",
+    "scope": "同一加载板、同一中心频率和外部参考平面的固定状态表。每个已解码使用独立工程和原生 Touchstone。",
+    "initialize": "先检查按电压排序的相邻复数 S21，标记绝对主值步长超过 90° 或逆向超过 5° 的区间。",
+    "geometry": "固定所有铜几何、两侧器件与物理电感。高低两行只允许预登记的 B 侧偏压不同，各行补点只改变 A 侧电压。",
+    "principle": "根据已测区间选中点。接近 180° 时在原始码表增加四分位采样，用高、低两档相同的实算样点判断绕行方向和最低传输功率。",
+    "validation": "比对新增释放记录、原始偏压表、相邻端点的工程和 Touchstone 指纹。在每个频点以同一码序复核相位、功率和两档连续共用区间。",
+    "repair": "若步长仍过大，继续对该区间补点。对确认的逆向步长和传输零点保留可分辨性说明；报告中的覆盖范围标注实际样点数。",
+    "cases": [
+      "dual35-series-la2arc-m1",
+      "dual35-series-la2pair-m1"
+    ],
+    "files": [
+      "runs/rf_agent/dual-hybrid-35/methods/la2_m1_outcome.json",
+      "runs/rf_agent/dual-hybrid-35/methods/la2_m1_low_outcome.json"
+    ]
+  }
+}

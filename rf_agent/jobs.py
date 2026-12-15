@@ -11,7 +11,6 @@ import shutil
 import sqlite3
 import subprocess
 import sys
-import tempfile
 import time
 from typing import Any
 from uuid import uuid4
@@ -72,6 +71,7 @@ def _validate(kind, payload, timeout_s):
               "standalone": {"ir", "baseline_run_id", "synthesis_run_id", "calibration_run_ids", "max_repairs"},
               **dict.fromkeys(NATIVE_DEVICE_JOBS, {"ir", "baseline_run_id", "max_repairs"}),
               "m4_reproduce": {"device_id", "archive_scope", "force_resolve"},
+              "field_export": {"run_id", "quantity", "solution", "frequency_ghz", "points_mm", "excitation", "component"},
               "m4_audit_3d": {"device_id", "archive_scope", "archive_dir", "output_dir", "blind_sandbox_env"},
               "m4_trial": {"device_id", "base_archive_dir", "trial_name", "parameter_overrides", "archive_scope", "blind_sandbox_env", "structural_change", "change_rationale"},
               "a_short_match": {"stub_length_mm"},
@@ -408,10 +408,14 @@ def prune_hfss_solver_caches(
                         pruned.append(str(item))
     if staging_dir:
         st = Path(staging_dir).resolve()
-        allowed_roots = [Path(r"C:\hfss_work\rfa").resolve(), (Path(tempfile.gettempdir()) / "simrf_work").resolve()]
-        env_work = os.environ.get("RF_SOLVER_WORK_DIR", "").strip()
-        if env_work:
-            allowed_roots.append(Path(env_work).resolve())
+        allowed_roots = [Path(r"C:\hfss_work\rfa").resolve()]
+        default_m4 = Path(r"D:\Users\admin\Desktop\com\srf\dsh_m4")
+        if default_m4.parent.exists():
+            allowed_roots.append(default_m4.resolve())
+        for env_key in ("RF_SOLVER_WORK_DIR", "RF_SOLVER_WORK_DIR_V3", "RF_SOLVER_WORK_DIR_V4"):
+            env_work = os.environ.get(env_key, "").strip()
+            if env_work:
+                allowed_roots.append(Path(env_work).resolve())
         if st.exists() and not _is_protected_path(st) and any(root in st.parents for root in allowed_roots):
             if rmtree_safe(st):
                 pruned.append(str(st))
@@ -737,6 +741,9 @@ def _execute(base, job_id):
             archive_root=arch_root,
             force_resolve=bool(opts.get("force_resolve", False)),
         )
+    elif row["kind"] == "field_export":
+        from .field_job import execute
+        result = execute(job_id, **opts)
     elif row["kind"] == "m4_audit_3d":
         _sync_job_blind_env(opts)
         from .m1_m4_tools import DEFAULT_M4_ARCHIVE_ROOT, m4_audit_3d_device, validate_archive_dir_in_runs

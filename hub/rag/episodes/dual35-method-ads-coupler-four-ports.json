@@ -1,0 +1,146 @@
+{
+  "id": "dual35-method-ads-coupler-four-ports",
+  "layer": "L2",
+  "kind": "method",
+  "status": "published",
+  "title": "ADS 耦合器四端口状态库与加载复用验证",
+  "source": "runs/rf_agent/dual-hybrid-35/coupler_s4p_ads/coupled_hybrid_wrk/data/ads_coupler_s4p/index.json",
+  "locator": "七份可移植 S4P、电路源与装回两档整板的 ADS 数据集",
+  "tags": "耦合器 S4P 串联 Lange 定向耦合线 分支线 ADS 引脚 库 3.5GHz",
+  "summary": "将独立四端口微带电路放回含器件的 ADS 原理图，通过 128 码两档原生电路矩阵的对照复核端口映射。电路级预测，未经 HFSS 验证。",
+  "details": {
+    "topic": "passive_rf",
+    "scope": "3.4–3.6 GHz，50 Ω，51 个原始频点。所有四端口均为 ADS 候选电路。",
+    "principle": "将输入、隔离、直通、耦合按固定角色依次绑定四端口，保留原有外馈、负载馈线与级间线。",
+    "initialize": "确认频率、参考阻抗、文件指纹和 4×4 Touchstone 行列顺序。",
+    "geometry": "条件包含模型对应的线宽、线距、长度、叠层以及串联结构连接线。四端口止于器件端面。",
+    "validation": "原理图分别引用 A、B 两份 S4P，完整 128 码两档的四项复 S 参数逐项对照原生微带加器件电路。",
+    "repair": "遇到偏差逐项检查参考地端、隔离口映射、外馈是否重复计入以及交换列顺序。",
+    "cases": [
+      "dual35-method-coupled-hybrid-ads"
+    ],
+    "circuit_models": [
+      {
+        "name": "standalone_edge",
+        "reference_ohm": 50,
+        "port_roles": [
+          "Input",
+          "Isolated",
+          "Through",
+          "Coupled"
+        ],
+        "s4p": "runs/rf_agent/dual-hybrid-35/coupler_s4p_ads/coupled_hybrid_wrk/data/ads_coupler_s4p/standalone_edge.s4p",
+        "dataset": "runs/rf_agent/dual-hybrid-35/coupler_s4p_ads/coupled_hybrid_wrk/data/selected_edge/selected_edge.ds",
+        "netlist": "runs/rf_agent/dual-hybrid-35/coupler_s4p_ads/coupled_hybrid_wrk/data/selected_edge/generated.net"
+      },
+      {
+        "name": "standalone_tandem",
+        "reference_ohm": 50,
+        "port_roles": [
+          "Input",
+          "Isolated",
+          "Through",
+          "Coupled"
+        ],
+        "s4p": "runs/rf_agent/dual-hybrid-35/coupler_s4p_ads/coupled_hybrid_wrk/data/ads_coupler_s4p/standalone_tandem.s4p",
+        "dataset": "runs/rf_agent/dual-hybrid-35/coupler_s4p_ads/coupled_hybrid_wrk/data/selected_tandem/selected_tandem.ds",
+        "netlist": "runs/rf_agent/dual-hybrid-35/coupler_s4p_ads/coupled_hybrid_wrk/data/selected_tandem/generated.net"
+      },
+      {
+        "name": "standalone_lange",
+        "reference_ohm": 50,
+        "port_roles": [
+          "Input",
+          "Isolated",
+          "Through",
+          "Coupled"
+        ],
+        "s4p": "runs/rf_agent/dual-hybrid-35/coupler_s4p_ads/coupled_hybrid_wrk/data/ads_coupler_s4p/standalone_lange.s4p",
+        "dataset": "runs/rf_agent/dual-hybrid-35/coupler_s4p_ads/coupled_hybrid_wrk/data/selected_lange/selected_lange.ds",
+        "netlist": "runs/rf_agent/dual-hybrid-35/coupler_s4p_ads/coupled_hybrid_wrk/data/selected_lange/generated.net"
+      },
+      {
+        "name": "branch_single",
+        "reference_ohm": 50,
+        "port_roles": [
+          "Input",
+          "Isolated",
+          "Through",
+          "Coupled"
+        ],
+        "s4p": "runs/rf_agent/dual-hybrid-35/coupler_s4p_ads/coupled_hybrid_wrk/data/ads_coupler_s4p/branch_single.s4p",
+        "dataset": "runs/rf_agent/dual-hybrid-35/coupler_s4p_ads/coupled_hybrid_wrk/data/portable_branch_single/portable_branch_single.ds",
+        "netlist": "runs/rf_agent/dual-hybrid-35/coupler_s4p_ads/coupled_hybrid_wrk/data/portable_branch_single/generated.net"
+      },
+      {
+        "name": "branch_double_w14",
+        "reference_ohm": 50,
+        "port_roles": [
+          "Input",
+          "Isolated",
+          "Through",
+          "Coupled"
+        ],
+        "s4p": "runs/rf_agent/dual-hybrid-35/coupler_s4p_ads/coupled_hybrid_wrk/data/ads_coupler_s4p/branch_double_w14.s4p",
+        "dataset": "runs/rf_agent/dual-hybrid-35/coupler_s4p_ads/coupled_hybrid_wrk/data/portable_branch_double_w14/portable_branch_double_w14.ds",
+        "netlist": "runs/rf_agent/dual-hybrid-35/coupler_s4p_ads/coupled_hybrid_wrk/data/portable_branch_double_w14/generated.net"
+      },
+      {
+        "name": "tandem_w20",
+        "reference_ohm": 50,
+        "port_roles": [
+          "Input",
+          "Isolated",
+          "Through",
+          "Coupled"
+        ],
+        "s4p": "runs/rf_agent/dual-hybrid-35/coupler_s4p_ads/coupled_hybrid_wrk/data/ads_coupler_s4p/tandem_w20.s4p",
+        "dataset": "runs/rf_agent/dual-hybrid-35/coupler_s4p_ads/coupled_hybrid_wrk/data/portable_tandem_w20/portable_tandem_w20.ds",
+        "netlist": "runs/rf_agent/dual-hybrid-35/coupler_s4p_ads/coupled_hybrid_wrk/data/portable_tandem_w20/generated.net"
+      },
+      {
+        "name": "tandem_w21",
+        "reference_ohm": 50,
+        "port_roles": [
+          "Input",
+          "Isolated",
+          "Through",
+          "Coupled"
+        ],
+        "s4p": "runs/rf_agent/dual-hybrid-35/coupler_s4p_ads/coupled_hybrid_wrk/data/ads_coupler_s4p/tandem_w21.s4p",
+        "dataset": "runs/rf_agent/dual-hybrid-35/coupler_s4p_ads/coupled_hybrid_wrk/data/portable_tandem_w21/portable_tandem_w21.ds",
+        "netlist": "runs/rf_agent/dual-hybrid-35/coupler_s4p_ads/coupled_hybrid_wrk/data/portable_tandem_w21/generated.net"
+      }
+    ],
+    "files": [
+      "runs/rf_agent/dual-hybrid-35/coupler_s4p_ads/ads_coupled_touchstone.py",
+      "runs/rf_agent/dual-hybrid-35/coupler_s4p_ads/coupled_hybrid_wrk/data/ads_coupler_s4p/branch_double_w14.s4p",
+      "runs/rf_agent/dual-hybrid-35/coupler_s4p_ads/coupled_hybrid_wrk/data/ads_coupler_s4p/branch_single.s4p",
+      "runs/rf_agent/dual-hybrid-35/coupler_s4p_ads/coupled_hybrid_wrk/data/ads_coupler_s4p/index.json",
+      "runs/rf_agent/dual-hybrid-35/coupler_s4p_ads/coupled_hybrid_wrk/data/ads_coupler_s4p/standalone_edge.s4p",
+      "runs/rf_agent/dual-hybrid-35/coupler_s4p_ads/coupled_hybrid_wrk/data/ads_coupler_s4p/standalone_lange.s4p",
+      "runs/rf_agent/dual-hybrid-35/coupler_s4p_ads/coupled_hybrid_wrk/data/ads_coupler_s4p/standalone_tandem.s4p",
+      "runs/rf_agent/dual-hybrid-35/coupler_s4p_ads/coupled_hybrid_wrk/data/ads_coupler_s4p/tandem_w20.s4p",
+      "runs/rf_agent/dual-hybrid-35/coupler_s4p_ads/coupled_hybrid_wrk/data/ads_coupler_s4p/tandem_w21.s4p",
+      "runs/rf_agent/dual-hybrid-35/coupler_s4p_ads/coupled_hybrid_wrk/data/files_multi_margin_b011/files_multi_margin_b011.ds",
+      "runs/rf_agent/dual-hybrid-35/coupler_s4p_ads/coupled_hybrid_wrk/data/files_multi_margin_b011/generated.net",
+      "runs/rf_agent/dual-hybrid-35/coupler_s4p_ads/coupled_hybrid_wrk/data/files_multi_margin_b047/files_multi_margin_b047.ds",
+      "runs/rf_agent/dual-hybrid-35/coupler_s4p_ads/coupled_hybrid_wrk/data/files_multi_margin_b047/generated.net",
+      "runs/rf_agent/dual-hybrid-35/coupler_s4p_ads/coupled_hybrid_wrk/data/portable_branch_double_w14/generated.net",
+      "runs/rf_agent/dual-hybrid-35/coupler_s4p_ads/coupled_hybrid_wrk/data/portable_branch_double_w14/portable_branch_double_w14.ds",
+      "runs/rf_agent/dual-hybrid-35/coupler_s4p_ads/coupled_hybrid_wrk/data/portable_branch_single/generated.net",
+      "runs/rf_agent/dual-hybrid-35/coupler_s4p_ads/coupled_hybrid_wrk/data/portable_branch_single/portable_branch_single.ds",
+      "runs/rf_agent/dual-hybrid-35/coupler_s4p_ads/coupled_hybrid_wrk/data/portable_tandem_w20/generated.net",
+      "runs/rf_agent/dual-hybrid-35/coupler_s4p_ads/coupled_hybrid_wrk/data/portable_tandem_w20/portable_tandem_w20.ds",
+      "runs/rf_agent/dual-hybrid-35/coupler_s4p_ads/coupled_hybrid_wrk/data/portable_tandem_w21/generated.net",
+      "runs/rf_agent/dual-hybrid-35/coupler_s4p_ads/coupled_hybrid_wrk/data/portable_tandem_w21/portable_tandem_w21.ds",
+      "runs/rf_agent/dual-hybrid-35/coupler_s4p_ads/coupled_hybrid_wrk/data/selected_edge/generated.net",
+      "runs/rf_agent/dual-hybrid-35/coupler_s4p_ads/coupled_hybrid_wrk/data/selected_edge/selected_edge.ds",
+      "runs/rf_agent/dual-hybrid-35/coupler_s4p_ads/coupled_hybrid_wrk/data/selected_lange/generated.net",
+      "runs/rf_agent/dual-hybrid-35/coupler_s4p_ads/coupled_hybrid_wrk/data/selected_lange/selected_lange.ds",
+      "runs/rf_agent/dual-hybrid-35/coupler_s4p_ads/coupled_hybrid_wrk/data/selected_tandem/generated.net",
+      "runs/rf_agent/dual-hybrid-35/coupler_s4p_ads/coupled_hybrid_wrk/data/selected_tandem/selected_tandem.ds"
+    ],
+    "notice": "电路级预测，未经 HFSS 验证"
+  }
+}

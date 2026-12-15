@@ -1,0 +1,35 @@
+{
+  "id": "dual35-method-adaptive-s21-disk",
+  "title": "从逐轮复数 S21 判断相邻码的幅相分辨率",
+  "layer": "L2",
+  "kind": "method",
+  "status": "published",
+  "source": "runs/rf_agent/dual-hybrid-35/adaptive_s21_disk/phase_repeatability.py",
+  "tags": "共网格 自适应收敛 相邻码 幅度 相位 分辨率 功率 步进 复数 S21",
+  "summary": "以 HFSS 最后三轮复数 S21 的实测变化构造圆盘，分别判断相位步进与传输功率变化，再用同偏压粗、细网格检验。",
+  "locator": "三个低档工况和一个高档工况的逐轮复 S 矩阵、原生 S2P 与独立共网格复算",
+  "details": {
+    "topic": "passive_rf",
+    "scope": "只在有完整自适应历史且末轮与离散 S2P 对齐的频点估计经验范围。",
+    "principle": "末轮为圆心，取与同一工况末三轮复数 S21 的最大距离为半径，再由切线角和模长极值传播到相位及功率。",
+    "initialize": "先固定同一器件、偏压、几何与端口，记录可独立核验的连续轮次。",
+    "geometry": "核对原生工程的偏压和物理结构。两个工况须采用一致的端口方向及参考阻抗。",
+    "validation": "检验下一轮复数值是否落入前三轮形成的圆盘，再以另一套网格独立检验相同偏压。",
+    "repair": "相位区间跨零时保留未分辨。圆盘经过原点时，只计算功率变化范围。",
+    "cases": [
+      "dual35-tandem-ordered-branch-split",
+      "dual35-intact-tandem-high-power-anchor",
+      "dual35-phase-shared-mesh-first"
+    ],
+    "adaptive_disk_review": {
+      "ordered": "dual35-tandem-ordered-branch-split",
+      "high": "dual35-intact-tandem-high-power-anchor",
+      "coarse": "dual35-phase-shared-mesh-first",
+      "registration": "runs/rf_agent/dual-hybrid-35/adaptive_s21_disk/protocol.json"
+    },
+    "files": [
+      "runs/rf_agent/dual-hybrid-35/adaptive_s21_disk/phase_repeatability.py",
+      "runs/rf_agent/dual-hybrid-35/adaptive_s21_disk/protocol.json"
+    ]
+  }
+}

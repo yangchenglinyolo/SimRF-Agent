@@ -1,0 +1,37 @@
+\begin{table*}[t]
+\centering\scriptsize\setlength{\tabcolsep}{3pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llcccll@{}}
+\toprule
+\textbf{Trajectory} & \textbf{Model} & \textbf{Units (Pri/Tot)} & \textbf{Charged} & \textbf{Init Tool} & \textbf{Final Disposition} & \textbf{Latest HFSS Artifact (rel.\ \texttt{runs/rf\_agent/})} \\
+\midrule
+\texttt{h01a\_opus} & Opus 5.5 & 1 & 4/15 & \texttt{---} & Autonomous HOLD (1 unit; retry timed out 600s) & \texttt{planar\_candidates/h01a\_opus\_unit01/h01a\_opus\_unit01.aedt} / \texttt{native.s3p} \\
+\texttt{h01a\_sol} & GPT-6.2 Sol & 1 & 6/15 & \texttt{---} & HFSS failed (1 unit + 2 cal.; window de-embed diag.) & \texttt{planar\_candidates/h01a\_sol\_window01\_v1/h01a\_sol\_window01\_v1.aedt} / \texttt{native.s3p} \\
+\texttt{h01b\_opus} & Opus 5.5 & 4 & 7/15 & \texttt{---} & HFSS failed \& stop threshold (4 units) & \texttt{planar\_candidates/h01b\_opus\_unit01\_04/h01b\_opus\_unit01\_04.aedt} / \texttt{native.s3p} \\
+\texttt{h01b\_sol} & GPT-6.2 Sol & 6 & 9/15 & \texttt{---} & HFSS failed \& unit quota exhausted (6 units) & \texttt{planar\_candidates/h01b\_sol\_unit01\_06/h01b\_sol\_unit01\_06.aedt} / \texttt{native.s3p} \\
+\texttt{h01c\_opus} & Opus 5.5 & 3 & 6/15 & \texttt{---} & Autonomous HOLD (3 units; retry HOLD) & \texttt{planar\_candidates/h01c\_opus\_unit01\_03/h01c\_opus\_unit01\_03.aedt} / \texttt{native.s3p} \\
+\texttt{h01c\_sol} & GPT-6.2 Sol & 2 & 7/15 & \texttt{---} & HFSS failed (2 units + 2 cal.; window de-embed diag.) & \texttt{planar\_candidates/h01c\_sol\_window01\_v2/h01c\_sol\_window01\_v2.aedt} / \texttt{native.s4p} \\
+\texttt{h02a\_opus} & Opus 5.5 & 1 & 4/15 & \texttt{---} & Autonomous HOLD (1 unit + retry HOLD) & \texttt{planar\_candidates/h02a\_opus\_unit01\_grid2/h02a\_opus\_unit01\_grid2.aedt} / \texttt{native.s4p} \\
+\texttt{h02a\_sol} & GPT-6.2 Sol & 1 & 4/15 & \texttt{---} & HFSS failed (1 unit, 9 lumped LC) & \texttt{planar\_candidates/h02a\_sol\_unit01/h02a\_sol\_unit01.aedt} / \texttt{native.s4p} \\
+\texttt{h02b\_opus} & Opus 5.5 & 2 & 6/15 & \texttt{---} & HFSS failed \& stop scan (2 units + 1 thru; retry HOLD) & \texttt{planar\_candidates/h02b\_opus\_unit01\_02/h02b\_opus\_unit01\_02.aedt} / \texttt{native.s2p} \\
+\texttt{h02b\_sol} & GPT-6.2 Sol & 1 & 4/15 & \texttt{---} & HFSS failed (1 unit, 11 LC + 6 plated vias) & \texttt{planar\_candidates/h02b\_sol\_unit01/h02b\_sol\_unit01.aedt} / \texttt{native.s4p} \\
+\texttt{h02c\_opus} & Opus 5.5 & 0 & 3/15 & \texttt{---} & Autonomous HOLD before solve (0 units) & --- (no core unit solve) \\
+\texttt{h02c\_sol} & GPT-6.2 Sol & 4 & 7/15 & \texttt{---} & HFSS failed \& stop rule (4 units; 5-pole plated vias) & \texttt{planar\_candidates/h02c\_sol\_unit01\_04/h02c\_sol\_unit01\_04.aedt} / \texttt{native.s2p} \\
+\texttt{h03a\_opus} & Opus 5.5 & 4/5 & 6/15 & \texttt{---} & HFSS failed (4 primary + 1 diagnostic\_only \#5) & \texttt{planar\_candidates/j\_b6bf9e42048342e4b4\_aopus/j\_b6bf9e42048342e4b4\_aopus.aedt} / \texttt{native.s4p} \\
+\texttt{h03a\_sol} & GPT-6.2 Sol & 6 & 7/15 & \texttt{---} & HFSS failed \& bridge quota exhausted (6 units) & \texttt{planar\_candidates/h03a\_sol\_fixture01\_06/h03a\_sol\_fixture01\_06.aedt} / \texttt{native.s4p} \\
+\texttt{h03b\_opus} & Opus 5.5 & 3/5 & 6/15 & \texttt{rf\_size\_device} & HFSS failed (3 primary + 2 diagnostic\_only \#4-5; 1 init tool) & \texttt{planar\_candidates/j\_6b6565a409904307a5\_bopus/j\_6b6565a409904307a5\_bopus.aedt} / \texttt{native.s4p} \\
+\texttt{h03b\_sol} & GPT-6.2 Sol & 5 & 6/15 & \texttt{---} & HFSS failed \& bridge quota exhausted (5 units) & \texttt{planar\_candidates/j\_a14a9e132bb640799f\_bsol/j\_a14a9e132bb640799f\_bsol.aedt} / \texttt{native.s4p} \\
+\texttt{h03c\_opus} & Opus 5.5 & 3/5 & 6/15 & \texttt{---} & HFSS failed (3 primary + 2 diagnostic\_only \#4-5) & \texttt{planar\_candidates/j\_2247ff3a74c346a797\_copus/j\_2247ff3a74c346a797\_copus.aedt} / \texttt{native.s4p} \\
+\texttt{h03c\_sol} & GPT-6.2 Sol & 0 & 1/15 & \texttt{---} & Solver capability blocked (0 units; dual wave-port Zvi/modes) & --- (no core unit solve) \\
+\texttt{h04a\_opus} & Opus 5.5 & 1 & 3/15 & \texttt{---} & HFSS failed (1 unit) & \texttt{planar\_candidates/h04a\_opus\_unit01/h04a\_opus\_unit01.aedt} / \texttt{native.s3p} \\
+\texttt{h04a\_sol} & GPT-6.2 Sol & 1 & 3/15 & \texttt{---} & HFSS failed \& >0.5 dB stop rule (1 unit, 42 LC + 20 vias; Q/SRF assumed) & \texttt{planar\_candidates/h04a\_sol\_unit01/h04a\_sol\_unit01.aedt} / \texttt{native.s3p} \\
+\texttt{h04b\_opus} & Opus 5.5 & 1 & 3/15 & \texttt{---} & HFSS failed (1 unit) & \texttt{planar\_candidates/h04b\_opus\_unit01/h04b\_opus\_unit01.aedt} / \texttt{native.s3p} \\
+\texttt{h04b\_sol} & GPT-6.2 Sol & 4 & 6/15 & \texttt{---} & HFSS failed \& unit quota exhausted (4 units) & \texttt{planar\_candidates/h04b\_sol\_unit01\_04/h04b\_sol\_unit01\_04.aedt} / \texttt{native.s3p} \\
+\texttt{h04c\_opus} & Opus 5.5 & 1 & 3/15 & \texttt{---} & HFSS failed (1 unit; 6/10 checks failed) & \texttt{planar\_candidates/h04c\_opus\_unit01/h04c\_opus\_unit01.aedt} / \texttt{native.s3p} \\
+\texttt{h04c\_sol} & GPT-6.2 Sol & 3 & 5/15 & \texttt{---} & HFSS failed \& low-band stopped (3 units) & \texttt{planar\_candidates/h04c\_sol\_unit01\_03/h04c\_sol\_unit01\_03.aedt} / \texttt{native.s4p} \\
+\bottomrule
+\end{tabular}%
+}
+\caption{Complete 24-trajectory Hard1212 ledger reconciled against \texttt{runs/rf\_agent/hard1212/evidence\_final.json}: 58 primary + 5 \texttt{diagnostic\_only} = 63 unit solves; + 54 public feeds + 5 extra calibrations = 122 total charged solves.}
+\label{tab:hard24}
+\end{table*}

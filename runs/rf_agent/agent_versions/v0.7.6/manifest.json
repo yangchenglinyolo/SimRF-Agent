@@ -1,0 +1,20 @@
+{
+  "schema": "rfdesignbench.agent_version.v1",
+  "version": "v0.7.6",
+  "timestamp": "2026-12-12T10:39:18.345801+00:00",
+  "title": "Baseline before rf_design_assist schema & error-hint fix",
+  "summary": "Snapshot prior to adding payload schema hints, batch microstrip support, and clear input error messages",
+  "evidence": "Pre-edit baseline snapshot",
+  "files": [
+    {
+      "path": "rf_agent/general_rf_tools.py",
+      "sha256": "c74a3e85699ee9ef7b0e13bfd5ee134d52cc0a92a03158d58763cbfe2be3d6e4",
+      "bytes": 22337
+    },
+    {
+      "path": "rf_agent/capabilities.py",
+      "sha256": "efa8f8482b1f25f05a0b8f230d48843429328e8dbae4da9d5e434e0540505709",
+      "bytes": 174889
+    }
+  ]
+}

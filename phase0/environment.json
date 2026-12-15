@@ -1,0 +1,11 @@
+{
+  "environment_id": "RFDesignBench-Env-v0.1",
+  "status": "frozen_for_stage_0",
+  "host": {"os": "Windows", "architecture": "x64"},
+  "hfss": {"product": "Ansys Electronics Desktop", "version": "2026.1", "solver": "HFSS DrivenModal", "pyaedt": "recorded per job; source job uses HFSS native export"},
+  "artifact_policy": {"solver_working_root": "C:/hfss_work/RFDesignBench", "path_encoding": "ASCII", "max_windows_path_chars": 260, "local_archive_paths": "relative POSIX-style paths in JSON", "touchstone_source_of_truth": true},
+  "pre_solve_checks": ["radiation_boundary", "lumped_port_integral_line", "port_reference_impedance_50_ohm", "material_parameters", "copper_thickness", "airbox_extent", "face_contact_between_copper_and_port_or_rlc"],
+  "post_process": {"touchstone_parser": "phase0/scripts/compute_s4p_metrics.py", "metric_protocol": "RFDesignBench-Eval-v0.1", "llm_numeric_metric_input": false},
+  "source_case": {"aedt": "runs/hfss_baselines_v011/branchline_3p5_protocol_v1/coupler_3p5_baseline.aedt", "s4p": "runs/hfss_baselines_v011/branchline_3p5_protocol_v1/coupler_3p5_baseline.s4p", "solver_result_root": "C:/hfss_work/RFDesignBench/branchline_3p5_protocol_v1"},
+  "reproducibility": {"record_model_hash": true, "record_touchstone_hash": true, "record_solver_setup": true, "record_session_or_job_id": true}
+}

@@ -1,0 +1,121 @@
+{
+  "id": "dual35-method-qpc6614-external-attenuation",
+  "kind": "method",
+  "layer": "L2",
+  "status": "published",
+  "title": "同一固定移相轨迹串接厂家数字衰减器的幅相复算",
+  "summary": "把同一 128 码 B6 移相轨迹连接实测 QPC6614 评估板两端口，在中心选择两种衰减，与实测零档逐频比较同目标相位功率差。电路级预测，未经 HFSS 验证。",
+  "source": "runs/rf_agent/dual-hybrid-35/ads_board01_b6_external_attenuation_20261129/protocol/manifest.json",
+  "locator": "QPC6614EVB，+25 °C，0/5/3 dB 程序设置，各 128 码 × 101 点",
+  "tags": "QPC6614 外接数字衰减器 两档独立调幅 同一移相轨迹 实测 S2P ADS 同相位功率差 零档插损",
+  "details": {
+    "topic": "ads",
+    "related": [
+      "dual35-method-b6-dual-rail-codebooks",
+      "dual35-method-polar-biphase-reflection-literature"
+    ],
+    "scope": "固定 B6 高档 A、B 偏压，沿用已提取的裸板 HFSS 六端口。在原输出参考面接厂家评估板 RF1，RF2 接匹配 50 Ω；评估板夹具、零档插损和失配效应均按其复 S 参数保留。",
+    "principle": "各衰减态共用同一移相电路、码序和偏压。用真实双端口双向加载，按实际输出相角的最近固定码比较两档功率。",
+    "initialize": "从64份原厂 S2P 在3.5 GHz 选择接近所需相对衰减的两个状态，核对实物零档与低有效串行控制字并冻结。",
+    "geometry": "BEXT 连接 QPC6614EVB 的 RF1。RF2 为匹配输出，板间额外电缆和新焊盘布局有待建模。",
+    "validation": "从原生 ADS 数据集逐码读取四项复 S 参数，以独立两端口联立方程及共同参考角复算绝对功率、覆盖、步进和功率差。电路级预测，未经 HFSS 验证。",
+    "repair": "同时检查单调性及绝对插损。若高低可分但绝对功率低，根据测得的实际零档损耗和反射定位板体或器件需要调整的部分。",
+    "files": [
+      "runs/rf_agent/dual-hybrid-35/B_fixed_bypass/board/board.aedt",
+      "runs/rf_agent/dual-hybrid-35/B_fixed_bypass/board/native.s6p",
+      "runs/rf_agent/dual-hybrid-35/ads_board01_b6_external_attenuation_20261129/frozen_netlists/QPC_0p0.net",
+      "runs/rf_agent/dual-hybrid-35/ads_board01_b6_external_attenuation_20261129/frozen_netlists/QPC_3p0.net",
+      "runs/rf_agent/dual-hybrid-35/ads_board01_b6_external_attenuation_20261129/frozen_netlists/QPC_5p0.net",
+      "runs/rf_agent/dual-hybrid-35/ads_board01_b6_external_attenuation_20261129/native/QPC_0p0/bias_retimed_hi.ds",
+      "runs/rf_agent/dual-hybrid-35/ads_board01_b6_external_attenuation_20261129/native/QPC_0p0/circ7uu4f9vg.ckt.out",
+      "runs/rf_agent/dual-hybrid-35/ads_board01_b6_external_attenuation_20261129/native/QPC_0p0/generated.net",
+      "runs/rf_agent/dual-hybrid-35/ads_board01_b6_external_attenuation_20261129/native/QPC_0p0/native_101.npz",
+      "runs/rf_agent/dual-hybrid-35/ads_board01_b6_external_attenuation_20261129/native/QPC_3p0/bias_retimed_hi.ds",
+      "runs/rf_agent/dual-hybrid-35/ads_board01_b6_external_attenuation_20261129/native/QPC_3p0/circls0m_35h.ckt.out",
+      "runs/rf_agent/dual-hybrid-35/ads_board01_b6_external_attenuation_20261129/native/QPC_3p0/generated.net",
+      "runs/rf_agent/dual-hybrid-35/ads_board01_b6_external_attenuation_20261129/native/QPC_3p0/native_101.npz",
+      "runs/rf_agent/dual-hybrid-35/ads_board01_b6_external_attenuation_20261129/native/QPC_5p0/bias_retimed_hi.ds",
+      "runs/rf_agent/dual-hybrid-35/ads_board01_b6_external_attenuation_20261129/native/QPC_5p0/circbhtjqdf9.ckt.out",
+      "runs/rf_agent/dual-hybrid-35/ads_board01_b6_external_attenuation_20261129/native/QPC_5p0/generated.net",
+      "runs/rf_agent/dual-hybrid-35/ads_board01_b6_external_attenuation_20261129/native/QPC_5p0/native_101.npz",
+      "runs/rf_agent/dual-hybrid-35/ads_board01_b6_external_attenuation_20261129/paired/QPC_3p0_native_pair.npz",
+      "runs/rf_agent/dual-hybrid-35/ads_board01_b6_external_attenuation_20261129/paired/QPC_3p0_paired.json",
+      "runs/rf_agent/dual-hybrid-35/ads_board01_b6_external_attenuation_20261129/paired/QPC_5p0_native_pair.npz",
+      "runs/rf_agent/dual-hybrid-35/ads_board01_b6_external_attenuation_20261129/paired/QPC_5p0_paired.json",
+      "runs/rf_agent/dual-hybrid-35/ads_board01_b6_external_attenuation_20261129/protocol/actions.json",
+      "runs/rf_agent/dual-hybrid-35/ads_board01_b6_external_attenuation_20261129/protocol/comparison.json",
+      "runs/rf_agent/dual-hybrid-35/ads_board01_b6_external_attenuation_20261129/protocol/m3_freeze.json",
+      "runs/rf_agent/dual-hybrid-35/ads_board01_b6_external_attenuation_20261129/protocol/m4_outcome_native.json",
+      "runs/rf_agent/dual-hybrid-35/ads_board01_b6_external_attenuation_20261129/protocol/m4_release.json",
+      "runs/rf_agent/dual-hybrid-35/ads_board01_b6_external_attenuation_20261129/protocol/manifest.json",
+      "runs/rf_agent/dual-hybrid-35/ads_board01_b6_external_attenuation_20261129/protocol/qpc6614_external.py",
+      "runs/rf_agent/dual-hybrid-35/ads_board01_b6_external_attenuation_20261129/tool/ads_board_replay.py",
+      "runs/rf_agent/dual-hybrid-35/ads_board01_b6_external_attenuation_20261129/tool/external_attenuator_feedback.py",
+      "runs/rf_agent/dual-hybrid-35/ads_board01_b6_external_attenuation_20261129/tool/same_phase_power.py",
+      "runs/rf_agent/dual-hybrid-35/ads_board01_b6_external_attenuation_20261129/vendor/QPC6614_EVB_0p0dB_25C.s2p",
+      "runs/rf_agent/dual-hybrid-35/ads_board01_b6_external_attenuation_20261129/vendor/QPC6614_EVB_3p0dB_25C.s2p",
+      "runs/rf_agent/dual-hybrid-35/ads_board01_b6_external_attenuation_20261129/vendor/QPC6614_EVB_5p0dB_25C.s2p",
+      "runs/rf_agent/dual-hybrid-35/ads_board01_b6_external_attenuation_20261129/vendor/QPC6614_product_data_sheet.pdf",
+      "runs/rf_agent/dual-hybrid-35/ads_board01_b6_external_attenuation_20261129/vendor/digital_state_map.json",
+      "runs/rf_agent/dual-hybrid-35/ads_board01_b6_external_attenuation_20261129/vendor/qorvo.zip",
+      "runs/rf_agent/dual-hybrid-35/ads_board01_b6_external_attenuation_20261129/vendor/sources.json",
+      "runs/rf_agent/dual-hybrid-35/b6_dual_rail_codebooks/step_repair/native/fixed_commands.npz",
+      "runs/rf_agent/dual-hybrid-35/b6_dual_rail_codebooks/step_repair/native/native_101.npz",
+      "runs/rf_agent/dual-hybrid-35/b6_dual_rail_codebooks/step_repair/native/tier_0/bias_retimed_lo.ds",
+      "runs/rf_agent/dual-hybrid-35/b6_dual_rail_codebooks/step_repair/native/tier_1/bias_retimed_hi.ds",
+      "runs/rf_agent/dual-hybrid-35/b6_dual_rail_codebooks/step_repair/native/tier_1/generated.net"
+    ],
+    "external_attenuator": {
+      "manifest": "runs/rf_agent/dual-hybrid-35/ads_board01_b6_external_attenuation_20261129/protocol/manifest.json",
+      "freeze": "runs/rf_agent/dual-hybrid-35/ads_board01_b6_external_attenuation_20261129/protocol/m3_freeze.json",
+      "release": "runs/rf_agent/dual-hybrid-35/ads_board01_b6_external_attenuation_20261129/protocol/m4_release.json",
+      "vendor_zip": "runs/rf_agent/dual-hybrid-35/ads_board01_b6_external_attenuation_20261129/vendor/qorvo.zip",
+      "states": {
+        "QPC_0p0": {
+          "ds": "runs/rf_agent/dual-hybrid-35/ads_board01_b6_external_attenuation_20261129/native/QPC_0p0/bias_retimed_hi.ds",
+          "net": "runs/rf_agent/dual-hybrid-35/ads_board01_b6_external_attenuation_20261129/native/QPC_0p0/generated.net",
+          "bank": "runs/rf_agent/dual-hybrid-35/ads_board01_b6_external_attenuation_20261129/native/QPC_0p0/native_101.npz",
+          "log": "runs/rf_agent/dual-hybrid-35/ads_board01_b6_external_attenuation_20261129/native/QPC_0p0/circ7uu4f9vg.ckt.out",
+          "part": "runs/rf_agent/dual-hybrid-35/ads_board01_b6_external_attenuation_20261129/vendor/QPC6614_EVB_0p0dB_25C.s2p",
+          "frozen_net": "runs/rf_agent/dual-hybrid-35/ads_board01_b6_external_attenuation_20261129/frozen_netlists/QPC_0p0.net"
+        },
+        "QPC_5p0": {
+          "ds": "runs/rf_agent/dual-hybrid-35/ads_board01_b6_external_attenuation_20261129/native/QPC_5p0/bias_retimed_hi.ds",
+          "net": "runs/rf_agent/dual-hybrid-35/ads_board01_b6_external_attenuation_20261129/native/QPC_5p0/generated.net",
+          "bank": "runs/rf_agent/dual-hybrid-35/ads_board01_b6_external_attenuation_20261129/native/QPC_5p0/native_101.npz",
+          "log": "runs/rf_agent/dual-hybrid-35/ads_board01_b6_external_attenuation_20261129/native/QPC_5p0/circbhtjqdf9.ckt.out",
+          "part": "runs/rf_agent/dual-hybrid-35/ads_board01_b6_external_attenuation_20261129/vendor/QPC6614_EVB_5p0dB_25C.s2p",
+          "frozen_net": "runs/rf_agent/dual-hybrid-35/ads_board01_b6_external_attenuation_20261129/frozen_netlists/QPC_5p0.net"
+        },
+        "QPC_3p0": {
+          "ds": "runs/rf_agent/dual-hybrid-35/ads_board01_b6_external_attenuation_20261129/native/QPC_3p0/bias_retimed_hi.ds",
+          "net": "runs/rf_agent/dual-hybrid-35/ads_board01_b6_external_attenuation_20261129/native/QPC_3p0/generated.net",
+          "bank": "runs/rf_agent/dual-hybrid-35/ads_board01_b6_external_attenuation_20261129/native/QPC_3p0/native_101.npz",
+          "log": "runs/rf_agent/dual-hybrid-35/ads_board01_b6_external_attenuation_20261129/native/QPC_3p0/circls0m_35h.ckt.out",
+          "part": "runs/rf_agent/dual-hybrid-35/ads_board01_b6_external_attenuation_20261129/vendor/QPC6614_EVB_3p0dB_25C.s2p",
+          "frozen_net": "runs/rf_agent/dual-hybrid-35/ads_board01_b6_external_attenuation_20261129/frozen_netlists/QPC_3p0.net"
+        }
+      },
+      "pairs": {
+        "QPC_5p0": {
+          "report": "runs/rf_agent/dual-hybrid-35/ads_board01_b6_external_attenuation_20261129/paired/QPC_5p0_paired.json",
+          "pair_bank": "runs/rf_agent/dual-hybrid-35/ads_board01_b6_external_attenuation_20261129/paired/QPC_5p0_native_pair.npz"
+        },
+        "QPC_3p0": {
+          "report": "runs/rf_agent/dual-hybrid-35/ads_board01_b6_external_attenuation_20261129/paired/QPC_3p0_paired.json",
+          "pair_bank": "runs/rf_agent/dual-hybrid-35/ads_board01_b6_external_attenuation_20261129/paired/QPC_3p0_native_pair.npz"
+        }
+      },
+      "parent": {
+        "bank": "runs/rf_agent/dual-hybrid-35/b6_dual_rail_codebooks/step_repair/native/native_101.npz",
+        "low_ds": "runs/rf_agent/dual-hybrid-35/b6_dual_rail_codebooks/step_repair/native/tier_0/bias_retimed_lo.ds",
+        "high_ds": "runs/rf_agent/dual-hybrid-35/b6_dual_rail_codebooks/step_repair/native/tier_1/bias_retimed_hi.ds",
+        "high_net": "runs/rf_agent/dual-hybrid-35/b6_dual_rail_codebooks/step_repair/native/tier_1/generated.net",
+        "frozen": "runs/rf_agent/dual-hybrid-35/b6_dual_rail_codebooks/step_repair/native/fixed_commands.npz",
+        "board": "runs/rf_agent/dual-hybrid-35/B_fixed_bypass/board/board.aedt",
+        "s6p": "runs/rf_agent/dual-hybrid-35/B_fixed_bypass/board/native.s6p"
+      }
+    },
+    "notice": "电路级预测，未经 HFSS 验证"
+  }
+}

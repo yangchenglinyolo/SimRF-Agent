@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NAACL 2027 SRW 实验与论文实施清单 (2026-11-30)</title>
+  <style>
+    :root {
+      --bg: #f5f7fa;
+      --card: #ffffff;
+      --border: #dfe5ef;
+      --text: #1c2430;
+      --muted: #5b677a;
+      --exp: #0f62fe;
+      --exp-soft: #eef4ff;
+      --paper: #0e7c66;
+      --paper-soft: #ebfaf6;
+      --p0: #c92a2a;
+      --p0-bg: #fff1f1;
+      --p1: #9c5700;
+      --p1-bg: #fff8e6;
+      --done: #18794e;
+      --done-bg: #edf9f2;
+      --shadow: 0 2px 10px rgba(16, 24, 40, 0.05);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 20px 24px 48px;
+    }
+
+    header.hero {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .hero h1 {
+      margin: 0 0 6px;
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .hero-sub {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+
+    .badge-deadline {
+      background: #1c2430;
+      color: #fff;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .stat-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      background: #fafbfd;
+    }
+
+    .stat-card.exp { background: var(--exp-soft); border-color: #c8dcff; }
+    .stat-card.paper { background: var(--paper-soft); border-color: #bceadd; }
+
+    .stat-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 8px;
+    }
+
+    .stat-title { font-size: 14px; font-weight: 700; }
+    .stat-num { font-size: 13.5px; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+    .bar-bg {
+      height: 8px;
+      background: rgba(0, 0, 0, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      transition: width 0.25s ease;
+      background: #1c2430;
+    }
+    .stat-card.exp .bar-fill { background: var(--exp); }
+    .stat-card.paper .bar-fill { background: var(--paper); }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    button.btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: all 0.15s ease;
+    }
+
+    button.btn:hover { background: #f0f4fa; }
+    button.btn.active {
+      background: #1c2430;
+      color: #fff;
+      border-color: #1c2430;
+    }
+
+    button.btn.danger { color: var(--p0); border-color: #f3c5c5; }
+    button.btn.danger:hover { background: var(--p0-bg); }
+
+    input.search {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 13px;
+      min-width: 210px;
+      outline: none;
+    }
+    input.search:focus { border-color: var(--exp); }
+
+    .tracks {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      align-items: start;
+    }
+
+    .tracks.single {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .track-panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .track-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .track-header.exp { border-bottom-color: var(--exp); }
+    .track-header.paper { border-bottom-color: var(--paper); }
+
+    .track-header h2 {
+      margin: 0;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .track-pill {
+      font-size: 12px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .track-pill.exp { background: var(--exp-soft); color: var(--exp); }
+    .track-pill.paper { background: var(--paper-soft); color: var(--paper); }
+
+    .phase-card {
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      margin-bottom: 14px;
+      overflow: hidden;
+      background: #fff;
+    }
+
+    .phase-head {
+      background: #f8fafd;
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .phase-title {
+      font-weight: 700;
+      font-size: 14.5px;
+    }
+
+    .phase-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .task-list {
+      list-style: none;
+      margin: 0;
+      padding: 6px 12px;
+    }
+
+    .task-item {
+      padding: 10px 4px;
+      border-bottom: 1px dashed #e9eef5;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+    .task-item:last-child { border-bottom: none; }
+    .task-item.hidden { display: none; }
+
+    .task-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      cursor: pointer;
+      accent-color: var(--done);
+      flex-shrink: 0;
+    }
+
+    .task-body { flex: 1; min-width: 0; }
+
+    .task-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .task-label {
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .task-item.checked .task-label {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 5px;
+      letter-spacing: 0.2px;
+    }
+    .tag.p0 { background: var(--p0-bg); color: var(--p0); }
+    .tag.p1 { background: var(--p1-bg); color: var(--p1); }
+    .tag.done-tag { background: var(--done-bg); color: var(--done); }
+
+    .task-ref {
+      margin-top: 3px;
+      font-size: 12px;
+      color: var(--muted);
+      word-break: break-word;
+    }
+
+    .task-ref code {
+      background: #f1f4f9;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 11.5px;
+      color: #2c3a4f;
+    }
+
+    .note-input {
+      margin-top: 6px;
+      width: 100%;
+      border: 1px solid #e6ebf2;
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-size: 12px;
+      color: var(--text);
+      background: #fcfdff;
+    }
+    .note-input:focus {
+      outline: none;
+      border-color: var(--exp);
+      background: #fff;
+    }
+
+    .save-toast {
+      font-size: 12px;
+      color: var(--done);
+      font-weight: 600;
+    }
+
+    @media (max-width: 980px) {
+      .tracks { grid-template-columns: 1fr; }
+      .summary-grid { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      body { background: #fff; }
+      .toolbar, .note-input::placeholder { display: none; }
+      .track-panel, header.hero { box-shadow: none; break-inside: avoid; }
+      .tracks { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="hero-top">
+        <div>
+          <h1>NAACL 2027 SRW 实施总清单（实验线 &amp; 论文线双轨）</h1>
+          <p class="hero-sub">
+            研究主线：M1 证据可控理解 + M2 竞争假设与预测检验诊断循环（RF 全波仿真为高成本物理测试床）｜勾选与备注自动保存至本机浏览器
+          </p>
+        </div>
+        <span class="badge-deadline">目标截稿：2027-01-11</span>
+      </div>
+
+      <div class="summary-grid">
+        <div class="stat-card">
+          <div class="stat-head">
+            <span class="stat-title">总进度（全部任务）</span>
+            <span class="stat-num" id="stat-total-text">0 / 0 (0%)</span>
+          </div>
+          <div class="bar-bg"><div class="bar-fill" id="stat-total-bar"></div></div>
+        </div>
+        <div class="stat-card exp">
+          <div class="stat-head">
+            <span class="stat-title">实验线进度（Experiments）</span>
+            <span class="stat-num" id="stat-exp-text">0 / 0 (0%)</span>
+          </div>
+          <div class="bar-bg"><div class="bar-fill" id="stat-exp-bar"></div></div>
+        </div>
+        <div class="stat-card paper">
+          <div class="stat-head">
+            <span class="stat-title">论文线进度（Paper Writing）</span>
+            <span class="stat-num" id="stat-paper-text">0 / 0 (0%)</span>
+          </div>
+          <div class="bar-bg"><div class="bar-fill" id="stat-paper-bar"></div></div>
+        </div>
+      </div>
+    </header>
+
+    <div class="toolbar">
+      <div class="btn-group">
+        <button class="btn active" data-view="both">双栏同屏</button>
+        <button class="btn" data-view="exp">仅看实验线</button>
+        <button class="btn" data-view="paper">仅看论文线</button>
+        <span style="color:#cbd5e1;margin:0 4px;">|</span>
+        <button class="btn active" data-filter="all">全部</button>
+        <button class="btn" data-filter="todo">未完成</button>
+        <button class="btn" data-filter="done">已完成</button>
+        <button class="btn" data-filter="p0">仅 P0</button>
+        <input class="search" id="search-box" type="text" placeholder="搜索任务关键词 / 文件路径..." />
+      </div>
+      <div class="btn-group">
+        <span class="save-toast" id="save-status">已同步本机缓存</span>
+        <button class="btn" id="btn-export">导出进度 JSON</button>
+        <button class="btn" id="btn-import">导入进度 JSON</button>
+        <input type="file" id="import-file" accept=".json" style="display:none" />
+        <button class="btn" onclick="window.print()">打印 / 存为 PDF</button>
+        <button class="btn danger" id="btn-reset">重置为 11.30 初始状态</button>
+      </div>
+    </div>
+
+    <div class="tracks" id="tracks-root">
+      <section class="track-panel" id="panel-exp">
+        <div class="track-header exp">
+          <h2>一、实验实施线 <span class="track-pill exp" id="pill-exp">0/0</span></h2>
+          <span style="font-size:12.5px;color:var(--muted);">11.30 – 12.31</span>
+        </div>
+        <div id="exp-phases"></div>
+      </section>
+
+      <section class="track-panel" id="panel-paper">
+        <div class="track-header paper">
+          <h2>二、论文写作线 <span class="track-pill paper" id="pill-paper">0/0</span></h2>
+          <span style="font-size:12.5px;color:var(--muted);">11.30 – 01.11</span>
+        </div>
+        <div id="paper-phases"></div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "naacl2027_srw_plan_20261130_v1";
+
+    const PLAN_DATA = {
+      exp: [
+        {
+          id: "exp-s1",
+          title: "阶段 1｜方案冻结与导师沟通",
+          window: "11.30 – 12.01",
+          items: [
+            {
+              id: "exp-1-1",
+              priority: "P0",
+              done: true,
+              text: "冻结四大机器可读协议（证据可靠性 / 故障注入 / M2 诊断 / 正式评测）",
+              ref: "已落盘：<code>benchmarks/protocol/evidence_reliability_v1.json</code> · <code>fault_injection_v1.json</code> · <code>m2_diagnosis_v1.json</code> · <code>formal_evaluation_v1.json</code>"
+            },
+            {
+              id: "exp-1-2",
+              priority: "P0",
+              done: false,
+              text: "将完整研究更新 Word 发给导师确认 M1/M2 边界、四组 Agent 与预算",
+              ref: "对应文件：<code>NAACL_SRW_Complete_Mentor_Response.docx</code>"
+            },
+            {
+              id: "exp-1-3",
+              priority: "P1",
+              done: true,
+              text: "归档预实验审计源文件（S1_PRELIMINARY_EXPERIMENT_AUDIT.md 与原 45 份响应/CSV）",
+              ref: "已归档并校验 SHA-256：<code>audit/s1_preliminary_audit_20261124/ARCHIVE_MANIFEST.json</code>"
+            }
+          ]
+        },
+        {
+          id: "exp-s2",
+          title: "阶段 2｜物理证据可靠性验证",
+          window: "11.30 – 12.03",
+          items: [
+            {
+              id: "exp-2-1",
+              priority: "P0",
+              done: true,
+              text: "实现证据可靠性校验器并完成 6 类器件离线基线审计（收敛 / 无源性 / 互易性 / 深零点）",
+              ref: "<code>rf_agent/evidence_reliability.py</code> · <code>runs/rf_agent/reliability_20261130/six_device_baseline_audit.md</code>"
+            },
+            {
+              id: "exp-2-2",
+              priority: "P0",
+              done: true,
+              text: "完成分支线电桥 HFSS 2026.1 容差标定（ΔS=0.005 加密网格 + Discrete 41pt）",
+              ref: "<code>rf_agent/branchline_reliability_study.py</code> · <code>runs/rf_agent/reliability_20261130/branchline_tolerance_report.md</code>"
+            },
+            {
+              id: "exp-2-3",
+              priority: "P0",
+              done: true,
+              text: "补齐 Wilkinson 与 4 类 2.4 GHz 器件的 HFSS ΔS=0.005 实测容差并替换占位阈值",
+              ref: "已完成 6 类全量 ΔS=0.005 标定并替换占位值：<code>runs/rf_agent/reliability_20261130/six_family_tolerance_report.md</code>"
+            },
+            {
+              id: "exp-2-4",
+              priority: "P0",
+              done: false,
+              text: "人工确认 3.5 GHz（builder.py）与 2.4 GHz（build_and_solve.py）端口片 Z 范围口径",
+              ref: "决定按器件族各自冻结，还是统一到 <code>[-0.797, +0.035] mm</code>"
+            }
+          ]
+        },
+        {
+          id: "exp-s3",
+          title: "阶段 3｜L1 故障注入 Benchmark 构建",
+          window: "12.01 – 12.06",
+          items: [
+            {
+              id: "exp-3-1",
+              priority: "P0",
+              done: true,
+              text: "参数化 4 类 2.4 GHz 器件并完成 8 项 HFSS 故障/干预全波求解（全部收敛且通过无源性）",
+              ref: "<code>rf_agent/passive_families.py</code> · <code>runs/rf_agent/passive_faults_20261130/</code>"
+            },
+            {
+              id: "exp-3-2",
+              priority: "P0",
+              done: true,
+              text: "汇编全 6 类器件 18 题开发集与回放池，并完成三层真值防泄露隔离",
+              ref: "<code>benchmarks/fault_injection/l1_six_family_v1/</code>（<code>agent_tasks</code> / <code>replay_store</code> / <code>evaluator_only</code>）"
+            },
+            {
+              id: "exp-3-3",
+              priority: "P0",
+              done: false,
+              text: "人工统一审核 6 类器件基线、阈值与 18 题故障有效性清单并签核",
+              ref: "审阅并勾选：<code>runs/rf_agent/passive_faults_20261130/UNIFIED_HUMAN_REVIEW_REPORT.md</code>"
+            },
+            {
+              id: "exp-3-4",
+              priority: "P0",
+              done: false,
+              text: "批量构建独立留出测试集 l1_heldout_v1（多故障类型 × 轻/中/重严重度 + 对照，目标 40–72 题）",
+              ref: "确保与开发集参数/种子严格分离，并预生成全部 <code>permitted_interventions</code> 回放档案"
+            },
+            {
+              id: "exp-3-5",
+              priority: "P1",
+              done: false,
+              text: "视 HFSS 预算决定是否纳入少量独立验收的 L2 论文复现泛化测试案例",
+              ref: "仅纳入独立通过几何与电性能复核的已发表案例"
+            }
+          ]
+        },
+        {
+          id: "exp-s4",
+          title: "阶段 4｜M1 评测体系与人工标注校准",
+          window: "12.04 – 12.10",
+          items: [
+            {
+              id: "exp-4-1",
+              priority: "P0",
+              done: true,
+              text: "实现隔离评测 Harness（4 类证据扰动、5 臂长度匹配知识控制、C_nl_evidence、原子声明审计）",
+              ref: "<code>rf_agent/eval_harness.py</code> · <code>rf_agent/claim_evaluator.py</code> · 全仓 pytest 577 passed"
+            },
+            {
+              id: "exp-4-2",
+              priority: "P0",
+              done: false,
+              text: "配置 Gemini / GPT / DeepSeek API Key，冻结精确 API Model ID 与采样参数",
+              ref: "更新 <code>benchmarks/protocol/formal_evaluation_v1.json</code> 中的模型标识"
+            },
+            {
+              id: "exp-4-3",
+              priority: "P0",
+              done: false,
+              text: "在开发集跑小规模真实 LLM 预实验（检查 JSON 解析率、证据扰动灵敏度与 5 臂知识效应）",
+              ref: "命令入口：<code>python -m rf_agent.eval_harness --provider ...</code>"
+            },
+            {
+              id: "exp-4-4",
+              priority: "P0",
+              done: false,
+              text: "导出盲审 human_annotation_sheet.csv，完成首批 RF 专业人工标注（Supported / Contradicted / Not Addressed）",
+              ref: "使用条件盲审 CSV 工作表，建议双人独立标注子集"
+            },
+            {
+              id: "exp-4-5",
+              priority: "P0",
+              done: false,
+              text: "计算标注者间一致性（Cohen's κ / Krippendorff's α）并完成 LLM Judge 校准混淆矩阵",
+              ref: "调用 <code>rf_agent/claim_evaluator.py</code> 中的 <code>cohen_kappa</code> / <code>calibrate_llm_judge</code>"
+            }
+          ]
+        },
+        {
+          id: "exp-s5",
+          title: "阶段 5｜M2 诊断循环与真实 LLM 调试",
+          window: "12.04 – 12.12",
+          items: [
+            {
+              id: "exp-5-1",
+              priority: "P0",
+              done: true,
+              text: "实现 M2 六模块闭环（含假设补充机制）并在 6 类 18 题真实 HFSS 归档上跑通（18/18 PASS）",
+              ref: "<code>rf_agent/m2_diagnosis.py</code> · <code>runs/rf_agent/m2_six_family_20261130/m2_diagnosis_report.md</code>"
+            },
+            {
+              id: "exp-5-2",
+              priority: "P0",
+              done: true,
+              text: "实现 LiveLLMRunner 多轮预测冻结、SHA-256 防篡改检验与 PhysicsVerifier 回放对接",
+              ref: "<code>rf_agent/eval_harness.py</code>（已通过模拟客户端全套端到端测试）"
+            },
+            {
+              id: "exp-5-3",
+              priority: "P0",
+              done: false,
+              text: "用真实 LLM 跑通 D_full_m1_m2 多轮诊断试运行，核查预测冻结质量与预算耗尽显式拒答行为",
+              ref: "抽查输出轨迹：假设区分度、预测匹配率及未解决时的 abstention"
+            }
+          ]
+        },
+        {
+          id: "exp-s6",
+          title: "阶段 6｜正式对照实验与统计分析",
+          window: "12.12 – 12.31",
+          items: [
+            {
+              id: "exp-6-1",
+              priority: "P1",
+              done: false,
+              text: "执行主对照矩阵：3 模型（Gemini / GPT / DeepSeek）× 4 组 Agent（A / B / C+C_NL / D）× 多次独立运行",
+              ref: "目标每格 ≥ 5 次独立运行（视成本与预实验调整），保存全部原始提示与轨迹"
+            },
+            {
+              id: "exp-6-2",
+              priority: "P1",
+              done: false,
+              text: "执行三维度受控实验（证据移除/扰动/交换 + 五臂知识适用性 + 原子因果声明评测）",
+              ref: "统计 <code>Supported</code> / <code>Contradicted</code> / <code>Not Addressed</code> 与拒答率"
+            },
+            {
+              id: "exp-6-3",
+              priority: "P1",
+              done: false,
+              text: "完成统计检验与聚类校正（考虑任务与证据聚类、多重比较调整、置信区间与求解预算成本）",
+              ref: "汇总脚本输出直接对应论文主表与消融图"
+            },
+            {
+              id: "exp-6-4",
+              priority: "P1",
+              done: false,
+              text: "完成补充实验与消融（不同预算 B=5 vs 10、深零点子集对比、代表性错误案例归因）",
+              ref: "12.24 – 12.31 与论文结果撰写同步收尾"
+            }
+          ]
+        }
+      ],
+
+      paper: [
+        {
+          id: "paper-a",
+          title: "阶段 A｜ACL LaTeX 工程搭建与样式规范",
+          window: "11.30 – 12.02",
+          items: [
+            {
+              id: "paper-a-1",
+              priority: "P0",
+              done: true,
+              text: "创建模块化 NAACL 2027 SRW LaTeX 工程并完成本机 MiKTeX 编译验证（0 报错、0 Overfull）",
+              ref: "<code>paper/naacl2027_srw/main.tex</code> · <code>main.pdf</code>（当前 6 页）"
+            },
+            {
+              id: "paper-a-2",
+              priority: "P1",
+              done: false,
+              text: "下载 ACL 官方 acl.sty 与 acl_natbib.bst 替换临时草稿样式 acl_srw_draft.sty",
+              ref: "来源：<code>acl-org/acl-style-files</code>，同步核对 NAACL SRW 匿名审稿页数要求"
+            }
+          ]
+        },
+        {
+          id: "paper-b",
+          title: "阶段 B｜可即刻定稿的前四章",
+          window: "11.30 – 12.06",
+          items: [
+            {
+              id: "paper-b-1",
+              priority: "P0",
+              done: true,
+              text: "完成 Introduction / Related Work / Problem Formulation / Preliminary Study 首版英文初稿",
+              ref: "<code>paper/naacl2027_srw/sections/01</code> – <code>04.tex</code>"
+            },
+            {
+              id: "paper-b-2",
+              priority: "P0",
+              done: false,
+              text: "精修 01_introduction.tex 与 03_problem_formulation.tex（突出 NLP 证据与知识边界核心贡献）",
+              ref: "明确 RF 仿真只是高成本物理测试床，M1/M2 为核心方法、M3 为受限回验"
+            },
+            {
+              id: "paper-b-3",
+              priority: "P1",
+              done: false,
+              text: "扩充 02_related_work.tex（深化与 POPPER、Reiter、Reflexion、Self-Refine、CRITIC 的方法差异对比）",
+              ref: "补全 2024–2026 年科学/工程诊断 Agent 相关文献 BibTeX"
+            },
+            {
+              id: "paper-b-4",
+              priority: "P0",
+              done: false,
+              text: "复核 04_preliminary_study.tex 表 1–2 数据、Exploratory 检验脚注及 PFU-08 / PFU-04 原文摘录",
+              ref: "与发给导师的 Research Update 第 4–5 节保持完全一致"
+            }
+          ]
+        },
+        {
+          id: "paper-c",
+          title: "阶段 C｜方法与实验设计章节（随开发同步）",
+          window: "12.07 – 12.23",
+          items: [
+            {
+              id: "paper-c-1",
+              priority: "P0",
+              done: false,
+              text: "完善 05_methodology.tex：绘制 M1+M2 闭环系统架构图（矢量 PDF）与预测—检验伪代码框",
+              ref: "清晰展示 Hypothesis Generator → Prediction Registry → Selector → Physics Verifier → Manager"
+            },
+            {
+              id: "paper-c-2",
+              priority: "P0",
+              done: false,
+              text: "更新 06_experiments.tex：补齐全 6 类器件 HFSS 实测容差表、正式 Benchmark 统计与人工/Judge 校准 κ 值",
+              ref: "当前已写入分支线电桥 3 组真实 HFSS 标定数据（Table 4）"
+            },
+            {
+              id: "paper-c-3",
+              priority: "P1",
+              done: false,
+              text: "撰写 07_results_and_limitations.tex：填入主对照表、三维度消融图、典型诊断轨迹案例与 Limitations",
+              ref: "实验结果产出后即刻填入，同步标注显式拒答与失败案例分析"
+            }
+          ]
+        },
+        {
+          id: "paper-d",
+          title: "阶段 D｜全稿打磨、导师修改与最终投稿",
+          window: "12.24 – 01.11",
+          items: [
+            {
+              id: "paper-d-1",
+              priority: "P0",
+              done: false,
+              text: "12.31 前完成整篇论文第一完整稿（含 Abstract、全图表、Limitations、Ethics、参考文献）并交导师审阅",
+              ref: "里程碑节点：2026-12-31"
+            },
+            {
+              id: "paper-d-2",
+              priority: "P0",
+              done: false,
+              text: "01.01 – 01.08 根据导师反馈进行定向补实验与全文语言/论证润色",
+              ref: "重点打磨逻辑连贯性与表格可读性"
+            },
+            {
+              id: "paper-d-3",
+              priority: "P0",
+              done: false,
+              text: "01.09 – 01.10 匿名化审查（清除本机路径/GitHub 线索）、正文页数审查与引用完整性校验",
+              ref: "确保符合 NAACL 2027 SRW 双盲与格式检查清单"
+            },
+            {
+              id: "paper-d-4",
+              priority: "P0",
+              done: false,
+              text: "01.11 最终编译提交 PDF 及补充材料（代码/协议附录）",
+              ref: "最终截稿日：2027-01-11"
+            }
+          ]
+        }
+      ]
+    };
+
+    let state = loadState();
+    let currentView = "both";
+    let currentFilter = "all";
+    let searchQuery = "";
+
+    function defaultState() {
+      const checks = {};
+      const notes = {};
+      for (const track of ["exp", "paper"]) {
+        for (const phase of PLAN_DATA[track]) {
+          for (const item of phase.items) {
+            checks[item.id] = Boolean(item.done);
+            notes[item.id] = "";
+          }
+        }
+      }
+      return { checks, notes };
+    }
+
+    function loadState() {
+      const def = defaultState();
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return def;
+        const parsed = JSON.parse(raw);
+        return {
+          checks: { ...def.checks, ...(parsed.checks || {}) },
+          notes: { ...def.notes, ...(parsed.notes || {}) }
+        };
+      } catch {
+        return def;
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      const el = document.getElementById("save-status");
+      el.textContent = "已保存 " + new Date().toLocaleTimeString();
+    }
+
+    function countTrack(track) {
+      let total = 0, done = 0;
+      for (const phase of PLAN_DATA[track]) {
+        for (const item of phase.items) {
+          total += 1;
+          if (state.checks[item.id]) done += 1;
+        }
+      }
+      return { total, done };
+    }
+
+    function updateCounters() {
+      const exp = countTrack("exp");
+      const paper = countTrack("paper");
+      const allDone = exp.done + paper.done;
+      const allTotal = exp.total + paper.total;
+
+      const setBar = (prefix, d, t) => {
+        const pct = t ? Math.round((d / t) * 100) : 0;
+        document.getElementById(`stat-${prefix}-text`).textContent = `${d} / ${t} (${pct}%)`;
+        document.getElementById(`stat-${prefix}-bar`).style.width = `${pct}%`;
+      };
+      setBar("total", allDone, allTotal);
+      setBar("exp", exp.done, exp.total);
+      setBar("paper", paper.done, paper.total);
+
+      document.getElementById("pill-exp").textContent = `${exp.done}/${exp.total}`;
+      document.getElementById("pill-paper").textContent = `${paper.done}/${paper.total}`;
+
+      for (const track of ["exp", "paper"]) {
+        for (const phase of PLAN_DATA[track]) {
+          const pTotal = phase.items.length;
+          const pDone = phase.items.filter(i => state.checks[i.id]).length;
+          const badge = document.getElementById(`phase-count-${phase.id}`);
+          if (badge) badge.textContent = `${pDone}/${pTotal}`;
+        }
+      }
+    }
+
+    function matchesFilter(item) {
+      const checked = Boolean(state.checks[item.id]);
+      if (currentFilter === "todo" && checked) return false;
+      if (currentFilter === "done" && !checked) return false;
+      if (currentFilter === "p0" && item.priority !== "P0") return false;
+      if (searchQuery) {
+        const hay = `${item.text} ${item.ref} ${state.notes[item.id] || ""}`.toLowerCase();
+        if (!hay.includes(searchQuery)) return false;
+      }
+      return true;
+    }
+
+    function renderTrack(track, containerId) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = "";
+      for (const phase of PLAN_DATA[track]) {
+        const card = document.createElement("div");
+        card.className = "phase-card";
+
+        const head = document.createElement("div");
+        head.className = "phase-head";
+        head.innerHTML = `
+          <span class="phase-title">${phase.title}</span>
+          <span class="phase-meta">
+            <span>${phase.window}</span>
+            <strong id="phase-count-${phase.id}">0/0</strong>
+          </span>
+        `;
+        card.appendChild(head);
+
+        const ul = document.createElement("ul");
+        ul.className = "task-list";
+
+        let visibleCount = 0;
+        for (const item of phase.items) {
+          const checked = Boolean(state.checks[item.id]);
+          const show = matchesFilter(item);
+          if (show) visibleCount += 1;
+
+          const li = document.createElement("li");
+          li.className = `task-item ${checked ? "checked" : ""} ${show ? "" : "hidden"}`;
+
+          const cb = document.createElement("input");
+          cb.type = "checkbox";
+          cb.id = `cb-${item.id}`;
+          cb.checked = checked;
+          cb.addEventListener("change", () => {
+            state.checks[item.id] = cb.checked;
+            li.classList.toggle("checked", cb.checked);
+            saveState();
+            updateCounters();
+            if (currentFilter === "todo" || currentFilter === "done") renderAll();
+          });
+
+          const body = document.createElement("div");
+          body.className = "task-body";
+
+          const pTag = `<span class="tag ${item.priority.toLowerCase()}">${item.priority}</span>`;
+          const doneTag = checked ? `<span class="tag done-tag">已完成</span>` : "";
+          body.innerHTML = `
+            <div class="task-top">
+              <label class="task-label" for="cb-${item.id}">${item.text}</label>
+              ${pTag}
+              ${doneTag}
+            </div>
+            <div class="task-ref">${item.ref}</div>
+          `;
+
+          const note = document.createElement("input");
+          note.type = "text";
+          note.className = "note-input";
+          note.placeholder = "添加个人备注 / 完成日期 / 卡点记录...";
+          note.value = state.notes[item.id] || "";
+          note.addEventListener("input", () => {
+            state.notes[item.id] = note.value;
+            saveState();
+          });
+          body.appendChild(note);
+
+          li.appendChild(cb);
+          li.appendChild(body);
+          ul.appendChild(li);
+        }
+
+        if (visibleCount === 0 && (searchQuery || currentFilter !== "all")) {
+          card.style.display = "none";
+        }
+        card.appendChild(ul);
+        container.appendChild(card);
+      }
+    }
+
+    function applyView() {
+      const root = document.getElementById("tracks-root");
+      const pExp = document.getElementById("panel-exp");
+      const pPaper = document.getElementById("panel-paper");
+      if (currentView === "both") {
+        root.classList.remove("single");
+        pExp.style.display = "";
+        pPaper.style.display = "";
+      } else if (currentView === "exp") {
+        root.classList.add("single");
+        pExp.style.display = "";
+        pPaper.style.display = "none";
+      } else {
+        root.classList.add("single");
+        pExp.style.display = "none";
+        pPaper.style.display = "";
+      }
+    }
+
+    function renderAll() {
+      renderTrack("exp", "exp-phases");
+      renderTrack("paper", "paper-phases");
+      applyView();
+      updateCounters();
+    }
+
+    document.querySelectorAll("[data-view]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-view]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentView = btn.dataset.view;
+        applyView();
+      });
+    });
+
+    document.querySelectorAll("[data-filter]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-filter]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentFilter = btn.dataset.filter;
+        renderAll();
+      });
+    });
+
+    document.getElementById("search-box").addEventListener("input", e => {
+      searchQuery = e.target.value.trim().toLowerCase();
+      renderAll();
+    });
+
+    document.getElementById("btn-export").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `NAACL2027_SRW_progress_${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById("btn-import").addEventListener("click", () => {
+      document.getElementById("import-file").click();
+    });
+
+    document.getElementById("import-file").addEventListener("change", async e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      try {
+        const parsed = JSON.parse(await file.text());
+        const def = defaultState();
+        state = {
+          checks: { ...def.checks, ...(parsed.checks || {}) },
+          notes: { ...def.notes, ...(parsed.notes || {}) }
+        };
+        saveState();
+        renderAll();
+      } catch (err) {
+        alert("导入失败：无效的 JSON 文件");
+      }
+      e.target.value = "";
+    });
+
+    document.getElementById("btn-reset").addEventListener("click", () => {
+      if (!confirm("确定要重置为 2026-11-30 初始进度状态吗？")) return;
+      state = defaultState();
+      saveState();
+      renderAll();
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>

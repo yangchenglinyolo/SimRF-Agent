@@ -1,0 +1,71 @@
+{
+  "id": "dual35-method-input-shunt-candidate-index",
+  "kind": "method",
+  "layer": "L2",
+  "status": "published",
+  "title": "8.9 mm 开关补偿线的输入并联电感候选索引",
+  "summary": "从原生 ADS 核对 1.2 nH 主候选与 1.6 nH 峰值对照，查阅同一冻结码表、功率下限与峰值的取舍及逐器件分账。电路级预测，未经 HFSS 验证。",
+  "tags": "1.2 nH 1.6 nH P1 LQG15HS1N2B02 LQG15HS1N6B02 输入并联电感 固定码表 8.9 mm 峰值 功率地板 候选索引 Qorvo",
+  "source": "runs/rf_agent/dual-hybrid-35/input_shunt_candidate_index_20261129/audit/rag_candidate_index.json",
+  "locator": "两份原始 manifest、四份原生 ADS 数据、同一 HFSS 试片和六行逐器件功率账各两组",
+  "details": {
+    "topic": "ads",
+    "scope": "本板、同一 8.9 mm 线、两只 RFSW1012、未选支路上的 5 dB QPC6614。组合为电路级预测，未经 HFSS 验证。",
+    "principle": "固定相位码、其余硬件与参考面，分别比较所有频率与码的最低功率和峰值。两种目标可以选出不同候选。",
+    "initialize": "核对两份 manifest 的哈希、码表、板和隔离线的 S 参数、两档低高状态映射及器件实测文件。",
+    "geometry": "只替换 P1SRC 对地并联电感。低高档网表均保持原 1.2 pF 串联电容与其余节点不变。",
+    "validation": "每个方案 2×128×101 个 2×2 矩阵均从两份原生 ADS 复读。分别验相位、同目标功率差及两端口能量，在单独保存的功率账中追溯约束码。",
+    "repair": "在两档固定码表共同有序覆盖及步进门槛满足时，以带内高档最小功率比为先，1.2 nH 为主候选。1.6 nH 保留用于优先考虑高档峰值时的对照。",
+    "primary_candidate": "P1_L_LQG15HS1N2B02",
+    "alternate_candidate": "Qorvo_line_8p9",
+    "high_tier_power_ranges": {
+      "P1_L_LQG15HS1N2B02": [
+        0.3061466202589926,
+        0.47808673287863934
+      ],
+      "Qorvo_line_8p9": [
+        0.29183789336701443,
+        0.5356191996729678
+      ]
+    },
+    "manifest_sha256": {
+      "P1_L_LQG15HS1N2B02": "6b02741b0c4accb09be2f96e8c59377992222735da91e56513a8c491668468ff",
+      "Qorvo_line_8p9": "76389c8ea92cb420e93b28ae938ad95fbde9ca0b867ea410fb09a604d9bef855"
+    },
+    "related": [
+      "dual35-method-dual-spdt-hfss-bypass-lines",
+      "dual35-hfss-bypass-line-coupons-76-89",
+      "dual35-printed-tandem-six-board01"
+    ],
+    "files": [
+      "runs/rf_agent/dual-hybrid-35/B_fixed_bypass/board/board.aedt",
+      "runs/rf_agent/dual-hybrid-35/B_fixed_bypass/board/native.s6p",
+      "runs/rf_agent/dual-hybrid-35/dual_spdt_feedback_20261129/control/fixed_commands.npz",
+      "runs/rf_agent/dual-hybrid-35/dual_spdt_hfss_line_feedback_20261129/Qorvo_line_8p9/native_101.npz",
+      "runs/rf_agent/dual-hybrid-35/dual_spdt_hfss_line_feedback_20261129/Qorvo_line_8p9/tier_0/bias_retimed_hi.ds",
+      "runs/rf_agent/dual-hybrid-35/dual_spdt_hfss_line_feedback_20261129/Qorvo_line_8p9/tier_0/generated.net",
+      "runs/rf_agent/dual-hybrid-35/dual_spdt_hfss_line_feedback_20261129/Qorvo_line_8p9/tier_1/bias_retimed_hi.ds",
+      "runs/rf_agent/dual-hybrid-35/dual_spdt_hfss_line_feedback_20261129/Qorvo_line_8p9/tier_1/generated.net",
+      "runs/rf_agent/dual-hybrid-35/dual_spdt_hfss_line_feedback_20261129/hfss/band89/line.aedt",
+      "runs/rf_agent/dual-hybrid-35/dual_spdt_hfss_line_feedback_20261129/hfss/band89/line.s2p",
+      "runs/rf_agent/dual-hybrid-35/dual_spdt_hfss_line_feedback_20261129/native_protocol/manifest.json",
+      "runs/rf_agent/dual-hybrid-35/dual_spdt_hfss_line_feedback_20261129/power/audit_bypass_block_power.py",
+      "runs/rf_agent/dual-hybrid-35/dual_spdt_hfss_line_feedback_20261129/power/connected_block_power.py",
+      "runs/rf_agent/dual-hybrid-35/dual_spdt_hfss_line_feedback_20261129/power/inputs/0/LQG15HS1N6B02.s2p",
+      "runs/rf_agent/dual-hybrid-35/dual_spdt_hfss_line_feedback_20261129/power/native_power_balance.json",
+      "runs/rf_agent/dual-hybrid-35/input_shunt_candidate_index_20261129/P1_L_LQG15HS1N2B02/native_101.npz",
+      "runs/rf_agent/dual-hybrid-35/input_shunt_candidate_index_20261129/P1_L_LQG15HS1N2B02/native_power_balance.json",
+      "runs/rf_agent/dual-hybrid-35/input_shunt_candidate_index_20261129/P1_L_LQG15HS1N2B02/tier_0/bias_retimed_hi.ds",
+      "runs/rf_agent/dual-hybrid-35/input_shunt_candidate_index_20261129/P1_L_LQG15HS1N2B02/tier_0/generated.net",
+      "runs/rf_agent/dual-hybrid-35/input_shunt_candidate_index_20261129/P1_L_LQG15HS1N2B02/tier_1/bias_retimed_hi.ds",
+      "runs/rf_agent/dual-hybrid-35/input_shunt_candidate_index_20261129/P1_L_LQG15HS1N2B02/tier_1/generated.net",
+      "runs/rf_agent/dual-hybrid-35/input_shunt_candidate_index_20261129/audit/audit_input_change.py",
+      "runs/rf_agent/dual-hybrid-35/input_shunt_candidate_index_20261129/audit/rag_candidate_index.json",
+      "runs/rf_agent/dual-hybrid-35/input_shunt_candidate_index_20261129/repair/m3_freeze.json",
+      "runs/rf_agent/dual-hybrid-35/input_shunt_candidate_index_20261129/repair/m4_release.json",
+      "runs/rf_agent/dual-hybrid-35/input_shunt_candidate_index_20261129/repair/manifest.json",
+      "runs/rf_agent/dual-hybrid-35/shunt_screen/parts/LQG15HS1N2B02.s2p"
+    ],
+    "notice": "电路级预测，未经 HFSS 验证"
+  }
+}

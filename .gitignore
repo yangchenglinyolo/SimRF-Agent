@@ -1,55 +1,111 @@
-# Python / Node build & cache
+# Byte-compiled / Python / Node / cache artifacts
 __pycache__/
 *.py[cod]
-*$py.class
+*.egg-info/
 .pytest_cache/
 .ruff_cache/
-.mypy_cache/
 .venv/
-venv/
 node_modules/
 build/
 dist/
-*.egg-info/
-
-# EM solver projects, touchstone outputs & lock/log files
 *.lck
 *.lock
+*.log
+*.bak
+batch.log
+de_sim.cfg
+hpeesofsim.cfg
+NVIDIA Corporation/
+_tmp_paper/
+.mplconfig/
+.stepcode/
+.workbuddy/
+.zcode/
+tmp/
+logs/
+
+# Bulky EDA/HFSS native binaries, field dumps, and local documents
 *.aedtresults/
 *.aedt
-*.s1p
-*.s2p
-*.s3p
-*.s4p
-*.s5p
 *.ds
 *.npz
+*.evtrs_*
+*.sd
+*.ngmesh
+*.asol
+*.docx
+*.mp4
 *.zip
-*.log
+*.tar.gz
+server_bundle_*/
 
-# Workspace runtime, large datasets & local scratch dirs
-runs/
+# Local workspace archives / oversized non-code dumps
+portable_exports/
+archive/
+audit/
+bundles/
 designs/
-closure_*/
+closure_20261027/
 phase1/dsh/
 phase1/logs/
+references/
+notes/simulation/
+2x2阵列_最终交付/
+可视化设计流程/
+物理反馈/
+rf_agent/_backup_*/
+
+# Downloaded third-party hub assets (keep RAG, knowledge_base, schemas, standards, MXD8262K02)
+hub/.cache/
 hub/repos/
 hub/mcp/
 hub/skills/
 hub/papers/
-hub/rag/*.sqlite3
-tmp/
-_tmp_*/
-portable_exports/
-audit/
-server_bundle_*/
+hub/*.mp4
+hub/*.jpg
+hub/*.docx
+hub/rag/worker.lock
 
-# Secrets & credentials
-.env
-.env.*
-*.pem
-*.key
-*.credentials.yaml
-*.credentials.yml
-.credentials.yaml
-!rf_agent/integrations/dsh/rf-headless-credentials.patch.yml
+# LaTeX intermediate build artifacts (keep .tex, .bib, .bbl, .sty, .bst, .pdf, figures, tables)
+paper/preprint_arxiv/*.aux
+paper/preprint_arxiv/*.out
+paper/preprint_arxiv/*.blg
+paper/preprint_arxiv/*.log
+paper/naacl2027_srw/*.aux
+paper/naacl2027_srw/*.out
+paper/naacl2027_srw/*.blg
+paper/naacl2027_srw/*.log
+
+# Exclude internal/other paper drafts from public release (keep paper/preprint_arxiv/)
+paper/_archive/
+paper/ieee_mtts_c3_dual_bypass/
+paper/naacl2027_srw/
+
+# Exclude bulky raw runs while retaining curated benchmark summaries & version manifests
+runs/*
+!runs/rf_agent/
+runs/rf_agent/*
+!runs/rf_agent/bench_v080/
+runs/rf_agent/bench_v080/*
+!runs/rf_agent/bench_v080/preprint_facts_v091.json
+!runs/rf_agent/bench_v080/tier1_v081_summary.json
+!runs/rf_agent/bench_v080/tier1_v081_report.md
+!runs/rf_agent/bench_v080/tier2_n24_summary.json
+!runs/rf_agent/bench_v080/tier2_n24_report.md
+!runs/rf_agent/bench_v080/tier2_v091_summary.json
+!runs/rf_agent/bench_v080/tier2_v091_report.md
+!runs/rf_agent/bench_v080/tier2_combined_summary.json
+!runs/rf_agent/bench_v080/tier2_combined_report.md
+!runs/rf_agent/bench_v080/tier2_v092_probe/
+runs/rf_agent/bench_v080/tier2_v092_probe/*
+!runs/rf_agent/bench_v080/tier2_v092_probe/summary.json
+!runs/rf_agent/agent_versions/
+runs/rf_agent/agent_versions/*
+!runs/rf_agent/agent_versions/*/
+runs/rf_agent/agent_versions/*/*
+!runs/rf_agent/agent_versions/*/manifest.json
+!runs/rf_agent/staged/
+runs/rf_agent/staged/*
+!runs/rf_agent/staged/wk35_audit_e2e_01/
+runs/rf_agent/staged/wk35_audit_e2e_01/*
+!runs/rf_agent/staged/wk35_audit_e2e_01/DESIGN_CHANGELOG.md

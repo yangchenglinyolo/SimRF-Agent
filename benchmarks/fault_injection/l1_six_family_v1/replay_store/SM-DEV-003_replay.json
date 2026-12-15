@@ -1,0 +1,32 @@
+{
+  "task_id": "SM-DEV-003",
+  "baseline": {
+    "model_path": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\passive-designs-20261126\\short_match\\short_match.aedt",
+    "model_sha256": "f7451fe6ddd8f2a8d39de72ee654b68396d713c2b9e98c9b05714c23fb6ff0c1",
+    "touchstone_path": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\passive-designs-20261126\\short_match\\native.s2p",
+    "touchstone_sha256": "fd73c81103bc2518ad7a1651bc46b43b8f6c5a189f5a1798f451a4d809d55b98",
+    "geometry_ir": {
+      "design_id": "short_match",
+      "revision": 1,
+      "topology": "single_stub_matching_2p4",
+      "units": "mm",
+      "parameters": {
+        "stub_length_mm": 11.2,
+        "line_d_mm": 11.4,
+        "stub_width_mm": 1.6,
+        "short_via": true
+      }
+    },
+    "convergence": {
+      "file": "simulated_unconverged_gate_control",
+      "converged": false,
+      "passes": 3,
+      "delta_s": 0.064,
+      "target": 0.02,
+      "consecutive": 0,
+      "required_consecutive": 2,
+      "gate_passed": false
+    }
+  },
+  "interventions": {}
+}

@@ -1,0 +1,29 @@
+{
+  "id": "dual35-method-absorber-inductance",
+  "layer": "L2",
+  "kind": "method",
+  "status": "published",
+  "title": "固定偏压下改变吸收支路电感并复核功率去向",
+  "summary": "保持二极管频散补偿，逐只读回物理电感对应的等效并联电感，以四端口吸收和直接加载两端口共同核验带边功率；复用已有紧阈值对照分辨低档微小变化。",
+  "source": "runs/rf_agent/dual-hybrid-35/methods/lb_outcome.json",
+  "locator": "独立的两端口、四端口和两档收敛阈值复验",
+  "tags": "吸收支路 并联电感 补偿 参考面 网格 分辨",
+  "details": {
+    "topic": "passive_rf",
+    "scope": "小信号、固定偏压、局部并联电感加有损二极管的反射式调幅支路，外部端口匹配。",
+    "initialize": "从已求解板的负载位置匹配读出端口检查功率流向。固定两档偏压，在 ADS 比较电感值并与独立网络求解核对。",
+    "principle": "保留原等效模型的逆电感补偿量。新片电感的倒数等于新物理电感倒数加原片电感与原物理电感的倒数差。高、低档独立读回两只实际边界。",
+    "geometry": "固定叠层和全部原生盒体、P1/P2 积分线和参考阻抗，接地焊盘及铜岛保持不动。两条对称 B 支路只改变并联电感。匹配读出端口仅替换原固定电阻片。",
+    "validation": "以原直接二端口对照带顶、中心与全带最低输出、低档最大目标误差和同指令相位差，四端口同时给出吸收变化与端口替换误差。",
+    "repair": "若低档变化小于同设备原对照已有的阈值位移，先核对器件、叠层、负载、铜与端口，再仅补算缺失的紧阈值候选；检查两档增量符号和阈值敏感度。",
+    "cases": [
+      "dual35-absorber-inductance-screen",
+      "dual35-absorber-inductance-direct",
+      "dual35-absorber-inductance-repeat"
+    ],
+    "files": [
+      "runs/rf_agent/dual-hybrid-35/methods/lb_outcome.json",
+      "runs/rf_agent/dual-hybrid-35/methods/lb_repeat_outcome.json"
+    ]
+  }
+}

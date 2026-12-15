@@ -1,0 +1,82 @@
+{
+  "id": "dual35-method-p1-shunt-circular-gaps",
+  "kind": "method",
+  "layer": "L2",
+  "status": "published",
+  "title": "P1 并联电容双功率门槛的无分箱相位缺口对照",
+  "source": "runs/rf_agent/dual-hybrid-35/ads_board01_threshold_gap_20261129/p1_comparison/return_match_gaps.json",
+  "locator": "全部 0.10–12.80 V 双偏压、厂家电容、原板和 0.7 pF 各两份原生 ADS 数据集",
+  "summary": "从板和器件的完整复数端口矩阵复算空弧，比较 0.30、0.55、0.90 三个功率比门槛。电路级预测，未经 HFSS 验证。",
+  "tags": "P1 输入匹配 并联电容 无分箱 圆周 空段 全局相位零点 双阈值 旋转不变 参考相位",
+  "details": {
+    "topic": "ads",
+    "related": [
+      "dual35-method-board01-phase-power-locus"
+    ],
+    "notice": "电路级预测，未经 HFSS 验证",
+    "files": [
+      "runs/rf_agent/dual-hybrid-35/ads_board01_reflection_locus_20261129/retimed_parts/vendor_1n0/matrices.npz",
+      "runs/rf_agent/dual-hybrid-35/ads_board01_reflection_locus_20261129/retimed_parts/vendor_1n0/tier_0/bias_retimed_lo.ds",
+      "runs/rf_agent/dual-hybrid-35/ads_board01_reflection_locus_20261129/retimed_parts/vendor_1n0/tier_1/bias_retimed_hi.ds",
+      "runs/rf_agent/dual-hybrid-35/ads_board01_threshold_gap_20261129/p1_comparison/code/circular_power_gaps.py",
+      "runs/rf_agent/dual-hybrid-35/ads_board01_threshold_gap_20261129/p1_comparison/code/compare_return_gaps.py",
+      "runs/rf_agent/dual-hybrid-35/ads_board01_threshold_gap_20261129/p1_comparison/code/compare_small_p1.py",
+      "runs/rf_agent/dual-hybrid-35/ads_board01_threshold_gap_20261129/p1_comparison/code/p1_circular_comparison.py",
+      "runs/rf_agent/dual-hybrid-35/ads_board01_threshold_gap_20261129/p1_comparison/code/phase_power_locus.py",
+      "runs/rf_agent/dual-hybrid-35/ads_board01_threshold_gap_20261129/p1_comparison/companion_input_bound.json",
+      "runs/rf_agent/dual-hybrid-35/ads_board01_threshold_gap_20261129/p1_comparison/m4_outcome_native.json",
+      "runs/rf_agent/dual-hybrid-35/ads_board01_threshold_gap_20261129/p1_comparison/m4_release.json",
+      "runs/rf_agent/dual-hybrid-35/ads_board01_threshold_gap_20261129/p1_comparison/manifest.json",
+      "runs/rf_agent/dual-hybrid-35/ads_board01_threshold_gap_20261129/p1_comparison/native/0/bias_retimed_lo.ds",
+      "runs/rf_agent/dual-hybrid-35/ads_board01_threshold_gap_20261129/p1_comparison/native/0/circ8c_b4_ef.ckt.out",
+      "runs/rf_agent/dual-hybrid-35/ads_board01_threshold_gap_20261129/p1_comparison/native/0/generated.net",
+      "runs/rf_agent/dual-hybrid-35/ads_board01_threshold_gap_20261129/p1_comparison/native/1/bias_retimed_hi.ds",
+      "runs/rf_agent/dual-hybrid-35/ads_board01_threshold_gap_20261129/p1_comparison/native/1/circkmnqfzul.ckt.out",
+      "runs/rf_agent/dual-hybrid-35/ads_board01_threshold_gap_20261129/p1_comparison/native/1/generated.net",
+      "runs/rf_agent/dual-hybrid-35/ads_board01_threshold_gap_20261129/p1_comparison/native/selected.npz",
+      "runs/rf_agent/dual-hybrid-35/ads_board01_threshold_gap_20261129/p1_comparison/parts/GJM1555C1H2R4BB01.s2p",
+      "runs/rf_agent/dual-hybrid-35/ads_board01_threshold_gap_20261129/p1_comparison/parts/GJM1555C1HR10BB01.s2p",
+      "runs/rf_agent/dual-hybrid-35/ads_board01_threshold_gap_20261129/p1_comparison/parts/GJM1555C1HR20BB01.s2p",
+      "runs/rf_agent/dual-hybrid-35/ads_board01_threshold_gap_20261129/p1_comparison/parts/GJM1555C1HR30BB01.s2p",
+      "runs/rf_agent/dual-hybrid-35/ads_board01_threshold_gap_20261129/p1_comparison/parts/GJM1555C1HR40BB01.s2p",
+      "runs/rf_agent/dual-hybrid-35/ads_board01_threshold_gap_20261129/p1_comparison/parts/GJM1555C1HR50BB01.s2p",
+      "runs/rf_agent/dual-hybrid-35/ads_board01_threshold_gap_20261129/p1_comparison/parts/GJM1555C1HR60BB01.s2p",
+      "runs/rf_agent/dual-hybrid-35/ads_board01_threshold_gap_20261129/p1_comparison/parts/GJM1555C1HR70BB01.s2p",
+      "runs/rf_agent/dual-hybrid-35/ads_board01_threshold_gap_20261129/p1_comparison/return_m3.json",
+      "runs/rf_agent/dual-hybrid-35/ads_board01_threshold_gap_20261129/p1_comparison/return_match_gaps.json",
+      "runs/rf_agent/dual-hybrid-35/ads_board01_threshold_gap_20261129/p1_comparison/return_screen.py",
+      "runs/rf_agent/dual-hybrid-35/ads_board01_threshold_gap_20261129/p1_comparison/small_p1_gaps.json",
+      "runs/rf_agent/dual-hybrid-35/shunt_screen/parts/LQG15HS1N0B02.s2p",
+      "runs/rf_agent/dual-hybrid-35/tandem_em/board01/board.aedt",
+      "runs/rf_agent/dual-hybrid-35/tandem_em/board01/native.s6p"
+    ],
+    "p1_circular_gap_comparison": {
+      "native_manifest": "runs/rf_agent/dual-hybrid-35/ads_board01_threshold_gap_20261129/p1_comparison/manifest.json",
+      "m3": "runs/rf_agent/dual-hybrid-35/ads_board01_threshold_gap_20261129/p1_comparison/return_m3.json",
+      "pair_result": "runs/rf_agent/dual-hybrid-35/ads_board01_threshold_gap_20261129/p1_comparison/return_match_gaps.json",
+      "small_result": "runs/rf_agent/dual-hybrid-35/ads_board01_threshold_gap_20261129/p1_comparison/small_p1_gaps.json",
+      "input_bound": "runs/rf_agent/dual-hybrid-35/ads_board01_threshold_gap_20261129/p1_comparison/companion_input_bound.json",
+      "capacitors": {
+        "GJM1555C1HR10BB01": "runs/rf_agent/dual-hybrid-35/ads_board01_threshold_gap_20261129/p1_comparison/parts/GJM1555C1HR10BB01.s2p",
+        "GJM1555C1HR20BB01": "runs/rf_agent/dual-hybrid-35/ads_board01_threshold_gap_20261129/p1_comparison/parts/GJM1555C1HR20BB01.s2p",
+        "GJM1555C1HR30BB01": "runs/rf_agent/dual-hybrid-35/ads_board01_threshold_gap_20261129/p1_comparison/parts/GJM1555C1HR30BB01.s2p",
+        "GJM1555C1HR40BB01": "runs/rf_agent/dual-hybrid-35/ads_board01_threshold_gap_20261129/p1_comparison/parts/GJM1555C1HR40BB01.s2p",
+        "GJM1555C1HR50BB01": "runs/rf_agent/dual-hybrid-35/ads_board01_threshold_gap_20261129/p1_comparison/parts/GJM1555C1HR50BB01.s2p",
+        "GJM1555C1HR60BB01": "runs/rf_agent/dual-hybrid-35/ads_board01_threshold_gap_20261129/p1_comparison/parts/GJM1555C1HR60BB01.s2p",
+        "GJM1555C1HR70BB01": "runs/rf_agent/dual-hybrid-35/ads_board01_threshold_gap_20261129/p1_comparison/parts/GJM1555C1HR70BB01.s2p",
+        "GJM1555C1H2R4BB01": "runs/rf_agent/dual-hybrid-35/ads_board01_threshold_gap_20261129/p1_comparison/parts/GJM1555C1H2R4BB01.s2p"
+      },
+      "candidate_bank": "runs/rf_agent/dual-hybrid-35/ads_board01_threshold_gap_20261129/p1_comparison/native/selected.npz",
+      "candidate_datasets": [
+        "runs/rf_agent/dual-hybrid-35/ads_board01_threshold_gap_20261129/p1_comparison/native/0/bias_retimed_lo.ds",
+        "runs/rf_agent/dual-hybrid-35/ads_board01_threshold_gap_20261129/p1_comparison/native/1/bias_retimed_hi.ds"
+      ]
+    },
+    "scope": "3.50 GHz 单频，固定电压网格，外端口 50 Ω，输入电容装在 P1 参考面。",
+    "principle": "把达到各功率门槛的相位沿圆周排序，补上跨零间隔，记录最长开弧并比较空弧的增减。端点来自达标态，内部没有达标离散指令。",
+    "initialize": "锁定裸板、负载及输入参考面。统一两路 0.01 V 偏压网格，登记原板与八个单电容候选。",
+    "geometry": "从厂家电容的二端口计算第二端接地时的导纳，在输入参考面与带负载的 HFSS 六端口精确级联。",
+    "validation": "共九组，每组复算 1615441 个状态。原板和 0.70 pF 还按两档固定码核对原生 ADS。电路级预测，未经 HFSS 验证。",
+    "repair": "统计不同参考相位下的缺口长度，保留各门槛的权衡。在本频率之外及原码序下的指标另行复核。"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "id": "dual35-method-power-resolution",
+  "layer": "L2",
+  "kind": "method",
+  "status": "published",
+  "title": "用吸收端口与双网格判别带边功率变化",
+  "summary": "从端口功率收支定位低档频带退化，按中心和全带双目标筛选单变量偏压，再用成对收敛阈值评估能否分辨收益。",
+  "source": "runs/rf_agent/dual-hybrid-35/manifests/phasebias_native_selection.json",
+  "locator": "预登记的双阈值规则和固定偏压加载实验",
+  "tags": "双网格 功率去向 吸收端口 移相侧偏压 带边退化",
+  "details": {
+    "topic": "passive_rf",
+    "scope": "已验证于含两个固定 50 Ω 吸收片和器件小信号模型的矩形反射型双电桥。阈值位移是本轮经验量。",
+    "principle": "同参考面先比较匹配输出与反射，再用匹配端口替换固定电阻，读取原电阻位置接收的入射功率。记录替换引入的 S21 差异。",
+    "initialize": "选定原加载板、目标功率、工作频带与相位参考，声明唯一变化的偏压和两档自适应阈值。",
+    "geometry": "保持芯板、铜、端口、控制电路相同。诊断夹具只把固定电阻片替换为同面积、同方向的 50 Ω 集总端口。",
+    "validation": "对原态与候选态分别用两档阈值直接求解。核对原生导出、读回、收敛，计算中心和全带最大绝对功率误差、相位差、各态的阈值位移。",
+    "repair": "两档均改善且改善大于所观测的最大单态位移时记录可分辨的联合改善。达不到分辨判据时回到带边功率收支与负载频散，重新提出可核验的改动。",
+    "cases": [
+      "dual35-rect-absorber-power",
+      "dual35-series-phaseband"
+    ],
+    "files": [
+      "runs/rf_agent/dual-hybrid-35/methods/phaseband_summary.json",
+      "runs/rf_agent/dual-hybrid-35/manifests/phasebias_native_selection.json"
+    ]
+  }
+}

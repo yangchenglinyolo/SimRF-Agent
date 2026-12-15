@@ -1,0 +1,51 @@
+{
+  "schema_version": "0.1.0",
+  "id": "demo-geo-v0",
+  "data_origin": "synthetic",
+  "source_ref": "locally_generated_demo_not_empirical",
+  "design_id": "demo-coupler-001",
+  "topology": "branch_line_hybrid_4port",
+  "parametric_template": "branchline_template_placeholder",
+  "parameters": {
+    "L_main": {
+      "value": 12.5,
+      "unit": "mm"
+    },
+    "W_main": {
+      "value": 1.5,
+      "unit": "mm"
+    },
+    "W_branch": {
+      "value": 0.8,
+      "unit": "mm"
+    }
+  },
+  "elements": [
+    {
+      "element_id": "main_line",
+      "kind": "microstrip",
+      "net": "RF_PATH",
+      "parameters": [
+        "L_main",
+        "W_main"
+      ]
+    },
+    {
+      "element_id": "branch_line",
+      "kind": "microstrip",
+      "net": "RF_PATH",
+      "parameters": [
+        "W_branch"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "from": "main_line",
+      "to": "branch_line"
+    }
+  ],
+  "port_count": 4,
+  "geometry_status": "draft",
+  "notes": "Abstract IR example only: not enough information to reconstruct or validate actual HFSS geometry."
+}

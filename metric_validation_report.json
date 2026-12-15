@@ -1,0 +1,1243 @@
+{
+  "report_version": "1.1",
+  "generated_at_utc": "2026-10-28T07:15:22.106037+00:00",
+  "report_path": "metric_validation_report.json",
+  "protocol": {
+    "versions": {
+      "version": "0.1.1",
+      "revision": "r2-candidate",
+      "status": "candidate-protocol-not-frozen",
+      "freeze_target": "0.2",
+      "frozen": false,
+      "numbers_changed": false,
+      "schema_changed": true
+    },
+    "counts": {
+      "devices": 5,
+      "metrics": 34,
+      "scopes": 24,
+      "aggregations": 9
+    },
+    "path": "hub/standards/thresholds_v0.yaml"
+  },
+  "trust_layers": {
+    "metric_correctness": {
+      "status": "PASS",
+      "evidence": "静态检查 32/32 通过；合成测试 89/89 通过。",
+      "scope": "指标公式、阈值边界、端口/状态/频率插值、聚合语义、Touchstone 解析。"
+    },
+    "simulation_validity": {
+      "status": "FAIL",
+      "reason": "至少一份基准为 INVALID，不能证明仿真有效性。",
+      "per_benchmark_status": {
+        "coupler_3p5_branchline": "VALID_FAIL",
+        "divider_3p5_wilkinson": "VALID_PASS",
+        "filter_3p5_3rd_order_bpf": "INVALID",
+        "phase_shifter_3p5_reflective": "PENDING"
+      },
+      "required_evidence": [
+        "可重跑的 .aedt 工程",
+        "真实 .sNp Touchstone（按器件端口数）",
+        "求解日志与收敛信息",
+        "设计变量、端口映射、去嵌设置",
+        "独立脚本复核结果与 SHA256"
+      ],
+      "acceptance": "VALID_PASS 与 VALID_FAIL 均为有效证据；INVALID 不是。"
+    },
+    "agent_capability": {
+      "status": "NOT_EVALUATED",
+      "reason": "Agent 尚未在冻结任务上运行；不能用指标参考实现的测试结果替代 Agent 能力评测。"
+    }
+  },
+  "static_checks": {
+    "status": "PASS",
+    "checks": [
+      {
+        "id": "protocol.version",
+        "status": "PASS",
+        "detail": "version=0.1.1, revision=r2-candidate, freeze_target=0.2"
+      },
+      {
+        "id": "protocol.not_frozen",
+        "status": "PASS",
+        "detail": "frozen=False, numbers_changed=False, schema_changed=True"
+      },
+      {
+        "id": "schema.required_fields",
+        "status": "PASS",
+        "detail": "全部指标字段齐全"
+      },
+      {
+        "id": "schema.roles",
+        "status": "PASS",
+        "detail": "role 只取 hard/soft/record"
+      },
+      {
+        "id": "schema.directions",
+        "status": "PASS",
+        "detail": "direction 合法"
+      },
+      {
+        "id": "schema.limits",
+        "status": "PASS",
+        "detail": "limit 均含 easy/medium/hard"
+      },
+      {
+        "id": "schema.scope_refs",
+        "status": "PASS",
+        "detail": "24 个命名 scope 全部可解析"
+      },
+      {
+        "id": "schema.aggregation_refs",
+        "status": "PASS",
+        "detail": "9 个聚合函数全部可解析"
+      },
+      {
+        "id": "schema.provenance",
+        "status": "PASS",
+        "detail": "provenance 合法"
+      },
+      {
+        "id": "schema.code_direction_consistency",
+        "status": "PASS",
+        "detail": "YAML 方向与参考实现一致"
+      },
+      {
+        "id": "schema.scope_subtypes",
+        "status": "PASS",
+        "detail": "scope 的 applies_to_subtype 均可解析"
+      },
+      {
+        "id": "protocol.report_path",
+        "status": "PASS",
+        "detail": "validation_status.report=../../metric_validation_report.json -> D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\metric_validation_report.json"
+      },
+      {
+        "id": "protocol.synthetic_status",
+        "status": "PASS",
+        "detail": "synthetic_metric_tests=pass_89_of_89_2026-10-28"
+      },
+      {
+        "id": "protocol.freeze_status",
+        "status": "PASS",
+        "detail": "frozen=False, hfss=pending, review=pending, ack=accepted_with_conditions_2026-10-26"
+      },
+      {
+        "id": "task_cards.easy_alignment",
+        "status": "PASS",
+        "detail": "4 张任务卡的 limit/role 与 YAML Easy 口径一致，端口/频率/HFSS 状态齐全"
+      },
+      {
+        "id": "diff.no_numeric_changes",
+        "status": "PASS",
+        "detail": "numeric_threshold_changes=[], numbers_changed=False"
+      },
+      {
+        "id": "diff.version_alignment",
+        "status": "PASS",
+        "detail": "diff.to_version=0.1.1-r2-candidate, yaml.version=0.1.1"
+      },
+      {
+        "id": "diff.hard_change_count",
+        "status": "PASS",
+        "detail": "hard_constraint_changes=4, summary=4"
+      },
+      {
+        "id": "diff.ack_recorded",
+        "status": "PASS",
+        "detail": "status=accepted_with_conditions, decisions=['coupler_multi_band', 'filter_multi_band', 'phase_analog_continuity'], required=['coupler_multi_band', 'filter_multi_band', 'phase_analog_continuity'], phase_conditions=True"
+      },
+      {
+        "id": "diff.unintended_documented",
+        "status": "PASS",
+        "detail": "documented=1, summary=1"
+      },
+      {
+        "id": "diff.formula_correction_synced",
+        "status": "PASS",
+        "detail": "diff='|20*log10(|S_out1|/|S_out2|) - 10*log10(eta_out1/eta_out2)|', yaml='|20*log10(|S_out1|/|S_out2|) - 10*log10(eta_out1/eta_out2)|；N 路取最大两两偏差'"
+      },
+      {
+        "id": "diff.semantics_recorded",
+        "status": "PASS",
+        "detail": "statistical_semantics_changes=['invalid_vs_fail', 'task_vs_suite']"
+      },
+      {
+        "id": "aggregation.task_independent",
+        "status": "PASS",
+        "detail": "function=independent_pass_fail, rule=每个 task_id 独立判定 Pass/Fail；不同任务之间不得取 worst，也不得合并阈值。"
+      },
+      {
+        "id": "aggregation.suite_success_rate",
+        "status": "PASS",
+        "detail": "function=success_rate, numerator=passed_tasks, denominator=total_tasks"
+      },
+      {
+        "id": "aggregation.trial_worst_only",
+        "status": "PASS",
+        "detail": "function=worst, forbidden=跨 task_id 取 worst；不同设计或不同任务必须分别判定"
+      },
+      {
+        "id": "aggregation.order",
+        "status": "PASS",
+        "detail": "aggregation_order=['frequency', 'port', 'state', 'robustness_trial']"
+      },
+      {
+        "id": "status.precedence",
+        "status": "PASS",
+        "detail": "precedence=['invalid', 'fail', 'pass']"
+      },
+      {
+        "id": "aggregation.suite_reference_impl",
+        "status": "PASS",
+        "detail": "{\"fail_count\": 1, \"invalid_count\": 1, \"invalid_rate\": 0.3333333333333333, \"note\": \"任务独立判 Pass/Fail；worst 只用于同一 task_id 的重复试验。\", \"pass_count\": 1, \"success_rate\": 0.3333333333333333, \"success_rate_valid\": 0.5, \"total_tasks\": 3}"
+      },
+      {
+        "id": "aggregation.legacy_names_removed",
+        "status": "PASS",
+        "detail": "残留旧字段: none"
+      },
+      {
+        "id": "protocol.synthetic_count_matches",
+        "status": "PASS",
+        "detail": "yaml=pass_89_of_89_2026-10-28, actual=89/89"
+      },
+      {
+        "id": "tests.required_boundary_coverage",
+        "status": "PASS",
+        "detail": "16 个指定边界测试全部存在"
+      },
+      {
+        "id": "tests.dataset_traceability",
+        "status": "PASS",
+        "detail": "4 张任务卡的 synthetic 数据集 -> 测试映射: 全部存在且 PASS"
+      }
+    ],
+    "failure_ids": []
+  },
+  "synthetic_tests": {
+    "total": 89,
+    "passed": 89,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "status": "PASS",
+    "cases": [
+      {
+        "id": "test_audit_regressions.AuditRegressions.test_ads_contains_vertical_splitbar_paths",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "id": "test_audit_regressions.AuditRegressions.test_ads_payload_contract",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "id": "test_audit_regressions.AuditRegressions.test_asymmetric_two_and_five_port_order",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "id": "test_audit_regressions.AuditRegressions.test_dataset_freshness_and_option_rejection",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "id": "test_audit_regressions.AuditRegressions.test_dfm_missing_and_nan_are_not_pass",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "id": "test_audit_regressions.AuditRegressions.test_existing_hfss_material_uses_explicit_properties",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "id": "test_audit_regressions.AuditRegressions.test_four_outputs_including_last_pair",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "id": "test_audit_regressions.AuditRegressions.test_nonfinite_and_bad_ports_rejected",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "id": "test_audit_regressions.AuditRegressions.test_snapshot_immutable_and_hash_rejects_nan",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "id": "test_evidence_fixes.EvidenceFixTests.test_acceptance_sweep_overrides_duplicate_wide_frequency",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "id": "test_evidence_fixes.EvidenceFixTests.test_all_geometry_fields_checked",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "id": "test_evidence_fixes.EvidenceFixTests.test_archive_rejects_windows_traversal",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "id": "test_evidence_fixes.EvidenceFixTests.test_builder_consumes_full_geometry_and_hash",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "id": "test_evidence_fixes.EvidenceFixTests.test_changed_task_limits_rejected",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "id": "test_evidence_fixes.EvidenceFixTests.test_complete_evidence_passes_and_hpbw_uses_actual_angles",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "id": "test_evidence_fixes.EvidenceFixTests.test_converged_no_and_one_pass_are_invalid",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "id": "test_evidence_fixes.EvidenceFixTests.test_independent_checker_rejects_unconverged",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "id": "test_evidence_fixes.EvidenceFixTests.test_invalid_modification_rate_has_common_denominator",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "id": "test_evidence_fixes.EvidenceFixTests.test_invalid_overwrites_old_pass",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "id": "test_evidence_fixes.EvidenceFixTests.test_last_convergence_block_controls_verdict",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "id": "test_evidence_fixes.EvidenceFixTests.test_launchers_return_python_exit_code",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "id": "test_evidence_fixes.EvidenceFixTests.test_linear_power_gain_does_not_false_pass",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "id": "test_evidence_fixes.EvidenceFixTests.test_missing_boresight_rejected",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "id": "test_evidence_fixes.EvidenceFixTests.test_mutated_data_hash_rejected",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "id": "test_evidence_fixes.EvidenceFixTests.test_native_results_are_published_and_cannot_be_mixed",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "id": "test_evidence_fixes.EvidenceFixTests.test_new_widths_use_manufacturing_grid",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "id": "test_evidence_fixes.EvidenceFixTests.test_nonfinite_far_field_rejected",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "id": "test_evidence_fixes.EvidenceFixTests.test_solid_copper_and_two_pass_setup",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "id": "test_evidence_fixes.EvidenceFixTests.test_touchstone_nonreciprocal_two_port_order",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "id": "test_evidence_fixes.EvidenceFixTests.test_unknown_gain_unit_rejected",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "id": "test_evidence_fixes.EvidenceFixTests.test_wrong_impedance_and_missing_frequency_rejected",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "id": "test_metrics.TestCouplerMetrics.test_amplitude_fail",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "id": "test_metrics.TestCouplerMetrics.test_boundary_coupling_error_exactly_at_limit",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "id": "test_metrics.TestCouplerMetrics.test_expected_pass",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "id": "test_metrics.TestCouplerMetrics.test_fbw_criterion_interpolation",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "id": "test_metrics.TestCouplerMetrics.test_fbw_edge_not_resolved_is_invalid",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "id": "test_metrics.TestCouplerMetrics.test_isolation_fail",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "id": "test_metrics.TestCouplerMetrics.test_missing_port_is_invalid",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "id": "test_metrics.TestCouplerMetrics.test_phase_fail",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "id": "test_metrics.TestCouplerMetrics.test_phase_wrap_near_180",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "id": "test_metrics.TestDividerMetrics.test_boundary_excess_il_exactly_at_limit",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "id": "test_metrics.TestDividerMetrics.test_expected_fail_excess_il",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "id": "test_metrics.TestDividerMetrics.test_expected_pass",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "id": "test_metrics.TestDividerMetrics.test_isolation_fail",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "id": "test_metrics.TestDividerMetrics.test_missing_port_is_invalid",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "id": "test_metrics.TestDividerMetrics.test_soft_phase_imbalance_does_not_fail_task",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "id": "test_metrics.TestDividerMetrics.test_unequal_ratio_uses_target_not_absolute_amplitude",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "id": "test_metrics.TestFilterMetrics.test_3db_interpolation_is_not_nearest_sample",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "id": "test_metrics.TestFilterMetrics.test_boundary_il_exactly_at_limit_passes",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "id": "test_metrics.TestFilterMetrics.test_boundary_rl_exactly_at_limit_passes",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "id": "test_metrics.TestFilterMetrics.test_boundary_stopband_exactly_at_limit_passes",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "id": "test_metrics.TestFilterMetrics.test_expected_fail_il",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "id": "test_metrics.TestFilterMetrics.test_expected_pass",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "id": "test_metrics.TestFilterMetrics.test_nan_is_invalid",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "id": "test_metrics.TestFilterMetrics.test_no_3db_crossing_is_invalid_not_fail",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "id": "test_metrics.TestFilterMetrics.test_passband_outside_3db_is_invalid",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "id": "test_metrics.TestFilterMetrics.test_solver_failure_is_invalid_not_fail",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "id": "test_metrics.TestFilterMetrics.test_sparse_passband_is_invalid",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "id": "test_metrics.TestJudgeAndWrap.test_boundary_inclusive_higher",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "id": "test_metrics.TestJudgeAndWrap.test_boundary_inclusive_lower",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "id": "test_metrics.TestJudgeAndWrap.test_wrap_180",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "id": "test_metrics.TestPhaseShifterMetrics.test_analog_coarse_control_sampling_is_invalid",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "id": "test_metrics.TestPhaseShifterMetrics.test_analog_continuity_dense_passes",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "id": "test_metrics.TestPhaseShifterMetrics.test_analog_measured_phase_hole_fails",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "id": "test_metrics.TestPhaseShifterMetrics.test_evaluation_band_excludes_sweep_margin",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "id": "test_metrics.TestPhaseShifterMetrics.test_expected_pass",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "id": "test_metrics.TestPhaseShifterMetrics.test_il_variation_fail",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "id": "test_metrics.TestPhaseShifterMetrics.test_missing_evaluation_band_is_invalid",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "id": "test_metrics.TestPhaseShifterMetrics.test_missing_reference_dataset_is_invalid",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "id": "test_metrics.TestPhaseShifterMetrics.test_missing_reference_state_field_is_invalid",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "id": "test_metrics.TestPhaseShifterMetrics.test_missing_state_is_invalid",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "id": "test_metrics.TestPhaseShifterMetrics.test_one_state_fails_states_min",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "id": "test_metrics.TestPhaseShifterMetrics.test_phase_wrap_range",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "id": "test_metrics.TestPhaseShifterMetrics.test_rms_boundary_exactly_at_limit",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "id": "test_metrics.TestPhaseShifterMetrics.test_rms_fail",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "id": "test_metrics.TestPhaseShifterMetrics.test_rms_wrap_350_and_minus_10",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "id": "test_metrics.TestPhaseShifterMetrics.test_state_frequency_grid_mismatch_is_invalid",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "id": "test_metrics.TestPhaseShifterMetrics.test_two_states_pass_easy_floor",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "id": "test_metrics.TestPhaseShifterMetrics.test_undeclared_reference_state_is_invalid",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "id": "test_metrics.TestSuiteAndTrials.test_same_task_trials_any_invalid_makes_task_invalid",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "id": "test_metrics.TestSuiteAndTrials.test_same_task_trials_use_worst",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "id": "test_metrics.TestSuiteAndTrials.test_suite_counts_invalid_separately",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "id": "test_metrics.TestSuiteAndTrials.test_suite_success_rate_does_not_take_cross_task_worst",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "id": "test_metrics.TestTouchstone.test_db_format",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "id": "test_metrics.TestTouchstone.test_incomplete_record_raises",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "id": "test_metrics.TestTouchstone.test_ma_two_port_order",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "id": "test_metrics.TestTouchstone.test_mhz_ri_format",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "id": "test_metrics.TestTouchstone.test_non_monotonic_raises",
+        "status": "PASS",
+        "message": ""
+      },
+      {
+        "id": "test_metrics.TestTouchstone.test_three_port_row_major_order",
+        "status": "PASS",
+        "message": ""
+      }
+    ],
+    "stdout_tail": [
+      "Ran 89 tests in 1.585s",
+      "",
+      "OK"
+    ],
+    "required_boundary_coverage": [
+      "test_metrics.TestCouplerMetrics.test_phase_wrap_near_180",
+      "test_metrics.TestDividerMetrics.test_unequal_ratio_uses_target_not_absolute_amplitude",
+      "test_metrics.TestFilterMetrics.test_3db_interpolation_is_not_nearest_sample",
+      "test_metrics.TestFilterMetrics.test_no_3db_crossing_is_invalid_not_fail",
+      "test_metrics.TestFilterMetrics.test_sparse_passband_is_invalid",
+      "test_metrics.TestPhaseShifterMetrics.test_analog_coarse_control_sampling_is_invalid",
+      "test_metrics.TestPhaseShifterMetrics.test_analog_measured_phase_hole_fails",
+      "test_metrics.TestPhaseShifterMetrics.test_evaluation_band_excludes_sweep_margin",
+      "test_metrics.TestPhaseShifterMetrics.test_missing_reference_dataset_is_invalid",
+      "test_metrics.TestPhaseShifterMetrics.test_phase_wrap_range",
+      "test_metrics.TestPhaseShifterMetrics.test_rms_wrap_350_and_minus_10",
+      "test_metrics.TestPhaseShifterMetrics.test_undeclared_reference_state_is_invalid",
+      "test_metrics.TestSuiteAndTrials.test_same_task_trials_use_worst",
+      "test_metrics.TestSuiteAndTrials.test_suite_counts_invalid_separately",
+      "test_metrics.TestSuiteAndTrials.test_suite_success_rate_does_not_take_cross_task_worst",
+      "test_metrics.TestTouchstone.test_three_port_row_major_order"
+    ],
+    "runner": "python -m unittest discover -s tests -v"
+  },
+  "constraint_diff": {
+    "from_version": "0.1",
+    "to_version": "0.1.1-r2-candidate",
+    "numeric_threshold_changes": [],
+    "intentional_hard_changes": [
+      {
+        "id": "filter_multi_band",
+        "device": "filter",
+        "change": "v0.1 的 Hard 允许 'FBW>=20% 或多频'；v0.1.1 的 multi_band Hard 要求 band_count>=3，FBW 降为 soft。",
+        "effect": "一个 2 频段、FBW=20% 的设计在旧口径可能过 Hard，新口径不过 Hard。",
+        "classification": "intentional_tightening",
+        "requires_acknowledgement": true,
+        "decision": "accepted_2026-10-26"
+      },
+      {
+        "id": "coupler_multi_band",
+        "device": "coupler",
+        "change": "v0.1 的 Hard 允许 'FBW>=40% 或三频'；v0.1.1 的 multi_band Hard 要求 band_count>=3，FBW 只记录。",
+        "effect": "一个 2 频段、FBW=40% 的设计在旧口径可能过 Hard，新口径不过 Hard。",
+        "classification": "intentional_tightening",
+        "requires_acknowledgement": true,
+        "decision": "accepted_2026-10-26"
+      },
+      {
+        "id": "phase_analog_continuity",
+        "device": "phase_shifter",
+        "change": "v0.1 的 '模拟型' 没有显式连续性判据；v0.1.1 要求 phase_control_continuity=true。",
+        "effect": "模拟型若有无法覆盖的相位空洞，旧口径可能只看状态数/bit 数而放过，新口径判 Hard 失败。",
+        "classification": "intentional_clarification",
+        "requires_acknowledgement": true,
+        "decision": "accepted_with_conditions_2026-10-26"
+      },
+      {
+        "id": "phase_easy_digital_states",
+        "device": "phase_shifter",
+        "change": "v0.1 写 '模拟或 2-3 状态'；v0.1.1 的 phase_states_min.easy 必须取 2，而不是 3。",
+        "effect": "取 3 会把只有 2 个状态的 Easy 数字设计误判失败；已修正为 2。",
+        "classification": "unintended_then_fixed",
+        "requires_acknowledgement": false
+      }
+    ],
+    "loosened_hard_constraints": [
+      {
+        "device": "filter",
+        "metric": "passband_ripple_db",
+        "reason": "改为 soft"
+      },
+      {
+        "device": "filter",
+        "metric": "group_delay_variation_ns",
+        "reason": "改为 record"
+      },
+      {
+        "device": "coupler",
+        "metric": "directivity_db",
+        "reason": "改为 record"
+      },
+      {
+        "device": "phase_shifter",
+        "metric": "amplitude_imbalance_db",
+        "reason": "改为 record"
+      },
+      {
+        "device": "power_divider",
+        "metric": "phase_imbalance_deg",
+        "reason": "改为 soft"
+      }
+    ],
+    "unintended_changes_found_and_fixed": [
+      {
+        "metric": "phase_states_min.easy",
+        "initial_v0_1_1_value": 3,
+        "v0_1_value": "2-3 states",
+        "fixed_value": 2,
+        "reason": "v0.1 允许 2 个状态；初稿取 3 会无意收紧 Easy 数字型。"
+      }
+    ],
+    "metric_definition_corrections": [
+      {
+        "metric": "power_divider.split_ratio_error_db",
+        "initial_v0_1_1_formula": "|20*log10(|S21|/|S31|) - 10*log10(eta2/eta1)|",
+        "corrected_formula": "|20*log10(|S_out1|/|S_out2|) - 10*log10(eta_out1/eta_out2)|",
+        "reason": "eta1 对应第一输出端口（默认 S21），eta2 对应第二输出端口（默认 S31）。初稿公式把目标比值写反，会让 2:1 等分测试出现 6.02 dB 的虚假误差；数值阈值未变。",
+        "status": "fixed_in_code_and_spec_before_hfss"
+      }
+    ],
+    "acknowledgement": {
+      "required": true,
+      "items": [
+        "filter_multi_band：是否接受 2 频段 20% FBW 不再算 Hard？",
+        "coupler_multi_band：是否接受 2 频段 40% FBW 不再算 Hard？",
+        "phase_analog_continuity：是否接受模拟型必须证明连续覆盖？"
+      ],
+      "status": "accepted_with_conditions",
+      "decided_on": "2026-10-26",
+      "decisions": [
+        {
+          "id": "filter_multi_band",
+          "decision": "accepted",
+          "note": "multi_band 的 Hard 由 band_count>=3 承担；2 频段 20% FBW 不再算 Hard。"
+        },
+        {
+          "id": "coupler_multi_band",
+          "decision": "accepted",
+          "note": "multi_band 的 Hard 由 band_count>=3 承担；2 频段 40% FBW 不再算 Hard。"
+        },
+        {
+          "id": "phase_analog_continuity",
+          "decision": "accepted_with_conditions",
+          "conditions": {
+            "control_sampling": "任务卡必须声明 control_step_max_deg；排序后的相邻目标相位间隔不得超过该值。",
+            "max_phase_hole": "任务卡必须声明 max_phase_gap_deg；同一频率下实测相位排序后，任一相邻空洞不得超过该值。",
+            "coverage": "coverage_pct = 100 * sum(<= max_phase_gap_deg 的相邻间隔) / target_span；任务卡必须声明 coverage_min_pct，且 min_f coverage_pct 不得低于该值。",
+            "classification": "声明控制采样过粗 -> INVALID（证据不足）；实测出现超限空洞或覆盖率不足 -> Hard FAIL。"
+          }
+        }
+      ],
+      "note": "三项 Hard 变更已记录审批。v0.1.1 仍为候选协议，冻结与否取决于四份 HFSS 基准的模拟有效性复核，而不是等待此项审批。"
+    }
+  },
+  "review_findings": [
+    {
+      "id": "power_divider_split_ratio_sign",
+      "layer": "metric_correctness",
+      "status": "fixed_before_hfss",
+      "detail": "功分比公式的目标比值方向写反；已改为 10log10(eta_out1/eta_out2)，并用 2:1 不等分测试锁定。"
+    },
+    {
+      "id": "invalid_precedence",
+      "layer": "metric_correctness",
+      "status": "fixed",
+      "detail": "任务只要有一个指标 INVALID，就不再同时报告 hard_failures；避免把“无法判定”误读成“性能失败”。"
+    },
+    {
+      "id": "phase_rms_fixture_semantics",
+      "layer": "test_fixture",
+      "status": "fixed",
+      "detail": "RMS 是相对参考态的差分误差；给所有状态加同一绝对偏移会被抵消，测试改为注入差分误差。"
+    },
+    {
+      "id": "band_edge_interpolation",
+      "layer": "test_fixture",
+      "status": "fixed",
+      "detail": "合成通带显式包含冻结边缘并加入缓变峰值；避免平坦通带的中心峰值由浮点噪声决定、边缘被过渡带插值污染。"
+    },
+    {
+      "id": "task_vs_suite",
+      "layer": "aggregation",
+      "status": "implemented",
+      "detail": "任务独立 Pass/Fail；套件只统计成功率与 INVALID 率；worst 仅用于同一 task_id 的重复试验。"
+    },
+    {
+      "id": "phase_reference_fallback",
+      "layer": "metric_correctness",
+      "status": "fixed_before_hfss",
+      "detail": "移相器不再静默改选参考态；reference_state 缺失、未声明或数据缺失一律 INVALID。"
+    },
+    {
+      "id": "phase_evaluation_band",
+      "layer": "metric_correctness",
+      "status": "fixed_before_hfss",
+      "detail": "相移/RMS/IL/RL 只在 evaluation_band_GHz（3.15-3.85 GHz，20% 相对带宽）内统计；2.5-4.5 GHz 扫描余量只用于 FBW 提取。"
+    },
+    {
+      "id": "phase_analog_continuity_conditions",
+      "layer": "protocol",
+      "status": "approved_with_conditions",
+      "detail": "模拟型连续性：control_step_max_deg 约束声明采样，max_phase_gap_deg 约束实测空洞，coverage_min_pct 约束覆盖率；声明过粗 INVALID，实测空洞 FAIL。"
+    },
+    {
+      "id": "freeze_allows_valid_fail",
+      "layer": "simulation_validity",
+      "status": "documented",
+      "detail": "v0.2 冻结不再要求四份基准工程性能 PASS；VALID_PASS 与 VALID_FAIL 都可作为模拟有效性证据，INVALID 不可。"
+    }
+  ],
+  "task_cards": {
+    "checked": 4,
+    "cards": [
+      {
+        "task_id": "coupler_3p5_branchline",
+        "device": "coupler",
+        "difficulty": "easy",
+        "subtype": "single_band",
+        "status": "PASS",
+        "problems": []
+      },
+      {
+        "task_id": "divider_3p5_wilkinson",
+        "device": "power_divider",
+        "difficulty": "easy",
+        "subtype": "equal",
+        "status": "PASS",
+        "problems": []
+      },
+      {
+        "task_id": "filter_3p5_3rd_order_bpf",
+        "device": "filter",
+        "difficulty": "easy",
+        "subtype": "single_band",
+        "status": "PASS",
+        "problems": []
+      },
+      {
+        "task_id": "phase_shifter_3p5_reflective",
+        "device": "phase_shifter",
+        "difficulty": "easy",
+        "subtype": "digital",
+        "status": "PASS",
+        "problems": []
+      }
+    ],
+    "status": "PASS",
+    "dataset_traceability": {
+      "status": "PASS",
+      "cards": [
+        {
+          "task_id": "coupler_3p5_branchline",
+          "mapped_test_cases": 8,
+          "missing": [],
+          "not_passed": [],
+          "status": "PASS"
+        },
+        {
+          "task_id": "divider_3p5_wilkinson",
+          "mapped_test_cases": 7,
+          "missing": [],
+          "not_passed": [],
+          "status": "PASS"
+        },
+        {
+          "task_id": "filter_3p5_3rd_order_bpf",
+          "mapped_test_cases": 9,
+          "missing": [],
+          "not_passed": [],
+          "status": "PASS"
+        },
+        {
+          "task_id": "phase_shifter_3p5_reflective",
+          "mapped_test_cases": 15,
+          "missing": [],
+          "not_passed": [],
+          "status": "PASS"
+        }
+      ]
+    }
+  },
+  "aggregation_checks": {
+    "status": "PASS",
+    "task_level_independent": true,
+    "suite_formula": "success_rate = passed_tasks / total_tasks",
+    "cross_task_worst_forbidden": true,
+    "same_task_trials_worst": true,
+    "invalid_separate_from_fail": true,
+    "reference_impl": {
+      "total_tasks": 3,
+      "pass_count": 1,
+      "fail_count": 1,
+      "invalid_count": 1,
+      "success_rate": 0.3333333333333333,
+      "success_rate_valid": 0.5,
+      "invalid_rate": 0.3333333333333333,
+      "note": "任务独立判 Pass/Fail；worst 只用于同一 task_id 的重复试验。"
+    }
+  },
+  "hfss_benchmarks": {
+    "status": "FAIL",
+    "hfss_launched": true,
+    "run_authorized": true,
+    "validity_report": "validation/simulation_validity_report.json",
+    "validity_report_present": true,
+    "note": "本脚本只读取 runs/hfss_baselines_v011 与 validation/ 的产物；VALID_FAIL 是有效证据，INVALID 不是。",
+    "benchmarks": [
+      {
+        "task_id": "coupler_3p5_branchline",
+        "device": "coupler",
+        "difficulty": "easy",
+        "subtype": "single_band",
+        "run_name": "branchline_3p5_protocol_v1",
+        "artifact_dir": "runs/hfss_baselines_v011/branchline_3p5_protocol_v1",
+        "hfss_status": "pending",
+        "required_artifacts": [
+          "coupler_3p5_baseline.aedt",
+          "coupler_3p5_baseline.s4p",
+          "solver_log.txt",
+          "design_variables.json",
+          "touchstone_sha256.txt"
+        ],
+        "present_artifacts": [
+          "branchline_topview.svg",
+          "convergence.prop",
+          "coupler_3p5_baseline.aedt",
+          "coupler_3p5_baseline.s4p",
+          "cross_section.svg",
+          "design.json",
+          "design_hash.txt",
+          "design_summary.json",
+          "design_variables.json",
+          "dfm.json",
+          "feedback_packet.json",
+          "frozen_evaluation.json",
+          "independent_evaluation.json",
+          "manifest.json",
+          "mesh_stats.txt",
+          "path_note.txt",
+          "physics_workspace.html",
+          "physics_workspace.json",
+          "rev_0001.json",
+          "round_01_hfss_baseline_preview.html",
+          "round_01_hfss_baseline_vcc.json",
+          "run_summary.json",
+          "simulation_job.json",
+          "solver_log.txt",
+          "solver_profile.prof",
+          "touchstone_sha256.txt",
+          "vcc_decision.json",
+          "verdict.json"
+        ],
+        "missing_required_artifacts": [],
+        "touchstone_present": true,
+        "metric_evaluator": "ready",
+        "independent_review": "PASS",
+        "simulation_validity": "VALID",
+        "agent_capability": "NOT_EVALUATED",
+        "status": "VALID_FAIL",
+        "blocking_reason": "有效仿真未满足全部硬指标；这是性能 FAIL，不是 INVALID。"
+      },
+      {
+        "task_id": "divider_3p5_wilkinson",
+        "device": "power_divider",
+        "difficulty": "easy",
+        "subtype": "equal",
+        "run_name": "wilkinson_3p5",
+        "artifact_dir": "runs/hfss_baselines_v011/wilkinson_3p5",
+        "hfss_status": "pending",
+        "required_artifacts": [
+          "divider_3p5_baseline.aedt",
+          "divider_3p5_baseline.s3p",
+          "solver_log.txt",
+          "design_variables.json",
+          "touchstone_sha256.txt"
+        ],
+        "present_artifacts": [
+          "0000181.x_b",
+          "0000181.x_b",
+          "CacheDataVersion.tmp",
+          "CacheDataVersion.tmp",
+          "Combined0000001.mfcts",
+          "Combined0000001.mfcts",
+          "HDR213F663617930224496.tmp",
+          "HDR21E22862417930224996.tmp",
+          "InterrogationCache.tmp",
+          "InterrogationCache.tmp",
+          "ManagedFiles_Design0.asol",
+          "ManagedFiles_Design0.asol",
+          "OperationDataCache.tmp",
+          "OperationDataCache.tmp",
+          "RAD213F663617930224495.tmp",
+          "RAD21E22862417930224995.tmp",
+          "Wilkinson_3p5.asol",
+          "Wilkinson_3p5.asol",
+          "build.log",
+          "convergence.prop",
+          "convergence.prop",
+          "convergence.prop",
+          "design_variables.json",
+          "design_variables.json",
+          "design_variables.json",
+          "design_variables.json",
+          "design_variables.json",
+          "divider_3p5_baseline.aedt",
+          "divider_3p5_baseline.aedt",
+          "divider_3p5_baseline.aedt",
+          "divider_3p5_baseline.s3p",
+          "divider_3p5_baseline.s3p",
+          "divider_3p5_baseline.s3p",
+          "full_build.log",
+          "full_build_corrected.log",
+          "mesh_stats.txt",
+          "mesh_stats.txt",
+          "mesh_stats.txt",
+          "path_note.txt",
+          "path_note.txt",
+          "project.aedt",
+          "project.aedt",
+          "quickcheck_build.log",
+          "quickcheck_build.log",
+          "run_summary.json",
+          "run_summary.json",
+          "run_summary.json",
+          "solver_log.txt",
+          "solver_log.txt",
+          "solver_log.txt",
+          "solver_log.txt",
+          "solver_log.txt",
+          "solver_profile.prof",
+          "solver_profile.prof",
+          "solver_profile.prof",
+          "touchstone_sha256.txt",
+          "touchstone_sha256.txt",
+          "touchstone_sha256.txt"
+        ],
+        "missing_required_artifacts": [],
+        "touchstone_present": true,
+        "metric_evaluator": "ready",
+        "independent_review": "PASS",
+        "simulation_validity": "VALID",
+        "agent_capability": "NOT_EVALUATED",
+        "status": "VALID_PASS",
+        "blocking_reason": ""
+      },
+      {
+        "task_id": "filter_3p5_3rd_order_bpf",
+        "device": "filter",
+        "difficulty": "easy",
+        "subtype": "single_band",
+        "run_name": "bpf_3p5_protocol_v1",
+        "artifact_dir": "runs/hfss_baselines_v011/bpf_3p5_protocol_v1",
+        "hfss_status": "pending",
+        "required_artifacts": [
+          "filter_3p5_baseline.aedt",
+          "filter_3p5_baseline.s2p",
+          "solver_log.txt",
+          "design_variables.json",
+          "touchstone_sha256.txt"
+        ],
+        "present_artifacts": [
+          "convergence.prop",
+          "cross_section.svg",
+          "design.json",
+          "design_hash.txt",
+          "design_summary.json",
+          "design_variables.json",
+          "dfm.json",
+          "feedback_packet.json",
+          "filter_3p5_baseline.aedt",
+          "filter_3p5_baseline.s2p",
+          "filter_layout.svg",
+          "filter_schematic.svg",
+          "filter_topview.svg",
+          "iso_3d.svg",
+          "manifest.json",
+          "mesh_stats.txt",
+          "path_note.txt",
+          "physics_workspace.html",
+          "physics_workspace.json",
+          "rev_0001.json",
+          "round_01_hfss_baseline_preview.html",
+          "round_01_hfss_baseline_vcc.json",
+          "run_summary.json",
+          "simulation_job.json",
+          "solver_log.txt",
+          "solver_profile.prof",
+          "touchstone_sha256.txt",
+          "vcc_decision.json",
+          "verdict.json"
+        ],
+        "missing_required_artifacts": [],
+        "touchstone_present": true,
+        "metric_evaluator": "ready",
+        "independent_review": "PASS",
+        "simulation_validity": "INVALID",
+        "agent_capability": "NOT_EVALUATED",
+        "status": "INVALID",
+        "blocking_reason": "HFSS 未收敛或缺少收敛证据；独立收敛文件已确认。"
+      },
+      {
+        "task_id": "phase_shifter_3p5_reflective",
+        "device": "phase_shifter",
+        "difficulty": "easy",
+        "subtype": "digital",
+        "run_name": "rtps_3p5",
+        "artifact_dir": "runs/hfss_baselines_v011/rtps_3p5",
+        "hfss_status": "pending",
+        "required_artifacts": [
+          "phase_shifter_3p5_baseline.aedt",
+          "phase_shifter_3p5_state_0.s2p",
+          "phase_shifter_3p5_state_1.s2p",
+          "phase_shifter_3p5_state_2.s2p",
+          "solver_log_state_0.txt",
+          "solver_log_state_1.txt",
+          "solver_log_state_2.txt",
+          "design_variables.json",
+          "touchstone_sha256.txt"
+        ],
+        "present_artifacts": [],
+        "missing_required_artifacts": [
+          "phase_shifter_3p5_baseline.aedt",
+          "phase_shifter_3p5_state_0.s2p",
+          "phase_shifter_3p5_state_1.s2p",
+          "phase_shifter_3p5_state_2.s2p",
+          "solver_log_state_0.txt",
+          "solver_log_state_1.txt",
+          "solver_log_state_2.txt",
+          "design_variables.json",
+          "touchstone_sha256.txt"
+        ],
+        "touchstone_present": false,
+        "metric_evaluator": "ready",
+        "independent_review": "PENDING",
+        "simulation_validity": "PENDING",
+        "agent_capability": "NOT_EVALUATED",
+        "status": "PENDING",
+        "blocking_reason": "该基准尚未运行，没有可用于独立复核的 HFSS 产物。"
+      }
+    ]
+  },
+  "freeze_readiness": {
+    "ready": false,
+    "protocol_frozen": false,
+    "target_version": "0.2",
+    "blockers": [
+      "至少一份 HFSS 基准为 INVALID；INVALID 不能作为模拟有效性证据。",
+      "独立复核未通过: ['phase_shifter_3p5_reflective']",
+      "协议仍是 candidate-protocol-not-frozen，冻结目标为 v0.2。"
+    ],
+    "rule": "metric correctness PASS；四份基准均为 VALID_PASS 或 VALID_FAIL，求解收敛、数据完整且独立复核一致；三项 Hard 变更审批已记录。达到后才考虑冻结 v0.2；INVALID 不能作为证据，性能 FAIL 可以。"
+  },
+  "methodology": {
+    "frequency_interpolation": "幅度类指标在冻结区间边界做线性 dB 插值；相位类指标只使用原始频点，避免 ±180° 附近插值。",
+    "sparse_sampling": "通带少于 5 个原始频点或相邻间隔超过中位间隔 5 倍时判 INVALID。",
+    "bandwidth": "3 dB 带宽由峰值两侧线性插值提取；找不到交叉点或判据在扫频边界仍成立时判 INVALID。",
+    "phase_rms": "同一频率下相对冻结参考态计算差分相位；wrap_180 后对全部声明状态取 RMS；再在 evaluation_band 内取最差。",
+    "phase_evaluation_band": "evaluation_band_GHz 与 simulation_GHz 分离；评价带不得窄于 fbw_pct 要求，扫描两侧留余量。",
+    "phase_reference_state": "reference_state 必须由任务卡冻结且存在于声明状态与数据中；任何缺失均判 INVALID，不静默回退。",
+    "phase_analog_continuity": "声明目标间隔<=control_step_max_deg；实测排序后最大相邻空洞<=max_phase_gap_deg；coverage>=coverage_min_pct。",
+    "invalid_vs_fail": "求解未收敛、端口/状态缺失、NaN、频率网格不一致等只判 INVALID；任务有 INVALID 指标时不列 hard_failures。",
+    "task_vs_suite": "每个 task_id 独立 Pass/Fail；套件只统计 success_rate 与 invalid_rate；worst 仅用于同一 task_id 的重复试验。",
+    "simulation_validity": "真实 HFSS Touchstone 由第二套独立脚本复核；VALID_FAIL 计入证据，INVALID 不计入。"
+  },
+  "environment": {
+    "python": "3.13.17",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "cwd": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design"
+  },
+  "source_sha256": {
+    "hub/standards/thresholds_v0.yaml": "47f7546ec85c0f172a333e3994fb817641e0eeae45aba9cafe6247bd706a769e",
+    "benchmarks/protocol/v0_1_v0_1_1_diff.json": "7b32b81ea2f3680d5602c37b347bc00419483193330b7aec2225dd5b983217a7",
+    "src/emdesignarena/metrics.py": "0963ec68049a212754fdd4528e555e895a6be3b03c79540eb2e4b67c783ad790",
+    "src/emdesignarena/touchstone.py": "6fea300e568caefc4c60c38427894a4d42f58eb80f8533b04c60d996f6041627",
+    "tests/test_metrics.py": "4be7680955fe077bb74d7e85d756f43accb949dfff3a39d79457faa90582d342",
+    "benchmarks/tasks/coupler_3p5_branchline.json": "4d4dacfd60fe4c43e1e12fb5e7c0ad72d470e5924d09dad780286796867b29af",
+    "benchmarks/tasks/divider_3p5_wilkinson.json": "15f7c783212f537059c5152d2a489d648419a054cd507fa2fa772b5e3764c5d8",
+    "benchmarks/tasks/filter_3p5_3rd_order_bpf.json": "32d8aca0d8a2aaba4c5480b4b5da57d47696a1901e055619ea633e0421f6c72a",
+    "benchmarks/tasks/phase_shifter_3p5_reflective.json": "2717063edb31cbc5b68506287ce762e825f56cd511ffd09124ff1149eb04f67d"
+  }
+}

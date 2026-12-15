@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rfdesignbench.local/schema/common/0.1.1",
+  "$defs": {
+    "provenance": {
+      "type": "object",
+      "required": ["source_kind", "project_path", "data_path", "project_sha256", "data_sha256", "created_at"],
+      "properties": {
+        "source_kind": {"enum": ["fullwave_simulation", "measurement", "circuit_simulation", "synthetic", "reference"]},
+        "project_path": {"type": "string", "minLength": 1},
+        "data_path": {"type": "string", "minLength": 1},
+        "project_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "data_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "source_ref": {"type": "string"},
+        "created_at": {"type": "string", "format": "date-time"},
+        "git_commit": {"type": ["string", "null"]}
+      },
+      "additionalProperties": false
+    },
+    "units": {
+      "type": "object",
+      "required": ["frequency", "length", "angle", "impedance", "s_parameter_format"],
+      "properties": {
+        "frequency": {"const": "GHz"},
+        "length": {"const": "mm"},
+        "angle": {"const": "deg"},
+        "impedance": {"const": "ohm"},
+        "s_parameter_format": {"enum": ["MA", "DB", "RI"]},
+        "reference_impedance_ohm": {"const": 50}
+      },
+      "additionalProperties": false
+    },
+    "port": {
+      "type": "object",
+      "required": ["port", "name", "role", "reference_ohm"],
+      "properties": {
+        "port": {"type": "integer", "minimum": 1},
+        "name": {"type": "string", "minLength": 1},
+        "role": {"enum": ["input", "through", "coupled", "isolated", "output", "other"]},
+        "reference_ohm": {"const": 50}
+      },
+      "additionalProperties": false
+    }
+  }
+}

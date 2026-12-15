@@ -1,0 +1,20 @@
+{
+  "schema": "rfdesignbench.agent_version.v1",
+  "version": "v0.7.5",
+  "timestamp": "2026-12-12T09:39:40.030918+00:00",
+  "title": "Preserve loop interior holes and via pads in unified_planar_builder",
+  "summary": "Fixed _extract_polygons in unified_planar_builder.py to preserve interior loop holes when converting traces and include via pad_mm discs",
+  "evidence": "pytest tests/test_general_rf_tools.py tests/test_unified_planar_builder.py tests/test_p0_optional.py: 12 passed",
+  "files": [
+    {
+      "path": "rf_agent/devices_v4/unified_planar_builder.py",
+      "sha256": "b0f880e4c54365110375d2cdaf2e47ada352e2def5883903f12e4be2b14b279a",
+      "bytes": 22382
+    },
+    {
+      "path": "tests/test_unified_planar_builder.py",
+      "sha256": "6316c3c449d5001e1f2a4d059d34c7b5da9a3c37c68722c2353ac2685e7edcd0",
+      "bytes": 7723
+    }
+  ]
+}

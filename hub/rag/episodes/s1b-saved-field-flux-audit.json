@@ -1,0 +1,45 @@
+{
+  "id": "s1b-saved-field-flux-audit",
+  "layer": "L3",
+  "kind": "hfss_trace",
+  "status": "candidate",
+  "title": "S1-B abcA 复场截面通量网格复算",
+  "summary": "abcA 2.4 GHz 保存场的四个截面复算 12 组等权积分，最大差 2.22e−15 W。铜中面上下 0.25 mm 带状区占 10%–12.5% 单元，包含 61.1%–72.4% 的局部绝对变化。",
+  "tags": "S1-B abcA 复场 Poynting 截面 通量 梯形积分 铜层 网格",
+  "source": "runs/rf_agent/paper-reproduction/S1B-current-audit/FLUX-AUDIT.md",
+  "locator": "网格变化的空间定位及机器结果",
+  "details": {
+    "scope": "保存单频复场上的网格与积分复算。原始场留在源工作区。",
+    "workspace": "D:/Users/admin/Desktop/com/test/paper-reproduction/S1B-current-audit",
+    "claims": [
+      "共有坐标的复数 E/H 完全一致。41²→81² 时 P2/P3 整面梯形积分下降 2.179/10.633 mW。",
+      "abcA 的八组网格对照共 8,000 个粗单元实例，每个单元关联的细网格复数 E/H 样点均有限。局部变化与未定义样点置零无关。",
+      "abcA 四截面 Richardson 拟合收敛阶 P1/P2/P3/P4=2.78/3.37/1.63/1.85；81² 相对外推极限残差 0.22%/0.074%/0.88%/0.55%。",
+      "abcA 三网格拟合外推与同版端口功率的剩余差值为 P2 +2.477 mW、P3 −17.452 mW；仅为拟合读数。"
+    ],
+    "misuse_warnings": [
+      "161²、宽矩形和 bl35d 为摘要对照。通量空间集中无法裁定自适应网格收敛或材料界面机制。",
+      "有效样点分区仅覆盖 21²、41²、81² 的保存场，材料界面取样与边缘场梯度仍待区分。"
+    ],
+    "files": [
+      "runs/rf_agent/paper-reproduction/S1B-current-audit/FLUX-AUDIT.md",
+      "runs/rf_agent/paper-reproduction/S1B-current-audit/recompute_flux.py",
+      "runs/rf_agent/paper-reproduction/S1B-current-audit/localize_flux_error.py",
+      "runs/rf_agent/paper-reproduction/S1B-current-audit/flux-result.json",
+      "runs/rf_agent/paper-reproduction/S1B-current-audit/flux-localization.json",
+      "runs/rf_agent/paper-reproduction/S1B-current-audit/flux-mask-partition.json",
+      "runs/rf_agent/paper-reproduction/S1B-current-audit/estimate_flux_convergence.py",
+      "runs/rf_agent/paper-reproduction/S1B-current-audit/flux-convergence-estimate.json"
+    ],
+    "evidence_sha256": {
+      "runs/rf_agent/paper-reproduction/S1B-current-audit/FLUX-AUDIT.md": "938054d09822cc823f07f3c39edee60c1698e9600e0f090f6982192fedd521ea",
+      "runs/rf_agent/paper-reproduction/S1B-current-audit/recompute_flux.py": "fff7337686b6e54448cca0baaa560dab3985c38570262f494529f65475323895",
+      "runs/rf_agent/paper-reproduction/S1B-current-audit/localize_flux_error.py": "b04274ef9cf419dde42228747f8a84f614a18ff4146e52eaae6b2ae791ff2c4f",
+      "runs/rf_agent/paper-reproduction/S1B-current-audit/flux-result.json": "8a5493a9a243e63edcddaf303945fcb6ecf6596a3b39e8ae40f61891ff3379e1",
+      "runs/rf_agent/paper-reproduction/S1B-current-audit/flux-localization.json": "425dc4a2b507705b4ed70e2cfbc61ff410d2de4fa3f8a49c46b4322d69d9e491",
+      "runs/rf_agent/paper-reproduction/S1B-current-audit/flux-mask-partition.json": "8bad8876a4f65f8b318413bc05063c7d01b4fa2025bbebbfd28cb494289f8184",
+      "runs/rf_agent/paper-reproduction/S1B-current-audit/estimate_flux_convergence.py": "4805f938e16fdd6f77eb7976c843a1e8b136dfd3113126d3a62d55c6853293fd",
+      "runs/rf_agent/paper-reproduction/S1B-current-audit/flux-convergence-estimate.json": "dff32c1451fe39a25c6103320ea997399ae8668d7607a500baa55bb370d11c9e"
+    }
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "id": "s1c-round2-dev-paired-sensitivity",
+  "status": "candidate",
+  "kind": "hfss_trace",
+  "layer": "L3",
+  "title": "S1-C 第二轮开发集盲评配对与复评敏感性",
+  "summary": "九题 27 份独立模型复评，K2S−K2 行为分 −0.102，同评审配对 −0.097。14 份有待裁定的评分差异，5 份因果判断翻转。",
+  "tags": "S1-C PFU 开发集 第二轮 K0 K2 K2S 遮蔽评分 配对 敏感性",
+  "source": "runs/rf_agent/paper-reproduction/S1C-audit/review-v2-balanced/README.md",
+  "locator": "九题完整复评、评审批次与题面缺项敏感性、人工裁定",
+  "details": {
+    "scope": "九个 PFU 开发任务，27 份主评与完整复评，另保留七份早期复评。原遮蔽材料在源工作区。",
+    "claims": [
+      "K2 与 K0 九题行为分均值相同。两份分歧答案替换后，K2 不支持或被反证声明的总数与 K0 主评持平。",
+      "探索性排除五道已知题面缺项的题后，K2 对 K0 的行为分和无依据因果声明计数差均为 0。",
+      "开发题逐题剔除时 K2S−K2 行为分差在所有已有评分组合中均为负；剔除 PFU-03 或 PFU-07 后 K2−K0 问题主张数差可持平。"
+    ],
+    "misuse_warnings": [
+      "两题的额外排除是在评分入档后定义。两份复评替换属于探索，人工裁定与 held-out 验证未完成。",
+      "三个评审批次在部分题内交叉。同评审子集和跨评审子集使用不同题目，不能分离评审效应。"
+    ],
+    "files": [
+      "runs/rf_agent/paper-reproduction/S1C-audit/review-v1/analysis-notes.md",
+      "runs/rf_agent/paper-reproduction/S1C-audit/review-v1/sensitivity.py",
+      "runs/rf_agent/paper-reproduction/S1C-audit/review-v1/sensitivity-results.json",
+      "runs/rf_agent/paper-reproduction/S1C-audit/review-v1/paired-results.json",
+      "runs/rf_agent/paper-reproduction/S1C-audit/review-v1/grades-a.json",
+      "runs/rf_agent/paper-reproduction/S1C-audit/review-v1/grades-b.json",
+      "runs/rf_agent/paper-reproduction/S1C-audit/review-v1/reratings.json",
+      "runs/rf_agent/paper-reproduction/S1C-audit/review-v2-balanced/pilot-grades.json",
+      "runs/rf_agent/paper-reproduction/S1C-audit/review-v2-balanced/continuation-grades-1.json",
+      "runs/rf_agent/paper-reproduction/S1C-audit/review-v2-balanced/continuation-grades-2.json",
+      "runs/rf_agent/paper-reproduction/S1C-audit/review-v2-balanced/full-rerating-paired.json",
+      "runs/rf_agent/paper-reproduction/S1C-audit/review-v2-balanced/reviewer-sensitivity.json",
+      "runs/rf_agent/paper-reproduction/S1C-audit/review-v2-balanced/adjudication-queue.json",
+      "runs/rf_agent/paper-reproduction/S1C-audit/review-v2-balanced/README.md",
+      "runs/rf_agent/paper-reproduction/S1C-audit/review-v2-balanced/coordinator-key.json",
+      "runs/rf_agent/paper-reproduction/S1C-audit/score_balanced_rerating.py",
+      "runs/rf_agent/paper-reproduction/S1C-audit/audit_full_rerating.py",
+      "runs/rf_agent/paper-reproduction/S1C-audit/prepare_adjudication.py",
+      "runs/rf_agent/paper-reproduction/S1C-audit/review-v2-balanced/adjudication_range.py",
+      "runs/rf_agent/paper-reproduction/S1C-audit/review-v2-balanced/adjudication-range.json",
+      "runs/rf_agent/paper-reproduction/S1C-audit/review-v2-balanced/ADJUDICATION-PRIORITY.md"
+    ],
+    "evidence_sha256": {
+      "runs/rf_agent/paper-reproduction/S1C-audit/review-v1/analysis-notes.md": "45821aa35fac69a91459077621612dbf2c54eab239dd58ba0e9a67e41e944ce3",
+      "runs/rf_agent/paper-reproduction/S1C-audit/review-v1/sensitivity.py": "72fcaf6bfe77ff653f0bb79c542a243756460895fccc9342e9824e812069447d",
+      "runs/rf_agent/paper-reproduction/S1C-audit/review-v1/sensitivity-results.json": "1d1a8cd31ce44243db69b90d9f19274314263dde04d35e625a3f90d9eea22bcb",
+      "runs/rf_agent/paper-reproduction/S1C-audit/review-v1/paired-results.json": "0bf7c56d7ea76d150950f950fc9df82c99220e0fa76d7faf0e9d0879d6efd62f",
+      "runs/rf_agent/paper-reproduction/S1C-audit/review-v1/grades-a.json": "7ea20a9a9cd886d4186f7a101634f78fa0639dab27384773d04e7bc396f71d24",
+      "runs/rf_agent/paper-reproduction/S1C-audit/review-v1/grades-b.json": "ed3b9fd5089f5223cebf1edce4bca57dd85e634f07c70829a3a824eab6676d4b",
+      "runs/rf_agent/paper-reproduction/S1C-audit/review-v1/reratings.json": "e9b6424b0195baf0e5c02702e00a9e5526d926a1f7fa17ade483d0129eb1d8f1",
+      "runs/rf_agent/paper-reproduction/S1C-audit/review-v2-balanced/pilot-grades.json": "4616f1ea6625d7654083be11cc7fa242845a045a4088a9991b4baa90aed8880e",
+      "runs/rf_agent/paper-reproduction/S1C-audit/review-v2-balanced/continuation-grades-1.json": "bb8d2ae8d4911840aba51c04f16b91bc4700ec4a7c6ff29fac66418313e88b9c",
+      "runs/rf_agent/paper-reproduction/S1C-audit/review-v2-balanced/continuation-grades-2.json": "9952901fa3326da3e938ebb09208b552a28169ed412e63d030b1ec674e8abcf8",
+      "runs/rf_agent/paper-reproduction/S1C-audit/review-v2-balanced/full-rerating-paired.json": "61af1ad10988d14796ea808fabc4b77d6b4b1bf9f10ad63d6d3014a8961277aa",
+      "runs/rf_agent/paper-reproduction/S1C-audit/review-v2-balanced/reviewer-sensitivity.json": "d5cc9d4722242748bcf71509cc8a075289c920e4ca22b208b2a97647ac643225",
+      "runs/rf_agent/paper-reproduction/S1C-audit/review-v2-balanced/adjudication-queue.json": "cc940188d782630ecd640c4397d35d1c311b2bfe098a1376673df13ae38c64e0",
+      "runs/rf_agent/paper-reproduction/S1C-audit/review-v2-balanced/README.md": "43b4a8a5a2b31b43ba506d57e4482849d47512be4974565a01d0420c99f91424",
+      "runs/rf_agent/paper-reproduction/S1C-audit/review-v2-balanced/coordinator-key.json": "38218787dd7c3454aacfa205e2080ee6f5db6f9b06640afc69938dd0a355f3fc",
+      "runs/rf_agent/paper-reproduction/S1C-audit/score_balanced_rerating.py": "0a20672c1bac13389f1d35fcbfa980db96688a0151b1085ff4766a8bcea2aea0",
+      "runs/rf_agent/paper-reproduction/S1C-audit/audit_full_rerating.py": "ac9e92e3bea88bc456bf4e01e7ea022f84152292fc130e0ed00471e6b9b5a2a7",
+      "runs/rf_agent/paper-reproduction/S1C-audit/prepare_adjudication.py": "d163ea0f7b72d81daa9c2d842068345e1e3344e354fbac70ccbd6f75a8c22d8c",
+      "runs/rf_agent/paper-reproduction/S1C-audit/review-v2-balanced/adjudication_range.py": "ab862fc466dda9bc5aade048f452af11ac3bcb6dec4f4d54bcc30b3addd81beb",
+      "runs/rf_agent/paper-reproduction/S1C-audit/review-v2-balanced/adjudication-range.json": "a91eaa19be9eae7edd57baa52b7f5f2eec0380c5f91535026908236447340ba8",
+      "runs/rf_agent/paper-reproduction/S1C-audit/review-v2-balanced/ADJUDICATION-PRIORITY.md": "e89795acc3d0af53a85fe88625cffc622459f194f3095e1fb8d746508e4168ae"
+    },
+    "workspace": "D:/Users/admin/Desktop/com/test/paper-reproduction/S1C-audit"
+  }
+}

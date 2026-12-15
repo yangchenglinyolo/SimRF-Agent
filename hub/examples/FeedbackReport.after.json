@@ -1,0 +1,48 @@
+{
+  "schema_version": "0.1.0",
+  "id": "demo-feedback-after",
+  "data_origin": "synthetic",
+  "source_ref": "local_analytic_mock_not_HFSS",
+  "design_id": "demo-coupler-001",
+  "result_id": "demo-result-after",
+  "verified_by": "demo-analytic-metrics-v0.1",
+  "pvs": 1.0,
+  "all_constraints_passed": true,
+  "metrics": [
+    {
+      "metric": "s11_db",
+      "worst_value": -36.4781748,
+      "threshold": -15,
+      "unit": "dB",
+      "passed": true,
+      "violation": 0
+    },
+    {
+      "metric": "s41_db",
+      "worst_value": -320.0,
+      "threshold": -15,
+      "unit": "dB",
+      "passed": true,
+      "violation": 0
+    },
+    {
+      "metric": "amplitude_imbalance_db",
+      "worst_value": 0.0,
+      "threshold": 1,
+      "unit": "dB",
+      "passed": true,
+      "violation": 0
+    },
+    {
+      "metric": "quadrature_error_deg",
+      "worst_value": 0.0,
+      "threshold": 5,
+      "unit": "deg",
+      "passed": true,
+      "violation": 0
+    }
+  ],
+  "diagnoses": [],
+  "proposed_actions": [],
+  "notes": "PVS normalization is an intentionally simple demonstration, not the final scientific definition."
+}

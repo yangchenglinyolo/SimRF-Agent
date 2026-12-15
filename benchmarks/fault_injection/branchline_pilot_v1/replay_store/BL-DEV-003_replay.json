@@ -1,0 +1,33 @@
+{
+  "task_id": "BL-DEV-003",
+  "baseline": {
+    "model_path": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\j_e03ff90e88c047d89f_r1\\coupler.aedt",
+    "model_sha256": "a40eaf4b0eb2406791af1e7f16a27167dd7ce1ad000be417f9d10772e2a10f48",
+    "touchstone_path": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\j_e03ff90e88c047d89f_r1\\coupler.s4p",
+    "touchstone_sha256": "b26a741f1bbfe0f574856f114f667e3de423c75ee2f9f23f425701d9c9221a84",
+    "geometry_ir": {
+      "design_id": "RF_AGENT_BRANCHLINE",
+      "revision": 7,
+      "topology": "single_section_microstrip_branchline",
+      "units": "mm",
+      "parameters": {
+        "series_width_mm": 2.1,
+        "shunt_width_mm": 1.2,
+        "arm_length_mm": 13.9,
+        "feed_width_mm": 0.8,
+        "feed_length_mm": 26.0
+      }
+    },
+    "convergence": {
+      "file": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\j_e03ff90e88c047d89f_r1\\convergence.prop",
+      "converged": true,
+      "passes": 12,
+      "delta_s": 0.015811,
+      "target": 0.02,
+      "consecutive": 2,
+      "required_consecutive": 2,
+      "gate_passed": true
+    }
+  },
+  "interventions": {}
+}

@@ -1,0 +1,51 @@
+{
+  "id": "dual35-method-bilateral-match-b-bias",
+  "layer": "L2",
+  "kind": "method",
+  "status": "published",
+  "source": "runs/rf_agent/dual-hybrid-35/high_B_control/result.json",
+  "title": "双端口匹配上界与固定电阻支路的单偏压诊断",
+  "tags": "无源器件 调幅 两端口 匹配上界 负载 单变量 B偏压 电阻邻域能流",
+  "summary": "从完整加载两端口区分外接匹配余量与内部功率分配，保持 A、铜形和固定电阻，独立改变 B 偏压。",
+  "locator": "已求解高档两端口、未加载六端口、独立 ADS 原理图和数据集、冻结筛选与逐轮核验",
+  "details": {
+    "topic": "passive_rf",
+    "scope": "严格耗散的等实参考阻抗两端口。示例为重新分配码表的高档码 2，功率按 1 W 入射归一化。",
+    "principle": "先计算双边同时共轭匹配上限，代回完整传输功率式验证，再用场量提出内部单变量对照。",
+    "initialize": "冻结偏压、失败频率、器件模型和两端口参考面。保存原始负载下的整板 S2P。",
+    "geometry": "裸板六端口与完整加载两端口分别留档，两只固定电阻和两条 A 支路保持一致。",
+    "validation": "粗细网格各复算一对 B 偏压，单独判断输出与电阻邻域净通量的符号，端口通量用 S2P 校验。",
+    "repair": "通过验证的方向用于后续完整码表复验。未分辨时保留经验区间并核查场积分与网格。",
+    "core_project": "runs/rf_agent/dual-hybrid-35/high_B_control/board.aedt",
+    "bias_discrimination": {
+      "reference_case": "dual35-intact-tandem-high-power-anchor",
+      "registration": "runs/rf_agent/dual-hybrid-35/high_B_control/protocol.json",
+      "core": "runs/rf_agent/dual-hybrid-35/high_B_control/board.s6p",
+      "signals": "runs/rf_agent/dual-hybrid-35/high_B_control/signals.npz",
+      "curve": "runs/rf_agent/dual-hybrid-35/high_B_control/selected_curve.json",
+      "netlist": "runs/rf_agent/dual-hybrid-35/high_B_control/ads/generated.net",
+      "dataset": "runs/rf_agent/dual-hybrid-35/high_B_control/ads/intact_high02_B_bias_control.ds"
+    },
+    "files": [
+      "runs/rf_agent/dual-hybrid-35/high_B_control/ads/generated.net",
+      "runs/rf_agent/dual-hybrid-35/high_B_control/ads/intact_high02_B_bias_control.ds",
+      "runs/rf_agent/dual-hybrid-35/high_B_control/board.aedt",
+      "runs/rf_agent/dual-hybrid-35/high_B_control/board.s6p",
+      "runs/rf_agent/dual-hybrid-35/high_B_control/bound_mcp.json",
+      "runs/rf_agent/dual-hybrid-35/high_B_control/methods/b_bias_diagnosis.py",
+      "runs/rf_agent/dual-hybrid-35/high_B_control/methods/device_models.py",
+      "runs/rf_agent/dual-hybrid-35/high_B_control/methods/driver_at_registration.py",
+      "runs/rf_agent/dual-hybrid-35/high_B_control/methods/tandem_B_bias_screen.py",
+      "runs/rf_agent/dual-hybrid-35/high_B_control/methods/tandem_power_controls_mcp.py",
+      "runs/rf_agent/dual-hybrid-35/high_B_control/methods/two_port_matching.py",
+      "runs/rf_agent/dual-hybrid-35/high_B_control/power_field_mcp.json",
+      "runs/rf_agent/dual-hybrid-35/high_B_control/protocol.json",
+      "runs/rf_agent/dual-hybrid-35/high_B_control/result.json",
+      "runs/rf_agent/dual-hybrid-35/high_B_control/selected_curve.json",
+      "runs/rf_agent/dual-hybrid-35/high_B_control/signals.npz",
+      "runs/rf_agent/dual-hybrid-35/tandem_em/high02/direct.s2p",
+      "runs/rf_agent/dual-hybrid-35/tandem_em/high02/loaded.aedt",
+      "runs/rf_agent/dual-hybrid-35/tandem_em/high02/native.s2p"
+    ]
+  }
+}

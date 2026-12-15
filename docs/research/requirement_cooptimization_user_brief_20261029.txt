@@ -1,0 +1,661 @@
+# RFDesignBench v0.3.2：整机指标分配与跨模块协同优化
+
+核心方案：Requirement Allocation + Interface-Aware Co-Optimization + System-Level Verification
+
+这部分应该是 RFDesignBench 自动系统设计的第二个核心引擎，紧接在“自动架构拆解”之后。
+
+前一个模块回答：
+
+> 整个相控阵需要拆成哪些子模块？它们如何连接？
+
+这一模块需要进一步回答：
+
+> 整机只有一个损耗、幅相、隔离和尺寸要求，应该给每个功分器、移相器、天线、层间过渡分配什么指标？如果某个模块不能达标，能否让其他模块补偿，而不是直接判定设计失败？
+
+我建议不要采用简单的平均分配，而是建立一个物理模型驱动、可以动态重新分配预算的层级协同优化系统。
+
+## 一、先确定四个关键原则
+
+根据上传的 v0.3.1 统一架构，目前 `RequirementBudget` 已在设计中，但独立契约尚未实现。跨模块网络集成、阵列场分析和自动分解也尚未实现。
+
+RFDesignBench_统一架构设计_v0.3.1.md
+
+
+
+因此，下述内容是针对 v0.3.2 的新增算法设计，并非现有程序已经具备的能力。
+
+| 整机指标       | 能否简单分配给模块？  | 推荐处理方式                 |
+| ---------- | ----------- | ---------------------- |
+| 额外插入损耗     | 有条件可以       | 先用分路径损耗预算，最终用复数 S 网络检查 |
+| 相位误差、幅度不平衡 | 可分配误差裕量     | 用复数激励和阵列指标联合验证         |
+| 隔离度        | 通常不能直接分配 dB | 使用耦合路径、复数多端口 S 矩阵      |
+| PCB 尺寸和层叠  | 不能简单相加      | 几何布局、区域约束和制造规则         |
+
+最重要的原则是：
+
+局部指标是为了指导模块设计的工程合同，不是整机性能的数学替代品。
+
+某个功分器 S11 很好、移相器 RMS 相位误差很小、过孔 S21 很好，并不自动意味着整个阵列满足扫描增益、副瓣、隔离和匹配要求。
+
+## 二、以 4×4 相控阵为例，建立完整指标分配体系
+
+假设设计一套 4×4 无源馈电相控阵，采用阵元级 2-bit 移相控制。
+
+L0 · 相控阵整机指标
+
+增益 · 方向图 · 损耗 · 幅相 · 隔离 · 尺寸
+
+馈电网络
+
+分配损耗、幅相一致性、匹配
+
+移相器网络
+
+状态插损、相位精度、状态耦合
+
+接口与层间过渡
+
+寄生损耗、回流、匹配、耦合
+
+辐射阵列
+
+增益、互耦、扫描、极化
+
+System Co-Optimizer
+
+实时比较各模块的性能、误差裕量、敏感度及修改成本；决定局部优化还是跨模块重新分配指标。
+
+### 2.1 给出一组示例系统要求
+
+以下数值是为了演示分配算法而设定的研究算例，不是你的项目已经冻结的真实指标。
+
+| 整机指标       | 示例目标          | 约束           |
+| ---------- | ------------- | ------------ |
+| 工作频率       | 3.4–3.6 GHz   | 硬约束          |
+| 最大扫描角      | ±30°          | 硬约束          |
+| 馈电链路额外损耗   | ≤2.0 dB       | 硬约束          |
+| 非量化附加相位误差  | 每路径 ≤12°      | 初始局部设计合同     |
+| 2-bit 相位量化 | 4 个理想相位等级     | 架构限制         |
+| 指定端口间隔离度   | ≥20 dB        | 示例目标，需明确定义端口 |
+| PCB 外形     | 200×200 mm 以内 | 示例几何约束       |
+| 副瓣电平       | ≤−15 dB       | 整机方向图约束      |
+
+需要特别注意：2-bit 移相器的理想相邻相位等级差为 90°。采用最近邻量化时，最坏量化误差可以达到 45°。因此，12° 只能作为扣除理想量化后、相对于目标状态的附加误差合同，不能直接解释成任意连续扫描指令的总相位误差上限。
+
+副瓣、指向误差、扫描损耗等性能必须在离散控制状态和实际网络条件下重新计算。
+
+## 三、损耗指标：从整机到每条传输路径
+
+对于理想均匀 1→16 功分网络，每一路输出功率占总输入功率的 \\(1/16\\)，理想输出传输系数为：
+
+\\[ 20\log\_{10}|S\_{m1}|=-12.04\ \mathrm{dB} \\]
+
+这里的 12.04 dB 是理想功率分配造成的每路传输下降，不能直接作为额外耗散损耗。
+
+如果系统允许额外损耗 2 dB，那么初步规划可以给出如下预算。
+
+单条典型馈电路径的额外损耗预算
+
+0.6
+
+0.8
+
+0.15
+
+0.2
+
+0.25
+
+四级功分网络
+
+0.60 dB
+
+移相器
+
+0.80 dB
+
+层间过渡
+
+0.15 dB
+
+传输线与弯折
+
+0.20 dB
+
+系统预留
+
+0.25 dB
+
+预算总额\
+2.00 dB
+
+仅用于匹配良好且损耗定义一致时的初步规划；完整反射、多路径和互载必须由实际复数网络模型复核。
+
+假设四级功分网络每级都采用相同结构，则可以提出：
+
+\\[ L\_{\mathrm{divider,stage}}\leq \frac{0.60}{4}=0.15\ \mathrm{dB} \\]
+
+这个 0.15 dB 应理解为在规定终端、频率和功率归一条件下，超出理想二路功率分配的单级附加损耗目标。
+
+这就是自动分配的第一步：把整机总预算沿实际信号路径传递到叶模块。
+
+但不应该固定平均分配。如果某一级设计面积受限、弯折较多，可能需要更宽松的损耗预算；布线短、结构简单的级则承担更多优化责任。
+
+因此，最终应该求解：
+
+\\[ \begin{aligned} \min\_{\mathbf b,\mathbf x}\quad& C\_{\mathrm{design}}(\mathbf x,\mathbf b)\\\ \mathrm{s.t.}\quad& \sum\_{i\in p}b_i + b\_{\mathrm{reserve}} \leq L\_{\max},\quad \forall p\\\ & L_i(\mathbf x_i)\leq b_i\\\ &\mathbf x_i\in\mathcal X_i \end{aligned} \\]
+
+其中 \\(p\\) 是每条馈电路径，\\(b_i\\) 是模块分配预算，\\(\mathbf x_i\\) 是模块几何和电路参数。
+
+这仍然只是局部预算规划模型。整机验收必须进一步满足：
+
+\\[ L\_{\mathrm{system}}= F_L\bigl(S_1,S_2,\ldots,S_n,\text{connections}\bigr) \leq L\_{\max} \\]
+
+\\(F_L\\) 应从系统级复数多端口网络与规定的功率参考定义计算，而不是从近似预算公式中直接得出。
+
+## 四、幅相指标：不能只给每个移相器一个 RMS 误差指标
+
+对相控阵而言，决定方向图的是所有阵元的实际复数激励分布。
+
+设第 \\(m\\) 个阵元的实际激励为：
+
+\\[ w_m(f,\mathbf c,\mathbf x) =A_m(f,\mathbf c,\mathbf x) e^{j\phi_m(f,\mathbf c,\mathbf x)} \\]
+
+其中 \\(\mathbf c\\) 表示移相器控制码组合，\\(\mathbf x\\) 表示各模块设计参数。
+
+系统需要分配的不只是移相器的相位误差，还包括馈网电长度不平衡、过渡寄生相移、状态相关插损和阵元互载等。
+
+### 4.1 将总误差分解为不同来源
+
+在已经定义相同参考面和相位基准、且采用近似级联模型时，可以写：
+
+\\[ \Delta\phi_m \approx \Delta\phi\_{m,\mathrm{feed}} +\Delta\phi\_{m,\mathrm{phase}} +\Delta\phi\_{m,\mathrm{transition}} +\Delta\phi\_{m,\mathrm{routing}} \\]
+
+严格的最终相位则应从整机复数传输响应提取。
+
+例如，对于某个固定控制状态，希望附加相位误差不超过 12°，可先分配：
+
+| 误差来源     | 示例允许值 |
+| -------- | ----- |
+| 馈网路径不平衡  | 4°    |
+| 移相器状态误差  | 4°    |
+| 层间过渡差异   | 2°    |
+| 布线与弯折    | 2°    |
+| 合计保守误差上界 | 12°   |
+
+这里用绝对值上界相加作为保守规划。只有在误差近似独立、零均值且具有可靠统计模型时，才可以研究 RSS 方和根或概率分配。不能把相关的系统性误差当成独立随机误差。
+
+### 4.2 真正的整机约束应该这样定义
+
+阵列的附加相位误差应去掉不影响方向图的共同相位：
+
+\\[ e\_{\phi,m}= \operatorname{wrap}\left( \arg w_m-\arg w_m^\star-\phi_0 \right) \\]
+
+其中 \\(w_m^\star\\) 是目标离散控制状态下的理想激励，\\(\phi_0\\) 是选定的共同相位参考。
+
+例如，整机合同可以定义：
+
+\\[ \min\_{\phi_0} \max_m|e\_{\phi,m}|\leq12^\circ \\]
+
+这与各模块内部的 RMS 相位误差并不等价。
+
+同时，理想 2-bit 量化本身的误差还必须单独进入波束性能计算。即使上式成立，也不能自动证明整机指向误差或 SLL 满足要求。
+
+### 4.3 幅度指标也应按相对激励分配
+
+对路径 \\(m\\)，定义归一化后的幅度误差，例如：
+
+\\[ e\_{A,m}= 20\log\_{10}\left( \frac{|w_m|}{|w_m^\star|} \right)-a_0 \\]
+
+其中 \\(a_0\\) 是共同幅度偏差，按照事先冻结的归一化方式计算。
+
+这样可以区分两个问题：
+
+- 所有阵元同时衰减：主要影响效率、增益及功率预算。
+- 不同阵元衰减不一致：可能改变幅度加权、主瓣宽度和副瓣。
+
+因此建议输出两类不同指标：`common_path_loss` 和 `relative_amplitude_error`，避免把二者混成一个“幅度误差”。
+
+### 4.4 相控阵的最终约束必须落到方向图
+
+如果具备相同激励、终端及相位归一条件下的复数 Embedded Element Fields，则可以计算：
+
+\\[ \mathbf E(\theta,\varphi;f)= \sum\_{m=1}^{N} a_m(f,\mathbf c) \mathbf E_m^{\mathrm{emb}}(\theta,\varphi;f) \\]
+
+这里 \\(\mathbf E_m^{\mathrm{emb}}\\) 已经包含对应阵元位置及其阵列环境的场信息，不能再无条件重复施加位置相位因子。
+
+整机优化器据此约束：
+
+\\[ G\_{\mathrm{realized}}\geq G\_{\min} \\]
+
+\\[ SLL\leq SLL\_{\max} \\]
+
+\\[ |\theta\_{\mathrm{point}}-\theta\_{\mathrm{target}}| \leq \Delta\theta\_{\max} \\]
+
+这些应对指定频点、扫描方向及控制状态集合进行验证。HFSS 官方文档也指出，对于存在显著互耦的有限阵列，用孤立阵元方向图直接乘阵因子可能产生错误结论。
+
+[image](https://www.google.com/s2/favicons?domain=https://ansyshelp.ansys.com\&sz=32)
+
+Ansys Help
+
+
+
+## 五、隔离度：必须使用整个连接网络，而不是分配 dB
+
+这是指标分配中最容易出错的一项。
+
+假设整机要求两个指定端口之间隔离度不低于 20 dB：
+
+\\[ I\_{ij}=-20\log\_{10}|S\_{ij}| \geq20\ \mathrm{dB} \\]
+
+等价于：
+
+\\[ |S\_{ij}|\leq0.1 \\]
+
+这里必须明确端口编号、其余端口终端、频率、波定义以及测量参考面。
+
+不能采用：
+
+\\[ I\_{\mathrm{system}}= I\_{\mathrm{divider}}+ I\_{\mathrm{phase}}+ I\_{\mathrm{via}} \\]
+
+因为隔离度不是这样逐模块累加的。
+
+多个泄漏路径可能在接收端相干叠加：
+
+\\[ S\_{ij}^{\mathrm{eff}} \approx \sum\_{k=1}^{K} A_k e^{j\psi_k} \\]
+
+不同路径可能相长或相消，且路径系数还可能受到多次反射影响。因此，该式仅是泄漏机理的简化示意。
+
+### 推荐做法
+
+第一层采用局部隔离目标，例如限制某个功分器输出端口间的 \\(S\_{23}\\)。
+
+第二层组合完整复数网络，计算指定系统端口间的 \\(S\_{ij}^{\mathrm{eff}}\\)。
+
+第三层检查层间过渡、公共地、平行走线或阵列空间互耦是否引入网络模型没有捕获的额外通道。
+
+必要时升级到联合 HFSS 求解。
+
+网络组合可以使用已讨论的消元关系：
+
+\\[ S\_{\mathrm{eff}}= S\_{ee}+ S\_{ei}C(I-S\_{ii}C)^{-1}S\_{ie} \\]
+
+前提是连接边界的模式、参考阻抗、参考面和频率数据兼容，且模型能够代表实际耦合。不能通过 S 参数后处理替代缺失的物理过渡结构。
+
+在工程上，隔离预算应当采用“局部耦合约束 + 系统复数网络验证 + 必要的联合 EM 修正”，而不是采用一个可加的标量预算。
+
+## 六、PCB 尺寸：改为几何区域分配和布局协商
+
+尺寸约束也不应简单分配成：
+
+“功分器 50 mm、移相器 30 mm、过渡 10 mm”。
+
+一块 200×200 mm PCB 的面积虽然是 \\(40{,}000\ \mathrm{mm}^2\\)，但并不意味着子模块面积相加小于这一数值就能完成布局。
+
+还需要满足走线宽度、相邻线隔离、阵元间距、过孔避空、接地围栏、固定孔、器件布置及制造间距等条件。
+
+推荐引入 `GeometryEnvelope`，为每个模块记录占用区域、禁止占用区域、端口锚点、允许旋转和布线通道。
+
+以模块 \\(i\\) 和 \\(j\\) 为例，基本要求为：
+
+\\[ \operatorname{Interior}(R_i)\cap \operatorname{Interior}(R_j)=\varnothing \\]
+
+这里 \\(R_i,R_j\\) 是实体布局区域或经过适当扩张的 DRC 占用区域；对于被明确允许的跨层重叠、过孔连接和共享接地等情况，应有额外的几何关系约束。
+
+系统优化器可以选择牺牲部分走线长度以改善隔离，也可以增加局部屏蔽占地来降低耦合，但不能违反阵元间距或固定板框。
+
+尺寸、损耗和隔离天然是耦合优化问题。 例如缩短传输线通常有利于减少导体损耗，但未必有利于相邻通道的隔离和布局。
+
+## 七、最关键的算法：Master–Local–Integration 协同优化
+
+建议建立三级优化机制，而不是用一个 Agent 同时修改所有几何参数。
+
+Master Optimizer · 整机协调器
+
+冻结整机目标、分配局部预算、协调设计冲突
+
+馈电网络优化器
+
+局部参数、可行范围、性能与成本
+
+移相器优化器
+
+局部参数、可行范围、性能与成本
+
+过渡结构优化器
+
+局部参数、可行范围、性能与成本
+
+阵列/布局优化器
+
+局部参数、可行范围、性能与成本
+
+Integration Evaluator
+
+多端口网络 · 实际复数幅相 · 阵列场 · 3D EM
+
+PVDA + Budget Reallocator
+
+约束冲突分析、灵敏度评估、主动干预、预算重新分配
+
+### 7.1 统一优化模型
+
+定义：
+
+\\[ \mathbf x= [\mathbf x\_{\mathrm{feed}}, \mathbf x\_{\mathrm{phase}}, \mathbf x\_{\mathrm{interface}}, \mathbf x\_{\mathrm{antenna}}] \\]
+
+分别表示功分网络、移相器、过渡和辐射阵列的设计参数。
+
+系统的总体性能向量为：
+
+\\[ \mathbf y= F\_{\mathrm{system}} (\mathbf x,\mathbf c,f,\boldsymbol\theta,\boldsymbol\xi) \\]
+
+其中：
+
+- \\(\mathbf c\\)：离散移相控制状态；
+- \\(f\\)：频率；
+- \\(\boldsymbol\theta\\)：扫描或方向图评价工况；
+- \\(\boldsymbol\xi\\)：制造公差、材料及其他不确定参数。
+
+完整问题可以写为：
+
+\\[ \begin{aligned} \min\_{\mathbf x,\mathbf b,\mathbf a}\quad& C\_{\mathrm{hardware}}+ \lambda C\_{\mathrm{design}}\\\ \mathrm{s.t.}\quad& g_k\\!\left( F\_{\mathrm{system}}(\mathbf x,\mathbf c,f,\boldsymbol\theta,\boldsymbol\xi) \right)\leq0\\\ &\forall(f,\mathbf c,\boldsymbol\theta,\boldsymbol\xi)\in\Omega_k\\\ &g\_{i,\mathrm{local}}(\mathbf x_i;\mathbf b_i)\leq0\\\ &h\_{\mathrm{interface}}(\mathbf x,\mathbf a)=0\\\ &\mathbf x_i\in\mathcal X_i,\quad \mathbf a\in\mathcal A \end{aligned} \\]
+
+其中 \\(\mathbf b\\) 是可协商的局部指标预算，\\(\mathbf a\\) 是离散架构、连接或布局选择。实际应区分允许变化的工况与固定的设计环境，不能让优化器通过改变冻结材料或工作频带来满足约束。
+
+这属于混合离散—连续、非凸、昂贵黑箱的优化问题，不能假设直接使用梯度法就一定能得到全局最优解。
+
+### 7.2 上层分配，下层求解
+
+首先由 Master 给每个模块分配预算：
+
+\\[ \mathbf b_i^{(k)} \\]
+
+然后模块优化器在自己的参数域内求解：
+
+\\[ \mathbf x_i^{(k)}= \arg\min\_{\mathbf x_i\in\mathcal X_i} f_i(\mathbf x_i;\mathbf b_i^{(k)}) \\]
+
+模块返回的不应只有一个最优设计，还应该包括它在多个预算条件下的可行性和设计代价。
+
+例如移相器可以返回：
+
+| 方案 | 额外插损    | 附加相位误差 | 面积      |
+| -- | ------- | ------ | ------- |
+| A  | 0.65 dB | 6°     | 160 mm² |
+| B  | 0.80 dB | 4°     | 190 mm² |
+| C  | 1.00 dB | 2°     | 250 mm² |
+
+以上为说明 Pareto 权衡的假设数据，不是 ADS/HFSS 实测或仿真结果。
+
+Master 就可以根据实际整机瓶颈选择不同方案，而不是始终要求移相器同时实现最低损耗、最小相位误差和最小面积。
+
+### 7.3 跨模块联合验证
+
+Integration Evaluator 把局部设计与接口模型组合起来。
+
+对于可以可靠分离的子网络，可以先使用 S 参数级联，计算实际幅相和指定端口隔离。[scikit-rf Circuit](https://scikit-rf.readthedocs.io/en/latest/tutorials/Circuit.html?utm_source=chatgpt.com) 已提供任意拓扑多端口网络的组合能力，可作为首批实现参考。
+
+[image](https://www.google.com/s2/favicons?domain=https://scikit-rf.readthedocs.io\&sz=32)
+
+scikit-rf Documentation
+
+
+
+对于存在明显共享地、回流路径或近场耦合的区域，则应该创建 `JointEMRegion`，进行局部或系统级 HFSS 验证。
+
+## 八、动态重新分配：如何处理模块之间的指标冲突
+
+这是协同优化相比固定分配最有价值的能力。
+
+假设系统第一轮按照前面的 2.0 dB 预算进行设计。
+
+局部 HFSS 结果发现：层间过渡的额外损耗为 0.27 dB，超过分配给它的 0.15 dB。
+
+传统做法会要求过渡优化器继续降低 0.12 dB，可能需要增大过渡结构或增加匹配段，进而影响整机布局。
+
+但如果移相器的实际额外损耗只有 0.62 dB，低于其分配的 0.80 dB，系统就有重新协商预算的空间。
+
+动态预算重新分配示例
+
+| 模块     | 原预算  | 新预算  |
+| ------ | ---- | ---- |
+| 馈网     | 0.60 | 0.60 |
+| 移相器    | 0.80 | 0.68 |
+| 过渡     | 0.15 | 0.27 |
+| 布线     | 0.20 | 0.20 |
+| 预留     | 0.25 | 0.25 |
+| 总计（dB） | 2.00 | 2.00 |
+
+假设性预算谈判示例。新局部预算成立，不代表整机已经通过；仍须进行真实网络及工况复核。
+
+这样，Master 就可以决定：不再强制要求过渡达到最初的 0.15 dB，而允许它达到 0.27 dB，同时将移相器的预算收紧至 0.68 dB。
+
+但这种调整需要满足几个条件：移相器在完整频带、控制状态和相关路径上都有足够裕量；增加过渡损耗不会造成无法接受的幅度不一致；原来规定的系统硬门限和验收工况不变。
+
+如果过渡结构改善损耗却使相位误差增加 5°，则可能需要重新调整移相器的相位预算。这就是跨指标协调，而非简单转移一个数字。
+
+### 8.1 进一步引入灵敏度矩阵
+
+建议新增 `SystemSensitivityAnalyzer`，描述模块参数变化对整机约束的影响：
+
+\\[ J\_{kj}= \frac{\partial g_k}{\partial x_j} \\]
+
+例如：
+
+| 可调整参数    | 额外损耗    | 相位误差 | 隔离   | 面积   |
+| -------- | ------- | ---- | ---- | ---- |
+| 功分器线宽    | 可能改善    | 可能变化 | 可能变化 | 增加   |
+| 移相器传输线长度 | 可能增加    | 显著变化 | 依结构  | 增加   |
+| 过孔反焊盘半径  | 可能改善或恶化 | 可能变化 | 可能变化 | 影响避空 |
+| 地过孔间距    | 可能变化    | 可能变化 | 显著变化 | 影响布局 |
+
+表中只是定性的设计影响，不是固定的导数符号。实际符号和大小需要在当前工作点、频段及几何条件下通过扰动获得。
+
+第一版可以采用有限差分或局部试验估计：
+
+\\[ J\_{kj}\approx \frac{g_k(\mathbf x+\Delta x_j\mathbf e_j) -g_k(\mathbf x)}{\Delta x_j} \\]
+
+对于离散拓扑选择和 2-bit 状态，应该比较有限候选，不能假装其梯度连续。
+
+系统协调器据此判断，某次 HFSS 求解能否带来足够的指标改善；数据不足时，把敏感度标记为 UNKNOWN，而不是让 Agent 虚构一个数值。
+
+### 8.2 决策应该有三个层级
+
+| 决策级别                    | 触发情况           | 操作             |
+| ----------------------- | -------------- | -------------- |
+| Local Repair            | 单模块有明显可修复问题    | 修改模块参数         |
+| Budget Reallocation     | 模块之间存在性能裕量交换空间 | 重新分配局部合同       |
+| Architecture Replanning | 当前拓扑无法满足联合要求   | 修改馈网结构、接口类型或布局 |
+
+例如，如果局部过孔始终难以实现目标相位和损耗，系统不应无限扫描过孔尺寸，而应该允许 Architecture Planner 提出其他层间连接形式。
+
+这也意味着，指标分配模块必须与自动架构拆解模块双向连接。
+
+## 九、在 v0.3.1 上新增哪些数据契约
+
+建议保留冻结的 `TaskSpec` 和现有 `SystemSpec`，另外新增 `RequirementBudgetSpec` 与 `AllocationRevision`。
+
+两者职责不同：
+
+`RequirementBudgetSpec` 记录不可擅自改变的整机指标及指标分配规则；`AllocationRevision` 记录某一轮优化实际分配给各个模块的局部预算。
+
+例如：
+
+```
+
+{
+  "schema": "rfdesignbench.requirement_budget.v0.1",
+  "system_id": "array_4x4",
+  "task_hash": "FROZEN_TASK_HASH",
+  "allocation_revision": 1,
+  "requirements": [
+    {
+      "id": "EXCESS_LOSS",
+      "metric": "excess_path_loss",
+      "unit": "dB",
+      "limit": 2.0,
+      "operator": "<=",
+      "scope": "all_required_paths",
+      "aggregation": "approximate_path_budget",
+      "frequency_GHz": [3.4, 3.6],
+      "requires_system_verification": true
+    },
+    {
+      "id": "PHASE_RESIDUAL",
+      "metric": "additional_phase_error",
+      "unit": "deg",
+      "limit": 12,
+      "operator": "<=",
+      "scope": "specified_control_states",
+      "aggregation": "conservative_error_bound",
+      "requires_system_verification": true
+    }
+  ],
+  "allocations": [
+    {
+      "requirement_id": "EXCESS_LOSS",
+      "module_id": "feed_network",
+      "max_value": 0.60,
+      "unit": "dB"
+    },
+    {
+      "requirement_id": "EXCESS_LOSS",
+      "module_id": "phase_shifter",
+      "max_value": 0.80,
+      "unit": "dB"
+    },
+    {
+      "requirement_id": "EXCESS_LOSS",
+      "module_id": "transition",
+      "max_value": 0.15,
+      "unit": "dB"
+    }
+  ],
+  "status": "PROPOSED",
+  "physics_verified": false
+}
+
+```
+
+这只是新契约的最小示意，尚未包含全部路径、控制码、频率网格、参考面、区域、软硬指标和证据引用，因此不能直接用作正式验收清单。
+
+实际开发时，每个 Allocation 还应该绑定模块版本、适用工况、局部误差定义、相关物理假设和观测证据。
+
+另外，v0.3.1 当前已有的层级契约只支持有限的参数单位集合，不能直接假定它已经支持这里的 dB 指标类型及复杂统计定义。需要增加独立的指标 schema 和验证器。
+
+HIERARCHY.md
+
+
+
+## 十、核心优化循环应该怎样实现
+
+```
+def co_optimize(system, initial_allocation, budget):    allocation = initial_allocation    for iteration in range(budget.max_iterations):        # 1. 根据当前预算生成模块设计任务        tasks = create_local_tasks(system, allocation)        # 2. 执行可并行的局部优化        candidates = solve_local_modules(            tasks,            budget=budget        )        # 3. 检查端口与接口契约、版本及物理有效性        candidates = validate_local_evidence(candidates)        # 4. 执行网络组合和必要的联合 EM        result = evaluate_integrated_system(            system,            candidates        )        # 5. 系统全部指标满足时冻结候选        if result.is_feasible_and_evidence_complete:            return freeze_for_independent_acceptance(                system, candidates, allocation            )        # 6. 诊断实际瓶颈        diagnosis = diagnose_system_violations(result)        # 7. 选择局部修复、预算重分配或重新规划        action = select_coordination_action(            diagnosis,
+```
+
+这是框架伪代码，不是已经接入现有项目的可运行程序。正式实现还必须执行仿真资源预留、取消与恢复对账、原始证据哈希验证及旧候选失效传播。
+
+系统级验收失败后，是否允许继续设计必须由冻结实验协议决定，不应该把封闭测试集当成免费的优化反馈。
+
+## 十一、优化器选型：先实现简单协调，再考虑 MDO 框架
+
+从工程实现角度，我建议分成三个成熟度阶段。
+
+| 阶段 | 算法                         | 适用范围              |
+| -- | -------------------------- | ----------------- |
+| V1 | 确定性预算分配 + 局部优化 + 整机检查      | Wilkinson、双模块接口   |
+| V2 | Pareto 候选 + 灵敏度分析 + 动态预算协商 | 1→4 馈网、过渡和 2×2 阵列 |
+| V3 | 耦合系统优化、代理模型、混合离散连续搜索       | 更复杂相控阵及联合 EM      |
+
+可参考三个现有工具：
+
+- [SciPy SLSQP](https://docs.scipy.org/doc/scipy/reference/optimize.minimize-slsqp.html?utm_source=chatgpt.com)：适合处理规模较小、连续变量且函数数值行为可控的受约束优化。
+
+  [image](https://www.google.com/s2/favicons?domain=https://docs.scipy.org\&sz=32)
+
+  SciPy v1.18.0 Manual
+
+- [OpenMDAO](https://openmdao.org/newdocs/versions/latest/?utm_source=chatgpt.com)：提供分层组件、耦合变量和多学科优化基础设施，适合后续复杂系统协同求解。
+
+  [image](https://www.google.com/s2/favicons?domain=https://openmdao.org\&sz=32)
+
+  OpenMDAO documentation
+
+- [OpenMDAO IDF 示例](https://openmdao.org/newdocs/versions/latest/features/building_blocks/components/eq_constraint_comp.html?utm_source=chatgpt.com)：展示把子系统耦合变量变成优化变量，并通过一致性等式协调的方法。
+
+  [image](https://www.google.com/s2/favicons?domain=https://openmdao.org\&sz=32)
+
+  OpenMDAO documentation
+
+
+
+对于 RFDesignBench，我建议首批先做自有的预算协调器。等到真实网络求解、HFSS 调用成本、局部灵敏度与收敛行为已经验证之后，再考虑引入更复杂的分布式优化或 MDO 框架。
+
+## 十二、这部分怎样形成 NAACL SRW 的研究实验
+
+从论文角度，单纯“把损耗从 2 dB 分配给几个模块”并不是强创新。预算分配、多学科协同和受约束优化已经存在成熟的研究基础。
+
+更值得研究的是：Agent 能否通过物理证据发现跨模块约束冲突，并提出有效的重新分配或联合修正策略。
+
+建议设计四组实验：
+
+| 方法                            | 特征                   |
+| ----------------------------- | -------------------- |
+| Fixed Allocation              | 整机预算平均或按模板固定分配，不允许调整 |
+| Greedy Local Optimization     | 各模块独立优化自身指标          |
+| Deterministic Co-Optimization | 使用确定性指标分配、网络评估与协同规则  |
+| Agent + PVDA Co-Optimization  | 允许证据驱动的诊断、干预和跨模块预算协商 |
+
+重点比较经过独立整机验收的成功率、违反约束的程度、错误接受率、实际 ADS/HFSS 求解次数及总成本。
+
+尤其要将 Deterministic Co-Optimization 作为强基线。否则即使 Agent 方法优于固定预算，也无法判断收益究竟来自 LLM 推理，还是来自普通的优化协调机制。
+
+## 十三、建议下一版实际开发任务
+
+1
+
+B1 · RequirementBudget 契约
+
+完成整机指标、局部预算、裕量、路径和证据范围的数据模型
+
+2
+
+B2 · Constraint Propagator
+
+根据连接图传播可分配指标；对隔离、方向图等非可加指标创建系统级验证任务
+
+3
+
+B3 · Local Pareto Analyzer
+
+获取模块在损耗、幅相、面积及其他约束下的可行设计集合
+
+4
+
+B4 · Integration Evaluator
+
+利用多端口复数网络及必要的联合 HFSS 计算实际整机响应
+
+5
+
+B5 · Budget Negotiator
+
+根据实际裕量和灵敏度，在冻结系统门限下重新分配局部指标
+
+6
+
+B6 · PVDA Coordinator
+
+处理不可分配的耦合、证据异常和需要重新规划架构的情况
+
+优先级应该是 B1 → B2 → B4 → B5。B3 可以先用少量预计算设计候选实现，B6 则在系统集成具有可复现数值证据后再扩展。
+
+### 最终架构关系
+
+\#chatgpt-mermaid-\_r_20p\_{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;fill:rgb(13, 13, 13);}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#chatgpt-mermaid-\_r_20p\_ .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-\_r_20p\_ .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-\_r_20p\_ .error-icon{fill:rgb(243, 243, 243);}#chatgpt-mermaid-\_r_20p\_ .error-text{fill:rgb(13, 13, 13);stroke:rgb(13, 13, 13);}#chatgpt-mermaid-\_r_20p\_ .edge-thickness-normal{stroke-width:1px;}#chatgpt-mermaid-\_r_20p\_ .edge-thickness-thick{stroke-width:3.5px;}#chatgpt-mermaid-\_r_20p\_ .edge-pattern-solid{stroke-dasharray:0;}#chatgpt-mermaid-\_r_20p\_ .edge-thickness-invisible{stroke-width:0;fill:none;}#chatgpt-mermaid-\_r_20p\_ .edge-pattern-dashed{stroke-dasharray:3;}#chatgpt-mermaid-\_r_20p\_ .edge-pattern-dotted{stroke-dasharray:2;}#chatgpt-mermaid-\_r_20p\_ .marker{fill:rgb(143, 143, 143);stroke:rgb(143, 143, 143);}#chatgpt-mermaid-\_r_20p\_ .marker.cross{stroke:rgb(143, 143, 143);}#chatgpt-mermaid-\_r_20p\_ svg{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;}#chatgpt-mermaid-\_r_20p\_ p{margin:0;}#chatgpt-mermaid-\_r_20p\_ .label{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";color:rgb(13, 13, 13);}#chatgpt-mermaid-\_r_20p\_ .cluster-label text{fill:rgb(13, 13, 13);}#chatgpt-mermaid-\_r_20p\_ .cluster-label span{color:rgb(13, 13, 13);}#chatgpt-mermaid-\_r_20p\_ .cluster-label span p{background-color:transparent;}#chatgpt-mermaid-\_r_20p\_ .label text,#chatgpt-mermaid-\_r_20p\_ span{fill:rgb(13, 13, 13);color:rgb(13, 13, 13);}#chatgpt-mermaid-\_r_20p\_ .node rect,#chatgpt-mermaid-\_r_20p\_ .node circle,#chatgpt-mermaid-\_r_20p\_ .node ellipse,#chatgpt-mermaid-\_r_20p\_ .node polygon,#chatgpt-mermaid-\_r_20p\_ .node path{fill:rgb(222, 234, 251);stroke:rgb(83, 154, 248);stroke-width:1px;}#chatgpt-mermaid-\_r_20p\_ .rough-node .label text,#chatgpt-mermaid-\_r_20p\_ .node .label text,#chatgpt-mermaid-\_r_20p\_ .image-shape .label,#chatgpt-mermaid-\_r_20p\_ .icon-shape .label{text-anchor:middle;}#chatgpt-mermaid-\_r_20p\_ .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#chatgpt-mermaid-\_r_20p\_ .rough-node .label,#chatgpt-mermaid-\_r_20p\_ .node .label,#chatgpt-mermaid-\_r_20p\_ .image-shape .label,#chatgpt-mermaid-\_r_20p\_ .icon-shape .label{text-align:center;}#chatgpt-mermaid-\_r_20p\_ .node.clickable{cursor:pointer;}#chatgpt-mermaid-\_r_20p\_ .root .anchor path{fill:rgb(143, 143, 143)!important;stroke-width:0;stroke:rgb(143, 143, 143);}#chatgpt-mermaid-\_r_20p\_ .arrowheadPath{fill:rgb(143, 143, 143);}#chatgpt-mermaid-\_r_20p\_ .edgePath .path{stroke:rgb(143, 143, 143);stroke-width:1px;}#chatgpt-mermaid-\_r_20p\_ .flowchart-link{stroke:rgb(143, 143, 143);fill:none;}#chatgpt-mermaid-\_r_20p\_ .edgeLabel{background-color:rgb(252, 252, 252);text-align:center;}#chatgpt-mermaid-\_r_20p\_ .edgeLabel p{background-color:rgb(252, 252, 252);}#chatgpt-mermaid-\_r_20p\_ .edgeLabel rect{opacity:0.5;background-color:rgb(252, 252, 252);fill:rgb(252, 252, 252);}#chatgpt-mermaid-\_r_20p\_ .labelBkg{background-color:rgba(252, 252, 252, 0.5);}#chatgpt-mermaid-\_r_20p\_ .cluster rect{fill:rgb(243, 243, 243);stroke:rgba(0, 0, 0, 0.1);stroke-width:1px;}#chatgpt-mermaid-\_r_20p\_ .cluster text{fill:rgb(13, 13, 13);}#chatgpt-mermaid-\_r_20p\_ .cluster span{color:rgb(13, 13, 13);}#chatgpt-mermaid-\_r_20p\_ div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:12px;background:rgb(243, 243, 243);border:1px solid rgba(0, 0, 0, 0.1);border-radius:2px;pointer-events:none;z-index:100;}#chatgpt-mermaid-\_r_20p\_ .flowchartTitleText{text-anchor:middle;font-size:18px;fill:rgb(13, 13, 13);}#chatgpt-mermaid-\_r_20p\_ rect.text{fill:none;stroke-width:0;}#chatgpt-mermaid-\_r_20p\_ .icon-shape,#chatgpt-mermaid-\_r_20p\_ .image-shape{background-color:rgb(252, 252, 252);text-align:center;}#chatgpt-mermaid-\_r_20p\_ .icon-shape p,#chatgpt-mermaid-\_r_20p\_ .image-shape p{background-color:rgb(252, 252, 252);padding:2px;}#chatgpt-mermaid-\_r_20p\_ .icon-shape .label rect,#chatgpt-mermaid-\_r_20p\_ .image-shape .label rect{opacity:0.5;background-color:rgb(252, 252, 252);fill:rgb(252, 252, 252);}#chatgpt-mermaid-\_r_20p\_ .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#chatgpt-mermaid-\_r_20p\_ .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#chatgpt-mermaid-\_r_20p\_ .node .neo-node{stroke:rgb(83, 154, 248);}#chatgpt-mermaid-\_r_20p\_ [data-look="neo"].node rect,#chatgpt-mermaid-\_r_20p\_ [data-look="neo"].cluster rect,#chatgpt-mermaid-\_r_20p\_ [data-look="neo"].node polygon{stroke:url(#chatgpt-mermaid-\_r_20p\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_20p\_ [data-look="neo"].swimlane.cluster rect{filter:none;}#chatgpt-mermaid-\_r_20p\_ [data-look="neo"].node path{stroke:url(#chatgpt-mermaid-\_r_20p\_-gradient);stroke-width:1px;}#chatgpt-mermaid-\_r_20p\_ [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_20p\_ [data-look="neo"].node .neo-line path{stroke:rgb(83, 154, 248);filter:none;}#chatgpt-mermaid-\_r_20p\_ [data-look="neo"].node circle{stroke:url(#chatgpt-mermaid-\_r_20p\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_20p\_ [data-look="neo"].node circle .state-start{fill:#000000;}#chatgpt-mermaid-\_r_20p\_ [data-look="neo"].icon-shape .icon{fill:url(#chatgpt-mermaid-\_r_20p\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_20p\_ [data-look="neo"].icon-shape .icon-neo path{stroke:url(#chatgpt-mermaid-\_r_20p\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_20p\_ .node text{font-size:14px;font-weight:600;letter-spacing:normal;fill:rgb(0, 79, 153);}#chatgpt-mermaid-\_r_20p\_ .edgeLabels text{font-size:13px;font-weight:600;letter-spacing:-0.08px;fill:rgb(0, 79, 153);}#chatgpt-mermaid-\_r_20p\_ .node tspan[font-weight="normal"],#chatgpt-mermaid-\_r_20p\_ .edgeLabels tspan[font-weight="normal"]{font-weight:600;}#chatgpt-mermaid-\_r_20p\_ .edgeLabel .label rect{opacity:1;rx:13px;ry:13px;fill:rgb(245, 250, 255);stroke:rgb(206, 219, 229);stroke-width:1px;}#chatgpt-mermaid-\_r_20p\_ .node rect,#chatgpt-mermaid-\_r_20p\_ .node circle,#chatgpt-mermaid-\_r_20p\_ .node ellipse,#chatgpt-mermaid-\_r_20p\_ .node polygon,#chatgpt-mermaid-\_r_20p\_ .node path{fill:rgb(229, 243, 255);stroke:rgba(0, 0, 0, 0.1);stroke-width:1px;}#chatgpt-mermaid-\_r_20p\_ .node rect{rx:16px;ry:16px;}#chatgpt-mermaid-\_r_20p\_ .mermaid-decision .label-container{fill:rgb(245, 250, 255);stroke:rgb(206, 219, 229);stroke-dasharray:2,2;}#chatgpt-mermaid-\_r_20p\_ .edgePaths .flowchart-link{stroke:rgb(143, 143, 143);stroke-width:1px;stroke-linecap:round;stroke-linejoin:round;}#chatgpt-mermaid-\_r_20p\_ .marker{fill:rgb(143, 143, 143);stroke:rgb(143, 143, 143);}#chatgpt-mermaid-\_r_20p\_ :root{--mermaid-font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";}整机 SystemSpecArchitecture Planner层级模块与接口图Constraint PropagatorRequirementBudgetLocal Module OptimizersIntegration Evaluator整机约束和证据完整?冻结与独立验收Sensitivity + PVDA修正层级是否局部优化预算重分配架构重新规划
+
+我的建议是将这部分明确命名为 Requirement-Aware Hierarchical Co-Optimization，与前面的 Automatic Architecture Decomposition 组成两个独立但相互反馈的研究模块。
+
+自动拆解负责建立设计结构；指标分配负责在结构中传递要求和寻找可行的资源组合；PVDA 负责判断实际物理反馈为什么不满足要求，以及应该修改哪一层。
+
+这三部分真正连起来，RFDesignBench 才能从多个独立射频器件的自动优化，升级为可验证的复杂射频系统协同设计。

@@ -1,0 +1,28 @@
+{
+  "id": "dual35-method-absorber-substitution",
+  "layer": "L2",
+  "kind": "method",
+  "status": "published",
+  "title": "用端口替换偏移校核双电桥吸收功率，再用双网格检验级间距",
+  "summary": "将完整两端口与原位电阻读出逐块配对，分别计算传输、反射、双吸收端与余量的四组交互。独立复验直线间距对两个固定偏压的影响。",
+  "source": "runs/rf_agent/dual-hybrid-35/methods/stage_absorber_outcome.json",
+  "locator": "四对二端口/四端口与两种网格、两个间距和两档偏压",
+  "tags": "电阻端口替换 偏移 吸收功率 四组交互 网格分辨 级间距",
+  "details": {
+    "topic": "passive_rf",
+    "scope": "线性无源器件，同一 P1 入射功率、内部及外部端口采用 50 Ω 匹配；相同频点与偏压比较。",
+    "principle": "完整两端口余量为 1−反射−传输。诊断板余量再分为两匹配吸收端与其他功率。各几何记录有符号替换偏移，并对所有项使用一致的四组差分。",
+    "initialize": "冻结原板与器件负载。可编辑 ADS 中仅替换测量端口，检验匹配回接后复矩阵一致。HFSS 分别独立求解完整板与测量板。",
+    "geometry": "核对全部实体历史、外部参考面、替代电阻电流线的内部端口积分线与触铜位置。级间距试验则逐体核对 B 桥及自身参考面的刚性平移。",
+    "validation": "四组交互满足原板剩余 = 吸收端合计 + 其他余项 − 有符号替换偏移。用各板偏移绝对值之和描述敏感度。再以独立粗细网格检查改动方向与大小。",
+    "repair": "替换扰动与几何信号相当时，保留完整板结论并限制对内部损耗的归因；要定量原电阻耗散，须在原电阻片上直接获得场或接受功率。几何改动的收益使用成对网格与固定高低档功率目标判定。",
+    "cases": [
+      "dual35-stage-absorber-direct",
+      "dual35-bridge-spacing-resolution"
+    ],
+    "files": [
+      "runs/rf_agent/dual-hybrid-35/methods/stage_absorber_outcome.json",
+      "runs/rf_agent/dual-hybrid-35/methods/bridge_delay_resolution.json"
+    ]
+  }
+}

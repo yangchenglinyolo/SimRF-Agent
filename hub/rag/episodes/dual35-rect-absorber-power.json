@@ -1,0 +1,72 @@
+{
+  "id": "dual35-rect-absorber-power",
+  "layer": "L3",
+  "kind": "hfss_trace",
+  "status": "published",
+  "title": "矩形双电桥带边退化的电阻吸收功率对照",
+  "summary": "用四端口功率对照两种吸收侧偏压。直接加载的双端口给出参考面输入阻抗和功率替换残差。",
+  "source": "runs/rf_agent/dual-hybrid-35/manifests/rect_probe_selection.json",
+  "locator": "HFSS 原生四端口与对应的两端口",
+  "tags": "双电桥 带边 退化 电阻 吸收 功率去向",
+  "details": {
+    "topic": "passive_rf",
+    "scope": "矩形板两只固定电阻的端口功率，P1 激励，P2/P3/P4 匹配。",
+    "project": "runs/rf_agent/dual-hybrid-35/rp_ht_dev_smv32_120/rp_ht_dev_smv32_120.aedt",
+    "log": "runs/rf_agent/dual-hybrid-35/rp_ht_dev_smv32_120/session.json",
+    "native_runs": [
+      {
+        "arm": "rp_ht_dev_smv32_120",
+        "design": "rp_ht_dev_smv32_120",
+        "project": "runs/rf_agent/dual-hybrid-35/rp_ht_dev_smv32_120/rp_ht_dev_smv32_120.aedt",
+        "export": "runs/rf_agent/dual-hybrid-35/rp_ht_dev_smv32_120/native.s4p",
+        "log": "runs/rf_agent/dual-hybrid-35/rp_ht_dev_smv32_120/session.json",
+        "profile": "runs/rf_agent/dual-hybrid-35/rp_ht_dev_smv32_120/solve.prof",
+        "convergence": "runs/rf_agent/dual-hybrid-35/rp_ht_dev_smv32_120/solve.conv",
+        "configuration": "runs/rf_agent/dual-hybrid-35/rp_ht_dev_smv32_120/design.json",
+        "readback": "runs/rf_agent/dual-hybrid-35/rp_ht_dev_smv32_120/readback_review.json",
+        "original_project": "D:/Users/admin/Desktop/com/Dual_Hybrid_All/validation_35/hfss/rp_ht_dev_smv32_120/rp_ht_dev_smv32_120.aedt"
+      },
+      {
+        "arm": "rp_bias_trim_b385",
+        "design": "rp_bias_trim_b385",
+        "project": "runs/rf_agent/dual-hybrid-35/rp_bias_trim_b385/rp_bias_trim_b385.aedt",
+        "export": "runs/rf_agent/dual-hybrid-35/rp_bias_trim_b385/native.s4p",
+        "log": "runs/rf_agent/dual-hybrid-35/rp_bias_trim_b385/session.json",
+        "profile": "runs/rf_agent/dual-hybrid-35/rp_bias_trim_b385/solve.prof",
+        "convergence": "runs/rf_agent/dual-hybrid-35/rp_bias_trim_b385/solve.conv",
+        "configuration": "runs/rf_agent/dual-hybrid-35/rp_bias_trim_b385/design.json",
+        "readback": "runs/rf_agent/dual-hybrid-35/rp_bias_trim_b385/readback_review.json",
+        "original_project": "D:/Users/admin/Desktop/com/Dual_Hybrid_All/validation_35/hfss/rp_bias_trim_b385/rp_bias_trim_b385.aedt"
+      }
+    ],
+    "exports": [
+      "runs/rf_agent/dual-hybrid-35/rp_ht_dev_smv32_120/native.s4p",
+      "runs/rf_agent/dual-hybrid-35/rp_bias_trim_b385/native.s4p"
+    ],
+    "files": [
+      "runs/rf_agent/dual-hybrid-35/manifests/rect_probe_selection.json",
+      "runs/rf_agent/dual-hybrid-35/rp_bias_trim_b385/design.json",
+      "runs/rf_agent/dual-hybrid-35/rp_bias_trim_b385/native.s4p",
+      "runs/rf_agent/dual-hybrid-35/rp_bias_trim_b385/presolve.aedt",
+      "runs/rf_agent/dual-hybrid-35/rp_bias_trim_b385/readback_review.json",
+      "runs/rf_agent/dual-hybrid-35/rp_bias_trim_b385/release.json",
+      "runs/rf_agent/dual-hybrid-35/rp_bias_trim_b385/rp_bias_trim_b385.aedt",
+      "runs/rf_agent/dual-hybrid-35/rp_bias_trim_b385/session.json",
+      "runs/rf_agent/dual-hybrid-35/rp_bias_trim_b385/solve.conv",
+      "runs/rf_agent/dual-hybrid-35/rp_bias_trim_b385/solve.prof",
+      "runs/rf_agent/dual-hybrid-35/rp_ht_dev_smv32_120/design.json",
+      "runs/rf_agent/dual-hybrid-35/rp_ht_dev_smv32_120/native.s4p",
+      "runs/rf_agent/dual-hybrid-35/rp_ht_dev_smv32_120/presolve.aedt",
+      "runs/rf_agent/dual-hybrid-35/rp_ht_dev_smv32_120/readback_review.json",
+      "runs/rf_agent/dual-hybrid-35/rp_ht_dev_smv32_120/release.json",
+      "runs/rf_agent/dual-hybrid-35/rp_ht_dev_smv32_120/rp_ht_dev_smv32_120.aedt",
+      "runs/rf_agent/dual-hybrid-35/rp_ht_dev_smv32_120/session.json",
+      "runs/rf_agent/dual-hybrid-35/rp_ht_dev_smv32_120/solve.conv",
+      "runs/rf_agent/dual-hybrid-35/rp_ht_dev_smv32_120/solve.prof"
+    ],
+    "power_readout_cases": [
+      "dual35-series-bridge",
+      "dual35-series-bias"
+    ]
+  }
+}

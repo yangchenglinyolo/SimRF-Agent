@@ -1,0 +1,31 @@
+{
+  "id": "dual35-method-single-loaded-arm",
+  "layer": "L2",
+  "kind": "method",
+  "status": "published",
+  "title": "分开验证单根电桥铜臂的匹配功分与加载幅相",
+  "source": "runs/rf_agent/dual-hybrid-35/outer_width_method/outer_result.json",
+  "summary": "将同一铜臂的试验放入匹配多端口与直接加载整板，分别核实两路功分与实际三档排序。",
+  "locator": "M3/M4、两种网格六端口及直接加载两端口",
+  "tags": "电桥 几何优化 纵臂 功分不平衡 正交误差 档位排序 单变量",
+  "details": {
+    "topic": "passive_rf",
+    "scope": "针对带反射负载且提供分支试验端口的无源电桥；参考面及固定命令须一致。",
+    "principle": "两路复传输幅度比和相对 90 度相位误差限定匹配夹具的分配特性，匹配条件下的另一项观测无法直接给出实际负载下的三档排序。",
+    "initialize": "用同一码、完整偏压和已有同驱动场定位负载侧，筛选相邻尺寸，预登记失效点、中心、低档误差和高档最低值。",
+    "geometry": "居中移动同一根铜臂的两侧边缘，同会话核对铜实体、完整线网、积分线、器件曲线和参考面。原生剖面需记录切割坐标与铜厚。",
+    "validation": "匹配多端口在两档自适应目标分别复算功分、正交误差和正交模功率。直接加载整板同时比较全带扫频和失效频点独立网格的同频变化。",
+    "repair": "若匹配功分变好而失效频点的排序变化未分辨，仍保留固定偏压对照板；下一轮在同驱动下核对两反射支路复电压，再决定是否改变其相对电长度。",
+    "cases": [
+      "dual35-outer-width-screen",
+      "dual35-single-outer-arm"
+    ],
+    "files": [
+      "runs/rf_agent/dual-hybrid-35/outer_width_method/outer_result.json",
+      "runs/rf_agent/dual-hybrid-35/outer_width_method/outer_screen_mcp.json",
+      "runs/rf_agent/dual-hybrid-35/outer_width_method/isometric.png",
+      "runs/rf_agent/dual-hybrid-35/outer_width_method/section_midarm.png",
+      "runs/rf_agent/dual-hybrid-35/outer_width_method/section.json"
+    ]
+  }
+}

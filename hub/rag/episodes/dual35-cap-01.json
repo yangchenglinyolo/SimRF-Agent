@@ -1,0 +1,109 @@
+{
+  "id": "dual35-cap-01",
+  "layer": "L3",
+  "kind": "hfss_trace",
+  "status": "published",
+  "title": "3.5 GHz 双电桥反射型幅相调控 cap_01",
+  "summary": "双电桥完整布局，四个片式集总负载及接地柱，201 点直接加载 HFSS 导出与同几何六端口校准。记录目标中心和扫频内同时满足幅相与双端回波条件的连续区间。",
+  "locator": "native HFSS loaded cap_01 and six-port calibration",
+  "tags": "双电桥 调幅 调相 dual hybrid RTPS 3.5 GHz 可调衰减 幅相独立控制 cap_01",
+  "source": "runs/rf_agent/dual-hybrid-35/cap_01/design.json",
+  "details": {
+    "topic": "passive_rf",
+    "scope": "RO4350B 0.762 mm，P1/P2 均为 50 Ω，3.1–3.9 GHz 固定负载。仅适用于这份工程。",
+    "project": "runs/rf_agent/dual-hybrid-35/cap_01/cap_01.aedt",
+    "log": "runs/rf_agent/dual-hybrid-35/cap_01/session.json",
+    "exports": [
+      "runs/rf_agent/dual-hybrid-35/cap_01/native.s2p",
+      "runs/rf_agent/dual-hybrid-35/open_six/native.s6p"
+    ],
+    "files": [
+      "runs/rf_agent/dual-hybrid-35/cap_01/cap_01.aedt",
+      "runs/rf_agent/dual-hybrid-35/cap_01/design.json",
+      "runs/rf_agent/dual-hybrid-35/cap_01/native.s2p",
+      "runs/rf_agent/dual-hybrid-35/cap_01/presolve.aedt",
+      "runs/rf_agent/dual-hybrid-35/cap_01/readback_review.json",
+      "runs/rf_agent/dual-hybrid-35/cap_01/release.json",
+      "runs/rf_agent/dual-hybrid-35/cap_01/session.json",
+      "runs/rf_agent/dual-hybrid-35/cap_01/solve.conv",
+      "runs/rf_agent/dual-hybrid-35/cap_01/solve.prof",
+      "runs/rf_agent/dual-hybrid-35/open_six/design.json",
+      "runs/rf_agent/dual-hybrid-35/open_six/native.s6p",
+      "runs/rf_agent/dual-hybrid-35/open_six/open_six.aedt",
+      "runs/rf_agent/dual-hybrid-35/open_six/presolve.aedt",
+      "runs/rf_agent/dual-hybrid-35/open_six/readback_review.json",
+      "runs/rf_agent/dual-hybrid-35/open_six/release.json",
+      "runs/rf_agent/dual-hybrid-35/open_six/session.json",
+      "runs/rf_agent/dual-hybrid-35/open_six/solve.conv",
+      "runs/rf_agent/dual-hybrid-35/open_six/solve.prof"
+    ],
+    "native_runs": [
+      {
+        "arm": "cap_01",
+        "design": "cap_01",
+        "project": "runs/rf_agent/dual-hybrid-35/cap_01/cap_01.aedt",
+        "export": "runs/rf_agent/dual-hybrid-35/cap_01/native.s2p",
+        "log": "runs/rf_agent/dual-hybrid-35/cap_01/session.json",
+        "readback": "runs/rf_agent/dual-hybrid-35/cap_01/readback_review.json",
+        "convergence": "runs/rf_agent/dual-hybrid-35/cap_01/solve.conv",
+        "profile": "runs/rf_agent/dual-hybrid-35/cap_01/solve.prof",
+        "original_project": "D:/Users/admin/Desktop/com/Dual_Hybrid_All/validation_35/hfss/cap_01/cap_01.aedt"
+      },
+      {
+        "arm": "open_six",
+        "design": "open_six",
+        "project": "runs/rf_agent/dual-hybrid-35/open_six/open_six.aedt",
+        "export": "runs/rf_agent/dual-hybrid-35/open_six/native.s6p",
+        "log": "runs/rf_agent/dual-hybrid-35/open_six/session.json",
+        "readback": "runs/rf_agent/dual-hybrid-35/open_six/readback_review.json",
+        "convergence": "runs/rf_agent/dual-hybrid-35/open_six/solve.conv",
+        "profile": "runs/rf_agent/dual-hybrid-35/open_six/solve.prof",
+        "original_project": "D:/Users/admin/Desktop/com/Dual_Hybrid_All/validation_35/hfss/open_six/open_six.aedt"
+      }
+    ],
+    "dual_hybrid": {
+      "direct": "cap_01",
+      "six": "open_six",
+      "configuration": "runs/rf_agent/dual-hybrid-35/cap_01/design.json",
+      "attenuation_db": 10.0,
+      "phase_deg": 167.0
+    },
+    "measurement": {
+      "center": {
+        "s21_db": -13.22355501474662,
+        "phase_deg": -165.501709964167,
+        "s11_db": -15.68583456272718,
+        "s22_db": -20.44371181509758,
+        "amplitude_error_db": -3.223555014746619,
+        "phase_error_deg": 27.498290035833033
+      },
+      "limits": {
+        "amplitude_error_db": 0.5,
+        "phase_error_deg": 5.0,
+        "return_loss_db": 15.0
+      },
+      "center_band": null,
+      "passing_points": 0,
+      "whole_band_pass": false,
+      "center_normalized_error": 6.447110029493238,
+      "worst": {
+        "amplitude": {
+          "ratio": 6.797627971482413,
+          "frequency_ghz": 3.4
+        },
+        "phase": {
+          "ratio": 35.91848207578352,
+          "frequency_ghz": 3.204
+        },
+        "input_match": {
+          "ratio": 3.2147277143988378,
+          "frequency_ghz": 3.1
+        },
+        "output_match": {
+          "ratio": 1.4984944601461672,
+          "frequency_ghz": 3.1
+        }
+      }
+    }
+  }
+}

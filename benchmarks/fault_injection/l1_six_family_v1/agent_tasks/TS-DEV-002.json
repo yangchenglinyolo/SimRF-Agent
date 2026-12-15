@@ -1,0 +1,80 @@
+{
+  "schema_version": "rfdesignbench.task_bundle.v1",
+  "task_id": "TS-DEV-002",
+  "device_family": "two_section_transformer",
+  "stack_spec": {
+    "substrate": "RO4350B",
+    "er": 3.66,
+    "loss_tangent": 0.0037,
+    "height_mm": 0.762,
+    "copper_mm": 0.035
+  },
+  "port_roles": {
+    "P1": "input",
+    "P2": "output"
+  },
+  "target_protocol": "passive_2p4_two_section_transformer",
+  "solve_budget": 3,
+  "baseline_geometry_ir": {
+    "design_id": "TS-DEV-002",
+    "revision": 1,
+    "topology": "two_section_qwt_2p4",
+    "units": "mm",
+    "parameters": {
+      "sec1_length_mm": 18.7,
+      "sec1_width_mm": 1.3,
+      "sec2_length_mm": 19.1,
+      "sec2_width_mm": 0.7
+    }
+  },
+  "baseline_metrics": {
+    "evaluation_band_ghz": [
+      1.2,
+      4.8
+    ],
+    "frequency_points": 301,
+    "all_constraints_passed": true,
+    "pvs": 1.0,
+    "metrics": [
+      {
+        "metric": "G100_2p4_db",
+        "worst_value": -25.87665628691756,
+        "worst_frequency_ghz": 2.4,
+        "threshold": -22.0,
+        "unit": "dB",
+        "passed": true,
+        "violation": 0.0
+      },
+      {
+        "metric": "G100_worst_1p92_2p88_db",
+        "worst_value": -23.391513462993046,
+        "worst_frequency_ghz": 2.88,
+        "threshold": -20.0,
+        "unit": "dB",
+        "passed": true,
+        "violation": 0.0
+      }
+    ]
+  },
+  "baseline_features": {
+    "center_ghz": 2.4,
+    "G100_null_ghz": 2.028,
+    "G100_null_db": -29.595460152175654
+  },
+  "baseline_validity_summary": {
+    "converged": true,
+    "convergence_gate_passed": true,
+    "passes": 9,
+    "delta_s": 0.0069374,
+    "port_names": [
+      "P1",
+      "P2"
+    ]
+  },
+  "empirical_tolerances": {
+    "G100_2p4_db": 2.9112,
+    "G100_worst_1p92_2p88_db": 4.3585,
+    "overall_violation_sum": 0.05
+  },
+  "permitted_interventions": []
+}

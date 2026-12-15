@@ -1,0 +1,20 @@
+{
+  "schema": "rfdesignbench.agent_version.v1",
+  "version": "v0.7.3",
+  "timestamp": "2026-12-12T09:14:14.913728+00:00",
+  "title": "Baseline before unified planar builder and preflight compatibility",
+  "summary": "Snapshot baseline prior to consolidating window/plated/LC builders and upgrading rf_layout_preflight",
+  "evidence": "Pre-edit baseline snapshot",
+  "files": [
+    {
+      "path": "rf_agent/general_rf_tools.py",
+      "sha256": "07c33d5064b28a469fde36d178184e2f89adf333cb68b60bafb6d99d75004708",
+      "bytes": 20499
+    },
+    {
+      "path": "rf_agent/devices_v4/parametric_hfss_v4.py",
+      "sha256": "a2c98fa9368da679fd99b0c8ea90c989b1b78cbb25aa5212e81672df3cad15bf",
+      "bytes": 49596
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "schema": "rfdesignbench.agent_version.v1",
+  "version": "v0.9.2",
+  "timestamp": "2026-12-15T03:34:58.052793+00:00",
+  "title": "2.5D Built-in Optimization, Multi-Branch/Dual-Band Space Mapping, Builder & RAG Portability Fixes",
+  "summary": "Added built-in bounded 2.5D coordinate optimization in prescreen(geometry=...), trace-split multi-branch (up to 5 core groups + 4 resistors) and balanced multi-band scoring in prescreen & calibrate, fixed SubstrateSpec height_mm/copper_thickness_mm lookup in unified_planar_builder.py, added portable index-only RAG verification, and preserved native .aedtresults guard compatibility.",
+  "evidence": "pytest 17-file core suite: 162 passed (0 failed); node --test plugin.test.mjs: 6/6 passed (tools.size=46); offline T5_opus_d091 r3 cal -0.2819->+0.4013 & T3_ds_d091 r2 cal -0.4214->+0.2338",
+  "files": [
+    {
+      "path": "rf_agent/VERSION",
+      "sha256": "f34248c2449a022d41c918d1e995ad85859a1e9f0e6f89d0af23ae4a55519f71",
+      "bytes": 6
+    },
+    {
+      "path": "rf_agent/layout_circuit_25d.py",
+      "sha256": "17c5185222d4d949a9295ddf1486b42c3bfd8e838cca573a5320608ccfa53223",
+      "bytes": 53268
+    },
+    {
+      "path": "rf_agent/general_rf_tools.py",
+      "sha256": "a8fa8fa59617cb38d93df17f7b8fd1f7edf3927e5ee09f663bb68af8027204fa",
+      "bytes": 73263
+    },
+    {
+      "path": "rf_agent/capabilities.py",
+      "sha256": "b1cec3cecb207c13cb59b59b9a3a84319599496dba014e51b25647821fc89500",
+      "bytes": 175760
+    },
+    {
+      "path": "rf_agent/devices_v4/unified_planar_builder.py",
+      "sha256": "8b66b6e488a8807f8eac876c68090f043795980b029578cd6be08ee2bb2fd244",
+      "bytes": 22457
+    },
+    {
+      "path": "rf_agent/knowledge.py",
+      "sha256": "0c2c1d00044a3a062a4bb9c6ff8a634279d9b6c91978f169ff0e434b1eb25290",
+      "bytes": 8668
+    },
+    {
+      "path": "rf_agent/feedback_loop.py",
+      "sha256": "ff42749ea3aba83504715faeb9d609917c690d0eea11ee0d819959da8aef8cf7",
+      "bytes": 24167
+    },
+    {
+      "path": "hub/rag/rag.py",
+      "sha256": "d049b478020ed1277a04d83174470d35df92a18da14b332270b1e30930d96cab",
+      "bytes": 13926
+    },
+    {
+      "path": "tests/test_general_rf_tools.py",
+      "sha256": "795c1aa6620e993495190e1114b4a753d1ec8cf9d37b333c8328ceb75132526e",
+      "bytes": 38336
+    },
+    {
+      "path": "tests/test_unified_planar_builder.py",
+      "sha256": "d6075a034ef706ed0c1bd61bdc7bbde4179eb3768adac52ac20ad61238a60ef2",
+      "bytes": 10390
+    },
+    {
+      "path": "tests/test_rag_portable.py",
+      "sha256": "16a4464f0263eea9b03c3e359d8b722f1eef02bd3681bc8869c021a03e0b3705",
+      "bytes": 2692
+    }
+  ]
+}

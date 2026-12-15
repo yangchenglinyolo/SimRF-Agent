@@ -1,0 +1,40 @@
+{
+  "schema": "rfdesignbench.agent_version.v1",
+  "version": "v0.8.1",
+  "timestamp": "2026-12-13T04:16:01.743722+00:00",
+  "title": "Fix Wilkinson 1-island pad-bridging lumped resistor check in layout_preflight",
+  "summary": "Replaced distinct-island count check in layout_preflight with geometric multi-pad bridging + substrate-gap + >=0.05 mm overlap length checks so valid 1-island Wilkinson dividers pass while continuous-copper shorts still fail.",
+  "evidence": "pytest: 17 passed; node --test plugin.test.mjs: 6 passed (tools.size=46)",
+  "files": [
+    {
+      "path": "rf_agent/VERSION",
+      "sha256": "aaf6721dc37c40b4233accfc081f25776ff3bd1d2a4b9d5cea760d1c2cf86665",
+      "bytes": 6
+    },
+    {
+      "path": "rf_agent/rf_metrics.py",
+      "sha256": "d0d7db99415c4931a40d15b880bdbbe0c076c05b31d5b31bdd0c220b69a0f6b0",
+      "bytes": 11976
+    },
+    {
+      "path": "rf_agent/general_rf_tools.py",
+      "sha256": "30eb977eb6b836f30813c1187cc1f4add6c57bc3fb0aecac86563a290929e1fd",
+      "bytes": 54294
+    },
+    {
+      "path": "rf_agent/capabilities.py",
+      "sha256": "15b01d1f301340257e16229c62ea672b2a4b16a85a740d3f16d85aa4ea55c04e",
+      "bytes": 175401
+    },
+    {
+      "path": "tests/test_general_rf_tools.py",
+      "sha256": "ae5a386e1b3205eefb5a1815366720f60aef9d5c6bbed5c18f79f2b365c1382a",
+      "bytes": 15858
+    },
+    {
+      "path": "rf_agent/integrations/dsh/plugin.test.mjs",
+      "sha256": "6cf95864bbd0612a1dcf9468ee20e9f7f1a8df9cd014dbfa5bac247cece22629",
+      "bytes": 10987
+    }
+  ]
+}

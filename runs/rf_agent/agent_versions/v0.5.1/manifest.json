@@ -1,0 +1,35 @@
+{
+  "schema": "rfdesignbench.agent_version.v1",
+  "version": "v0.5.1",
+  "timestamp": "2026-12-12T03:32:18.177499+00:00",
+  "title": "Optional post-solve guidance",
+  "summary": "Expose choices on request only, relax full blind prompt planning preferences, add historical usage replay.",
+  "evidence": "41 pytest passed across 6 modules. Historical usage replay 21 full + 19 bare eligible. M1 digest recomputed on 6 archived HFSS baselines with options off/on: identical verdicts. No fresh model trials.",
+  "files": [
+    {
+      "path": "rf_agent/capabilities.py",
+      "sha256": "ef168a12a96813cf9aa222239c7a5393fd81aa3c109f478511557a5f6a8f79d3",
+      "bytes": 170718
+    },
+    {
+      "path": "scripts/direct_blind_eval.py",
+      "sha256": "51064a1621bed3dfdedbc344e0aa34ae14ae1401adad990ece15e1c5a14746d9",
+      "bytes": 69124
+    },
+    {
+      "path": "scripts/p0_replay.py",
+      "sha256": "e9e35478aba1a5fb3a6a26ade258fac2fe48109eed48f19300244609ab8655cc",
+      "bytes": 3384
+    },
+    {
+      "path": "tests/test_p0_optional.py",
+      "sha256": "23ff2b317fafc990ad77cba6c95be639409215c26efa85a75ff9cca768ac26a3",
+      "bytes": 1159
+    },
+    {
+      "path": "rf_agent/integrations/dsh/plugin.test.mjs",
+      "sha256": "6f60cf775c8786262ef51632ed88fc942f8e234ca0897bc4766f7eaf68278898",
+      "bytes": 10736
+    }
+  ]
+}

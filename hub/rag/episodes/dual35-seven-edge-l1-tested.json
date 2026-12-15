@@ -1,0 +1,79 @@
+{
+  "id": "dual35-seven-edge-l1-tested",
+  "layer": "L3",
+  "kind": "hfss_trace",
+  "status": "published",
+  "title": "双节移相侧第一支路电感修正后的相邻码整板实算",
+  "source": "runs/rf_agent/dual-hybrid-35/seven_edge_l1/plan.json",
+  "locator": "同一对偏压，原板与变更后整板的直接求解",
+  "tags": "双节 电感 整板 相邻码 实算",
+  "summary": "固定加载板铜层、器件模型、两端口及偏压，对比单变量电感变更前后的相位步进与输出功率。",
+  "details": {
+    "topic": "passive_rf",
+    "scope": "高档的一对相邻码及三个直接频点。",
+    "field_l1_trial": "runs/rf_agent/dual-hybrid-35/seven_edge_l1/plan.json",
+    "reference_case": "dual35-seven-double-adjacent",
+    "project": "runs/rf_agent/dual-hybrid-35/seven_edge_l1/el_u022/el_u022.aedt",
+    "log": "runs/rf_agent/dual-hybrid-35/seven_edge_l1/el_u022/session.json",
+    "exports": [
+      "runs/rf_agent/dual-hybrid-35/seven_edge_l1/el_u022/native.s2p",
+      "runs/rf_agent/dual-hybrid-35/seven_edge_l1/el_u023/native.s2p"
+    ],
+    "native_runs": [
+      {
+        "configuration": "runs/rf_agent/dual-hybrid-35/seven_edge_l1/el_u022/design.json",
+        "project": "runs/rf_agent/dual-hybrid-35/seven_edge_l1/el_u022/el_u022.aedt",
+        "export": "runs/rf_agent/dual-hybrid-35/seven_edge_l1/el_u022/native.s2p",
+        "presolve": "runs/rf_agent/dual-hybrid-35/seven_edge_l1/el_u022/presolve.aedt",
+        "release": "runs/rf_agent/dual-hybrid-35/seven_edge_l1/el_u022/release.json",
+        "log": "runs/rf_agent/dual-hybrid-35/seven_edge_l1/el_u022/session.json",
+        "readback": "runs/rf_agent/dual-hybrid-35/seven_edge_l1/el_u022/readback_review.json",
+        "convergence": "runs/rf_agent/dual-hybrid-35/seven_edge_l1/el_u022/solve.conv",
+        "profile": "runs/rf_agent/dual-hybrid-35/seven_edge_l1/el_u022/solve.prof",
+        "arm": "el_u022",
+        "design": "el_u022",
+        "original_project": "D:/Users/admin/Desktop/com/Dual_Hybrid_All/validation_35/point_audit/seven_edge_l1/el_u022/el_u022.aedt",
+        "code": 22,
+        "level": "upper"
+      },
+      {
+        "configuration": "runs/rf_agent/dual-hybrid-35/seven_edge_l1/el_u023/design.json",
+        "project": "runs/rf_agent/dual-hybrid-35/seven_edge_l1/el_u023/el_u023.aedt",
+        "export": "runs/rf_agent/dual-hybrid-35/seven_edge_l1/el_u023/native.s2p",
+        "presolve": "runs/rf_agent/dual-hybrid-35/seven_edge_l1/el_u023/presolve.aedt",
+        "release": "runs/rf_agent/dual-hybrid-35/seven_edge_l1/el_u023/release.json",
+        "log": "runs/rf_agent/dual-hybrid-35/seven_edge_l1/el_u023/session.json",
+        "readback": "runs/rf_agent/dual-hybrid-35/seven_edge_l1/el_u023/readback_review.json",
+        "convergence": "runs/rf_agent/dual-hybrid-35/seven_edge_l1/el_u023/solve.conv",
+        "profile": "runs/rf_agent/dual-hybrid-35/seven_edge_l1/el_u023/solve.prof",
+        "arm": "el_u023",
+        "design": "el_u023",
+        "original_project": "D:/Users/admin/Desktop/com/Dual_Hybrid_All/validation_35/point_audit/seven_edge_l1/el_u023/el_u023.aedt",
+        "code": 23,
+        "level": "upper"
+      }
+    ],
+    "files": [
+      "runs/rf_agent/dual-hybrid-35/seven_edge_l1/plan.json",
+      "runs/rf_agent/dual-hybrid-35/seven_edge_l1/seven_edge_l1_trial.py",
+      "runs/rf_agent/dual-hybrid-35/seven_edge_l1/el_u022/design.json",
+      "runs/rf_agent/dual-hybrid-35/seven_edge_l1/el_u022/el_u022.aedt",
+      "runs/rf_agent/dual-hybrid-35/seven_edge_l1/el_u022/native.s2p",
+      "runs/rf_agent/dual-hybrid-35/seven_edge_l1/el_u022/presolve.aedt",
+      "runs/rf_agent/dual-hybrid-35/seven_edge_l1/el_u022/release.json",
+      "runs/rf_agent/dual-hybrid-35/seven_edge_l1/el_u022/session.json",
+      "runs/rf_agent/dual-hybrid-35/seven_edge_l1/el_u022/readback_review.json",
+      "runs/rf_agent/dual-hybrid-35/seven_edge_l1/el_u022/solve.conv",
+      "runs/rf_agent/dual-hybrid-35/seven_edge_l1/el_u022/solve.prof",
+      "runs/rf_agent/dual-hybrid-35/seven_edge_l1/el_u023/design.json",
+      "runs/rf_agent/dual-hybrid-35/seven_edge_l1/el_u023/el_u023.aedt",
+      "runs/rf_agent/dual-hybrid-35/seven_edge_l1/el_u023/native.s2p",
+      "runs/rf_agent/dual-hybrid-35/seven_edge_l1/el_u023/presolve.aedt",
+      "runs/rf_agent/dual-hybrid-35/seven_edge_l1/el_u023/release.json",
+      "runs/rf_agent/dual-hybrid-35/seven_edge_l1/el_u023/session.json",
+      "runs/rf_agent/dual-hybrid-35/seven_edge_l1/el_u023/readback_review.json",
+      "runs/rf_agent/dual-hybrid-35/seven_edge_l1/el_u023/solve.conv",
+      "runs/rf_agent/dual-hybrid-35/seven_edge_l1/el_u023/solve.prof"
+    ]
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "schema_version": "0.1.0",
+  "id": "demo-feedback-before",
+  "data_origin": "synthetic",
+  "source_ref": "local_analytic_mock_not_HFSS",
+  "design_id": "demo-coupler-001",
+  "result_id": "demo-result-before",
+  "verified_by": "demo-analytic-metrics-v0.1",
+  "pvs": 0.36037868,
+  "all_constraints_passed": false,
+  "metrics": [
+    {
+      "metric": "s11_db",
+      "worst_value": -13.9794001,
+      "threshold": -15,
+      "unit": "dB",
+      "passed": false,
+      "violation": 1.0205999
+    },
+    {
+      "metric": "s41_db",
+      "worst_value": -320.0,
+      "threshold": -15,
+      "unit": "dB",
+      "passed": true,
+      "violation": 0
+    },
+    {
+      "metric": "amplitude_imbalance_db",
+      "worst_value": 0.1593786,
+      "threshold": 1,
+      "unit": "dB",
+      "passed": true,
+      "violation": 0
+    },
+    {
+      "metric": "quadrature_error_deg",
+      "worst_value": 0.0,
+      "threshold": 5,
+      "unit": "deg",
+      "passed": true,
+      "violation": 0
+    }
+  ],
+  "diagnoses": [
+    {
+      "hypothesis": "Poor input matching is indicated by S11=-13.98 dB; a geometric root cause cannot be established from these synthetic S-parameters alone.",
+      "evidence": [
+        "S11 worst value violates -15 dB limit",
+        "No validated surface current or geometry perturbation data available"
+      ],
+      "confidence": 0.2,
+      "status": "unverified"
+    }
+  ],
+  "proposed_actions": [
+    {
+      "action": "diagnostic_parameter_sweep",
+      "parameter": "W_main",
+      "delta": 0.1,
+      "unit": "mm",
+      "verification_status": "unverified"
+    }
+  ],
+  "notes": "PVS normalization is an intentionally simple demonstration, not the final scientific definition."
+}

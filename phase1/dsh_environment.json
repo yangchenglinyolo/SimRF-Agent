@@ -1,0 +1,10 @@
+{
+  "node_version": "v24.20.0",
+  "status": "source_pinned_and_validated",
+  "pnpm_version": "11.28.5",
+  "install_command": "pnpm install --frozen-lockfile",
+  "working_copy": "C:\\dsh",
+  "typecheck": {"status": "passed", "gates": "5/5"},
+  "build": {"status": "passed", "gates": "10/10", "client_artifacts": 367},
+  "dsh_commit": "fcc0ad462172522aaf5c93a7b2e01f6b9f0b0159"
+}

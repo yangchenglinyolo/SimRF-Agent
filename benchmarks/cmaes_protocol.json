@@ -1,0 +1,15 @@
+{
+  "id":"RFDesignBench-grid-CMAES-v1",
+  "shared_protocol":"benchmarks/pvda_pso_protocol.json",
+  "reference_case":"pvda_gate6_fault",
+  "budget":4,
+  "population":2,
+  "generations":2,
+  "seed":20261119,
+  "normalized_sigma":0.55,
+  "library":"cmaes==0.12.0",
+  "wheel_sha256":"d0e3e50ce28a36294bffa16a5626c15d23155824cf6b0a373db30dbbea9b2256",
+  "implementation":"https://github.com/CyberAgentAILab/cmaes",
+  "projection":"Use CMA ask/tell in a normalized [-1,1]^2 box. For each generation freeze the incumbent. Retain the coordinate with the largest normalized suggested departure from that incumbent. Quantize to the shared grid and move at least one attainable tick. Tell CMA the actually evaluated vector and minus the HFSS PVS. Compare delivered incumbents with the same no-new-failures rule used by Full PVDA and PSO.",
+  "accounting":"Every sample, including a repeated geometry, incurs a fresh HFSS solve. The shared starting solve is free; early stop is allowed after meeting all constraints."
+}

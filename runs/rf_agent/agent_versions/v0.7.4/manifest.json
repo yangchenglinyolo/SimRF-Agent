@@ -1,0 +1,45 @@
+{
+  "schema": "rfdesignbench.agent_version.v1",
+  "version": "v0.7.4",
+  "timestamp": "2026-12-12T09:22:29.555813+00:00",
+  "title": "Unified planar builder and fused rf_design_assist tool",
+  "summary": "Consolidated window/plated/LC/waveport 3D builder into unified_planar_builder.py, fused microstrip/preflight/prescreen into single rf_design_assist entry, and ignored hub/rag/worker.lock",
+  "evidence": "pytest tests/test_general_rf_tools.py tests/test_unified_planar_builder.py tests/test_p0_optional.py: 11 passed; node --test plugin.test.mjs: 6 passed",
+  "files": [
+    {
+      "path": "rf_agent/devices_v4/unified_planar_builder.py",
+      "sha256": "e345637f02188ac1b10942dcc01a1dc9e7ea615058383e1f42ca30d881965864",
+      "bytes": 21576
+    },
+    {
+      "path": "rf_agent/general_rf_tools.py",
+      "sha256": "c74a3e85699ee9ef7b0e13bfd5ee134d52cc0a92a03158d58763cbfe2be3d6e4",
+      "bytes": 22337
+    },
+    {
+      "path": "rf_agent/capabilities.py",
+      "sha256": "efa8f8482b1f25f05a0b8f230d48843429328e8dbae4da9d5e434e0540505709",
+      "bytes": 174889
+    },
+    {
+      "path": "rf_agent/integrations/dsh/plugin.test.mjs",
+      "sha256": "136fa7889cd60400f7fc41c85d334aba7f95e5ac95380c57a288b006d87916bb",
+      "bytes": 10838
+    },
+    {
+      "path": "tests/test_general_rf_tools.py",
+      "sha256": "83f7533650d2e5ee694a8af6c3c66e17e5ab2bb87df0a27f33e16bad3264122f",
+      "bytes": 5420
+    },
+    {
+      "path": "tests/test_unified_planar_builder.py",
+      "sha256": "d7d5433a43038748b55970b9686b7124e609fd8f200b9ffb4734f44f0abdff64",
+      "bytes": 6556
+    },
+    {
+      "path": ".gitignore",
+      "sha256": "764900e6beeb998de8b54b1c72d95dfeb309afa7fff75d576ab5a3a7ba4a6a64",
+      "bytes": 273
+    }
+  ]
+}

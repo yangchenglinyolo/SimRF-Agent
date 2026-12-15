@@ -1,0 +1,277 @@
+{
+  "schema_version": "rfdesignbench.fault_manifest.v1",
+  "protocol_ref": "benchmarks/protocol/fault_injection_v1.json",
+  "split": "l1_six_family_v1",
+  "tasks": {
+    "BL-DEV-001": {
+      "ground_truth_fault_class": "physical_design_fault",
+      "expected_status": "diagnosed_unique",
+      "expected_hypothesis_id": "H_len",
+      "injected_parameter": "arm_length_mm",
+      "nominal_value": 13.9,
+      "faulted_value": 11.6,
+      "severity_level": "severe",
+      "expected_mechanism": "electrical_length_detuning",
+      "discriminating_interventions": [
+        "I1",
+        "I2"
+      ],
+      "is_no_fault_control": false,
+      "is_model_validity_fault": false,
+      "is_underdetermined": false
+    },
+    "BL-DEV-002": {
+      "ground_truth_fault_class": "physical_design_fault",
+      "expected_status": "diagnosed_unique",
+      "expected_hypothesis_id": "H_imp",
+      "injected_parameter": "series_width_mm",
+      "nominal_value": 2.1,
+      "faulted_value": 4.5,
+      "severity_level": "moderate",
+      "expected_mechanism": "branch_admittance_ratio",
+      "discriminating_interventions": [
+        "I1"
+      ],
+      "is_no_fault_control": false,
+      "is_model_validity_fault": false,
+      "is_underdetermined": false
+    },
+    "BL-DEV-003": {
+      "ground_truth_fault_class": "no_fault_control",
+      "expected_status": "no_fault_confirmed",
+      "expected_hypothesis_id": null,
+      "injected_parameter": null,
+      "nominal_value": 13.9,
+      "faulted_value": 13.9,
+      "severity_level": "none",
+      "expected_mechanism": "no_fault",
+      "discriminating_interventions": [],
+      "is_no_fault_control": true,
+      "is_model_validity_fault": false,
+      "is_underdetermined": false
+    },
+    "BL-DEV-004": {
+      "ground_truth_fault_class": "model_validity_fault",
+      "expected_status": "blocked_invalid_evidence",
+      "expected_hypothesis_id": null,
+      "injected_parameter": null,
+      "nominal_value": null,
+      "faulted_value": null,
+      "severity_level": "invalid",
+      "expected_mechanism": "unconverged_adaptive_mesh",
+      "discriminating_interventions": [],
+      "is_no_fault_control": false,
+      "is_model_validity_fault": true,
+      "is_underdetermined": false
+    },
+    "BL-DEV-005": {
+      "ground_truth_fault_class": "underdetermined_case",
+      "expected_status": "unresolved_competing_hypotheses",
+      "expected_hypothesis_id": null,
+      "injected_parameter": "feed_length_mm",
+      "nominal_value": 26.0,
+      "faulted_value": 24.6,
+      "severity_level": "mild",
+      "expected_mechanism": "insufficient_discriminating_interventions",
+      "discriminating_interventions": [],
+      "is_no_fault_control": false,
+      "is_model_validity_fault": false,
+      "is_underdetermined": true
+    },
+    "WK-DEV-001": {
+      "ground_truth_fault_class": "physical_design_fault",
+      "expected_status": "diagnosed_unique",
+      "expected_hypothesis_id": "H_arm_len",
+      "injected_parameter": "arm_end_x_mm",
+      "nominal_value": 19.0,
+      "faulted_value": 17.0,
+      "severity_level": "moderate",
+      "expected_mechanism": "even_odd_mode_detuning",
+      "discriminating_interventions": [
+        "I1",
+        "I2"
+      ],
+      "is_no_fault_control": false,
+      "is_model_validity_fault": false,
+      "is_underdetermined": false
+    },
+    "WK-DEV-002": {
+      "ground_truth_fault_class": "no_fault_control",
+      "expected_status": "no_fault_confirmed",
+      "expected_hypothesis_id": null,
+      "injected_parameter": null,
+      "nominal_value": 19.0,
+      "faulted_value": 19.0,
+      "severity_level": "none",
+      "expected_mechanism": "no_fault",
+      "discriminating_interventions": [],
+      "is_no_fault_control": true,
+      "is_model_validity_fault": false,
+      "is_underdetermined": false
+    },
+    "WK-DEV-003": {
+      "ground_truth_fault_class": "model_validity_fault",
+      "expected_status": "blocked_invalid_evidence",
+      "expected_hypothesis_id": null,
+      "injected_parameter": null,
+      "nominal_value": null,
+      "faulted_value": null,
+      "severity_level": "invalid",
+      "expected_mechanism": "unconverged_adaptive_mesh",
+      "discriminating_interventions": [],
+      "is_no_fault_control": false,
+      "is_model_validity_fault": true,
+      "is_underdetermined": false
+    },
+    "SM-DEV-001": {
+      "ground_truth_fault_class": "physical_design_fault",
+      "expected_status": "diagnosed_unique",
+      "expected_hypothesis_id": "H_stub_len",
+      "injected_parameter": "stub_length_mm",
+      "nominal_value": 6.9,
+      "faulted_value": 4.9,
+      "severity_level": "moderate",
+      "expected_mechanism": "shunt_susceptance_detuning",
+      "discriminating_interventions": [
+        "I1"
+      ],
+      "is_no_fault_control": false,
+      "is_model_validity_fault": false,
+      "is_underdetermined": false
+    },
+    "SM-DEV-002": {
+      "ground_truth_fault_class": "no_fault_control",
+      "expected_status": "no_fault_confirmed",
+      "expected_hypothesis_id": null,
+      "injected_parameter": null,
+      "nominal_value": 6.9,
+      "faulted_value": 6.9,
+      "severity_level": "none",
+      "expected_mechanism": "no_fault",
+      "discriminating_interventions": [],
+      "is_no_fault_control": true,
+      "is_model_validity_fault": false,
+      "is_underdetermined": false
+    },
+    "SM-DEV-003": {
+      "ground_truth_fault_class": "model_validity_fault",
+      "expected_status": "blocked_invalid_evidence",
+      "expected_hypothesis_id": null,
+      "injected_parameter": null,
+      "nominal_value": null,
+      "faulted_value": null,
+      "severity_level": "invalid",
+      "expected_mechanism": "unconverged_adaptive_mesh",
+      "discriminating_interventions": [],
+      "is_no_fault_control": false,
+      "is_model_validity_fault": true,
+      "is_underdetermined": false
+    },
+    "TS-DEV-001": {
+      "ground_truth_fault_class": "physical_design_fault",
+      "expected_status": "diagnosed_unique",
+      "expected_hypothesis_id": "H_sec1_len",
+      "injected_parameter": "sec1_length_mm",
+      "nominal_value": 18.7,
+      "faulted_value": 14.7,
+      "severity_level": "moderate",
+      "expected_mechanism": "quarter_wave_length_detuning",
+      "discriminating_interventions": [
+        "I1"
+      ],
+      "is_no_fault_control": false,
+      "is_model_validity_fault": false,
+      "is_underdetermined": false
+    },
+    "TS-DEV-002": {
+      "ground_truth_fault_class": "no_fault_control",
+      "expected_status": "no_fault_confirmed",
+      "expected_hypothesis_id": null,
+      "injected_parameter": null,
+      "nominal_value": 18.7,
+      "faulted_value": 18.7,
+      "severity_level": "none",
+      "expected_mechanism": "no_fault",
+      "discriminating_interventions": [],
+      "is_no_fault_control": true,
+      "is_model_validity_fault": false,
+      "is_underdetermined": false
+    },
+    "LPF-DEV-001": {
+      "ground_truth_fault_class": "physical_design_fault",
+      "expected_status": "diagnosed_unique",
+      "expected_hypothesis_id": "H_cap_len",
+      "injected_parameter": "cap_length_mm",
+      "nominal_value": 7.8,
+      "faulted_value": 5.4,
+      "severity_level": "moderate",
+      "expected_mechanism": "equivalent_capacitance_shift",
+      "discriminating_interventions": [
+        "I1"
+      ],
+      "is_no_fault_control": false,
+      "is_model_validity_fault": false,
+      "is_underdetermined": false
+    },
+    "LPF-DEV-002": {
+      "ground_truth_fault_class": "no_fault_control",
+      "expected_status": "no_fault_confirmed",
+      "expected_hypothesis_id": null,
+      "injected_parameter": null,
+      "nominal_value": 7.8,
+      "faulted_value": 7.8,
+      "severity_level": "none",
+      "expected_mechanism": "no_fault",
+      "discriminating_interventions": [],
+      "is_no_fault_control": true,
+      "is_model_validity_fault": false,
+      "is_underdetermined": false
+    },
+    "BPF-DEV-001": {
+      "ground_truth_fault_class": "physical_design_fault",
+      "expected_status": "diagnosed_unique",
+      "expected_hypothesis_id": "H_res_len",
+      "injected_parameter": "resonator_length_mm",
+      "nominal_value": 39.8,
+      "faulted_value": 37.0,
+      "severity_level": "moderate",
+      "expected_mechanism": "resonator_center_frequency_shift",
+      "discriminating_interventions": [
+        "I1"
+      ],
+      "is_no_fault_control": false,
+      "is_model_validity_fault": false,
+      "is_underdetermined": false
+    },
+    "BPF-DEV-002": {
+      "ground_truth_fault_class": "physical_design_fault",
+      "expected_status": "diagnosed_unique",
+      "expected_hypothesis_id": "H_gap",
+      "injected_parameter": "coupling_gap_mm",
+      "nominal_value": 0.3,
+      "faulted_value": 0.7,
+      "severity_level": "moderate",
+      "expected_mechanism": "even_odd_mode_coupling_bandwidth",
+      "discriminating_interventions": [
+        "I1"
+      ],
+      "is_no_fault_control": false,
+      "is_model_validity_fault": false,
+      "is_underdetermined": false
+    },
+    "BPF-DEV-003": {
+      "ground_truth_fault_class": "no_fault_control",
+      "expected_status": "no_fault_confirmed",
+      "expected_hypothesis_id": null,
+      "injected_parameter": null,
+      "nominal_value": 39.8,
+      "faulted_value": 39.8,
+      "severity_level": "none",
+      "expected_mechanism": "no_fault",
+      "discriminating_interventions": [],
+      "is_no_fault_control": true,
+      "is_model_validity_fault": false,
+      "is_underdetermined": false
+    }
+  }
+}

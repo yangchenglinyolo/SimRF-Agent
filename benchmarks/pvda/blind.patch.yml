@@ -1,0 +1,7 @@
+- id: tool-fs
+  disabled: true
+- id: system-prompt
+  config:
+    personaPrefix: "Answer the engineering task by choosing one legal candidate and following the requested output format."
+    includeHarnessIdentity: false
+    includeRuntimeContext: false

@@ -12,7 +12,7 @@
     "scope": "闭式方程与理想四端口复算，另附已核验的折叠几何和未求解的 HFSS 设置。",
     "paper_doi": "10.1109/LMWC.2006.890330",
     "paper_sha256": "7ff7d3795bbb8658ed1f36a3b5c663779f7aa07d5e5e1622bceec52e84e7489f",
-    "workspace": "<HFSS_WORK_DIR>/paper-reproduction/P02_Dual_Band_Branchline",
+    "workspace": "D:/Users/admin/Desktop/com/test/paper-reproduction/P02_Dual_Band_Branchline",
     "claims": [
       "阶数 (n,m)=(1,2) 由四阻抗唯一确定，次优组合偏差合计 166 Ω",
       "Za 24/33.9、Zb 75.5/106.8 Ω 的最大复算差约 0.029 Ω。",

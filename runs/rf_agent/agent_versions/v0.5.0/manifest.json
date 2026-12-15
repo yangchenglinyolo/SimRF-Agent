@@ -1,0 +1,55 @@
+{
+  "schema": "rfdesignbench.agent_version.v1",
+  "version": "v0.5.0",
+  "timestamp": "2026-12-11T10:58:30.902047+00:00",
+  "title": "Agent-ergonomics & safety upgrade (42 tools)",
+  "summary": "Generic M1 gate (custom_spec), rf_trial_digest, array stage gates (mutual_coupling_db/active_reflection_db), staged derived_from handoff verification, rf_stage_gate_template, M4 trial changelog, DSH 12KB render cap & telemetry & RF_BACKEND_TIMEOUT, job agent_version DB stamping, and hardened agent_version.py CLI.",
+  "evidence": "10-module pytest: 82 passed, 26 subtests passed (10.47s); full unfiltered node plugin.test.mjs: 6 pass, 0 fail.",
+  "files": [
+    {
+      "path": "rf_agent/m1_m4_tools.py",
+      "sha256": "f8d05cfad8179fdf294f075478d461d936444dbab5ea6b774c7ffeaa91bb2ce3",
+      "bytes": 190567
+    },
+    {
+      "path": "rf_agent/stage_gates.py",
+      "sha256": "2d6f838bbedc6789f1b51f0d96fdc2116abbd250609347adc36242700f534a35",
+      "bytes": 14138
+    },
+    {
+      "path": "rf_agent/staged_build.py",
+      "sha256": "080a7fa2df338b6d975d4aab75ae37a4d833403a8ce0173e835820792d90a3f1",
+      "bytes": 38159
+    },
+    {
+      "path": "rf_agent/capabilities.py",
+      "sha256": "ae4ab0cc90404d41013893aab824231b8bdbe5dc70a73feb20f7e4bfaefdfac1",
+      "bytes": 169809
+    },
+    {
+      "path": "rf_agent/jobs.py",
+      "sha256": "23367fa74c776dc30b74657ebc9a6442711a4b7aaf36ad963c11a6a502fc6943",
+      "bytes": 45626
+    },
+    {
+      "path": "rf_agent/integrations/dsh/rf-agent.mjs",
+      "sha256": "7819e387a4a3f85d629f967f24b59c18e8083ca71a5576909ada6422c29f0548",
+      "bytes": 13388
+    },
+    {
+      "path": "rf_agent/integrations/dsh/plugin.test.mjs",
+      "sha256": "6f60cf775c8786262ef51632ed88fc942f8e234ca0897bc4766f7eaf68278898",
+      "bytes": 10736
+    },
+    {
+      "path": "scripts/agent_version.py",
+      "sha256": "489e22ae09d33178a007eea41e5ff83c6e6eadfa414502ce7818ae90ba9f6570",
+      "bytes": 14045
+    },
+    {
+      "path": "tests/test_v050_agent_ergonomics.py",
+      "sha256": "16f8600b24d3103ccd14afd7825915dd279ffb225eb00e618dc9d1b73429907e",
+      "bytes": 16578
+    }
+  ]
+}

@@ -1,0 +1,155 @@
+{
+  "schema_version": "rfdesignbench.task_bundle.v1",
+  "task_id": "BL-DEV-002",
+  "device_family": "branchline",
+  "stack_spec": {
+    "substrate": "RO4350B",
+    "er": 3.66,
+    "loss_tangent": 0.0037,
+    "height_mm": 0.762,
+    "copper_mm": 0.035
+  },
+  "port_roles": {
+    "P1": "input",
+    "P2": "through",
+    "P3": "coupled",
+    "P4": "isolated"
+  },
+  "target_protocol": "RFDesignBench-Eval-v0.1",
+  "solve_budget": 3,
+  "baseline_geometry_ir": {
+    "design_id": "RF_AGENT_BRANCHLINE",
+    "revision": 3,
+    "topology": "single_section_microstrip_branchline",
+    "units": "mm",
+    "parameters": {
+      "series_width_mm": 4.5,
+      "shunt_width_mm": 2.6,
+      "arm_length_mm": 13.8,
+      "feed_width_mm": 2.4,
+      "feed_length_mm": 11.3
+    }
+  },
+  "baseline_metrics": {
+    "evaluation_band_ghz": [
+      3.1,
+      3.9
+    ],
+    "frequency_points": 161,
+    "all_constraints_passed": false,
+    "pvs": 0.4192475317593926,
+    "metrics": [
+      {
+        "metric": "return_loss_db",
+        "worst_value": 17.475850042190796,
+        "worst_frequency_ghz": 3.9,
+        "threshold": 10.0,
+        "unit": "dB",
+        "passed": true,
+        "violation": 0.0
+      },
+      {
+        "metric": "coupling_error_db",
+        "worst_value": 0.4547035379947637,
+        "worst_frequency_ghz": 3.825,
+        "threshold": 1.0,
+        "unit": "dB",
+        "passed": true,
+        "violation": 0.0
+      },
+      {
+        "metric": "isolation_db",
+        "worst_value": 15.327880178679711,
+        "worst_frequency_ghz": 3.9,
+        "threshold": 15.0,
+        "unit": "dB",
+        "passed": true,
+        "violation": 0.0
+      },
+      {
+        "metric": "amplitude_imbalance_db",
+        "worst_value": 1.8692937655724933,
+        "worst_frequency_ghz": 3.9,
+        "threshold": 1.0,
+        "unit": "dB",
+        "passed": false,
+        "violation": 0.8692937655724933
+      },
+      {
+        "metric": "phase_imbalance_deg",
+        "worst_value": 1.7384270935398263,
+        "worst_frequency_ghz": 3.1,
+        "threshold": 10.0,
+        "unit": "deg",
+        "passed": true,
+        "violation": 0.0
+      }
+    ]
+  },
+  "baseline_features": {
+    "center": {
+      "frequency_ghz": 3.5,
+      "return_loss_db": 24.89717184333651,
+      "isolation_db": 23.421284918558865,
+      "signed_split_db": 1.1013686016922437,
+      "signed_quadrature_deg": 90.4950738771661
+    },
+    "match_valley_ghz": 3.39,
+    "peak_isolation_ghz": 3.385,
+    "closest_equal_split_ghz": 3.165,
+    "feature_center_ghz": 3.385,
+    "feature_search_ghz": [
+      3.1,
+      3.9
+    ],
+    "port_convention": "P1 input, P2 through, P3 coupled, P4 isolated; phase=arg(S21/S31)"
+  },
+  "baseline_validity_summary": {
+    "converged": true,
+    "convergence_gate_passed": true,
+    "passes": 11,
+    "delta_s": 0.010132,
+    "port_names": [
+      "P1",
+      "P2",
+      "P3",
+      "P4"
+    ]
+  },
+  "empirical_tolerances": {
+    "return_loss_db": 2.3338,
+    "coupling_error_db": 0.1055,
+    "isolation_db": 2.0138,
+    "amplitude_imbalance_db": 0.1729,
+    "phase_imbalance_deg": 0.3107,
+    "feature_center_ghz": 0.03,
+    "abs_fc_offset_ghz": 0.03,
+    "overall_violation_sum": 0.05
+  },
+  "permitted_interventions": [
+    {
+      "intervention_id": "I1",
+      "parameter": "series_width_mm",
+      "from_value": 4.5,
+      "to_value": 4.2,
+      "units": "mm",
+      "solve_cost": 1
+    },
+    {
+      "intervention_id": "I2",
+      "parameter": "arm_length_mm",
+      "from_value": 13.8,
+      "to_value": 12.8,
+      "units": "mm",
+      "solve_cost": 1
+    },
+    {
+      "intervention_id": "I3",
+      "parameter": "arm_length_mm",
+      "from_value": 13.8,
+      "to_value": 14.0,
+      "units": "mm",
+      "solve_cost": 1
+    }
+  ]
+}

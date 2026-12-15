@@ -1,0 +1,34 @@
+{
+  "task_id": "WK-DEV-002",
+  "baseline": {
+    "model_path": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\wilkinson\\wk_3p5_native_02\\divider.aedt",
+    "model_sha256": "3dcc339912d1bed2e968497283f046bcc68c00848c4da4b6034f228b5d9fe32d",
+    "touchstone_path": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\wilkinson\\wk_3p5_native_02\\divider_acceptance.s3p",
+    "touchstone_sha256": "a1f4163867694b35f357227cd978d139bde00f78ba75b4987dd6ad0b6dedfc1e",
+    "wide_touchstone_path": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\wilkinson\\wk_3p5_native_02\\divider.s3p",
+    "wide_touchstone_sha256": "f86c2b53c616a7c58e6c592b5255695252ac51909a5321f9679ef17ef842ccba",
+    "geometry_ir": {
+      "design_id": "RF_AGENT_WILKINSON",
+      "revision": 1,
+      "topology": "single_section_microstrip_wilkinson",
+      "units": "mm",
+      "parameters": {
+        "w50_mm": 1.7,
+        "w70_mm": 0.9,
+        "arm_end_x_mm": 19.0,
+        "ysep_mm": 4.0
+      }
+    },
+    "convergence": {
+      "file": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\wilkinson\\wk_3p5_native_02\\convergence.prop",
+      "converged": true,
+      "passes": 9,
+      "delta_s": 0.014836,
+      "target": 0.02,
+      "consecutive": 2,
+      "required_consecutive": 2,
+      "gate_passed": true
+    }
+  },
+  "interventions": {}
+}

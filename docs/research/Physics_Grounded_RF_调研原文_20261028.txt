@@ -1,0 +1,722 @@
+# Physics-Grounded RF Design Agent：开源项目、论文、教材与知识库深度调研
+
+调研基准：2026 年 10 月 28 日｜研究目标：Physics Validity Score、物理失效诊断、物理反馈优化、RF Agent Benchmark
+
+## 一、研究结论：项目应该重点突破什么？
+
+综合目前的 RF 自动设计、LLM Agent、计算电磁学和物理约束优化研究，我建议将你的 NAACL SRW 项目定位为：
+
+Physics-Grounded Diagnosis and Repair for Agentic RF Design
+
+即：面向射频器件自动设计的物理约束验证、根因诊断与反馈驱动修正。
+
+调研发现，以下三类能力已经有较强的相关工作：
+
+- RF 自动化执行：已有开源工具可以完成微波电路建模、HFSS 驱动、S 参数计算、参数扫描与优化。
+- Agent + 仿真闭环：已有研究让 LLM Agent 调用 EDA 工具，再根据仿真结果修正设计。
+- 确定性物理验证：已有 RF 和 CAD 框架使用物理不变量、设计约束和验证程序判断设计是否有效。
+
+因此，你的核心创新不宜只是再开发一个多智能体 RF 设计系统，而应集中在下面三个问题：
+
+1. Validity：一个 RF 设计为什么无效？是违反物理定律、求解不可信、工程不可制造，还是单纯性能不达标？
+2. Diagnosis：根据 S 参数、场分布、等效电路和几何参数，能否识别失效原因，而不只是报告指标超限？
+3. Repair：能否把诊断结论转化为有依据、可验证、成本可控的参数修改或拓扑调整？
+
+最值得研究的不是单一的 Physics Validity Score，而是：
+
+\\[ \boxed{ \text{Physics Validation} \rightarrow \text{Root-Cause Diagnosis} \rightarrow \text{Evidence-Based Repair} } \\]
+
+### 需要特别关注的三项直接竞争工作
+
+[GREEN RF Lab, Glasgow, Teaching and Education](https://images.openai.com/static-rsc-4/yMe-HyxOPrFkp8ux1WuaApgtx5glBYiyMXNwJd0Nv-Xn4OMTjVl9TkaiIXzv_ifo0Z9l21dP4FmQKI10cxkS60YoROUQK8pdDMhtM2JI061SoQSDm5dnGz9jy_VEmktA9GW5C6noBrHM11WXsxDJFOBQqQgK_tzRV05yjPyRBGA?purpose=inline)
+
+1\. [rfauto](https://github.com/geer1895/rfauto?utm_source=chatgpt.com)
+
+开源 RF/微波自动化执行系统
+
+已有物理公式计算、质量门禁、求解器适配和 Agent 工具接口。你需要重点研究它目前的规则验证能否进一步扩展为具有根因分析能力的系统。
+
+[image](https://www.google.com/s2/favicons?domain=https://github.com\&sz=32)
+
+GitHub
+
+
+
+[ICS² Lab – Integrated Circuits and Systems for Innovative Connectivity and Sensing](https://images.openai.com/static-rsc-4/EN7KoAQWz3eqDlxQxO1zqYFD6m9OtyuY4DDVd0bxK98S0_pNErYJYL9gjBGyVnAJfCHV8dcC9a21DIkV9Af5mv0efSzA0iAnC29oXALP60_NrPCIYEsjHl-2Nmxz3hDPLRvd4H18XWeCWuR8Rorjm0GBOLnrEi8Y_2MBUyjEzJI?purpose=inline)
+
+2\. [RFChipAgent](https://arxiv.org/abs/2610.10858?utm_source=chatgpt.com)
+
+2026 年 10 月，Analog/RF 芯片多智能体自动设计
+
+已结合文档 RAG、拓扑选择、TPE/CMA-ES 优化、仿真反馈和可信数据管理。说明“多 Agent + RF 优化”本身已不是充分的新颖性来源。
+
+[image](https://www.google.com/s2/favicons?domain=https://arxiv.org\&sz=32)
+
+arxiv.org
+
+
+
+[Stress Analysis made easy with Autodesk Inventor Stress | Symetri.us](https://images.openai.com/static-rsc-4/pMLD_BnffK0ALlui7dmJNp7dsP4U8o6h3GfazjcA8k64a9FL-HwuFGaNcugm6q40g2g_1f_3C0QNUrHjHnTPHLfoMIJWn32HUkiNNQ1YqGzNQLwKQRgu8eDOfUHNd_4HgITvXnxBxxTRAQfyTauUtvofoVaRs7x-1w5inf4japk?purpose=inline)
+
+3\. [Physics-in-the-Loop](https://ijcai.org/proceedings/2026/714?utm_source=chatgpt.com)
+
+IJCAI 2026，具有明确物理约束的 Agentic CAD 设计
+
+已提出基于物理工具反馈的设计迭代和功能有效性评测。你的工作需要进一步证明物理诊断及干预验证的价值，而不是只把仿真器接入循环。
+
+[image](https://www.google.com/s2/favicons?domain=https://ijcai.org\&sz=32)
+
+IJCAI
+
+
+
+还有一项很重要的项目：[AEDL — Agentic Electromagnetic Design Lab](https://github.com/jman4162/aedl-electromagnetic-design-agent?utm_source=chatgpt.com)。
+
+它直接面向 RF/微波 Agent Benchmark，采用确定性物理评测器，而不是让 Agent 自己评价自己的设计。截至所查版本仍属于预发布阶段，已有阵列赋形与系统级任务。它对你规划六维难度和独立验收程序特别有参考价值。
+
+[image](https://www.google.com/s2/favicons?domain=https://github.com\&sz=32)
+
+GitHub
+
+
+
+## 二、开源项目调研：优先关注的 13 个仓库
+
+这部分按用途分组，并区分“核心项目”“执行工具”“参考实现”。这些项目的公开功能已核对，但尚不代表其全部功能都经过我本地复现。
+
+### A. RF Agent 与 Physics Validation 框架
+
+| 项目及源码                                                                                                            | 已有能力                       | 对你的直接价值         | 优先级 |
+| ---------------------------------------------------------------------------------------------------------------- | -------------------------- | --------------- | --- |
+| [rfauto](https://github.com/geer1895/rfauto?utm_source=chatgpt.com)                                              | 物理计算、器件模板、质量门禁、多求解器、MCP    | PVS 底座与仿真执行     | 极高  |
+| [AEDL](https://github.com/jman4162/aedl-electromagnetic-design-agent?utm_source=chatgpt.com)                     | RF 任务定义、确定性验收器、Agent 成本统计  | Benchmark 和隐藏测试 | 极高  |
+| [RF-Agent](https://github.com/Nina-nina123/RF-Agent?utm_source=chatgpt.com)                                      | RF 教材知识提取、RAG、SFT、推理数据集    | RF 知识库与推理能力评测   | 极高  |
+| [AnalogAgent](https://github.com/TheWind-upBird/Analogagent?utm_source=chatgpt.com)                              | 仿真反馈、故障分析、自演化经验记忆          | 诊断—修正闭环对照       | 极高  |
+| [mcp-openems](https://github.com/RFingAdam/mcp-openems?utm_source=chatgpt.com)                                   | openEMS 工具封装、微带线、耦合线、过孔过渡等 | 开源仿真 Agent 接口   | 高   |
+| [Multi-Agent HFSS MCP](https://github.com/Kk5212/Multi_Agent_Design_with_HFSS_MCP_Server?utm_source=chatgpt.com) | 多专家 Agent 设计协商及 HFSS 接入规划  | 多 Agent 架构比较    | 中   |
+| [StructBench](https://github.com/rapidcad/structbench?utm_source=chatgpt.com)                                    | 功能约束驱动的结构 CAD Benchmark    | 物理有效性任务与指标设计    | 高   |
+
+这些仓库尤其值得注意的具体内容：
+
+rfauto 提供六类质量门禁、参考数据锚点、可追溯结果和多个仿真引擎，但它的主要定位仍是 RF 自动化基础设施。它采用 GPL-3.0，准备直接合并源码时需要检查许可证义务。
+
+[image](https://www.google.com/s2/favicons?domain=https://github.com\&sz=32)
+
+GitHub
+
+
+
+AEDL 要求任务提供通过的参考解、错误解拒绝测试以及冻结的阈值。这非常适合避免 Benchmark 被 Agent 利用漏洞绕过。
+
+[image](https://www.google.com/s2/favicons?domain=https://github.com\&sz=32)
+
+GitHub
+
+
+
+RF-Agent 论文及仓库提供基于七本 RF 教材构建的知识推理数据，规模超过 11,000 条样本，适合作为物理知识检索、公式理解和解释生成的基础，但不能代替真实设计失效数据。
+
+[image](https://www.google.com/s2/favicons?domain=https://arxiv.org\&sz=32)
+
+arxiv.org+1
+
+
+
+AnalogAgent 的公开实现尤其值得阅读：它把执行结果转化为设计修正建议，并将经验存入可迁移的知识记忆。它与你提出的物理反馈循环有明显交集；当前仓库也说明代码仍有进一步发布计划。
+
+[image](https://www.google.com/s2/favicons?domain=https://github.com\&sz=32)
+
+GitHub
+
+
+
+### B. RF 仿真、S 参数分析和优化工具
+
+| 工具与链接                                                                              | 功能                    | 建议在系统中的职责     |
+| ---------------------------------------------------------------------------------- | --------------------- | ------------- |
+| [scikit-rf](https://github.com/scikit-rf/scikit-rf?utm_source=chatgpt.com)         | S 参数、微波网络、校准、去嵌入、矢量拟合 | PVS 核心计算引擎    |
+| [PyAEDT](https://github.com/ansys/pyaedt?utm_source=chatgpt.com)                   | HFSS/AEDT Python API  | 真实 HFSS 执行与取证 |
+| [PyAEDT Examples](https://github.com/ansys/pyaedt-examples?utm_source=chatgpt.com) | 官方参数化建模、求解和结果提取示例     | Builder 开发样例  |
+| [openEMS](https://github.com/thliebig/openEMS-Project?utm_source=chatgpt.com)      | 开源三维 FDTD 电磁求解        | 开放式仿真、交叉验证    |
+| [Qucs-S](https://github.com/ra3xdh/qucs_s?utm_source=chatgpt.com)                  | SPICE 与 RF 电路仿真前端     | 快速等效电路分析      |
+| [OpenMDAO](https://github.com/OpenMDAO/OpenMDAO?utm_source=chatgpt.com)            | 多学科模型组合与约束优化          | 优化实验编排与对照     |
+
+其中三个工具对你的项目最直接。
+
+[Scikit-RF Tutorial (5) - Plotting | rfic.io](https://images.openai.com/static-rsc-4/Sq2_Ul1lXUFvmTEoVPJYgjZiXnEoNBNGiqiwPinuQ-snFC9RjoK7GnGHmDghIFwMPMHPHqfKgfW3y8qlw3QFmiw1nuX7BmNGbtz6Z8jQn2p6YNez29-lq8Eg0b-pHmPu_1cEyZPbJI5bR200BNPeu_Q8VQDgHn3nLCuAv20ml1w?purpose=inline)
+
+[scikit-rf](https://scikit-rf.readthedocs.io/en/latest/?utm_source=chatgpt.com)
+
+负责读取 Touchstone 文件、提取复数 S 参数、进行端口网络计算、参考阻抗处理和后处理。适合作为独立于 LLM 的物理残差计算层。
+
+[image](https://www.google.com/s2/favicons?domain=https://scikit-rf.readthedocs.io\&sz=32)
+
+scikit-rf Documentation
+
+
+
+[Ansys Supports High-Speed Digital Engineering Through New Graduate Program](https://images.openai.com/static-rsc-4/eQ41rikB-CyhVydWz2PvQlG7SqSL625pzrIVXl6gzRFe4J-1-jij2M4SPJVjvuN7T7PRxnJgGyDhMiAcTUuQaQFCLqpldryppouezRcTbnaUxLwbejxrU2xqVVttV8bLiV1P0kPQoKIVF5O4E_bVnI6SQ8enmXxfzULyuBOk6IQ?purpose=inline)
+
+[PyAEDT](https://aedt.docs.pyansys.com/?utm_source=chatgpt.com)
+
+负责参数化几何、材料、边界、激励、求解和 S 参数导出。官方仓库当前说明 0.27.0 及后续版本的测试使用了 AEDT 2026 R1，因此值得优先验证与你的 HFSS 2026 环境的兼容性。
+
+[image](https://www.google.com/s2/favicons?domain=https://github.com\&sz=32)
+
+GitHub
+
+
+
+[Patch Antenna Design and Fabrication](https://images.openai.com/static-rsc-4/0545GO6X928NsxdCmWqFKG98XBGizlwFG69Y2qGndfDv5k7TE0H11bUxf5jC64VVFJqCj0bR3uEYiRuc6iWWLJoaVNs9OlvR9YqUf7KI3NRGNszQ2AQX55aSnXORCEm5j0LbXlYJpvtPhazCcm2_fZnFoBky0BAPRQtDXX8z8iE?purpose=inline)
+
+[openEMS](https://docs.openems.de/?utm_source=chatgpt.com)
+
+提供 Python、Octave/MATLAB 接口和电磁场求解能力。适合低成本数据生成，但跨求解器比较必须统一端口、参考平面、材料及网格精度，不能简单逐点比较 S 参数。
+
+[image](https://www.google.com/s2/favicons?domain=https://github.com\&sz=32)
+
+GitHub
+
+
+
+建议采用下面的技术组合：
+
+RF Knowledge
+
+公式库 / RF-Agent / 文献
+
+Design & Repair
+
+LLM Agent / 参数优化
+
+Simulation Backend
+
+PyAEDT + HFSS / openEMS / circuit-level model
+
+Independent Physics Validator
+
+scikit-rf + 物理公式 + 工程规则 + 证据检查
+
+Diagnosis & Intervention
+
+假设排序、针对性参数扰动、验证、再优化
+
+这里有一个工程实现建议：不要一开始把 rfauto 的全部功能搬入项目。 先借鉴它的适配器、结果格式与验证思路，再使用 scikit-rf 构建你自己的 PVS 模块。这有助于保持论文贡献清晰，也能降低软件依赖与许可证复杂度。
+
+## 三、核心论文：按研究方向分类
+
+以下文献的重点不是数量，而是它们分别能支持你论文中的哪一部分。
+
+### A. 直接相关：RF / EDA Agent
+
+| 论文                                                                                                      | 年份   | 主要内容                           | 与你项目的关系     |
+| ------------------------------------------------------------------------------------------------------- | ---- | ------------------------------ | ----------- |
+| [RFChipAgent](https://arxiv.org/abs/2610.10858?utm_source=chatgpt.com)                                  | 2026 | 多智能体 RF 芯片设计、RAG、仿真优化          | 直接对比        |
+| [TACS-RF](https://arxiv.org/abs/2610.31882?utm_source=chatgpt.com)                                      | 2026 | Agent 控制工业 EDA 设计 RF/mmWave 模块 | 工具执行相关工作    |
+| [RFAmpDesigner](https://arxiv.org/abs/2605.10093?utm_source=chatgpt.com)                                | 2026 | 利用设计知识与自演化记忆优化 RF 放大器          | 物理知识驱动修正    |
+| [RF-Agent](https://arxiv.org/abs/2607.18772?utm_source=chatgpt.com)                                     | 2026 | RF 领域推理数据集、SFT 与 RAG           | 物理知识评估      |
+| [FilterForge](https://doi.org/10.3390/app16136379?utm_source=chatgpt.com)                               | 2026 | MCP 驱动微波滤波器综合、分析与优化            | 确定性工具调用     |
+| [AnalogAgent](https://arxiv.org/abs/2603.23910?utm_source=chatgpt.com)                                  | 2026 | 自演化记忆、仿真反馈和修正                  | 强基线         |
+| [AnalogCoder-Pro](https://arxiv.org/abs/2508.02518?utm_source=chatgpt.com)                              | 2025 | 多模态波形诊断与电路修正                   | 诊断机制相关工作    |
+| [AnalogCoder（AAAI 2025）](https://ojs.aaai.org/index.php/AAAI/article/view/32016?utm_source=chatgpt.com) | 2025 | 可执行电路生成和反馈修正                   | 基础 Agent 基线 |
+
+以上工作分别见原始论文和官方发表页面。
+
+[image](https://www.google.com/s2/favicons?domain=https://arxiv.org\&sz=32)
+
+arXiv+7
+
+
+
+其中最建议深入对比的是 AnalogCoder-Pro、AnalogAgent 和 RFAmpDesigner，因为它们已经涉及诊断、设计知识或经验反馈。
+
+你的创新论证不能写成“现有方法只有黑箱数值优化、没有设计反馈”。更准确的研究差异是：现有设计反馈是否能提供可验证的 RF 失效机理归因，以及这种归因能否提高设计修正效率。
+
+### B. 物理约束、故障诊断与 Agent 可靠性
+
+| 论文                                                                                                                                                                    | 研究思想               | 对你的启发             |
+| --------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------ | ----------------- |
+| [Physics-in-the-Loop（IJCAI 2026）](https://arxiv.org/abs/2605.19717?utm_source=chatgpt.com)                                                                            | 物理计算工具参与 Agent 闭环  | 建立确定性验证层          |
+| [DoVer（ICLR 2026）](https://www.microsoft.com/en-us/research/publication/dover-intervention-driven-auto-debugging-for-llm-multi-agent-systems/?utm_source=chatgpt.com) | 用主动干预检验故障假设        | 建立反事实诊断           |
+| [Long-Horizon Analog Design Bench](https://arxiv.org/abs/2609.33356?utm_source=chatgpt.com)                                                                           | 隔离式验收器、长期设计任务、失败分析 | Benchmark 与修正预算设计 |
+| [When Physics Meets Machine Learning](https://link.springer.com/article/10.1007/s44379-025-00016-0?utm_source=chatgpt.com)                                            | 物理先验及其与 ML 的融合     | 物理知识表示方法          |
+
+DoVer 的核心思想特别值得注意：仅根据日志解释错误，可能生成没有验证的故障假设；通过干预去验证假设，才能获得更有力的证据。它研究的是多智能体调试，而不是 RF 参数诊断，但可以作为你设计诊断机制的算法参考。
+
+[image](https://www.google.com/s2/favicons?domain=https://www.microsoft.com\&sz=32)
+
+Microsoft Research
+
+
+
+对于 RF 设计，可以将这种思想转化为：
+
+\\[ \text{Hypothesis} \rightarrow \text{Parameter Intervention} \rightarrow \text{EM Response} \rightarrow \text{Hypothesis Revision}. \\]
+
+这比单纯让 LLM 阅读 S11 曲线、然后建议“调整尺寸”更容易形成可检验的方法创新。
+
+### C. 经典 RF 优化：必须研究 Space Mapping
+
+[Space Mapping: The State of the Art — IEEE TMTT, 2004](https://experts.mcmaster.ca/scholarly-works/76487?utm_source=chatgpt.com)
+
+Bandler 等人的经典综述，介绍快速粗模型与高保真模型之间的映射、代理模型更新和高成本优化。
+
+[Space Mapping Optimization of Microwave Circuits Exploiting Surrogate Models — IEEE TMTT, 2000](https://rei.iteso.mx/items/987c7c13-6efe-49e8-b9b7-08ecb4f1cf6e?utm_source=chatgpt.com)
+
+提供真实微波电路优化案例，包括阻抗变换器和滤波器。
+
+[Surrogate-Based EM Design of RF and Microwave Components — 2026 综述](https://www.mdpi.com/1424-8220/26/8/2504?utm_source=chatgpt.com)
+
+系统梳理了截至 2026 年初的 RF 电磁代理模型、逆向设计、多保真优化和主动学习方法。
+
+Space Mapping 的基本思想是使用低成本模型 \\(R_c\\) 辅助高成本电磁模型 \\(R_f\\)：
+
+\\[ R_f(\mathbf x)\approx R_c(\mathbf p(\mathbf x)). \\]
+
+它与 Physics-Grounded Diagnosis 有重要区别。
+
+Space Mapping 主要研究如何更高效地逼近和优化高保真响应；你的研究则可以进一步关注：为什么两个模型产生差异、哪些物理机制导致失败，以及怎样利用这些证据选择修正动作。
+
+但两者并不互斥。实际上，Physics-Guided Diagnosis + Multi-Fidelity Optimization 可能是一个非常有价值的结合点。经典 Space Mapping 已经证明了物理粗模型对昂贵微波仿真的价值，因此不应把“使用低保真模型加速优化”单独作为新颖贡献。
+
+[image](https://www.google.com/s2/favicons?domain=https://experts.mcmaster.ca\&sz=32)
+
+麦克马斯特专家+2
+
+
+
+## 四、推荐教材与专业书籍：构建物理知识库
+
+这一部分是项目成败的关键之一。你的 Knowledge Base 不应该只有论文摘要，还应该把设计公式、公式适用条件、失效机理、工程规则和修正动作连接起来。
+
+我建议优先选六本核心教材，再用官方应用笔记补充实际设计案例。
+
+### 推荐书目
+
+["Microwave Engineering" auf Englisch kaufen](https://images.openai.com/static-rsc-4/aW0wV7vUb_UgWEaIdPFWcbhJZ-0tGOVMj8POy-fN_jq9_pXIssIuqewLqMXjJLM9bESsreBd7zGCNEoziJY4HUHNSNhZAAsf-K5zwKJVqHQFLLj-CtcDd8mhJ8MFQWVOVg6a2YWMGOmR8NN0RLeeRtzo7BkfSwgyiaj2nwOg2Qg?purpose=inline)
+
+1\. Microwave Engineering
+
+David M. Pozar · 第 4 版 · 2011
+
+优先级最高。 微波网络、S 参数、阻抗匹配、功分器、电桥、滤波器等基础理论，可以作为 PVS 的主要物理依据。
+
+[Wiley 官方书籍页面](https://www.wiley.com/en-us/microwave-engineering-4th-edition-p-9780470631553?utm_source=chatgpt.com)
+
+[Client Challenge](https://images.openai.com/static-rsc-4/GMk8eq-NCf9GynXqjTecxmOhQz05mQ9snUvDUkQTxAp4Sd8oDoSqg8xV-41AYO8cdrg84dcA6GACIxBG9eTIsm98gswPeCxUp2jLeylNA1EAmo1gmnQhZBe1r0N-98BALyMM9ae-gKmruUXvwtRPGH9rMg-XXY_GZLY-TE1c90A?purpose=inline)
+
+2\. Foundations for Microwave Engineering
+
+Robert E. Collin · 第 2 版
+
+用于理解复杂微波网络的电磁理论基础、场与传输线关系、模态分析。适合构建更深层的物理约束，而不是只检查性能阈值。
+
+[Wiley 官方书籍页面](https://uat.store.wiley.com/en-us/foundations-for-microwave-engineering-2nd-edition-p-9780780360310?utm_source=chatgpt.com)
+
+[Wiley Microwave and Optical Engineering Microstrip Filters for RF / Microwave Applications, (Hardcover) - Walmart.com](https://images.openai.com/static-rsc-4/cG_YKal9zh9xDZ3bunqvVzYrNvEcfGdQMm3n4NmaGMTwgV05ys0xvPr9gXGoHPkOxE4uzbGy0oVP9tAzxFLauA809nhRl5DLzIG6-07jTu6IPjtaklwQ6v1BsMViu_NaRfvdto9uhw54IX-DCPGwvob4CTIogVPljmjZqDygVsQ?purpose=inline)
+
+3\. Microstrip Filters for RF/Microwave Applications
+
+Jia-Sheng Hong · 第 2 版 · 2011
+
+对微带结构尤为实用，涵盖耦合微带线、不连续性、滤波器综合、耦合矩阵、多频滤波器和 CAD 优化。建议重点提取“几何参数—物理机制—频率响应”的关系。
+
+[Wiley 官方书籍与章节目录](https://www.wiley.com/en-us/microstrip-filters-for-rf-microwave-applications-2nd-edition-p-9780470937297?utm_source=chatgpt.com)
+
+[Microwave Filters for Communication Systems: Fundamentals, Design, and Applications, (Hardcover) - Walmart.com](https://images.openai.com/static-rsc-4/SsBu4IWYRkClqfkv75HDse6u8TCKKIi3A7tqmw_eYacKhcckby1X4-nWRtqdOhgyrGOw0N9jJMPKIF0GVL2bgoKDI-g_U78lN79yXGHlLVXhLPlK2DGbl3fbERsleg50Ifeca9cpyxCBF744sE-bd_VSOJIbGuGSb0NpRwqa7TA?purpose=inline)
+
+4\. Microwave Filters for Communication Systems
+
+Cameron、Kudsia、Mansour · 第 2 版 · 2018
+
+适合复杂多频、多谐振器与耦合矩阵设计。尤其适合分析目标响应与实际电磁响应偏离时的可能原因。
+
+[Wiley 官方书籍页面](https://www.wiley.com/en-us/microwave-filters-for-communication-systems-fundamentals-design-and-applications-2nd-edition-p-9781119292371?utm_source=chatgpt.com)
+
+[Transmission Line Design Handbook Brian C Wadell | PDF](https://images.openai.com/static-rsc-4/yPxJ_Pzn2I21tz3YjG4uUB8FGhHIwMJOGjJn39iIquiqmWGiho8vCqWUR68nZgrbiuhlKBgHPg9fkgB9LWuWE5Yq_CMoSZzv3zu4BWzqvJWBZe8FWwqxG460R43thCPHTV4JzAmfMN0I_M7oKWV7-C51sBoi0Ijcla77jcarhY4?purpose=inline)
+
+5\. Transmission Line Design Handbook
+
+Brian C. Wadell · 1991
+
+包含微带、耦合线、不连续性、介质、互连与制造相关公式。特别适合 SMA—微带过渡、过孔和多级耦合线等工程案例。
+
+[Artech House 官方页面](https://us.artechhouse.com/Transmission-Line-Design-Handbook-P743.aspx?utm_source=chatgpt.com)
+
+[‎Antenna Theory by Constantine A. Balanis on Apple Books](https://images.openai.com/static-rsc-4/vDqcWhjmCPFB6fRGGTu4l-cG7Gt5tp0Yp61KWe4aVmvokk69BRDccjVDooSRCVUM_C5iN0F9Ed383Z7oXt_Wh0R4kUz9Femr0o_M8Lji2WajHOksZEyn0meOZZXiLf2l1MWmwnC3MFLUuJc0tME7o7Jd132g6scS628Be2HDZxU?purpose=inline)
+
+6\. Antenna Theory: Analysis and Design
+
+Constantine A. Balanis · 第 4 版
+
+如果以后将 Benchmark 扩展到相控阵、贴片天线和方向图赋形，可用其建立阵列因子、方向性、效率、极化和扫描等物理规则。
+
+[Wiley 官方书籍页面](https://www.wiley.com/en-ca/shop/general-introductory-electrical-electronics-engineering/antenna-theory-analysis-and-design-4th-edition-p-9781119178996?utm_source=chatgpt.com)
+
+上述书目及版本信息已通过出版社或配套资料确认。
+
+[image](https://www.google.com/s2/favicons?domain=https://www.wiley.com\&sz=32)
+
+Wiley+5
+
+
+
+这些链接主要是出版社页面，不代表都能免费下载全文。对于知识库建设，优先使用你有合法访问权的教材及公开章节，同时记录公式来源、版本和适用条件。
+
+## 五、可直接利用的免费知识库与工程资料
+
+| 资源                                                                                                                                                                | 内容                     | 用途         |
+| ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------- | ---------- |
+| [Microwaves101](https://www.microwaves101.com/?utm_source=chatgpt.com)                                                                                            | 微波技术百科、计算器、工程经验        | 常见结构与经验规则  |
+| [scikit-rf Tutorials](https://scikit-rf.readthedocs.io/en/latest/?utm_source=chatgpt.com)                                                                         | 微波网络分析、校准、拟合、去嵌入       | 可执行计算知识    |
+| [PyAEDT HFSS Gallery](https://examples.aedt.docs.pyansys.com/version/dev/examples/aedt/hfss/index.html?utm_source=chatgpt.com)                                    | 官方 HFSS 建模、阵列、滤波器等示例   | 仿真操作知识     |
+| [ADS Circuit Design Cookbook 2.0](https://www.keysight.com/ie/en/assets/7018-04800/application-notes/5992-0707.pdf?utm_source=chatgpt.com)                        | 微波电桥、滤波器、优化、EM 仿真      | 工程流程与案例    |
+| [Discrete and Microstrip Coupler Design](https://www.keysight.com/gb/en/assets/7018-05295/technical-overviews/5992-1629.pdf?utm_source=chatgpt.com)               | 3 dB 电桥结构、理论与 ADS 设计流程 | 电桥案例       |
+| [MIT OpenCourseWare](https://ocw.mit.edu/courses/6-776-high-speed-communication-circuits-spring-2005/pages/lecture-notes/?utm_source=chatgpt.com)                 | RF 电路、放大器、噪声、VCO 等课程讲义 | 理论知识补充     |
+| [Touchstone 2.1 Specification](https://www.ibis.org/touchstone_ver2.1/?utm_source=chatgpt.com)                                                                    | S 参数文件格式官方规范           | 数据解析与有效性检查 |
+| [IEEE 370-2020](https://standards.ieee.org/ieee/370/6165/?utm_source=chatgpt.com)                                                                                 | 高频 PCB 互连测量质量和去嵌入      | 测量可信性规则    |
+| [NIST VNA Calibration](https://www.nist.gov/publications/three-port-vector-network-analyzer-calibrations-using-nist-microwave-uncertainty?utm_source=chatgpt.com) | 多端口测量、校准与不确定度          | 实测数据分析     |
+| [RF-Agent Dataset](https://github.com/Nina-nina123/RF-Agent?utm_source=chatgpt.com)                                                                               | RF 领域推理问答与知识检索         | 训练与评测参考    |
+
+例如，Keysight 的公开 Cookbook 已包含微带电桥和滤波器设计流程，可作为建立结构化设计案例的原始材料。Touchstone 2.1 则可以帮助确定数据文件中端口数量、频率、格式和参考阻抗的解释规则。
+
+[image](https://www.google.com/s2/favicons?domain=https://www.keysight.com\&sz=32)
+
+Keysight+2
+
+
+
+另外，对 HFSS 的结果可信性，建议直接使用 [HFSS 2026 Adaptive Analysis 官方文档](https://ansyshelp.ansys.com/public/views/secured/electronics/v261/en/subsystems/HFSS/Content/HFSS/SettingAdaptiveAnalysisParametersforHFSS.htm?utm_source=chatgpt.com)，提取最大 Delta S、最大自适应次数、宽带网格设置等验证依据，而不只是相信脚本打印的 `success`。
+
+[image](https://www.google.com/s2/favicons?domain=https://ansyshelp.ansys.com\&sz=32)
+
+Ansys Help
+
+
+
+## 六、知识库应该怎样设计？建议建立 Physics Knowledge Graph
+
+这是我认为最值得投入开发的部分。
+
+不建议只采用传统 RAG：
+
+\\[ \text{Question}\rightarrow \text{Retrieve PDF}\rightarrow \text{LLM Answer}. \\]
+
+这种结构能够回答“Wilkinson 功分器隔离电阻是多少”，但不一定能解决“为什么实际功分器只有一个端口匹配、隔离变差，而且仿真与理论不同”这种问题。
+
+建议构建包含以下关系的 Physics Knowledge Graph（PKG）：
+
+Device / Topology
+
+Wilkinson、Branch-Line、Coupled-Line、SMA Transition
+
+Physical Law
+
+无源性、互易性、传输线理论、偶奇模
+
+Engineering Constraint
+
+线宽、间距、材料、公差、焊盘
+
+Observable Evidence
+
+S 参数、相位、带宽、场分布、网格报告
+
+Failure Hypothesis
+
+阻抗失配、耦合偏差、寄生参数、求解错误
+
+Intervention
+
+调整尺寸、修改激励、重新网格划分
+
+### 结构化知识条目示例
+
+以下是建议的数据结构，不是从某个现有仓库直接复制的格式。
+
+```
+
+rule_id: RF-COUPLER-001
+
+device: coupled_line_coupler
+category: coupling_strength
+
+physical_model:
+  model: even_odd_mode
+  parameters:
+    - Z0e
+    - Z0o
+    - line_spacing
+    - substrate_height
+    - frequency
+
+validity:
+  assumptions:
+    - linear_passive_structure
+    - consistent_port_references
+    - quasi_tem_approximation
+  required_evidence:
+    - complex_s_parameters
+    - geometry_parameters
+
+symptom:
+  - coupling_weaker_than_target
+
+hypotheses:
+  - insufficient_even_odd_mode_separation
+  - incorrect_electrical_length
+  - port_or_reference_plane_error
+
+diagnostic_actions:
+  - perturb_line_spacing
+  - compare_circuit_and_fullwave
+  - verify_port_mapping
+
+validation:
+  - check_response_trend
+  - confirm_with_fullwave_solver
+
+source:
+  type: textbook
+  title: Microwave Engineering
+  chapter: to_be_verified
+  provenance_status: requires_review
+
+```
+
+实际使用时，每项规则还应保存公式版本、参数单位、频率适用范围、置信证据和引用页码。未经核实的解释应当标记为候选知识，而不是当作物理定律。
+
+知识库建议分成四个独立部分：
+
+| 库                  | 内容                | 推荐存储             |
+| ------------------ | ----------------- | ---------------- |
+| Formula Library    | 可执行公式、假设、单位、适用域   | Python + YAML    |
+| Constraint Library | 物理规则、工程规则、阈值、适用条件 | YAML / JSON      |
+| Diagnosis Graph    | 症状、候选根因、验证动作      | 图结构 / JSON       |
+| Experience Memory  | 历史仿真、修改、结果、修复成败   | SQLite / Parquet |
+
+关键是将知识分为两类：可被程序严格验证的定律或约束，以及需要通过进一步仿真验证的诊断假设。不能让 LLM 把工程经验中的相关性直接当作已证实的因果关系。
+
+## 七、Physics Validity Score：建议采用更严格的评估体系
+
+你之前提到希望将 Physics Validity Score 与 Analyze System 结合起来。我建议核心模块命名为：
+
+Physics Validity and Failure Analysis（PVFA）
+
+输入不仅包括最终 S 参数，还应包括完整模型和仿真证据。
+
+### 1. 分层评估
+
+| 维度        | 检查项                  | 输出                |
+| --------- | -------------------- | ----------------- |
+| L0 数据完整性  | 文件、单位、端口、频点、求解版本     | PASS/FAIL/UNKNOWN |
+| L1 物理一致性  | 无源性、适用时的互易性、能量关系     | 残差、裕量             |
+| L2 数值可靠性  | Delta S、网格、求解异常、交叉验证 | 可信度证据             |
+| L3 工程可实现性 | 加工尺寸、材料、连接器、公差       | 违规项               |
+| L4 性能达标   | 匹配、耦合、隔离、相位、带宽       | 性能分数              |
+
+这里 L4 建议作为独立性能评价，不混进“物理是否正确”的硬判定。
+
+对于一个经过合理归一化的无源网络，可以检查：
+
+\\[ S^H(f)S(f)\preceq I. \\]
+
+对于适用互易条件的网络，可检查：
+
+\\[ S\_{ij}(f)=S\_{ji}(f). \\]
+
+但是，物理检查必须具有条件性：非互易器件不能机械地套用互易检查；耗散器件不必满足无损幺正条件；使用不一致的端口参考阻抗或波定义时，需要先处理归一化。
+
+PVS 应当由确定性程序计算，Agent 可以解释结果，但不应自主决定某个物理违规是否被忽略。
+
+建议输出以下结构：
+
+```
+{
+  "validity": {
+    "status": "FAIL",
+    "score": null,
+    "evidence_coverage": 0.92
+  },
+  "checks": {
+    "passivity": "PASS",
+    "reciprocity": "PASS",
+    "mesh_convergence": "UNKNOWN",
+    "manufacturability": "FAIL"
+  },
+  "performance": {
+    "status": "FAIL",
+    "primary_violation": "isolation"
+  },
+  "diagnosis": {
+    "candidate_causes": [],
+    "recommended_tests": []
+  }
+}
+```
+
+其中的 `0.92` 仅是格式示例，真实系统中的证据覆盖率需要有明确分母和计算规则。对于证据不足的项目，不应强行给出完整有效性分数。
+
+### 2. 失效诊断算法
+
+设设计参数为：
+
+\\[ \mathbf{x}=[x_1,x_2,\ldots,x_n]^T, \\]
+
+仿真响应和目标响应之间的残差为：
+
+\\[ \mathbf e(\mathbf{x})= \mathbf y\_{\mathrm{sim}}(\mathbf{x}) -\mathbf y\_{\mathrm{target}}. \\]
+
+可以用有限差分估计局部灵敏度：
+
+\\[ J\_{ij}\approx \frac{e_i(\mathbf{x}+h_j\mathbf e_j) -e_i(\mathbf{x}-h_j\mathbf e_j)} {2h_j}. \\]
+
+这里的 \\(\mathbf e_j\\) 是第 \\(j\\) 个坐标方向，与响应残差 \\(\mathbf e\\) 不同。
+
+灵敏度信息可以回答：
+
+- 哪些参数最可能影响当前失效指标？
+- 修改某个参数可能同时改善或恶化哪些性能？
+- 是否存在多个参数对当前观测几乎不可区分的情况？
+
+但灵敏度只能说明局部响应关系，不能直接证明唯一根因。因此还要引入候选假设验证。
+
+可以给出以下研究型目标：
+
+\\[ a^\*= \arg\max\_{a\in\mathcal A} \left[ I(H;Y_a\mid E) -\lambda C(a) \right]. \\]
+
+其中 \\(H\\) 是故障假设，\\(Y_a\\) 是执行动作 \\(a\\) 后可能获得的观测，\\(E\\) 是已有证据，\\(C(a)\\) 是仿真成本。
+
+这表示：优先选择能够有效区分不同故障原因、同时成本较低的验证动作。
+
+需要注意，该信息增益目标是建议研究的算法，不是已经证明最优或已经完成实验验证的结果。
+
+## 八、四类 RF 案例：怎样建立可验证的故障数据集？
+
+我建议先用你比较熟悉的电桥和微带器件，随后扩展到多频结构。
+
+| 案例        | 可控故障             | 要观察的证据           | 典型验证动作       |
+| --------- | ---------------- | ---------------- | ------------ |
+| Wilkinson | 电阻偏差、支路阻抗、长度偏差   | 匹配、隔离、中心频率       | 分别扰动电阻与传输线参数 |
+| 正交电桥      | 支路长度、阻抗、线宽、连接错误  | 幅度差、相位差、隔离       | 偶奇模分析、尺寸敏感性  |
+| SMA—微带过渡  | 焊盘、内针、地铜避空、过孔    | S11、S21、局部场、表面电流 | 分离过渡区域与走线影响  |
+| 多频耦合器     | 耦合间距、支节长度、多频谐振失配 | 各频带耦合度、相位、隔离     | 分频带灵敏度和联合扰动  |
+
+例如，三频耦合器的物理诊断不能简单地认为：2.4 GHz 变好就代表设计朝正确方向优化。某个参数可能改善低频耦合，却破坏 5.8 GHz 的匹配。
+
+因此建议加入多目标约束：
+
+\\[ \begin{aligned} \min\_{\mathbf x}\quad& \sum\_{b=1}^{B}w_b L_b(\mathbf x)\\\ \text{s.t.}\quad& g_k(\mathbf x)\leq0,\quad k=1,\ldots,K, \end{aligned} \\]
+
+其中 \\(L_b\\) 是各工作频带的性能损失，\\(g_k\\) 是物理或制造约束。
+
+真正的研究点不是这个加权优化式本身，而是诊断系统能否识别：
+
+哪一个物理机制正在限制多频性能，以及在有限仿真预算下应该优先修改什么。
+
+### 推荐数据集规模
+
+为避免过早投入大量 HFSS 时间，可以采用以下起步规模。这些是研究规划建议，不是已有实验结果。
+
+| 数据层        | 建议规模      | 作用           |
+| ---------- | --------- | ------------ |
+| 解析/电路级任务   | 100–200 个 | 公式、物理约束、简单失效 |
+| 低成本 EM 任务  | 40–80 个   | 参数影响、候选根因    |
+| HFSS 高保真任务 | 20–40 个   | 验证真实修正能力     |
+| 多故障复杂任务    | 15–30 个   | 检验根因组合与泛化    |
+
+不要把同一结构稍微改变线宽得到的样本随机分布到训练集和测试集。应按器件拓扑、故障组合和几何范围划分，并保留一个跨器件测试集。
+
+还要建立干预后的反证结果：不仅记录一次修改改善了什么，也记录哪些候选原因被实验否定。这些负结果对于训练和评估物理诊断尤其重要。
+
+## 九、实验设计：怎样证明 Physics Diagnosis 真正有效？
+
+建议采用五组主要对照。
+
+| 实验组                      | 物理检查 | 失效诊断     | 主动验证 | 修正策略       |
+| ------------------------ | ---- | -------- | ---- | ---------- |
+| A. Black-box Optimizer   | 最终验收 | 无        | 无    | CMA-ES/TPE |
+| B. LLM + Raw Feedback    | 最终验收 | LLM 自由解释 | 无    | LLM 直接修正   |
+| C. LLM + PVS             | 有    | 只提供违规结果  | 无    | LLM 修正     |
+| D. LLM + PVS + Diagnosis | 有    | 根因排序     | 无    | 有针对性修正     |
+| E. 完整 PVFA               | 有    | 根因排序     | 有    | 验证后修正      |
+
+这一组消融能明确识别收益来自什么。
+
+如果 C 优于 B，说明物理约束信息本身有价值。如果 D 优于 C，说明根因诊断有增益。如果 E 优于 D，才有证据支持“主动实验验证失效假设”的独立价值。
+
+重点评价四个量：
+
+\\[ \mathrm{Diagnosis\ Accuracy}, \quad \mathrm{Repair\ Success}, \quad \mathrm{False\ Acceptance}, \quad \mathrm{Simulation\ Cost}. \\]
+
+还可以加入两个更有针对性的指标：
+
+Causal Intervention Success（CIS）：系统提出的验证动作，是否能够按照预期区分候选原因。
+
+Verified Repair Gain（VRG）：在相同 HFSS 调用预算下，相比不使用诊断的基线，最终成功修正的任务比例提升多少。
+
+对于真实工程任务，建议报告完整的修正预算曲线，而不只报告最后一次的成功率。不同方法必须有相同频率采样、求解容差、最终验收器和资源限制。
+
+## 十、建议的实际实施路线与优先级
+
+01
+
+第一阶段：构建确定性 RF Validator
+
+优先使用 scikit-rf、PyAEDT 和 Pozar 教材
+
+实现 S 参数解析、完整性检查、无源性与互易性检查、HFSS 收敛报告解析及工程约束。目标是先保证评估结果可信。
+
+02
+
+第二阶段：建设物理诊断知识库
+
+重点参考 RF-Agent、Microwaves101、Hong 教材
+
+从 Wilkinson 与正交电桥开始，整理公式、故障症状、候选原因和验证动作，并构造带证据标签的故障样本。
+
+03
+
+第三阶段：开发诊断与修正算法
+
+重点参考 DoVer、Space Mapping、AnalogAgent
+
+先实现有限差分敏感性与候选原因排序，再增加以信息增益或诊断区分能力为目标的测试选择。
+
+04
+
+第四阶段：Benchmark 与论文实验
+
+重点参考 AEDL、StructBench 和 Analog Design Bench
+
+保留原有六维难度体系，加入单故障、多故障、证据缺失、数值伪影和跨器件迁移任务，使用独立验收器和预算匹配对照。
+
+### 最后给出的研究判断
+
+经过这轮文献和项目调研，我认为你的论文最有潜力形成的贡献，并不是一个新 PVS 数值公式，而是：
+
+一个能够把物理约束违规转化为可检验的 RF 失效假设，再将验证结果转化为高效设计修正动作的 Agent 框架。
+
+目前应优先复用的组合是：
+
+推荐核心技术栈
+
+| RF 仿真执行  | PyAEDT + HFSS 2026                                                                       |
+| -------- | ---------------------------------------------------------------------------------------- |
+| 物理数值计算   | scikit-rf + NumPy/SciPy                                                                  |
+| 知识库      | RF-Agent + 结构化公式与故障规则                                                                    |
+| 优化算法     | CMA-ES/TPE，必要时加入 [BoTorch](https://botorch.org/docs/introduction?utm_source=chatgpt.com) |
+| 执行基础设施   | 参考 rfauto 的质量门禁和运行记录                                                                     |
+| Agent 评估 | 参考 AEDL 的独立验收与故障样本测试                                                                     |
+
+建议先确定两条清晰的论文贡献主线：
+
+主线一：Physics Validity & Evidence-Grounded Diagnosis。 让 Agent 识别哪些现象说明物理无效、哪些说明设计性能差、哪些说明仿真或测量不可信，并通过物理知识归纳可验证的候选根因。
+
+主线二：Diagnosis-Guided RF Repair。 不再直接对所有参数进行黑箱搜索，而是让系统根据物理证据提出验证动作、更新故障假设，并选择高效修正方案。
+
+Benchmark 与多智能体架构主要负责验证这两个贡献，不必同时承担所有创新。
+
+最值得首先精读的资料是 [rfauto](https://github.com/geer1895/rfauto?utm_source=chatgpt.com)、[RF-Agent](https://github.com/Nina-nina123/RF-Agent?utm_source=chatgpt.com)、[AnalogAgent](https://arxiv.org/abs/2603.23910?utm_source=chatgpt.com)、[Physics-in-the-Loop](https://arxiv.org/abs/2605.19717?utm_source=chatgpt.com)、[Space Mapping: The State of the Art](https://experts.mcmaster.ca/scholarly-works/76487?utm_source=chatgpt.com) 以及 [AEDL](https://github.com/jman4162/aedl-electromagnetic-design-agent?utm_source=chatgpt.com)。
+
+它们共同覆盖了你需要的六块基础：RF 工具、领域知识、诊断反馈、物理验证、多保真优化和独立 Benchmark。下一步最应该做的是从这六项中抽取可实现机制，建立一个以 Wilkinson 和 3 dB 电桥为起点、能够独立复现的 PVFA 原型，而不是进一步扩张 Agent 数量。

@@ -1,0 +1,276 @@
+{
+  "generated_at": "2026-10-27T05:32:02.787240+00:00",
+  "checker": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\validation\\independent_sparam_checker.py",
+  "imports_metrics_module": false,
+  "runs_root": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\hfss_baselines_v011",
+  "datasets": {
+    "divider_3p5_wilkinson": {
+      "task_id": "divider_3p5_wilkinson",
+      "device": "power_divider",
+      "status": "PASS",
+      "metrics": {
+        "excess_il_db": {
+          "value": 0.411794422303377,
+          "limit": 1.0,
+          "direction": "lower_is_better",
+          "role": "hard",
+          "status": "PASS",
+          "reason": "within_limit"
+        },
+        "return_loss_db": {
+          "value": 16.64778431538156,
+          "limit": 10.0,
+          "direction": "higher_is_better",
+          "role": "hard",
+          "status": "PASS",
+          "reason": "within_limit"
+        },
+        "isolation_db": {
+          "value": 22.588704738667218,
+          "limit": 15.0,
+          "direction": "higher_is_better",
+          "role": "hard",
+          "status": "PASS",
+          "reason": "within_limit"
+        },
+        "split_ratio_error_db": {
+          "value": 0.04061233199791836,
+          "limit": 0.7,
+          "direction": "lower_is_better",
+          "role": "hard",
+          "status": "PASS",
+          "reason": "within_limit"
+        },
+        "phase_imbalance_deg": {
+          "value": 0.254358557074994,
+          "limit": 5.0,
+          "direction": "lower_is_better",
+          "role": "soft",
+          "status": "PASS",
+          "reason": "within_limit"
+        },
+        "fbw_pct": {
+          "value": 57.14285714285714,
+          "limit": 10.0,
+          "direction": "higher_is_better",
+          "role": "hard",
+          "status": "PASS",
+          "reason": "within_limit"
+        }
+      },
+      "invalid_reasons": [],
+      "hard_failures": [],
+      "soft_failures": [],
+      "data_validity": {
+        "path": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\hfss_baselines_v011\\wilkinson_3p5\\divider_3p5_baseline.s3p",
+        "ports": 3,
+        "points": 401,
+        "format": "MA",
+        "reference_impedance_ohm": 50.0,
+        "finite": true,
+        "monotonic": true,
+        "passive": true,
+        "reciprocal": true,
+        "covers_simulation_range": true,
+        "grid_ok": true,
+        "max_abs_s": 0.68677874143954,
+        "max_reciprocity_error": 1.2343168875410882e-14
+      },
+      "source_files": [
+        "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\hfss_baselines_v011\\wilkinson_3p5\\divider_3p5_baseline.s3p"
+      ]
+    },
+    "coupler_3p5_branchline": {
+      "task_id": "coupler_3p5_branchline",
+      "device": "coupler",
+      "status": "FAIL",
+      "metrics": {
+        "coupling_error_db": {
+          "value": 1.859915688298993,
+          "limit": 1.0,
+          "direction": "lower_is_better",
+          "role": "hard",
+          "status": "FAIL",
+          "reason": "limit_violated"
+        },
+        "return_loss_db": {
+          "value": 11.44343224956634,
+          "limit": 10.0,
+          "direction": "higher_is_better",
+          "role": "hard",
+          "status": "PASS",
+          "reason": "within_limit"
+        },
+        "isolation_db": {
+          "value": 12.947840383557415,
+          "limit": 15.0,
+          "direction": "higher_is_better",
+          "role": "hard",
+          "status": "FAIL",
+          "reason": "limit_violated"
+        },
+        "amplitude_imbalance_db": {
+          "value": 1.9857138845842108,
+          "limit": 1.0,
+          "direction": "lower_is_better",
+          "role": "hard",
+          "status": "FAIL",
+          "reason": "limit_violated"
+        },
+        "phase_imbalance_deg": {
+          "value": 5.338187017124028,
+          "limit": 10.0,
+          "direction": "lower_is_better",
+          "role": "hard",
+          "status": "PASS",
+          "reason": "within_limit"
+        },
+        "fbw_pct": {
+          "value": 32.60523480750525,
+          "limit": 10.0,
+          "direction": "higher_is_better",
+          "role": "hard",
+          "status": "PASS",
+          "reason": "within_limit"
+        },
+        "directivity_db": {
+          "value": 4.449740836286725,
+          "limit": 15.0,
+          "direction": "higher_is_better",
+          "role": "record",
+          "status": "FAIL",
+          "reason": "limit_violated"
+        }
+      },
+      "invalid_reasons": [],
+      "hard_failures": [
+        "coupling_error_db",
+        "isolation_db",
+        "amplitude_imbalance_db"
+      ],
+      "soft_failures": [
+        "directivity_db"
+      ],
+      "data_validity": {
+        "path": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\hfss_baselines_v011\\branchline_3p5_protocol_v1\\coupler_3p5_baseline.s4p",
+        "ports": 4,
+        "points": 401,
+        "format": "MA",
+        "reference_impedance_ohm": 50.0,
+        "finite": true,
+        "monotonic": true,
+        "passive": true,
+        "reciprocal": true,
+        "covers_simulation_range": true,
+        "grid_ok": true,
+        "max_abs_s": 0.7184697787128741,
+        "max_reciprocity_error": 1.3065773236608869e-14
+      },
+      "source_files": [
+        "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\hfss_baselines_v011\\branchline_3p5_protocol_v1\\coupler_3p5_baseline.s4p"
+      ]
+    },
+    "filter_3p5_3rd_order_bpf": {
+      "task_id": "filter_3p5_3rd_order_bpf",
+      "device": "filter",
+      "status": "INVALID",
+      "metrics": {
+        "center_freq_error_pct": {
+          "value": 1.7142857142857157,
+          "limit": 3.0,
+          "direction": "lower_is_better",
+          "role": "hard",
+          "status": "PASS",
+          "reason": "within_limit"
+        },
+        "bw_3db_pct": {
+          "value": null,
+          "limit": 5.0,
+          "direction": "higher_is_better",
+          "role": "hard",
+          "status": "INVALID",
+          "reason": "passband_not_subset_of_3db_band",
+          "details": {
+            "message": "通带 [3.325, 3.675] 不在 3 dB 带内"
+          }
+        },
+        "passband_il_max_db": {
+          "value": 64.49333763736948,
+          "limit": 2.0,
+          "direction": "lower_is_better",
+          "role": "hard",
+          "status": "FAIL",
+          "reason": "limit_violated"
+        },
+        "passband_ripple_db": {
+          "value": 43.80129596685394,
+          "limit": 1.0,
+          "direction": "lower_is_better",
+          "role": "soft",
+          "status": "FAIL",
+          "reason": "limit_violated"
+        },
+        "passband_rl_min_db": {
+          "value": 0.10685581359385987,
+          "limit": 10.0,
+          "direction": "higher_is_better",
+          "role": "hard",
+          "status": "FAIL",
+          "reason": "limit_violated"
+        },
+        "stopband_attenuation_min_db": {
+          "value": 67.12535886677261,
+          "limit": 15.0,
+          "direction": "higher_is_better",
+          "role": "hard",
+          "status": "PASS",
+          "reason": "within_limit"
+        },
+        "group_delay_variation_ns": {
+          "value": 11.018959508047143,
+          "limit": 2.0,
+          "direction": "lower_is_better",
+          "role": "record",
+          "status": "FAIL",
+          "reason": "limit_violated"
+        }
+      },
+      "invalid_reasons": [
+        "bw_3db_pct: passband_not_subset_of_3db_band"
+      ],
+      "hard_failures": [],
+      "soft_failures": [],
+      "data_validity": {
+        "path": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\hfss_baselines_v011\\bpf_3p5_protocol_v1\\filter_3p5_baseline.s2p",
+        "ports": 2,
+        "points": 401,
+        "format": "MA",
+        "reference_impedance_ohm": 50.0,
+        "finite": true,
+        "monotonic": true,
+        "passive": true,
+        "reciprocal": true,
+        "covers_simulation_range": true,
+        "grid_ok": true,
+        "max_abs_s": 0.9966734255917649,
+        "max_reciprocity_error": 1.582813261224307e-15
+      },
+      "source_files": [
+        "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\hfss_baselines_v011\\bpf_3p5_protocol_v1\\filter_3p5_baseline.s2p"
+      ]
+    },
+    "phase_shifter_3p5_reflective": {
+      "task_id": "phase_shifter_3p5_reflective",
+      "device": "phase_shifter",
+      "status": "INVALID",
+      "metrics": {},
+      "invalid_reasons": [
+        "missing_touchstone: 缺少 Touchstone 文件: D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\hfss_baselines_v011\\rtps_3p5\\phase_shifter_3p5_state_0.s2p"
+      ],
+      "hard_failures": [],
+      "soft_failures": [],
+      "data_validity": {},
+      "source_files": []
+    }
+  }
+}

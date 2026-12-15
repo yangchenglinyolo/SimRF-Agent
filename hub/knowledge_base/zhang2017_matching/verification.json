@@ -1,0 +1,132 @@
+{
+  "checks_passed": 79,
+  "example_kind": "synthetic_not_measured",
+  "frequency_hz": 9500000000.0,
+  "z0_ohm": 50,
+  "load_ohm": {
+    "real": 10,
+    "imag": -32
+  },
+  "solutions_load_to_source": [
+    {
+      "order": "series_then_shunt",
+      "components": [
+        {
+          "connection": "series",
+          "kind": "L",
+          "value_si": 2.0103782285292044e-10,
+          "normalized_delta": 0.24
+        },
+        {
+          "connection": "shunt",
+          "kind": "L",
+          "value_si": 4.188287976102509e-10,
+          "normalized_delta": -2.0
+        }
+      ],
+      "residual_abs_gamma": 0.0,
+      "signature": [
+        [
+          "series",
+          "L",
+          0.24
+        ],
+        [
+          "shunt",
+          "L",
+          -2.0
+        ]
+      ]
+    },
+    {
+      "order": "series_then_shunt",
+      "components": [
+        {
+          "connection": "series",
+          "kind": "L",
+          "value_si": 8.711638990293219e-10,
+          "normalized_delta": 1.04
+        },
+        {
+          "connection": "shunt",
+          "kind": "C",
+          "value_si": 6.701260761764014e-13,
+          "normalized_delta": 2.0
+        }
+      ],
+      "residual_abs_gamma": 0.0,
+      "signature": [
+        [
+          "series",
+          "L",
+          1.04
+        ],
+        [
+          "shunt",
+          "C",
+          2.0
+        ]
+      ]
+    },
+    {
+      "order": "shunt_then_series",
+      "components": [
+        {
+          "connection": "shunt",
+          "kind": "L",
+          "value_si": 4.361810414934949e-10,
+          "normalized_delta": -1.9204355887462257
+        },
+        {
+          "connection": "series",
+          "kind": "C",
+          "value_si": 2.9992953164475195e-13,
+          "normalized_delta": -1.1171392035015153
+        }
+      ],
+      "residual_abs_gamma": 1.570092458683775e-16,
+      "signature": [
+        [
+          "shunt",
+          "L",
+          -1.9204355887
+        ],
+        [
+          "series",
+          "C",
+          -1.1171392035
+        ]
+      ]
+    },
+    {
+      "order": "shunt_then_series",
+      "components": [
+        {
+          "connection": "shunt",
+          "kind": "L",
+          "value_si": 9.040711108593077e-10,
+          "normalized_delta": -0.926539500221746
+        },
+        {
+          "connection": "series",
+          "kind": "L",
+          "value_si": 9.357801387316261e-10,
+          "normalized_delta": 1.1171392035015153
+        }
+      ],
+      "residual_abs_gamma": 1.570092458683775e-16,
+      "signature": [
+        [
+          "shunt",
+          "L",
+          -0.9265395002
+        ],
+        [
+          "series",
+          "L",
+          1.1171392035
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "id": "dual35-method-retimed-paired-power",
+  "layer": "L2",
+  "kind": "method",
+  "status": "published",
+  "source": "runs/rf_agent/dual-hybrid-35/ads_board01_retimed_power_20261129/paired_power.csv",
+  "title": "恒 B 码表在相同指令与频率下的双档功率收支",
+  "summary": "以 P1 入射 1 W 和 P2 匹配为基准，逐码分解反射、输出、四个负载端口和六端口板内净残差，核对原生 ADS 二端口。电路级预测，未经 HFSS 验证。",
+  "locator": "bias_retimed_lo 和 bias_retimed_hi 的 SweepState.SP1.SP 与 6528 行成对码频账本",
+  "tags": "恒 B 偏压 同码 功率去向 功率收支 反射 支路净吸收 印制板残差 ADS 端接 ALoad BLoad",
+  "details": {
+    "topic": "ads",
+    "scope": "board01 恒 B 历史码表，低档 B 为 3.05 V，高档为 4.20 V，两档均使用理想 1.2 nH 并联电感。",
+    "principle": "按波功率在六个统一参考面计量，同一指令、频率在两档逐项相减。B 定值电阻耗散属于 B 端净吸收。",
+    "initialize": "保留各档的 128 个 A 偏压、固定 B 偏压及同一物理板的 51 个离散频率采样。",
+    "geometry": "P1 输入、P2 匹配，P3/P4 连接 A 两臂，P5/P6 连接 B 两臂。板残差包含从这六个端口无法再分解的损耗与辐射。",
+    "validation": "复读两份原生 ADS 数据，核对全部四个复 S 参数与功率守恒，逐行匹配 6528 对工况。电路级预测，未经 HFSS 验证。",
+    "repair": "对反射主导的码和 B 端吸收主导的码分别提出干预，保留同一参考面、码表和功率基准，以新数据验证。",
+    "related": [
+      "dual35-method-printed-bias-budget"
+    ],
+    "files": [
+      "runs/rf_agent/dual-hybrid-35/ads_board01_retimed_power_20261129/methods/extract_retimed_native.py",
+      "runs/rf_agent/dual-hybrid-35/ads_board01_retimed_power_20261129/methods/paired_tandem_power.py",
+      "runs/rf_agent/dual-hybrid-35/ads_board01_retimed_power_20261129/methods/tandem_power_ledger.py",
+      "runs/rf_agent/dual-hybrid-35/ads_board01_retimed_power_20261129/paired_power.csv",
+      "runs/rf_agent/dual-hybrid-35/ads_board01_retimed_power_20261129/retimed_native.npz",
+      "runs/rf_agent/dual-hybrid-35/tandem_em/board01/board.aedt",
+      "runs/rf_agent/dual-hybrid-35/tandem_em/board01/native.s6p",
+      "runs/rf_agent/dual-hybrid-35/tandem_em/fixed_bias/ads/bias_retimed_hi/bias_retimed_hi.ds",
+      "runs/rf_agent/dual-hybrid-35/tandem_em/fixed_bias/ads/bias_retimed_hi/generated.net",
+      "runs/rf_agent/dual-hybrid-35/tandem_em/fixed_bias/ads/bias_retimed_lo/bias_retimed_lo.ds",
+      "runs/rf_agent/dual-hybrid-35/tandem_em/fixed_bias/ads/bias_retimed_lo/generated.net",
+      "runs/rf_agent/dual-hybrid-35/tandem_em/fixed_bias/bias_retimed/ads.json",
+      "runs/rf_agent/dual-hybrid-35/tandem_em/fixed_bias/bias_retimed/ads.npz",
+      "runs/rf_agent/dual-hybrid-35/tandem_em/fixed_bias/methods/Skyworks_SMV123x.pdf",
+      "runs/rf_agent/dual-hybrid-35/tandem_em/fixed_bias/methods/device_models.py",
+      "runs/rf_agent/dual-hybrid-35/tandem_em/fixed_bias/methods/tandem_bias_ads_verify.py",
+      "runs/rf_agent/dual-hybrid-35/tandem_em/fixed_bias/methods/tandem_bias_retiming.py",
+      "runs/rf_agent/dual-hybrid-35/tandem_em/fixed_bias/terminations.npz"
+    ],
+    "notice": "电路级预测，未经 HFSS 验证",
+    "paired_tandem_power": {
+      "native_bank": "runs/rf_agent/dual-hybrid-35/ads_board01_retimed_power_20261129/retimed_native.npz",
+      "paired_csv": "runs/rf_agent/dual-hybrid-35/ads_board01_retimed_power_20261129/paired_power.csv",
+      "parent_case": "dual35-method-printed-bias-budget"
+    }
+  }
+}

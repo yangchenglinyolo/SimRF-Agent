@@ -1,0 +1,50 @@
+{
+  "id": "dual35-method-polar-biphase-reflection-literature",
+  "kind": "method",
+  "status": "published",
+  "layer": "L2",
+  "title": "Arruela 极坐标双相调幅级与反射式移相器",
+  "summary": "用双相可变衰减器和反射式移相器级联控制幅相。区分样机相对调幅范围、绝对功率比及负载内两个独立调谐支节的证据。",
+  "source": "runs/rf_agent/dual-hybrid-35/polar_biphase_literature/polar_literature.json",
+  "locator": "Arruela 3.6 GHz 样机及 2.45 GHz 两篇论文摘要，Vilenskiy 图 7、8、13",
+  "tags": "Arruela 双相调幅 极坐标矢量调制器 3.6 GHz RTBVA RTPS 2.45 GHz 变容管 Vilenskiy 幅度控制 同相位功率差",
+  "details": {
+    "topic": "ads",
+    "related": [
+      "rtps-method",
+      "dual35-method-board01-phase-power-locus",
+      "dual35-method-b6-dual-rail-codebooks"
+    ],
+    "checked_on": "2026-11-29",
+    "web_sources": [
+      {
+        "title": "A 3.6 GHz Polar Reflection-Type Vector Modulator Phase Shifter With Amplitude Control Capability",
+        "url": "https://www.it.pt/Publications/PaperJournal/33585"
+      },
+      {
+        "title": "A 2.45 GHz Polar Vector Modulator Phase Shifter With Varactor Diode-Based Amplitude Control Capability for Energy-Efficient Systems",
+        "url": "https://www.it.pt/Publications/PaperJournal/34689"
+      },
+      {
+        "title": "A Varactor-Based Balanced Biphase Variable Attenuator With a Novel Single Control Voltage Biasing Technique",
+        "url": "https://www.it.pt/Publications/PaperJournal/34503"
+      },
+      {
+        "title": "Design Technique for Varactor Analog Phase Shifters with Equalized Losses",
+        "url": "https://www.jpier.org/pierc/pierc86/01.18060504.pdf"
+      }
+    ],
+    "web_catalog": "runs/rf_agent/dual-hybrid-35/polar_biphase_literature/polar_literature.json",
+    "files": [
+      "runs/rf_agent/dual-hybrid-35/polar_biphase_literature/polar_literature.json"
+    ],
+    "scope": "四篇原始论文描述各自的测量、结构或控制方法。本板的 B 级改动属于待检验假设。",
+    "principle": "双相可变衰减器改变输出幅度并提供相位翻转，反射式移相级提供连续相位调节。Vilenskiy 则在每个反射负载内部引出两个独立调谐支节。",
+    "initialize": "比较前登记频率、参考面、入射功率，并区分样机的调幅范围、平均插损及最大透射。",
+    "geometry": "Arruela 描述相互级联的调幅级和移相级。Vilenskiy 图 7、8 给出单个双支节负载的电路和布局，图 13 是该负载的双电压测量图。",
+    "validation": "同一参考面、同频且入射功率相同时，设 T=Pout/Pin。相对动态范围 D=10 log10(Tmax/Tmin) 仅确定两个极值的比，求 Tmax 还需要某个绝对电平。平均插损不能代替最高透射状态的插损。 例如在匹配、小信号及同一入射功率下，0.30 与 0.90 两档的功率比相差 4.77 dB，而最高档达到 0.90 另需总插损不超过 0.46 dB。此处为期望档位的换算例。",
+    "repair": "M3 可只改变 B 级的一个负载参数，两只对称支路联动改变同一值。保持 A 级、板体 S6P、端口参考面和已冻指令不变。在两档共同相位区间配对比较同频、同输出相位的 T高−T低，同时记录覆盖、反向相邻步进、最大步进和插损。",
+    "evidence_scope": "文献测量属于各自的印制样机。上述本板单变量对照是待筛选假设。加载预测须用本板提取的六端口与原生 ADS 数据验证；整机属于电路级预测，未经 HFSS 验证。",
+    "notice": "电路级预测，未经 HFSS 验证"
+  }
+}

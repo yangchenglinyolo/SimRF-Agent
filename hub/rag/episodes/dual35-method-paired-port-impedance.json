@@ -1,0 +1,43 @@
+{
+  "id": "dual35-method-paired-port-impedance",
+  "layer": "L2",
+  "kind": "method",
+  "status": "published",
+  "source": "runs/rf_agent/dual-hybrid-35/paired_port_impedance/paired_command_power.py",
+  "title": "相邻偏压码的端口功率和复输入阻抗复核",
+  "summary": "在两套各自共用的体网格上，比较推进同一对偏压码时的输出、反射和复输入阻抗。用改码差值本身的跨网格变化判断分辨率。",
+  "locator": "可执行方法、码 8 与 9 的四份 HFSS 工程及离散 S2P、网格指纹和 M3 调用记录。",
+  "tags": "单个相邻码 P2匹配 输出功率 反射功率 复输入阻抗 共网格 频带边缘 物理反馈",
+  "details": {
+    "topic": "passive_rf",
+    "scope": "适用于 P1 入射、P2 匹配 50 Ω 的原生两端口。当前复核频点为 3.50 和 3.60 GHz。",
+    "principle": "依次计算输出功率比、反射功率比和余量，并由 S11 得到 P1 复输入阻抗。前后两码在同一套网格上配对取差。",
+    "initialize": "锁定低档或高档的一对码、频点、P1 与 P2 的端口次序和参考阻抗。另选一套更细的共用体网格。",
+    "geometry": "逐实体核对两码的节点与四面体。粗细两组分别使用各自的固定网格、相同铜结构、端口和终端。",
+    "validation": "按原生数据频率、端口次序和网格指纹复算。功率差以细网格值加减粗细差的绝对值表征经验敏感度。输入阻抗差用复平面圆盘，圆心是细网格差，半径为两网格差值之间的距离。",
+    "repair": "若经验区间或圆盘含零，保留未分辨标记。需要定位功率去向时，在相同激励、终端和频点下比较电流或损耗积分。完整功率余量可包含辐射与多种器件或材料损耗。",
+    "cases": [
+      "dual35-phase-shared-mesh-two"
+    ],
+    "files": [
+      "runs/rf_agent/dual-hybrid-35/paired_mesh/C8/C8.aedt",
+      "runs/rf_agent/dual-hybrid-35/paired_mesh/C8/direct.s2p",
+      "runs/rf_agent/dual-hybrid-35/paired_mesh/C8/volume/identity.json",
+      "runs/rf_agent/dual-hybrid-35/paired_mesh/C9/C9.aedt",
+      "runs/rf_agent/dual-hybrid-35/paired_mesh/C9/direct.s2p",
+      "runs/rf_agent/dual-hybrid-35/paired_mesh/C9/volume/identity.json",
+      "runs/rf_agent/dual-hybrid-35/paired_mesh/F8R/F8R.aedt",
+      "runs/rf_agent/dual-hybrid-35/paired_mesh/F8R/direct.s2p",
+      "runs/rf_agent/dual-hybrid-35/paired_mesh/F8R/volume/identity.json",
+      "runs/rf_agent/dual-hybrid-35/paired_mesh/F9/F9.aedt",
+      "runs/rf_agent/dual-hybrid-35/paired_mesh/F9/direct.s2p",
+      "runs/rf_agent/dual-hybrid-35/paired_mesh/F9/volume/identity.json",
+      "runs/rf_agent/dual-hybrid-35/paired_port_impedance/b_bias_evidence.py",
+      "runs/rf_agent/dual-hybrid-35/paired_port_impedance/bypass_power_balance.py",
+      "runs/rf_agent/dual-hybrid-35/paired_port_impedance/calibration_mcp.json",
+      "runs/rf_agent/dual-hybrid-35/paired_port_impedance/dual_hybrid_point_audit.py",
+      "runs/rf_agent/dual-hybrid-35/paired_port_impedance/paired_command_power.py",
+      "runs/rf_agent/dual-hybrid-35/paired_port_impedance/register_method.py"
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "dataset_id": "RFDesignData-v0.1",
+  "schema_version": "0.1.1",
+  "status": "stage_0_seed",
+  "records": [
+    {
+      "case_id": "COUPLER_3P5_BRANCHLINE__rev1__baseline",
+      "split": "seed_real_hfss",
+      "data_origin": "fullwave_simulation",
+      "design_spec": "records/COUPLER_3P5_BRANCHLINE/DesignSpec.json",
+      "geometry_spec": "records/COUPLER_3P5_BRANCHLINE/GeometrySpec.rev1.json",
+      "simulation_result": "records/COUPLER_3P5_BRANCHLINE/SimulationResult.run001.json",
+      "feedback_report": "records/COUPLER_3P5_BRANCHLINE/FeedbackReport.run001.json",
+      "trajectory": "records/COUPLER_3P5_BRANCHLINE/trajectory.json"
+    }
+  ],
+  "controlled_faults": [
+    {
+      "fault_id": "branchline_port_role_swap",
+      "type": "port_mapping",
+      "status": "defined_pending_hfss_resolve",
+      "parent_case_id": "COUPLER_3P5_BRANCHLINE__rev1__baseline",
+      "required_evidence": ["fault_geometry_aedt", "fault_touchstone_s4p", "repair_geometry_aedt", "repair_touchstone_s4p"]
+    }
+  ]
+}

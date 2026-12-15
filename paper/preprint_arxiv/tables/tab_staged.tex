@@ -1,0 +1,29 @@
+\begin{table*}[t]
+\centering\scriptsize\setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccll@{}}
+\toprule
+\textbf{Plan / Stage} & \textbf{Kind} & \textbf{Status} & \textbf{Checked Metric} & \textbf{Measured / Extracted} & \textbf{Limit} & \textbf{Freq.\ (GHz) / Artifact} \\
+\midrule
+\texttt{wk35\_ladder\_01 / line50} & line & passed & \texttt{reflection\_db} & $-30.719$\,dB & $\le -20$ & 3.600 (\texttt{j\_15b225...\_line50.aedt} / \texttt{native.s2p}) \\
+\texttt{wk35\_ladder\_01 / line50} & line & passed & \texttt{line\_z0\_ohm} & $4.040\,\Omega$ err. & $\le 5$ & 3.600 \\
+\texttt{wk35\_ladder\_01 / line50} & line & passed & \texttt{line\_eps\_eff} & $3.010$ & $\ge 1$ & 3.400 \\
+\texttt{wk35\_ladder\_01 / line50} & line & extracted & \multicolumn{4}{l}{$Z_0$ med.\ $48.14\,\Omega$, $\varepsilon_{\text{eff}}$ med.\ $3.011$, loss $0.002943$\,dB/mm, $\lambda_g=49.36$\,mm} \\
+\texttt{wk35\_ladder\_01 / line\_arm} & line & passed & \texttt{line\_z0\_ohm} & $2.269\,\Omega$ err. & $\le 5$ & 3.600 (\texttt{j\_3b9893...\_line\_arm.aedt} / \texttt{native.s2p}) \\
+\texttt{wk35\_ladder\_01 / line\_arm} & line & passed & \texttt{line\_eps\_eff} & $2.865$ & $\ge 1$ & 3.400 \\
+\texttt{wk35\_ladder\_01 / line\_arm} & line & extracted & \multicolumn{4}{l}{$Z_0$ med.\ $69.59\,\Omega$, $\varepsilon_{\text{eff}}$ med.\ $2.865$, loss $0.002936$\,dB/mm, $\lambda_g=50.6$\,mm} \\
+\texttt{wk35\_ladder\_01 / unit} & unit & passed & \texttt{reflection\_db} & $-20.573$\,dB & $\le -15$ & 3.400 (\texttt{j\_4eb1f7a9...\_seed/divider.aedt} / \texttt{.s3p}) \\
+\texttt{wk35\_ladder\_01 / unit} & unit & passed & \texttt{isolation\_db} & $-15.725$\,dB & $\le -15$ & 3.400 \\
+\texttt{wk35\_ladder\_01 / unit} & unit & passed & \texttt{imbalance\_db} & $0.005$\,dB & $\le 0.3$ & 3.600 \\
+\texttt{wk35\_ladder\_01 / unit} & unit & passed & \texttt{phase\_difference\_deg} & $0.196^\circ$ & $\le 5$ & 3.505 \\
+\texttt{wk35\_ladder\_01 / unit} & unit & passed & \texttt{excess\_loss\_db} & $0.235$\,dB & $\le 0.5$ & 3.600 \\
+\midrule
+\texttt{wk35\_line\_pair\_01 / line50\_long} & line & passed & \texttt{reflection\_db} & $-31.372$\,dB & $\le -20$ & 3.400 (\texttt{j\_237122...\_line50\_long.aedt} / \texttt{native.s2p}) \\
+\texttt{wk35\_line\_pair\_01 / line50\_long} & line & passed & \texttt{multiline\_eps\_eff} & $2.908$ & $\ge 1$ & 3.400 \\
+\texttt{wk35\_line\_pair\_01 / line50\_long} & line & extracted & \multicolumn{4}{l}{multiline $\varepsilon_{\text{eff}}$ med.\ $2.909$, loss $0.002631$\,dB/mm, $\lambda_g=50.22$\,mm} \\
+\bottomrule
+\end{tabular}%
+}
+\caption{Bottom-up staged HFSS validation of 3.5\,GHz Wilkinson building blocks on 0.762\,mm RO4350B (\texttt{wk35\_ladder\_01}: 4/6 solves, all gates passed; \texttt{wk35\_line\_pair\_01}: 1/2 solves, all gates passed; two-length effective permittivity extraction).}
+\label{tab:staged}
+\end{table*}

@@ -181,17 +181,46 @@ def search(con, query, layer=None, status="published", limit=5, kind=None, topic
     return [json.loads(r[0]) for r in con.execute(sql,(*args,limit))]
 
 
-def verify(con):
-    current = checked_records()
-    stored = {r[0]:r[1:] for r in con.execute("SELECT id,layer,status,kind,payload FROM cards")}
-    if stored != {c["id"]:(c["layer"],c["status"],c["kind"],dump(c)) for c in current}:
-        raise ValueError("查询库与当前来源不一致，请重新 build")
-    indexed = {r[0]:list(r[1:]) for r in con.execute(
-        "SELECT id,title,tags,body FROM cards JOIN ft ON ft.rowid=cards.rowid")}
-    if indexed != {c["id"]:index_fields(c) for c in current}:
-        raise ValueError("检索词与卡片不一致")
-    return {"records":len(current),"source_files":len(json.loads(LOCK.read_text("utf-8-sig"))),
-            "layer_status":dict(sorted(Counter(c["layer"]+" "+c["status"] for c in current).items()))}
+def verify(con, *, check_sources: bool = True):
+    if check_sources:
+        current = checked_records()
+        stored = {r[0]:r[1:] for r in con.execute("SELECT id,layer,status,kind,payload FROM cards")}
+        if stored != {c["id"]:(c["layer"],c["status"],c["kind"],dump(c)) for c in current}:
+            raise ValueError("查询库与当前来源不一致，请重新 build")
+        indexed = {r[0]:list(r[1:]) for r in con.execute(
+            "SELECT id,title,tags,body FROM cards JOIN ft ON ft.rowid=cards.rowid")}
+        if indexed != {c["id"]:index_fields(c) for c in current}:
+            raise ValueError("检索词与卡片不一致")
+        return {"records":len(current),"source_files":len(json.loads(LOCK.read_text("utf-8-sig"))),
+                "layer_status":dict(sorted(Counter(c["layer"]+" "+c["status"] for c in current).items()))}
+
+    qc = con.execute("PRAGMA quick_check").fetchone()
+    if not qc or qc[0] != "ok":
+        raise ValueError("SQLite quick_check failed for RF knowledge index")
+    locked = json.loads(LOCK.read_text("utf-8-sig"))
+    stored_cards = con.execute("SELECT rowid,id,layer,status,kind,payload FROM cards").fetchall()
+    stored_ft = {
+        r[0]: [r[1], r[2], r[3]]
+        for r in con.execute("SELECT rowid,title,tags,body FROM ft")
+    }
+    if len(stored_cards) != len(stored_ft):
+        raise ValueError("索引卡片数与全文索引行数不一致")
+    layer_status = Counter()
+    for rowid, cid, layer, status, kind, payload_raw in stored_cards:
+        c = json.loads(payload_raw)
+        if (c.get("id"), c.get("layer"), c.get("status"), c.get("kind")) != (cid, layer, status, kind):
+            raise ValueError(f"索引卡片字段不一致: {cid}")
+        if c.get("source") not in locked or c.get("source_sha256") != locked[c["source"]]:
+            raise ValueError(f"索引来源摘要与 sources.lock.json 不一致: {cid}")
+        if stored_ft.get(rowid) != index_fields(c):
+            raise ValueError(f"索引检索词与卡片不一致: {cid}")
+        layer_status[f"{layer} {status}"] += 1
+    return {
+        "records": len(stored_cards),
+        "source_files": len(locked),
+        "layer_status": dict(sorted(layer_status.items())),
+        "mode": "index_only",
+    }
 
 
 def main():

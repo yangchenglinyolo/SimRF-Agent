@@ -1,0 +1,48 @@
+{
+  "id": "dual35-method-board01-termination-loss-ablation",
+  "kind": "method",
+  "status": "published",
+  "layer": "L2",
+  "title": "固定负载反射相角的 A、B 两级独立去耗反事实",
+  "source": "runs/rf_agent/dual-hybrid-35/ads_board01_loss_ablation_20261129/ablation.json",
+  "locator": "3.5 GHz 冻结板体，四个终接组合，每个组合枚举 1271×1271 偏压",
+  "summary": "保持单个级的反射相角，依次将 A、B 或两级的完整终接幅度归一为一，重新求六端口内部行波和端口功率。电路级预测，未经 HFSS 验证。",
+  "tags": "A B 终接消融 损耗 功率账本 变容管 反事实 固定反射相角 支路吸收 S11 圆周相位缺口",
+  "details": {
+    "topic": "ads",
+    "related": [
+      "dual35-method-board01-phase-power-locus",
+      "dual35-method-retimed-paired-power"
+    ],
+    "scope": "原参考面未经 P1 补偿，B 侧使用厂家 1.0 nH，两档 128 个原指令及 3.5 GHz 双偏压全离散域。",
+    "principle": "在完整等效终接的参考面只改变反射系数模长，保留原相角。以原态、仅 A 去耗、仅 B 去耗、双级去耗构成四格对照。",
+    "initialize": "核对原板 S6P、原厂电感 S2P、两份原生 ADS 数据集和两路偏压，检查原终接模长足以分辨其相角。",
+    "geometry": "P1 入射 1 W、P2 匹配，P3/P4 同属 A 级，P5/P6 同属 B 级。板体、电压与参考面保持一致。",
+    "validation": "四个边界组合分别重算 S11、S21 和净吸收，逐项闭合功率，再比较固定码功率、达标角区和双因素交互。电路级预测，未经 HFSS 验证。",
+    "repair": "只将改动视为物理敏感度。若要设计实际器件，应随后改变可实现的负载或匹配元件，复核电压相关复阻抗、全带固定码覆盖与功率。",
+    "notice": "电路级预测，未经 HFSS 验证",
+    "files": [
+      "runs/rf_agent/dual-hybrid-35/B_fixed_bypass/method/device_models.py",
+      "runs/rf_agent/dual-hybrid-35/ads_board01_loss_ablation_20261129/ablation.json",
+      "runs/rf_agent/dual-hybrid-35/ads_board01_loss_ablation_20261129/code/circular_power_gaps.py",
+      "runs/rf_agent/dual-hybrid-35/ads_board01_loss_ablation_20261129/code/phase_power_locus.py",
+      "runs/rf_agent/dual-hybrid-35/ads_board01_loss_ablation_20261129/code/tandem_power_ledger.py",
+      "runs/rf_agent/dual-hybrid-35/ads_board01_loss_ablation_20261129/code/termination_loss_ablation.py",
+      "runs/rf_agent/dual-hybrid-35/ads_board01_loss_ablation_20261129/fixed_code_power.csv",
+      "runs/rf_agent/dual-hybrid-35/ads_board01_reflection_locus_20261129/locus.json",
+      "runs/rf_agent/dual-hybrid-35/ads_board01_reflection_locus_20261129/retimed_parts/vendor_1n0/matrices.npz",
+      "runs/rf_agent/dual-hybrid-35/ads_board01_reflection_locus_20261129/retimed_parts/vendor_1n0/tier_0/bias_retimed_lo.ds",
+      "runs/rf_agent/dual-hybrid-35/ads_board01_reflection_locus_20261129/retimed_parts/vendor_1n0/tier_0/generated.net",
+      "runs/rf_agent/dual-hybrid-35/ads_board01_reflection_locus_20261129/retimed_parts/vendor_1n0/tier_1/bias_retimed_hi.ds",
+      "runs/rf_agent/dual-hybrid-35/ads_board01_reflection_locus_20261129/retimed_parts/vendor_1n0/tier_1/generated.net",
+      "runs/rf_agent/dual-hybrid-35/bias_rect_ten/Skyworks_SMV123x.pdf",
+      "runs/rf_agent/dual-hybrid-35/shunt_screen/parts/LQG15HS1N0B02.s2p",
+      "runs/rf_agent/dual-hybrid-35/tandem_em/board01/board.aedt",
+      "runs/rf_agent/dual-hybrid-35/tandem_em/board01/native.s6p"
+    ],
+    "termination_loss_ablation": {
+      "fixed_rows": "runs/rf_agent/dual-hybrid-35/ads_board01_loss_ablation_20261129/fixed_code_power.csv",
+      "summary": "runs/rf_agent/dual-hybrid-35/ads_board01_loss_ablation_20261129/ablation.json"
+    }
+  }
+}

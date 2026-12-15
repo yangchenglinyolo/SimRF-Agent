@@ -1,0 +1,65 @@
+{
+  "id": "dual35-phase-bias-band",
+  "layer": "L3",
+  "kind": "hfss_trace",
+  "status": "published",
+  "title": "相位侧偏压的整带单变量选取",
+  "summary": "同板十端口夹具和五个已求解双端口对照，固定吸收侧偏压，检查中心目标、相位与全带最大功率误差。",
+  "source": "runs/rf_agent/dual-hybrid-35/phasebias_band/phasebias_band_index.json",
+  "locator": "十端口、201 点器件模型和 ADS 扫描",
+  "tags": "双电桥 SMV1232 低档 带边 移相侧 反偏",
+  "details": {
+    "bias_scan": {
+      "anchor": "ht_dev_smv32_120",
+      "control_case": "dual35-series-bridge",
+      "index": "runs/rf_agent/dual-hybrid-35/phasebias_band/phasebias_band_index.json",
+      "mapping": "runs/rf_agent/dual-hybrid-35/bias_rect_ten/mapping.json",
+      "protocol": "phase_bias_band",
+      "additional_controls_case": "dual35-series-bias"
+    },
+    "exports": [
+      "runs/rf_agent/dual-hybrid-35/bias_rect_ten/native.s10p"
+    ],
+    "files": [
+      "runs/rf_agent/dual-hybrid-35/bias_rect_ten/Skyworks_SMV123x.pdf",
+      "runs/rf_agent/dual-hybrid-35/bias_rect_ten/ads_bias_trim.py",
+      "runs/rf_agent/dual-hybrid-35/bias_rect_ten/bias_candidate_index.json",
+      "runs/rf_agent/dual-hybrid-35/bias_rect_ten/bias_rect_ten.aedt",
+      "runs/rf_agent/dual-hybrid-35/bias_rect_ten/bias_trim_screen.json",
+      "runs/rf_agent/dual-hybrid-35/bias_rect_ten/design.json",
+      "runs/rf_agent/dual-hybrid-35/bias_rect_ten/device_models.py",
+      "runs/rf_agent/dual-hybrid-35/bias_rect_ten/mapping.json",
+      "runs/rf_agent/dual-hybrid-35/bias_rect_ten/native.s10p",
+      "runs/rf_agent/dual-hybrid-35/bias_rect_ten/presolve.aedt",
+      "runs/rf_agent/dual-hybrid-35/bias_rect_ten/readback_review.json",
+      "runs/rf_agent/dual-hybrid-35/bias_rect_ten/rect_absbias_128.ds",
+      "runs/rf_agent/dual-hybrid-35/bias_rect_ten/release.json",
+      "runs/rf_agent/dual-hybrid-35/bias_rect_ten/session.json",
+      "runs/rf_agent/dual-hybrid-35/bias_rect_ten/solve.conv",
+      "runs/rf_agent/dual-hybrid-35/bias_rect_ten/solve.prof",
+      "runs/rf_agent/dual-hybrid-35/phasebias_band/ads_phase_bias_band.py",
+      "runs/rf_agent/dual-hybrid-35/phasebias_band/phasebias_band_index.json",
+      "runs/rf_agent/dual-hybrid-35/phasebias_band/phasebias_band_screen.json",
+      "runs/rf_agent/dual-hybrid-35/phasebias_band/phasebias_frequency_grid.npz",
+      "runs/rf_agent/dual-hybrid-35/phasebias_band/rect_phasebias_band128.ds"
+    ],
+    "log": "runs/rf_agent/dual-hybrid-35/bias_rect_ten/session.json",
+    "native_runs": [
+      {
+        "arm": "bias_rect_ten",
+        "configuration": "runs/rf_agent/dual-hybrid-35/bias_rect_ten/design.json",
+        "convergence": "runs/rf_agent/dual-hybrid-35/bias_rect_ten/solve.conv",
+        "design": "bias_rect_ten",
+        "export": "runs/rf_agent/dual-hybrid-35/bias_rect_ten/native.s10p",
+        "log": "runs/rf_agent/dual-hybrid-35/bias_rect_ten/session.json",
+        "original_project": "D:/Users/admin/Desktop/com/Dual_Hybrid_All/validation_35/hfss/bias_rect_ten/bias_rect_ten.aedt",
+        "profile": "runs/rf_agent/dual-hybrid-35/bias_rect_ten/solve.prof",
+        "project": "runs/rf_agent/dual-hybrid-35/bias_rect_ten/bias_rect_ten.aedt",
+        "readback": "runs/rf_agent/dual-hybrid-35/bias_rect_ten/readback_review.json"
+      }
+    ],
+    "project": "runs/rf_agent/dual-hybrid-35/bias_rect_ten/bias_rect_ten.aedt",
+    "scope": "矩形桥 SMV1232，固定 B 侧 0.5 V。中心与 201 个带内频点使用同一移相侧偏压。",
+    "topic": "passive_rf"
+  }
+}

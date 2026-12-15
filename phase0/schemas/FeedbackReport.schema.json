@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rfdesignbench.local/schema/FeedbackReport/0.1.1",
+  "type": "object",
+  "required": ["schema_version", "id", "data_origin", "design_id", "geometry_id", "result_id", "verified_by", "metric_protocol", "metrics", "diagnoses", "proposed_actions", "provenance"],
+  "properties": {
+    "schema_version": {"const": "0.1.1"},
+    "id": {"type": "string", "minLength": 1},
+    "data_origin": {"const": "fullwave_simulation"},
+    "design_id": {"type": "string"},
+    "geometry_id": {"type": "string"},
+    "result_id": {"type": "string"},
+    "verified_by": {"const": "computed_from_touchstone"},
+    "metric_protocol": {"const": "RFDesignBench-Eval-v0.1"},
+    "pvs": {"type": "number", "minimum": 0, "maximum": 1},
+    "all_constraints_passed": {"type": "boolean"},
+    "metrics": {"type": "array", "minItems": 1, "items": {"type": "object", "required": ["metric", "worst_value", "worst_frequency_ghz", "threshold", "unit", "passed", "violation"], "properties": {"metric": {"type": "string"}, "worst_value": {"type": "number"}, "worst_frequency_ghz": {"type": "number"}, "threshold": {"type": "number"}, "unit": {"type": "string"}, "passed": {"type": "boolean"}, "violation": {"type": "number", "minimum": 0}}, "additionalProperties": false}},
+    "diagnoses": {"type": "array", "items": {"type": "object", "required": ["hypothesis", "evidence", "confidence", "status"], "properties": {"hypothesis": {"type": "string"}, "evidence": {"type": "array", "items": {"type": "string"}}, "confidence": {"type": "number", "minimum": 0, "maximum": 1}, "status": {"enum": ["unverified", "supported", "rejected"]}}, "additionalProperties": false}},
+    "proposed_actions": {"type": "array", "items": {"type": "object", "required": ["action", "parameter", "delta", "unit", "verification_status"], "properties": {"action": {"type": "string"}, "parameter": {"type": "string"}, "delta": {"type": "number"}, "unit": {"type": "string"}, "verification_status": {"enum": ["unverified", "verified", "rejected"]}}, "additionalProperties": false}},
+    "provenance": {"$ref": "common.schema.json#/$defs/provenance"},
+    "notes": {"type": "string"}
+  },
+  "additionalProperties": false
+}

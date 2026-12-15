@@ -1,0 +1,124 @@
+{
+  "schema_version": "rfdesignbench.task_bundle.v1",
+  "task_id": "WK-DEV-001",
+  "device_family": "wilkinson",
+  "stack_spec": {
+    "substrate": "RO4350B",
+    "er": 3.66,
+    "loss_tangent": 0.0037,
+    "height_mm": 0.762,
+    "copper_mm": 0.035
+  },
+  "port_roles": {
+    "P1": "input",
+    "P2": "output_1",
+    "P3": "output_2"
+  },
+  "target_protocol": "benchmarks/tasks/divider_3p5_wilkinson.json",
+  "solve_budget": 3,
+  "baseline_geometry_ir": {
+    "design_id": "RF_AGENT_WILKINSON",
+    "revision": 2,
+    "topology": "single_section_microstrip_wilkinson",
+    "units": "mm",
+    "parameters": {
+      "w50_mm": 1.7,
+      "w70_mm": 0.9,
+      "arm_end_x_mm": 17.0,
+      "ysep_mm": 4.0
+    }
+  },
+  "baseline_metrics": {
+    "evaluation_band_ghz": [
+      3.325,
+      3.675
+    ],
+    "frequency_points": 51,
+    "all_constraints_passed": false,
+    "pvs": 0.7976021675060527,
+    "metrics": [
+      {
+        "metric": "worst_return_loss_db",
+        "worst_value": 14.636835757501057,
+        "worst_frequency_ghz": 3.325,
+        "threshold": 15.0,
+        "unit": "dB",
+        "passed": false,
+        "violation": 0.36316424249894297
+      },
+      {
+        "metric": "isolation_s23_db",
+        "worst_value": 11.9709841004535,
+        "worst_frequency_ghz": 3.325,
+        "threshold": 15.0,
+        "unit": "dB",
+        "passed": false,
+        "violation": 3.0290158995465006
+      },
+      {
+        "metric": "amplitude_imbalance_db",
+        "worst_value": 0.009591407895382709,
+        "worst_frequency_ghz": 3.675,
+        "threshold": 0.5,
+        "unit": "dB",
+        "passed": true,
+        "violation": 0.0
+      },
+      {
+        "metric": "excess_insertion_loss_db",
+        "worst_value": 0.343209823894397,
+        "worst_frequency_ghz": 3.325,
+        "threshold": 0.5,
+        "unit": "dB",
+        "passed": true,
+        "violation": 0.0
+      }
+    ]
+  },
+  "baseline_features": {
+    "center": {
+      "frequency_ghz": 3.5,
+      "s11_db": -15.763302825266976,
+      "s23_db": -12.475116506358182,
+      "signed_split_db": -0.008805273023491988
+    },
+    "s11_null_ghz": 3.675,
+    "s23_null_ghz": 3.675
+  },
+  "baseline_validity_summary": {
+    "converged": true,
+    "convergence_gate_passed": true,
+    "passes": 9,
+    "delta_s": 0.015144,
+    "port_names": [
+      "P1",
+      "P2",
+      "P3"
+    ]
+  },
+  "empirical_tolerances": {
+    "worst_return_loss_db": 0.3191,
+    "isolation_s23_db": 0.5173,
+    "amplitude_imbalance_db": 0.05,
+    "excess_insertion_loss_db": 0.05,
+    "overall_violation_sum": 0.05
+  },
+  "permitted_interventions": [
+    {
+      "intervention_id": "I1",
+      "parameter": "arm_end_x_mm",
+      "from_value": 17.0,
+      "to_value": 17.9,
+      "units": "mm",
+      "solve_cost": 1
+    },
+    {
+      "intervention_id": "I2",
+      "parameter": "arm_end_x_mm",
+      "from_value": 17.0,
+      "to_value": 18.9,
+      "units": "mm",
+      "solve_cost": 1
+    }
+  ]
+}

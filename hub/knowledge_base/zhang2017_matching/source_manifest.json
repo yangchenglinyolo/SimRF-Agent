@@ -1,0 +1,69 @@
+{
+  "schema_version": "pg_rf.matching_sources.v0.1",
+  "checked": "2026-10-29",
+  "source": {
+    "id": "zhang_mobile_antennas_2e_2017",
+    "title": "Antenna Design for Mobile Devices",
+    "author": "Zhijun Zhang",
+    "edition": "2nd ed.",
+    "year": 2017,
+    "publisher": "Wiley",
+    "local_file": "D:\\tenxuan\\聊天记录\\xwechat_files\\wxid_vhlpuscahj7522_75c1\\msg\\file\\2026-10\\Antenna Design for Mobile Devices - 2017 - Zhang.pdf",
+    "sha256": "52f5af2cdf8ec73b0c2bc9e4b7406fc29f20520c9019dcd602a8141f46e691c6",
+    "pages": 329,
+    "extraction": "selected matching sections text and figure checked; independent formula checks",
+    "rights": "copyrighted; local research only; no redistribution permission established",
+    "use": "Smith-chart matching, topology selection, bandwidth shaping, port reference planes"
+  },
+  "page_convention": {
+    "pdf_page_base": 1,
+    "printed_to_pdf_offset_in_reviewed_sections": 12
+  },
+  "review_scope": [
+    "2.1",
+    "2.2.1",
+    "2.2.2",
+    "2.2.3",
+    "2.2.4",
+    "2.3",
+    "2.4",
+    "5.1.2.3"
+  ],
+  "not_claimed": "No complete book audit, no actual SMA impedance extraction, no new EM solve.",
+  "issues": [
+    {
+      "id": "eq_5_2_roundtrip",
+      "printed_page": 245,
+      "pdf_page": 257,
+      "source_expression": "exp(-j*2*pi*l/lambda)",
+      "status": "definition_or_typography_ambiguity; not author-confirmed erratum",
+      "implementation_expression": "Gamma_in = Gamma_load * exp(-2*gamma*l)",
+      "condition": "uniform line matched to positive real reference impedance; l one-way physical length",
+      "validation": "ABCD relation and independent round-trip checks; Keysight 2x reflection-delay documentation"
+    }
+  ],
+  "external_checks": [
+    {
+      "url": "https://helpfiles.keysight.com/csg/e5080b/Tutorials/Comparing_the_PNA_Delay_Functions.htm",
+      "supports": "port extension gives 2x reflection delay, 1x transmission contribution per port"
+    },
+    {
+      "url": "https://helpfiles.keysight.com/csg/e5061b/measurement/optimizing_measurements/improving_phase_measurement_accuracy.htm",
+      "supports": "delay compensation cannot remove arbitrary fixture mismatch"
+    }
+  ],
+  "user_materials": [
+    {
+      "path": "C:/Users/admin/.codex/attachments/8bf0da3e-4108-42c5-952e-809f15043122/已粘贴的文本.txt",
+      "role": "v0.3.3 design reference, not authority for implementing all proposed modules"
+    },
+    {
+      "filename": "c009e58c8b242d8dd8a9ea41568dd58d.jpg",
+      "role": "book section/figure locator"
+    },
+    {
+      "filename": "744cc18c4b296b4edf2c9d17750f1ca7.jpg",
+      "role": "qualitative L/C arrows; insufficient numeric impedance/reference-plane data"
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "schema_version": "pg_rf.sources.v0.1",
+  "as_of": "2026-10-29",
+  "source_policy": "local_research; publish original summaries and independently verified facts only; verify chapter-level license before redistribution",
+  "sources": [
+    {
+      "id": "pozar_microwave_engineering_4e",
+      "title": "Microwave Engineering",
+      "author": "David M. Pozar",
+      "edition": "4th ed.",
+      "local_file": "hub/papers/book/Microwave Engineering (David M. Pozar) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+      "pages": 756,
+      "extraction": "text_extracted; contents inspected",
+      "rights": "copyrighted; local research reference; redistribution permission not established",
+      "use": "network theory, matching, resonators, dividers/couplers, filters, microwave components, antennas"
+    },
+    {
+      "id": "steer_mrd_ii_transmission_lines",
+      "title": "Microwave and RF Design II: Transmission Lines",
+      "author": "Michael Steer",
+      "edition": "local LibreTexts PDF",
+      "local_file": "hub/papers/book/Full (1).pdf",
+      "pages": 309,
+      "extraction": "text_extracted; title and transmission-line scope confirmed",
+      "rights": "LibreTexts OER; per-page and third-party license review required",
+      "use": "transmission lines, planar lines, coupled lines, waveguides and their design"
+    },
+    {
+      "id": "steer_mrd_iii_networks",
+      "title": "Microwave and RF Design III: Networks",
+      "author": "Michael Steer",
+      "edition": "local LibreTexts PDF",
+      "local_file": "hub/papers/book/Full.pdf",
+      "pages": 273,
+      "extraction": "text_extracted; title and networks scope confirmed",
+      "rights": "LibreTexts OER; per-page and third-party license review required",
+      "use": "network analysis, matching, passive microwave networks and measurement"
+    },
+    {
+      "id": "steer_mrd_iv_modules",
+      "title": "Microwave and RF Design IV: Modules",
+      "author": "Michael Steer",
+      "edition": "local LibreTexts PDF",
+      "local_file": "hub/papers/book/Full (2).pdf",
+      "pages": 284,
+      "extraction": "text_extracted; title and modules scope confirmed",
+      "rights": "LibreTexts OER; per-page and third-party license review required",
+      "use": "filters, coupled-line modules and microwave subsystem designs"
+    },
+    {
+      "id": "balanis_antenna_theory_4e",
+      "title": "Antenna Theory: Analysis and Design",
+      "author": "Constantine A. Balanis",
+      "edition": "4th ed.",
+      "local_file": "hub/papers/book/Antenna Theory Analysis and Design (Constantine A. Balanis) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+      "pages": 1095,
+      "extraction": "text_extracted; chapter contents inspected",
+      "rights": "copyrighted; local research reference; redistribution permission not established",
+      "use": "wire, loop, array, aperture, horn, reflector, microstrip and frequency-independent antennas"
+    },
+    {
+      "id": "rf_agent_xing_2026",
+      "resource_type": "paper_code_and_dataset",
+      "title": "RF-Agent: A Practical Framework for Building Language Agents for RFIC Design",
+      "authors": [
+        "Yueqi Xing",
+        "Houbo He",
+        "Jolie Wang",
+        "Erin Ni",
+        "Shikai Wang",
+        "Qiufeng Li",
+        "Weidong Cao",
+        "Taiyun Chi"
+      ],
+      "venue": "IEEE International Conference on LLM-Aided Design (ICLAD), 2026; arXiv preprint 2607.18772 v1",
+      "published_or_submitted": "2026-07-21",
+      "checked": "2026-10-28",
+      "paper_url": "https://arxiv.org/abs/2607.18772",
+      "paper_doi": "10.48550/arXiv.2607.18772",
+      "repository": "https://github.com/Nina-nina123/RF-Agent",
+      "repository_ref": "main (mutable; resolve and record commit SHA before experiments)",
+      "source_license": "MIT for source code and notebooks; see https://github.com/Nina-nina123/RF-Agent/blob/main/LICENSE",
+      "dataset_license": "CC BY 4.0 for mcQTSA, ndQTSA and the 1,000-question benchmark; attribution, license link and modification notice required; see https://github.com/Nina-nina123/RF-Agent/blob/main/LICENSE-DATASET",
+      "third_party_content": "The dataset license explicitly excludes third-party copyrighted excerpts from CC BY 4.0 and states those excerpts are provided solely for non-commercial academic research. Audit individual samples and underlying sources before redistribution or training reuse.",
+      "reported_assets": {
+        "subsection_corpus": 1108,
+        "mcQTSA": 5540,
+        "ndQTSA": 5529,
+        "rf_multiple_choice_benchmark": 1000,
+        "textbooks": 7,
+        "rag_papers_reported": 950
+      },
+      "reported_methods": [
+        "Question-Thinking-Solution-Answer (QTSA) multi-agent generation",
+        "RAG: semantic, keyword, hybrid",
+        "SFT",
+        "question difficulty scoring and categorization"
+      ],
+      "project_relevance": "Prior RF knowledge corpus and RAG/SFT baseline; complements this project's physics-validity checks, simulation-grounded diagnosis, interventions and verified repairs.",
+      "reuse_boundary": "Do not merge the 1,000-question held-out benchmark into training. Keep source dataset, filtered derivative and project-generated diagnosis/repair data separated with provenance. The counts and methods above describe the cited repository/paper; sample-level schema, content provenance and every third-party right have not been independently audited."
+    },
+    {
+      "id": "zhang_mobile_antennas_2e_2017",
+      "title": "Antenna Design for Mobile Devices",
+      "author": "Zhijun Zhang",
+      "edition": "2nd ed.",
+      "year": 2017,
+      "publisher": "Wiley",
+      "local_file": "D:\\tenxuan\\聊天记录\\xwechat_files\\wxid_vhlpuscahj7522_75c1\\msg\\file\\2026-10\\Antenna Design for Mobile Devices - 2017 - Zhang.pdf",
+      "sha256": "52f5af2cdf8ec73b0c2bc9e4b7406fc29f20520c9019dcd602a8141f46e691c6",
+      "pages": 329,
+      "extraction": "selected matching sections text and figure checked; independent formula checks",
+      "rights": "copyrighted; local research only; no redistribution permission established",
+      "use": "Smith-chart matching, topology selection, bandwidth shaping, port reference planes"
+    }
+  ]
+}

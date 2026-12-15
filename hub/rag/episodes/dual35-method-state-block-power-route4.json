@@ -1,0 +1,109 @@
+{
+  "id": "dual35-method-state-block-power-route4",
+  "kind": "method",
+  "layer": "L2",
+  "status": "published",
+  "title": "四口移相板的全码 1 W 功率分账与同相位对照",
+  "summary": "按实际六口和四口板参考面，复算四口YAT0/2的25,856个完整ADS矩阵；分开源端反射、裸板净吸收、A负载、双开关及高低支路。电路级预测，未经 HFSS 验证。",
+  "tags": "全码 功率分账 电桥 裸板 辐射 源反射 YAT0 YAT2 参考面 同相位 1 W 端口耗散 量化 1.2 nH",
+  "source": "runs/rf_agent/dual-hybrid-35/route4_state_power_20261129/case/native_power_balance.json",
+  "locator": "四口全码功率账、八项以上内部功率块、完整原生ADS、六口同码对照；可指定频率与码",
+  "details": {
+    "topic": "ads",
+    "scope": "四口A_route4及实际YAT高低两路，匹配源和50欧负载，P1入射1 W。仿真对象保留厂商测试面。",
+    "principle": "求内部散射波并用各器件的入射波功率减去出射波功率。反射回源与裸板吸收（含辐射）分列，A总负载的子支路独立分账。",
+    "initialize": "绑定固定表、封存网表、裸板.aedt/S4P、实际器件、两份ADS原生文件和功率矩阵。",
+    "geometry": "保留输入匹配、两A终接、两只RFSW1012及两条YAT支路；附六口同码和同物理角度的B端接对照。",
+    "validation": "按正反向激励核对四个复数S系数，用独立原生DS检查全码反射、输出、逐状态功率守恒，并按目标物理角找最近低档码。",
+    "repair": "所有频点高档最低功率码的首要功率去向是源反射；可改一个输入匹配元件，复核地板、相位和全圆功率角份额。",
+    "related": [
+      "dual35-method-same-family-yat-reference",
+      "dual35-method-input-shunt-candidate-index"
+    ],
+    "state_block_power": {
+      "ledger": {
+        "path": "runs/rf_agent/dual-hybrid-35/route4_state_power_20261129/case/native_power_balance.json",
+        "sha256": "5766a1fc91109c675f34519327b395ee317d1fe12adc88bfa1a8d016ce0d7699"
+      },
+      "states": {
+        "path": "runs/rf_agent/dual-hybrid-35/route4_state_power_20261129/case/state_power_balance.npz",
+        "sha256": "ea6ecede9e26ae0665135b502ecde7862dfe926046ac164048f96b20d4148043"
+      },
+      "bank": {
+        "path": "runs/rf_agent/dual-hybrid-35/route4_state_power_20261129/case/native_101.npz",
+        "sha256": "e58b88592c334bc0cb5cef6711003f91b643d1949d92eac9bb93b7f8af5ec256"
+      },
+      "datasets": [
+        {
+          "path": "runs/rf_agent/dual-hybrid-35/route4_state_power_20261129/tier_0/bias_retimed_hi.ds",
+          "sha256": "f275cfd0bb608cad43ef53290d6c5292f5f5c0548ffd016781a9c2292afb86df"
+        },
+        {
+          "path": "runs/rf_agent/dual-hybrid-35/route4_state_power_20261129/tier_1/bias_retimed_hi.ds",
+          "sha256": "18f72e4ce32ad2a29c94dbeeae5577792f9b633612c669b5be15ad15b997bd8e"
+        }
+      ],
+      "accepted_blocks": [
+        "A0",
+        "A1",
+        "YAT0",
+        "YAT2",
+        "bare_board",
+        "series_C",
+        "shunt_L",
+        "switch_in",
+        "switch_out"
+      ],
+      "child_columns": [
+        "A0_long",
+        "A0_short",
+        "A1_long",
+        "A1_short"
+      ],
+      "partitions": {
+        "A0": [
+          "A0_long",
+          "A0_short"
+        ],
+        "A1": [
+          "A1_long",
+          "A1_short"
+        ]
+      }
+    },
+    "files": [
+      "runs/rf_agent/dual-hybrid-35/dual_spdt_feedback_20261129/control/fixed_commands.npz",
+      "runs/rf_agent/dual-hybrid-35/dual_spdt_feedback_20261129/vendor/RFSW1012/RFSW1012_1_6000_MHz_RF1_deembed.S3P",
+      "runs/rf_agent/dual-hybrid-35/dual_spdt_feedback_20261129/vendor/RFSW1012/RFSW1012_1_6000_MHz_RF2_deembed.S3P",
+      "runs/rf_agent/dual-hybrid-35/dual_spdt_hfss_line_feedback_20261129/power/connected_block_power.py",
+      "runs/rf_agent/dual-hybrid-35/dual_spdt_hfss_line_feedback_20261129/power/inputs/1/GJM1555C1H1R2BB01.s2p",
+      "runs/rf_agent/dual-hybrid-35/fixed_pad_spdt_20261129/manufacturer/YAT-2A+/YAT-2A+_Plus25DegC_Unit1.s2p",
+      "runs/rf_agent/dual-hybrid-35/route4_state_power_20261129/algorithm/physical_phase_fraction.py",
+      "runs/rf_agent/dual-hybrid-35/route4_state_power_20261129/algorithm/state_block_power.py",
+      "runs/rf_agent/dual-hybrid-35/route4_state_power_20261129/case/audit_route4_yat_power.py",
+      "runs/rf_agent/dual-hybrid-35/route4_state_power_20261129/case/manifest.json",
+      "runs/rf_agent/dual-hybrid-35/route4_state_power_20261129/case/native_101.npz",
+      "runs/rf_agent/dual-hybrid-35/route4_state_power_20261129/case/native_power_balance.json",
+      "runs/rf_agent/dual-hybrid-35/route4_state_power_20261129/case/six_vs_four_power.json",
+      "runs/rf_agent/dual-hybrid-35/route4_state_power_20261129/case/six_vs_four_power.py",
+      "runs/rf_agent/dual-hybrid-35/route4_state_power_20261129/case/state_power_balance.npz",
+      "runs/rf_agent/dual-hybrid-35/route4_state_power_20261129/input_change/full_circle_paired_power.json",
+      "runs/rf_agent/dual-hybrid-35/route4_state_power_20261129/input_change/manifest.json",
+      "runs/rf_agent/dual-hybrid-35/route4_state_power_20261129/sources/bias_retimed_18f72e/bias_retimed_hi.ds",
+      "runs/rf_agent/dual-hybrid-35/route4_state_power_20261129/sources/bias_retimed_f275cf/bias_retimed_hi.ds",
+      "runs/rf_agent/dual-hybrid-35/route4_state_power_20261129/sources/board.aedt",
+      "runs/rf_agent/dual-hybrid-35/route4_state_power_20261129/sources/board_65faff/board.aedt",
+      "runs/rf_agent/dual-hybrid-35/route4_state_power_20261129/sources/generated_02e474/generated.net",
+      "runs/rf_agent/dual-hybrid-35/route4_state_power_20261129/sources/generated_f94558/generated.net",
+      "runs/rf_agent/dual-hybrid-35/route4_state_power_20261129/sources/m4_release.json",
+      "runs/rf_agent/dual-hybrid-35/route4_state_power_20261129/sources/native.s4p",
+      "runs/rf_agent/dual-hybrid-35/route4_state_power_20261129/sources/native_101_e58b88/native_101.npz",
+      "runs/rf_agent/dual-hybrid-35/route4_state_power_20261129/sources/native_edacbf/native.s4p",
+      "runs/rf_agent/dual-hybrid-35/route4_state_power_20261129/tier_0/bias_retimed_hi.ds",
+      "runs/rf_agent/dual-hybrid-35/route4_state_power_20261129/tier_1/bias_retimed_hi.ds",
+      "runs/rf_agent/dual-hybrid-35/shunt_screen/parts/LQG15HS1N2B02.s2p",
+      "runs/rf_agent/dual-hybrid-35/yat02_reference_20261129/parts/YAT-0A+_Plus25DegC_Unit1.s2p"
+    ],
+    "notice": "电路级预测，未经 HFSS 验证"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "schema": "rfdesignbench.array_requirements.v0.1",
+  "system_id": "array_demo",
+  "rows": 4,
+  "cols": 4,
+  "frequency_hz": [
+    3400000000.0,
+    3600000000.0
+  ],
+  "scan_max_deg": 30.0,
+  "scan_axis": "both_principal",
+  "phase_bits": 2,
+  "control_granularity": "system",
+  "layers": [
+    "L1",
+    "L2",
+    "L3",
+    "L4"
+  ],
+  "feed_layer": "L1",
+  "radiator_layer": "L3",
+  "stackup_revision": "example-stackup-not-cad-r1",
+  "reference_impedance_ohm": 50.0,
+  "spacing_m": [
+    0.04,
+    0.04
+  ],
+  "max_excess_loss_db": 4.0,
+  "return_loss_db": 10.0,
+  "sidelobe_limit_db": -10.0,
+  "budget_ads": 200,
+  "budget_hfss": 100
+}

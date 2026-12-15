@@ -1,0 +1,42 @@
+{
+  "id": "dual35-method-command-switch-phase",
+  "layer": "L2",
+  "kind": "method",
+  "status": "published",
+  "source": "runs/rf_agent/dual-hybrid-35/command_switch_phase/midpoint_protocol.json",
+  "title": "固定相位码切换功率时的相位差与共用校正下限",
+  "summary": "由两组固定码的加载 S2P 计算切档相位之差，利用圆周角距给出所有码共用一次加性校正的剩余误差下限。另预登记原串联板中点的双网格检验。",
+  "locator": "历史五档加载板的两个端码、3.4–3.6 GHz 相位曲线以及原串联板码 63、64 的实算前记录。",
+  "tags": "功率切档 幅相耦合 群时延 相位保持 码间差异 共用校正",
+  "details": {
+    "topic": "passive_rf",
+    "scope": "比较使用同一端口参考面、同一码表的两个码位。历史五档板与新串联板分别评分。",
+    "principle": "复传输之比给出带符号切档相位。两个码的切档角距的一半是任意共用校正的最坏剩余误差下限。",
+    "initialize": "冻结原码位、高低档物理偏压及端口基准。取相同频率，不对不同功率档独立调零。",
+    "geometry": "核对每个实际加载模型、端口积分线及接触记录。各档沿用同一板型。",
+    "validation": "通过档次切换与相位码切换两条路径交叉复算。用直接求解的两套网格估计新板差异的可分辨性。",
+    "repair": "若剩余误差依赖于码位，优先检查两端限制码的实际响应，并以逐码器件加载或桥臂改动开展后续验证。",
+    "cases": [
+      "dual35-series-aligned"
+    ],
+    "files": [
+      "runs/rf_agent/dual-hybrid-35/command_switch_phase/command_switch_phase.py",
+      "runs/rf_agent/dual-hybrid-35/command_switch_phase/midpoint_power_protocol.json",
+      "runs/rf_agent/dual-hybrid-35/command_switch_phase/midpoint_protocol.json",
+      "runs/rf_agent/dual-hybrid-35/command_switch_phase/original_ads.npz",
+      "runs/rf_agent/dual-hybrid-35/command_switch_phase/prepared_endpoints.json",
+      "runs/rf_agent/dual-hybrid-35/command_switch_phase/switch_phase_review.py"
+    ],
+    "switch_phase_review": {
+      "historical_case": "dual35-series-aligned",
+      "schedule_case": "dual35-method-paired-bias-schedules",
+      "midpoint_cases": [
+        "dual35-phase-transfer-t0-c063",
+        "dual35-phase-transfer-t1-c063"
+      ],
+      "protocol": "runs/rf_agent/dual-hybrid-35/command_switch_phase/midpoint_protocol.json",
+      "original_bank": "runs/rf_agent/dual-hybrid-35/command_switch_phase/original_ads.npz",
+      "prepared": "runs/rf_agent/dual-hybrid-35/command_switch_phase/prepared_endpoints.json"
+    }
+  }
+}

@@ -1,0 +1,21 @@
+\begin{table*}[t]
+\centering\scriptsize\setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccccl@{}}
+\toprule
+\textbf{Key} & \textbf{Case} & \textbf{Model} & \textbf{Grp} & \textbf{RF Calls} & \textbf{Preflight} & \textbf{Actions / Recorded Issue Summary} \\
+\midrule
+\texttt{H05\_opus\_A} & H05 & \texttt{opus} & A & 0 & Fail (6) & None; first: \texttt{trace B2s1\_101R has off-grid coordinates} \\
+\texttt{H05\_opus\_B} & H05 & \texttt{opus} & B & 1 & Fail (2) & \texttt{microstrip}$\times$1; first: \texttt{Lumped element must specify x0/y0/x1/y1 } \\
+\texttt{H06\_opus\_A} & H06 & \texttt{opus} & A & 0 & Pass & None \\
+\texttt{H06\_opus\_B} & H06 & \texttt{opus} & B & 0 & Pass & None \\
+\texttt{H05\_sol\_A} & H05 & \texttt{sol} & A & 0 & Fail (11) & None; first: \texttt{trace P2\_Z86 has off-grid coordinates or} \\
+\texttt{H05\_sol\_B} & H05 & \texttt{sol} & B & 5 & Fail (4) & \texttt{microstrip}$\times$4, \texttt{prescreen}$\times$1; first: \texttt{Port P1 at (4.0, 22.5) is not flush with} \\
+\texttt{H06\_sol\_A} & H06 & \texttt{sol} & A & 0 & Fail (4) & None; first: \texttt{Port P1 has unsupported axis X+} \\
+\texttt{H06\_sol\_B} & H06 & \texttt{sol} & B & 3 & Fail (4) & \texttt{microstrip}$\times$1, \texttt{prescreen}$\times$1, \texttt{preflight}$\times$1; first: \texttt{Port P1 has unsupported axis X+} \\
+\bottomrule
+\end{tabular}%
+}
+\caption{Complete 8-run Stage-1 proposal outcomes for H05 and H06 (\texttt{runs/rf\_agent/hard\_h05\_h06/stage1\_summary.json}). Group~A had \texttt{[]} allowed tools; Group~B had \texttt{rf\_design\_assist} only.}
+\label{tab:stage1_8}
+\end{table*}

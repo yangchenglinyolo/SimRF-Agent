@@ -1,0 +1,40 @@
+{
+  "schema": "rfdesignbench.agent_version.v1",
+  "version": "v0.8.0",
+  "timestamp": "2026-12-13T03:41:26.684404+00:00",
+  "title": "General-purpose RF assist v0.8.0: shared metrics, KJ dispersion, fix_hints, and isolated HFSS diagnose",
+  "summary": "Added shared rf_metrics.py evaluator, Kirschning-Jansen dispersion + KJK open-end + multi-freq stub table in microstrip, deterministic fix_hints in preflight, 1D sweep + parity metrics in prescreen, fail-closed Windows-isolated HFSS Touchstone diagnose with G1 measured/extrapolated separation.",
+  "evidence": "pytest (test_general_rf_tools, test_unified_planar_builder, test_p0_optional): 16 passed; node --test plugin.test.mjs: 6 passed",
+  "files": [
+    {
+      "path": "rf_agent/VERSION",
+      "sha256": "a66780da23103beaf12432b418508966b31a2a3a787f9468a5b6cdaa8667c1ef",
+      "bytes": 6
+    },
+    {
+      "path": "rf_agent/rf_metrics.py",
+      "sha256": "d0d7db99415c4931a40d15b880bdbbe0c076c05b31d5b31bdd0c220b69a0f6b0",
+      "bytes": 11976
+    },
+    {
+      "path": "rf_agent/general_rf_tools.py",
+      "sha256": "aeae465feb5e698f497d019ae665b684b71d040ecee39bf37fd91cc3b699d9ee",
+      "bytes": 54000
+    },
+    {
+      "path": "rf_agent/capabilities.py",
+      "sha256": "15b01d1f301340257e16229c62ea672b2a4b16a85a740d3f16d85aa4ea55c04e",
+      "bytes": 175401
+    },
+    {
+      "path": "tests/test_general_rf_tools.py",
+      "sha256": "ee955d503b84cd4f61d22ce2b1b57503385a1d5bbbb3899cd88a1a9c5bdd1fca",
+      "bytes": 14108
+    },
+    {
+      "path": "rf_agent/integrations/dsh/plugin.test.mjs",
+      "sha256": "6cf95864bbd0612a1dcf9468ee20e9f7f1a8df9cd014dbfa5bac247cece22629",
+      "bytes": 10987
+    }
+  ]
+}

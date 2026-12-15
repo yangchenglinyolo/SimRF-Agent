@@ -1,0 +1,34 @@
+{
+  "id": "dual35-method-intermediate-power",
+  "layer": "L2",
+  "kind": "method",
+  "status": "published",
+  "title": "三档同码功率校准与跨频固定偏压复核",
+  "summary": "以直接加载的高低两档为参照，按中心一次冻结中间功率指令，复验同码三档排序和功率误差，检查有界偏压修正跨频后的影响。",
+  "source": "runs/rf_agent/dual-hybrid-35/midpower_method/midpower_outcome.json",
+  "locator": "双电桥 14 个实算相位码及最偏离目标的已校正码",
+  "tags": "中间功率 固定码表 同码 校准 三档 偏压",
+  "details": {
+    "topic": "passive_rf",
+    "scope": "同一无源加载板、器件等效模型、端口参考面和原相位码，固定 A 偏压，仅改 B 偏压。两端口均以 50 Ω 为参考。",
+    "principle": "各码的功率由直接加载两端口的 |S21|² 确定。用低、中、高三档原生解构成偏压区间，并分别检查相位偏移、中心功率和全带误差。",
+    "initialize": "先核对高低端点和器件曲线，中心频率在两端之间选 B 的离散电压，冻结所有 128 个控制对。用可编辑 ADS 的完整数据集核验该表，再求解已有成对对照的原指令。",
+    "geometry": "核对建模历史、铜盒尺寸、外部端口及八个负载方向。读取两根馈线的实际铜长度，并与各自参考面坐标交叉核对。",
+    "validation": "逐态同会话读回、收敛和原生 S2P 配对，报告可分辨的三档共同相位区间以及固定码在全部扫频点的功率排序。全表覆盖只可由全表证据认定。",
+    "repair": "在同码直接实算的单调功率区间内取割线估计，先限制为一至两个 0.1 V 增量。对最大偏差码的原偏压和修正偏压均独立收紧网格，分别复验中心与全带误差的变化方向和分辨率。",
+    "cases": [
+      "dual35-intermediate-power",
+      "dual35-intermediate-power-corrected",
+      "dual35-middle-power-resolution"
+    ],
+    "files": [
+      "runs/rf_agent/dual-hybrid-35/midpower_method/midpower_outcome.json",
+      "runs/rf_agent/dual-hybrid-35/midpower_method/midpower_correct_outcome.json",
+      "runs/rf_agent/dual-hybrid-35/midpower_method/midpower_mesh_outcome.json",
+      "runs/rf_agent/dual-hybrid-35/midpower_method/midpower_proposal.json",
+      "runs/rf_agent/dual-hybrid-35/midpower_method/midpower_ads.json",
+      "runs/rf_agent/dual-hybrid-35/midpower_method/midpower_correct_ads.json",
+      "runs/rf_agent/dual-hybrid-35/midpower_method/native_la2_feed_readback.py"
+    ]
+  }
+}

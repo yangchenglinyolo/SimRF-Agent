@@ -1,0 +1,132 @@
+{
+  "id": "dual35-method-paired-bias-schedules",
+  "kind": "method",
+  "layer": "L2",
+  "status": "published",
+  "title": "固定调幅偏压码表的带内留出验证与端点对照",
+  "source": "runs/rf_agent/dual-hybrid-35/fixed_bias_schedules/factorial/result.json",
+  "summary": "在三个频点选定两档偏压表，以另外 48 个频点检验共同相位跨度、带符号步进和高档输出功率，并保存四个端点命令。电路级预测，未经 HFSS 验证。",
+  "locator": "两套冻结记录、可编辑 ADS 原理图、原生数据集、六端口裸板与四组端点器件曲线。",
+  "tags": "固定码表 共同相位跨度 幅相耦合 留出校验 双电桥 端点",
+  "details": {
+    "topic": "passive_rf",
+    "scope": "双电桥的两个功率档各使用固定 128 码，3.4–3.6 GHz。",
+    "principle": "在三个预登记频点选择偏压，按频率保留其余样本作检验。分别改变两个端点以区分低档末码与高档首码的作用。",
+    "initialize": "冻结两档原始 A 偏压、B 器件模型、端口顺序、控制网格及排序规则。",
+    "geometry": "两侧几何和固定电阻相同，对同一档内的端点对照仅修改 B 偏压。",
+    "validation": "从原生 ADS 数据和独立端口加载复算 128 码的共同跨度、逐码有符号步进以及功率比。电路级预测，未经 HFSS 验证。",
+    "repair": "校准点合格后检查带内留出点，并核实两项对照确实对应不同物理命令。在整板上分别复核两个端点。",
+    "cases": [
+      "dual35-intact-tandem-high-power-anchor"
+    ],
+    "files": [
+      "runs/rf_agent/dual-hybrid-35/fixed_bias_schedules/ads/b_ramp_305_300/b_ramp_305_300.ds",
+      "runs/rf_agent/dual-hybrid-35/fixed_bias_schedules/ads/b_ramp_305_300/generated.net",
+      "runs/rf_agent/dual-hybrid-35/fixed_bias_schedules/ads/b_ramp_305_300/sch.oa",
+      "runs/rf_agent/dual-hybrid-35/fixed_bias_schedules/ads/b_ramp_305_310/b_ramp_305_310.ds",
+      "runs/rf_agent/dual-hybrid-35/fixed_bias_schedules/ads/b_ramp_305_310/generated.net",
+      "runs/rf_agent/dual-hybrid-35/fixed_bias_schedules/ads/b_ramp_305_310/sch.oa",
+      "runs/rf_agent/dual-hybrid-35/fixed_bias_schedules/ads/b_ramp_422_490/b_ramp_422_490.ds",
+      "runs/rf_agent/dual-hybrid-35/fixed_bias_schedules/ads/b_ramp_422_490/generated.net",
+      "runs/rf_agent/dual-hybrid-35/fixed_bias_schedules/ads/b_ramp_422_490/sch.oa",
+      "runs/rf_agent/dual-hybrid-35/fixed_bias_schedules/ads/b_ramp_435_490/b_ramp_435_490.ds",
+      "runs/rf_agent/dual-hybrid-35/fixed_bias_schedules/ads/b_ramp_435_490/generated.net",
+      "runs/rf_agent/dual-hybrid-35/fixed_bias_schedules/ads/b_ramp_435_490/sch.oa",
+      "runs/rf_agent/dual-hybrid-35/fixed_bias_schedules/ads/bias_retimed_lo/bias_retimed_lo.ds",
+      "runs/rf_agent/dual-hybrid-35/fixed_bias_schedules/ads/bias_retimed_lo/generated.net",
+      "runs/rf_agent/dual-hybrid-35/fixed_bias_schedules/ads/bias_retimed_lo/sch.oa",
+      "runs/rf_agent/dual-hybrid-35/fixed_bias_schedules/b_loads.npz",
+      "runs/rf_agent/dual-hybrid-35/fixed_bias_schedules/board.aedt",
+      "runs/rf_agent/dual-hybrid-35/fixed_bias_schedules/board.s6p",
+      "runs/rf_agent/dual-hybrid-35/fixed_bias_schedules/commands.json",
+      "runs/rf_agent/dual-hybrid-35/fixed_bias_schedules/curves/ep_t0_c127_b300.json",
+      "runs/rf_agent/dual-hybrid-35/fixed_bias_schedules/curves/ep_t0_c127_b305.json",
+      "runs/rf_agent/dual-hybrid-35/fixed_bias_schedules/curves/ep_t1_c000_b422.json",
+      "runs/rf_agent/dual-hybrid-35/fixed_bias_schedules/curves/ep_t1_c000_b435.json",
+      "runs/rf_agent/dual-hybrid-35/fixed_bias_schedules/factorial/protocol.json",
+      "runs/rf_agent/dual-hybrid-35/fixed_bias_schedules/factorial/result.json",
+      "runs/rf_agent/dual-hybrid-35/fixed_bias_schedules/factorial/selected_at_anchors.json",
+      "runs/rf_agent/dual-hybrid-35/fixed_bias_schedules/factorial/signals.npz",
+      "runs/rf_agent/dual-hybrid-35/fixed_bias_schedules/fixed/ads.npz",
+      "runs/rf_agent/dual-hybrid-35/fixed_bias_schedules/fixed/terminations.npz",
+      "runs/rf_agent/dual-hybrid-35/fixed_bias_schedules/method/bias_schedule_review.py",
+      "runs/rf_agent/dual-hybrid-35/fixed_bias_schedules/method/device_models.py",
+      "runs/rf_agent/dual-hybrid-35/fixed_bias_schedules/method/paired_bias_schedule.py",
+      "runs/rf_agent/dual-hybrid-35/fixed_bias_schedules/method/tandem_bias_factorial.py",
+      "runs/rf_agent/dual-hybrid-35/fixed_bias_schedules/method/tandem_bias_schedule_screen.py",
+      "runs/rf_agent/dual-hybrid-35/fixed_bias_schedules/method/tandem_paired_bias_screen.py",
+      "runs/rf_agent/dual-hybrid-35/fixed_bias_schedules/method/tier_bias_schedule.py",
+      "runs/rf_agent/dual-hybrid-35/fixed_bias_schedules/paired/protocol.json",
+      "runs/rf_agent/dual-hybrid-35/fixed_bias_schedules/paired/result.json",
+      "runs/rf_agent/dual-hybrid-35/fixed_bias_schedules/paired/selected_at_anchors.json",
+      "runs/rf_agent/dual-hybrid-35/fixed_bias_schedules/paired/signals.npz"
+    ],
+    "paired_bias_schedule": {
+      "board": "runs/rf_agent/dual-hybrid-35/fixed_bias_schedules/board.s6p",
+      "fixed_bank": "runs/rf_agent/dual-hybrid-35/fixed_bias_schedules/fixed/ads.npz",
+      "loads": "runs/rf_agent/dual-hybrid-35/fixed_bias_schedules/fixed/terminations.npz",
+      "b_loads": "runs/rf_agent/dual-hybrid-35/fixed_bias_schedules/b_loads.npz",
+      "studies": {
+        "paired": {
+          "result": "runs/rf_agent/dual-hybrid-35/fixed_bias_schedules/paired/result.json",
+          "freeze": "runs/rf_agent/dual-hybrid-35/fixed_bias_schedules/paired/selected_at_anchors.json",
+          "protocol": "runs/rf_agent/dual-hybrid-35/fixed_bias_schedules/paired/protocol.json",
+          "bank": "runs/rf_agent/dual-hybrid-35/fixed_bias_schedules/paired/signals.npz",
+          "ads": {
+            "t0_305_305": {
+              "netlist": "runs/rf_agent/dual-hybrid-35/fixed_bias_schedules/ads/bias_retimed_lo/generated.net",
+              "schematic": "runs/rf_agent/dual-hybrid-35/fixed_bias_schedules/ads/bias_retimed_lo/sch.oa",
+              "dataset": "runs/rf_agent/dual-hybrid-35/fixed_bias_schedules/ads/bias_retimed_lo/bias_retimed_lo.ds"
+            },
+            "t1_422_490": {
+              "netlist": "runs/rf_agent/dual-hybrid-35/fixed_bias_schedules/ads/b_ramp_422_490/generated.net",
+              "schematic": "runs/rf_agent/dual-hybrid-35/fixed_bias_schedules/ads/b_ramp_422_490/sch.oa",
+              "dataset": "runs/rf_agent/dual-hybrid-35/fixed_bias_schedules/ads/b_ramp_422_490/b_ramp_422_490.ds"
+            },
+            "t0_305_310": {
+              "netlist": "runs/rf_agent/dual-hybrid-35/fixed_bias_schedules/ads/b_ramp_305_310/generated.net",
+              "schematic": "runs/rf_agent/dual-hybrid-35/fixed_bias_schedules/ads/b_ramp_305_310/sch.oa",
+              "dataset": "runs/rf_agent/dual-hybrid-35/fixed_bias_schedules/ads/b_ramp_305_310/b_ramp_305_310.ds"
+            }
+          }
+        },
+        "factorial": {
+          "result": "runs/rf_agent/dual-hybrid-35/fixed_bias_schedules/factorial/result.json",
+          "freeze": "runs/rf_agent/dual-hybrid-35/fixed_bias_schedules/factorial/selected_at_anchors.json",
+          "protocol": "runs/rf_agent/dual-hybrid-35/fixed_bias_schedules/factorial/protocol.json",
+          "bank": "runs/rf_agent/dual-hybrid-35/fixed_bias_schedules/factorial/signals.npz",
+          "ads": {
+            "t0_305_305": {
+              "netlist": "runs/rf_agent/dual-hybrid-35/fixed_bias_schedules/ads/bias_retimed_lo/generated.net",
+              "schematic": "runs/rf_agent/dual-hybrid-35/fixed_bias_schedules/ads/bias_retimed_lo/sch.oa",
+              "dataset": "runs/rf_agent/dual-hybrid-35/fixed_bias_schedules/ads/bias_retimed_lo/bias_retimed_lo.ds"
+            },
+            "t1_422_490": {
+              "netlist": "runs/rf_agent/dual-hybrid-35/fixed_bias_schedules/ads/b_ramp_422_490/generated.net",
+              "schematic": "runs/rf_agent/dual-hybrid-35/fixed_bias_schedules/ads/b_ramp_422_490/sch.oa",
+              "dataset": "runs/rf_agent/dual-hybrid-35/fixed_bias_schedules/ads/b_ramp_422_490/b_ramp_422_490.ds"
+            },
+            "t0_305_300": {
+              "netlist": "runs/rf_agent/dual-hybrid-35/fixed_bias_schedules/ads/b_ramp_305_300/generated.net",
+              "schematic": "runs/rf_agent/dual-hybrid-35/fixed_bias_schedules/ads/b_ramp_305_300/sch.oa",
+              "dataset": "runs/rf_agent/dual-hybrid-35/fixed_bias_schedules/ads/b_ramp_305_300/b_ramp_305_300.ds"
+            },
+            "t1_435_490": {
+              "netlist": "runs/rf_agent/dual-hybrid-35/fixed_bias_schedules/ads/b_ramp_435_490/generated.net",
+              "schematic": "runs/rf_agent/dual-hybrid-35/fixed_bias_schedules/ads/b_ramp_435_490/sch.oa",
+              "dataset": "runs/rf_agent/dual-hybrid-35/fixed_bias_schedules/ads/b_ramp_435_490/b_ramp_435_490.ds"
+            }
+          }
+        }
+      },
+      "commands": "runs/rf_agent/dual-hybrid-35/fixed_bias_schedules/commands.json",
+      "curves": [
+        "runs/rf_agent/dual-hybrid-35/fixed_bias_schedules/curves/ep_t0_c127_b305.json",
+        "runs/rf_agent/dual-hybrid-35/fixed_bias_schedules/curves/ep_t1_c000_b422.json",
+        "runs/rf_agent/dual-hybrid-35/fixed_bias_schedules/curves/ep_t0_c127_b300.json",
+        "runs/rf_agent/dual-hybrid-35/fixed_bias_schedules/curves/ep_t1_c000_b435.json"
+      ]
+    },
+    "notice": "电路级预测，未经 HFSS 验证"
+  }
+}

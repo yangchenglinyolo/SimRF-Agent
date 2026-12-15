@@ -433,7 +433,7 @@ def generate_audit_and_review_v4() -> dict[str, Any]:
         [
             "# v4 高级射频器件库与 IEEE 论文复现全量 HFSS 2026.1 验收报告",
             "",
-            f"> 归档目录: `runs/rf_agent/devices_v4_20261202/` | ASCII HFSS 求解路径: `<HFSS_WORK_DIR>\\dv4` | 共 `{len(items)}` 款器件 | 全部通过: `{catalog['all_passed']}`",
+            f"> 归档目录: `runs/rf_agent/devices_v4_20261202/` | ASCII HFSS 求解路径: `D:\\Users\\admin\\Desktop\\com\\srf\\dv4` | 共 `{len(items)}` 款器件 | 全部通过: `{catalog['all_passed']}`",
             "",
             "## 1. 全量 11 款器件汇总（唯一判据：HFSS 2026.1 全波收敛求解 + 导出 Touchstone/Far-Field）",
             "",

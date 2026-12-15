@@ -1,0 +1,92 @@
+{
+  "id": "dual35-compact-v3-halfwave-10port",
+  "layer": "L3",
+  "kind": "hfss_trace",
+  "status": "published",
+  "title": "3.50 GHz 相控阵半波长无电感先吸收后移相双桥 v3 (+v2.1 功率升级) 10 端口 HFSS 验证",
+  "summary": "RO4350B 0.762 mm 砖块阵半波长双桥 v3（56.41×42.02 mm = 23.70 cm²，高度 42.02 mm < λ0/2=42.86 mm，面积比 v1 -18.8%、比四桥 -53.7%；0 颗电感，仅 4 颗集总阻容件 2×22pF + 2×62Ω），原生先吸收后移相（P1_IN->H2_v3->Fence->H1_v2->P2_OUT），10 端口全板 HFSS 收敛（MaxDeltaS=0.006）。直通态 0.996 dB，功率感知 7-bit LUT 连续 60 档覆盖 2.27–31.50 dB（3.50G RMS_phi=0.449°，200 MHz M=4/全档最坏 S11=-18.53 dB，全表线性上限 +28.64 dBm / >=6dB 档位 +31.81 dBm；同期 v2.1 零改板反向馈电亦达 +29.09 dBm / >=6dB +31.43 dBm）。v3 200 MHz 纯 H2 关断 38.90 dB（固定直通 H1 亦达 35.05 dB，双级协同 39.31 dB）；500 次 ±0.03 mm 刻蚀 Monte-Carlo 重校 >=32 dB 良率 87.2%（>=30 dB 100.0%）。",
+  "locator": "10 端口 RO4350B 半波长缩尺 v3 原生 HFSS 求解、v2.1 零改板反向功率升级及 500 次 PCB 刻蚀 Monte-Carlo",
+  "tags": "双桥 v3 v2.1 相控阵 半波长 无电感 先吸收后移相 功率感知 矢量调制器 8-DTC 10端口 3.5 GHz RO4350B MXD8262K02 phased array halfwave absorption-first",
+  "source": "runs/rf_agent/dual-hybrid-35/compact_dual_bridge_v3_halfwave_10port/dual_bridge_v3_summary.json",
+  "details": {
+    "topic": "passive_rf",
+    "scope": "RF-only 理想化 2 层 RO4350B (0.762 mm) 裸开板半波长先吸收后移相模型，3.40–3.60 GHz；0 颗电感，仅含 2×C_dc (22 pF, ESL=0.20 nH, ESR=0.08 Ω) 与 2×R_end (62 Ω)；线性功率上限按单芯片 20 V / 90 mW 换算，大信号非线性 IIP3/P1dB 待实测，推荐搭配出厂逐板校准。",
+    "project": "runs/rf_agent/dual-hybrid-35/compact_dual_bridge_v3_halfwave_10port/dual_bridge_v3_ro4350b.aedt",
+    "log": "runs/rf_agent/dual-hybrid-35/compact_dual_bridge_v3_halfwave_10port/session.json",
+    "exports": [
+      "runs/rf_agent/dual-hybrid-35/compact_dual_bridge_v3_halfwave_10port/native_10port_dual_bridge_v3.s10p"
+    ],
+    "native_runs": [
+      {
+        "arm": "dual_bridge_v3_10port",
+        "design": "dual_bridge_v3_10port",
+        "project": "runs/rf_agent/dual-hybrid-35/compact_dual_bridge_v3_halfwave_10port/dual_bridge_v3_ro4350b.aedt",
+        "export": "runs/rf_agent/dual-hybrid-35/compact_dual_bridge_v3_halfwave_10port/native_10port_dual_bridge_v3.s10p",
+        "log": "runs/rf_agent/dual-hybrid-35/compact_dual_bridge_v3_halfwave_10port/session.json",
+        "readback": "runs/rf_agent/dual-hybrid-35/compact_dual_bridge_v3_halfwave_10port/readback_review.json",
+        "convergence": "runs/rf_agent/dual-hybrid-35/compact_dual_bridge_v3_halfwave_10port/solve.conv",
+        "profile": "runs/rf_agent/dual-hybrid-35/compact_dual_bridge_v3_halfwave_10port/solve.prof",
+        "original_project": "D:/Users/admin/Desktop/com/Dual_Hybrid_All/compact_dual_bridge_35g_vm/hfss_3d/dual_bridge_v3_ro4350b.aedt"
+      }
+    ],
+    "files": [
+      "runs/rf_agent/dual-hybrid-35/compact_dual_bridge_v3_halfwave_10port/DUAL_BRIDGE_V3_SUMMARY.md",
+      "runs/rf_agent/dual-hybrid-35/compact_dual_bridge_v3_halfwave_10port/EMConvData.raw",
+      "runs/rf_agent/dual-hybrid-35/compact_dual_bridge_v3_halfwave_10port/LUT_dual_bridge_v2p1_rev_power_aware.csv",
+      "runs/rf_agent/dual-hybrid-35/compact_dual_bridge_v3_halfwave_10port/LUT_dual_bridge_v3_128unique.csv",
+      "runs/rf_agent/dual-hybrid-35/compact_dual_bridge_v3_halfwave_10port/comparison_v3_vs_v2p1_vs_v2_vs_v1_vs_4bridge.json",
+      "runs/rf_agent/dual-hybrid-35/compact_dual_bridge_v3_halfwave_10port/dual_bridge_v2p1_summary.json",
+      "runs/rf_agent/dual-hybrid-35/compact_dual_bridge_v3_halfwave_10port/dual_bridge_v3_cell_tuning.json",
+      "runs/rf_agent/dual-hybrid-35/compact_dual_bridge_v3_halfwave_10port/dual_bridge_v3_ro4350b.aedt",
+      "runs/rf_agent/dual-hybrid-35/compact_dual_bridge_v3_halfwave_10port/dual_bridge_v3_summary.json",
+      "runs/rf_agent/dual-hybrid-35/compact_dual_bridge_v3_halfwave_10port/fig8_dual_bridge_v3_halfwave_layout.png",
+      "runs/rf_agent/dual-hybrid-35/compact_dual_bridge_v3_halfwave_10port/fig9_v3_vs_v2p1_vs_v2_upgrade.png",
+      "runs/rf_agent/dual-hybrid-35/compact_dual_bridge_v3_halfwave_10port/hfss_dual_bridge_v3_meta.json",
+      "runs/rf_agent/dual-hybrid-35/compact_dual_bridge_v3_halfwave_10port/native_10port_dual_bridge_v3.s10p",
+      "runs/rf_agent/dual-hybrid-35/compact_dual_bridge_v3_halfwave_10port/readback_review.json",
+      "runs/rf_agent/dual-hybrid-35/compact_dual_bridge_v3_halfwave_10port/session.json",
+      "runs/rf_agent/dual-hybrid-35/compact_dual_bridge_v3_halfwave_10port/solve.conv",
+      "runs/rf_agent/dual-hybrid-35/compact_dual_bridge_v3_halfwave_10port/solve.prof"
+    ],
+    "related": [
+      "dual35-compact-v2-inductorless-10port",
+      "dual35-compact-8dtc-10port",
+      "dual35-method-compact-8dtc-vm"
+    ],
+    "metrics": {
+      "board_mm": [
+        56.41,
+        42.02
+      ],
+      "fits_brick_halfwave_lt_42p86mm": true,
+      "area_cm2": 23.7,
+      "area_reduction_vs_v1_pct": 18.8,
+      "area_reduction_vs_4bridge_pct": 53.7,
+      "n_inductors": 0,
+      "n_lumped_passives": 4,
+      "n_continuous_tiers": 60,
+      "thru_il_35g_db": 0.996,
+      "tier0_floor_db": 2.27,
+      "m4_worst_s11_200mhz_db": -18.53,
+      "m4_worst_s22_200mhz_db": -15.45,
+      "all_tiers_worst_s11_200mhz_db": -18.53,
+      "all_tiers_worst_s22_200mhz_db": -15.05,
+      "worst_1w_v_peak_V": 23.39,
+      "worst_1w_p_chip_mW": 102.53,
+      "p_max_linear_all_tiers_dbm": 28.64,
+      "p_max_linear_ge6db_dbm": 31.81,
+      "v2p1_p_max_linear_all_tiers_dbm": 29.09,
+      "v2p1_p_max_linear_ge6db_dbm": 31.43,
+      "shutoff_pure_h2_min_db": 38.901,
+      "shutoff_fixed_thru_h1_min_db": 35.05,
+      "shutoff_coop_min_db": 39.31,
+      "mc_500_pcb_etch_recal_ge32_pct": 87.2,
+      "mc_500_pcb_etch_recal_ge30_pct": 100.0,
+      "adaptive_21f_passed": {
+        "Flat_6.0dB": 21,
+        "Flat_7.0dB": 21,
+        "Flat_10.0dB": 21
+      }
+    }
+  }
+}

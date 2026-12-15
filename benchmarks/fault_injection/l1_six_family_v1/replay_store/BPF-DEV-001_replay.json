@@ -1,0 +1,83 @@
+{
+  "task_id": "BPF-DEV-001",
+  "baseline": {
+    "model_path": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\passive-designs-20261126\\coupled_bpf\\coupled_bpf.aedt",
+    "model_sha256": "587e6c4475c65f2d5dffaf9b17214e125d12514aefdf97c86a57fb2149e8ad59",
+    "touchstone_path": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\passive-designs-20261126\\coupled_bpf\\native.s2p",
+    "touchstone_sha256": "46067dfd5e102ed3eed349bfb35f8e437737f591102864f85113f45f38a099d7",
+    "geometry_ir": {
+      "design_id": "coupled_bpf",
+      "revision": 1,
+      "topology": "parallel_coupled_bpf_2p4",
+      "units": "mm",
+      "parameters": {
+        "resonator_length_mm": 37.0,
+        "coupling_gap_mm": 0.3
+      }
+    },
+    "convergence": {
+      "file": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\passive-designs-20261126\\coupled_bpf\\solve.conv",
+      "converged": true,
+      "passes": 13,
+      "delta_s": 0.0051954,
+      "target": 0.02,
+      "consecutive": 2,
+      "required_consecutive": 2,
+      "gate_passed": true
+    }
+  },
+  "interventions": {
+    "I1": {
+      "model_path": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\passive-designs-20261126\\coupled_bpf_tuned\\coupled_bpf_tuned.aedt",
+      "model_sha256": "8a499e588f59389b89fc033ba5b603da0838d0350040be70cb64d5ba4b80ea49",
+      "touchstone_path": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\passive-designs-20261126\\coupled_bpf_tuned\\native.s2p",
+      "touchstone_sha256": "f1d416aba5539e1e6b10b088b5806a8ba559cce05e0beb4e7ab202f3b359a59d",
+      "geometry_ir": {
+        "design_id": "coupled_bpf_tuned",
+        "revision": 1,
+        "topology": "parallel_coupled_bpf_2p4",
+        "units": "mm",
+        "parameters": {
+          "resonator_length_mm": 39.8,
+          "coupling_gap_mm": 0.3
+        }
+      },
+      "convergence": {
+        "file": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\passive-designs-20261126\\coupled_bpf_tuned\\solve.conv",
+        "converged": true,
+        "passes": 9,
+        "delta_s": 0.019605,
+        "target": 0.02,
+        "consecutive": 2,
+        "required_consecutive": 2,
+        "gate_passed": true
+      }
+    },
+    "I2": {
+      "model_path": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\passive_faults_20261130\\cbpf_f1_alt_gap\\cbpf_f1_alt_gap.aedt",
+      "model_sha256": "c3b50a85900982e59818d9585be63dc37db2376e21f30776d200e3c10cb5ccff",
+      "touchstone_path": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\passive_faults_20261130\\cbpf_f1_alt_gap\\native.s2p",
+      "touchstone_sha256": "1594b1d5e7647cda7f4e9bd144f2d738609a8dfe67d86c466cdbeea102335fcf",
+      "geometry_ir": {
+        "design_id": "cbpf_f1_alt_gap",
+        "revision": 1,
+        "topology": "parallel_coupled_bpf_2p4",
+        "units": "mm",
+        "parameters": {
+          "resonator_length_mm": 37.0,
+          "coupling_gap_mm": 0.6
+        }
+      },
+      "convergence": {
+        "file": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\passive_faults_20261130\\cbpf_f1_alt_gap\\solve.conv",
+        "converged": true,
+        "passes": 12,
+        "delta_s": 0.013709,
+        "target": 0.02,
+        "consecutive": 2,
+        "required_consecutive": 2,
+        "gate_passed": true
+      }
+    }
+  }
+}

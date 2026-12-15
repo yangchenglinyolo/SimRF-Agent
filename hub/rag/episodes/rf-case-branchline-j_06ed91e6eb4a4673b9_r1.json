@@ -49,9 +49,9 @@
         },
         "decision": "accept",
         "candidate_evidence": {
-          "model_path": "<WORKSPACE>\\runs\\rf_agent\\j_06ed91e6eb4a4673b9_r1\\coupler.aedt",
+          "model_path": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\j_06ed91e6eb4a4673b9_r1\\coupler.aedt",
           "model_sha256": "82cc460d7e7271f082790c2625a96f29cfb607a2de82963f2b4d59f458f9f1a0",
-          "touchstone_path": "<WORKSPACE>\\runs\\rf_agent\\j_06ed91e6eb4a4673b9_r1\\coupler.s4p",
+          "touchstone_path": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\j_06ed91e6eb4a4673b9_r1\\coupler.s4p",
           "touchstone_sha256": "1727c4cc849f81368ede48828d11f704026d2f873c1cfa49247afa126d8e9fd2"
         }
       }

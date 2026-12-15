@@ -56,8 +56,8 @@
         },
         "before": {
           "run_id": "rr35_radius_01_seed",
-          "model": "<WORKSPACE>\\runs\\rf_agent\\rat_race\\rr35_radius_01_seed\\rat_race.aedt",
-          "touchstone": "<WORKSPACE>\\runs\\rf_agent\\rat_race\\rr35_radius_01_seed\\rat_race.s4p",
+          "model": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\rat_race\\rr35_radius_01_seed\\rat_race.aedt",
+          "touchstone": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\rat_race\\rr35_radius_01_seed\\rat_race.s4p",
           "model_sha256": "4600521a658ce916711f40e8b7f02b3435ba63259a38d1f13ed7b10a4c98fc96",
           "touchstone_sha256": "1f099ec314ea2c33891ed1f3c0211dd34559cf456875aed8670bf09d4400bde1",
           "passed": false,
@@ -126,8 +126,8 @@
         },
         "after": {
           "run_id": "j_dd100ab5e55c483580_r1",
-          "model": "<WORKSPACE>\\runs\\rf_agent\\rat_race\\j_dd100ab5e55c483580_r1\\rat_race.aedt",
-          "touchstone": "<WORKSPACE>\\runs\\rf_agent\\rat_race\\j_dd100ab5e55c483580_r1\\rat_race.s4p",
+          "model": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\rat_race\\j_dd100ab5e55c483580_r1\\rat_race.aedt",
+          "touchstone": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\rat_race\\j_dd100ab5e55c483580_r1\\rat_race.s4p",
           "model_sha256": "2088398ca2a86c11d98ba5a5ef97fd69a3977a0dbe4123096ba6746ba2cdab07",
           "touchstone_sha256": "4d0c4cf87425cb6b604eeb3364f35f45cc9e36003ec0dd14fe6e97be21dc50eb",
           "passed": true,

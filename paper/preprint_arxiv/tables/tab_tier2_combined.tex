@@ -1,0 +1,42 @@
+\begin{table*}[t]
+\centering\scriptsize\setlength{\tabcolsep}{2.8pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+\textbf{Experimental Arm} & $n$ & \textbf{R1-Pass} & \textbf{Pass@4} & \textbf{95\% CI} & \textbf{HFSS Solves} & \textbf{Blk (FreeRet)} & \textbf{Empty/TO} & \textbf{Med.\ Margin} & \textbf{Mean Margin} \\
+\midrule
+Arm~A (No Tools, Pooled) & 24 & 2/24 & 7/24 (29.2\%) & [14.9, 49.2]\% & 70 & 14 (0fr) & 8 & $-0.3083$ & $-2.0538$ \\
+Arm~A+ (Host Diag., T2--T4) & 6 & 0/6 & 2/6 (33.3\%) & [9.7, 70.0]\% & 19 & 4 (0fr) & 1 & $-0.4400$ & $-3.2547$ \\
+Arm~C (\texttt{v0.8.1}) & 10 & 0/10 & 3/10 (30.0\%) & [10.8, 60.3]\% & 33 & 5 (0fr) & 1 & $-0.3088$ & $-4.5450$ \\
+Arm~C (\texttt{v0.8.2}) & 10 & 1/10 & 3/10 (30.0\%) & [10.8, 60.3]\% & 29 & 10 (0fr) & 0 & $-1.3529$ & $-3.3307$ \\
+\textbf{Arm~D (\texttt{v0.9.1}, 2.5D+SM)} & 24 & 2/24 & 12/24 (50.0\%) & [31.4, 68.6]\% & 86 & 0 (10fr) & 1 & $+0.2013$ & $-1.1519$ \\
+\midrule
+\multicolumn{10}{@{}l}{\textit{Matched paired tests}: Primary $n{=}24$ (\texttt{D\_v091 vs.\ A}): Pass@4 $12/24$ vs.\ $7/24$ ($+20.8$\,pp), discordant $6:1$, exact McNemar $p=0.125$, Wilcoxon $W=113.0$ ($p=0.6789$).} \\
+\multicolumn{10}{@{}l}{\quad\textit{Stratified}: T1--T5 ($n{=}20$) $5:1$ ($p=0.219$); T6--T7 ($n{=}4$) $1:0$; DS ($n{=}12$) $4:0$ ($p=0.125$); Opus ($n{=}12$) $2:1$; vs.\ \texttt{C\_v082} ($n{=}10$) $2:1$.} \\
+\bottomrule
+\end{tabular}%
+}
+\vspace{2pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccc|lccc@{}}
+\toprule
+\textbf{Pair (1--12)} & \textbf{Arm~A} & \textbf{Arm~D (\texttt{v0.9.1})} & $\Delta \tilde{m}_g$ & \textbf{Pair (13--24)} & \textbf{Arm~A} & \textbf{Arm~D (\texttt{v0.9.1})} & $\Delta \tilde{m}_g$ \\
+\midrule
+\texttt{T1\_opus\_r1} & \textbf{PASS} ($+0.248$, 2s, 1b) & \textbf{PASS} ($+0.244$, 3s, 0b) & $-0.00$ & \texttt{T4\_opus\_r1} & \textbf{PASS} ($+0.231$, 5s, 0b) & Fail ($-4.58$, 4s, 0b) & $-4.81$ \\
+\texttt{T1\_opus\_r2} & \textbf{PASS} ($+0.041$, 3s, 0b) & \textbf{PASS} ($+0.284$, 3s, 0b) & $+0.24$ & \texttt{T4\_opus\_r2} & Fail ($-1.35$, 3s, 1b) & Fail ($-3.45$, 4s, 0b) & $-2.10$ \\
+\texttt{T1\_ds\_r1} & \textbf{PASS} ($+0.314$, 3s, 1b) & \textbf{PASS} ($+0.251$, 3s, 0b) & $-0.06$ & \texttt{T4\_ds\_r1} & Fail ($-4.44$, 2s, 1b) & \textbf{PASS} ($+0.248$, 5s, 0b) & $+4.69$ \\
+\texttt{T1\_ds\_r2} & Fail (NoSolve, 0s, 0b) & \textbf{PASS} ($+0.287$, 5s, 0b) & --- & \texttt{T4\_ds\_r2} & Fail ($-14.78$, 3s, 1b) & \textbf{PASS} ($+0.201$, 4s, 0b) & $+14.98$ \\
+\texttt{T2\_opus\_r1} & Fail ($-0.08$, 4s, 0b) & \textbf{PASS} ($+0.238$, 5s, 0b) & $+0.32$ & \texttt{T5\_opus\_r1} & Fail ($-7.35$, 3s, 1b) & Fail ($-1.16$, 4s, 0b) & $+6.19$ \\
+\texttt{T2\_opus\_r2} & Fail ($-0.01$, 5s, 0b) & \textbf{PASS} ($+0.302$, 5s, 0b) & $+0.31$ & \texttt{T5\_opus\_r2} & Fail ($-2.87$, 3s, 1b) & Fail ($-2.57$, 4s, 0b) & $+0.31$ \\
+\texttt{T2\_ds\_r1} & Fail ($-0.58$, 4s, 0b) & Fail ($-0.39$, 4s, 0b) & $+0.19$ & \texttt{T5\_ds\_r1} & Fail ($-8.34$, 1s, 1b) & Fail ($-10.89$, 3s, 0b) & $-2.55$ \\
+\texttt{T2\_ds\_r2} & Fail ($-0.20$, 4s, 0b) & Fail ($-0.25$, 5s, 0b) & $-0.05$ & \texttt{T5\_ds\_r2} & Fail ($-4.45$, 1s, 1b) & Fail (NoSolve, 0s, 0b) & --- \\
+\texttt{T3\_opus\_r1} & Fail ($-0.09$, 4s, 1b) & Fail ($-1.04$, 4s, 0b) & $-0.95$ & \texttt{T6\_opus\_r1} & \textbf{PASS} ($+0.271$, 2s, 0b) & \textbf{PASS} ($+0.293$, 2s, 0b) & $+0.02$ \\
+\texttt{T3\_opus\_r2} & Fail ($-0.31$, 3s, 1b) & Fail ($-0.80$, 4s, 0b) & $-0.50$ & \texttt{T6\_ds\_r1} & \textbf{PASS} ($+0.299$, 3s, 1b) & \textbf{PASS} ($+0.296$, 3s, 0b) & $-0.00$ \\
+\texttt{T3\_ds\_r1} & Fail ($-1.60$, 3s, 1b) & Fail ($-0.39$, 4s, 0b) & $+1.21$ & \texttt{T7\_opus\_r1} & \textbf{PASS} ($+0.300$, 2s, 0b) & \textbf{PASS} ($+0.291$, 3s, 0b) & $-0.01$ \\
+\texttt{T3\_ds\_r2} & Fail ($-1.69$, 3s, 1b) & Fail ($-4.15$, 3s, 0b) & $-2.46$ & \texttt{T7\_ds\_r1} & Fail ($-0.81$, 4s, 0b) & \textbf{PASS} ($+0.235$, 2s, 0b) & $+1.05$ \\
+\bottomrule
+\end{tabular}%
+}
+\caption{Tier-2 real-HFSS 2026.1 closed-loop benchmark across \textbf{74 trajectories} ($237$ total solves; $\Delta S \le 0.02$ primary and $\Delta S \le 0.01$ confirmation; 0 cache hits). \textbf{Top:} pooled 5-arm comparison showing \texttt{Arm D v0.9.1} reaching 50.0\% Pass@4, $+0.2013$ median margin, and 0 preflight-blocked rounds across 24 trajectories (10 free retries). \textbf{Bottom:} complete $n=24$ paired matrix (\texttt{s} = solves, \texttt{b} = blocks).}
+\label{tab:tier2}
+\end{table*}

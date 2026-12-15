@@ -1,0 +1,20 @@
+{
+  "schema": "rfdesignbench.agent_version.v1",
+  "version": "v0.4.2",
+  "timestamp": "2026-12-11T09:11:55.140632+00:00",
+  "title": "Muntoni coupled-resonator CP physics & float-threshold fix",
+  "summary": "Bidirectional hb_mm coupling control (only increase on over-coupled saddle > 2.3 dB; tighten coupling & strengthen driven-patch cut lc1/lp1~0.38 on single/under-split AR valleys) plus float-safe 0.08/0.15 GHz shift thresholds in Case 4.",
+  "evidence": "9-module pytest: 75 passed, 26 subtests passed in 10.12s; pending Step 4 live HFSS case_h verification",
+  "files": [
+    {
+      "path": "rf_agent/m1_m4_tools.py",
+      "sha256": "e0ebeef1bec48420f0535952dd994e3b6b1127fa8f52718c2a7b7b8d4f53f430",
+      "bytes": 187848
+    },
+    {
+      "path": "tests/test_m1_m4_tools.py",
+      "sha256": "bbd222948c77bc2e72438f3f0454e766a5550b0539aec55ab175310cc697dc2c",
+      "bytes": 62918
+    }
+  ]
+}

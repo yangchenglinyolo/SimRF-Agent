@@ -1,0 +1,750 @@
+{
+  "id": "dual35-method-capacitance-robust-codebook",
+  "layer": "L2",
+  "kind": "method",
+  "status": "published",
+  "title": "跨接寄生变化下的固定偏压码表与相邻步进余量",
+  "source": "runs/rf_agent/dual-hybrid-35/rt35/result.json",
+  "tags": "空气桥 变容管 码表 相位步进 端点 均匀调相 高低档 功率比",
+  "summary": "用一段码的端点相位差识别无法仅靠内部调节修复的区间。对三种交叉电容共用一张量化表，并根据误差可分辨度选取 HFSS 对照。电路级预测，未经 HFSS 验证。",
+  "locator": "原生 ADS 电压扫描与 101 点验证，两份可重开工作区，四份 HFSS 加载态读回",
+  "details": {
+    "topic": "passive_rf",
+    "scope": "0.8 mm 宽、0.2 mm 高双跨接。两档固定 B 电压，各自 128 个物理指令。",
+    "principle": "同一组固定端点之间的最大相邻步进至少为累计相移除以步数。在实物电压网格上检验所有条件共同允许的前驱。",
+    "initialize": "从原生电压扫描复算步进，先冻结两端和实物对照码 18，再选最少改码表和最大步进余量表。",
+    "geometry": "保持基板、耦合线、跨接、负载和端口位置，按码改变 A 偏压。",
+    "validation": "对两档全部物理指令在独立的交错频点求解电路。HFSS 四态输入用于后续全波复核。电路级预测，未经 HFSS 验证。",
+    "repair": "检查角度改变相对于复传输信号的可分辨度。依据直接加载数据复验后记录支持、抵触或未分辨。",
+    "compact_codebook": {
+      "protocol": "runs/rf_agent/dual-hybrid-35/rt35/protocol.json",
+      "result": "runs/rf_agent/dual-hybrid-35/rt35/result.json",
+      "signals": "runs/rf_agent/dual-hybrid-35/rt35/signals.npz",
+      "selection": "runs/rf_agent/dual-hybrid-35/rt35/selection.json",
+      "scan": "runs/rf_agent/dual-hybrid-35/rt35/scan.npz",
+      "original_freeze": "runs/rf_agent/dual-hybrid-35/rt35/strict.json",
+      "witness": "runs/rf_agent/dual-hybrid-35/rt35/witness.json",
+      "portable": "runs/rf_agent/dual-hybrid-35/rt35/portable.json",
+      "pinned_inputs": {
+        "D:\\rf35cm\\Compact8\\assembly\\retime\\infeasible.json": "runs/rf_agent/dual-hybrid-35/rt35/inputs/01753dba/infeasible.json",
+        "D:\\rf35cm\\Compact8\\assembly\\retime\\scan.npz": "runs/rf_agent/dual-hybrid-35/rt35/scan.npz",
+        "D:\\rf35cm\\Compact8\\assembly\\retime\\protocol.json": "runs/rf_agent/dual-hybrid-35/rt35/inputs/dc3fabb6/protocol.json",
+        "D:\\rf35cm\\Compact8\\assembly\\retime\\frozen.json": "runs/rf_agent/dual-hybrid-35/rt35/strict.json",
+        "D:\\rf35cm\\Compact8\\assembly\\result.json": "runs/rf_agent/dual-hybrid-35/rt35/inputs/3984fdb6/result.json",
+        "D:\\rf35cm\\Compact8\\assembly\\signals.npz": "runs/rf_agent/dual-hybrid-35/rt35/inputs/747b46d8/signals.npz",
+        "D:\\Users\\admin\\Desktop\\com\\Dual_Hybrid_All\\validation_35\\tandem_compact_retime.py": "runs/rf_agent/dual-hybrid-35/rt35/inputs/2bcc5416/tandem_compact_retime.py",
+        "D:\\Users\\admin\\Desktop\\com\\Dual_Hybrid_All\\validation_35\\tandem_compact_margin.py": "runs/rf_agent/dual-hybrid-35/rt35/inputs/4e501d4a/tandem_compact_margin.py",
+        "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\rf_agent\\voltage_step_margin.py": "runs/rf_agent/dual-hybrid-35/rt35/inputs/49929399/voltage_step_margin.py"
+      },
+      "books": {
+        "fewest": "runs/rf_agent/dual-hybrid-35/rt35/fewest.csv",
+        "margin": "runs/rf_agent/dual-hybrid-35/rt35/margin.csv"
+      },
+      "ads_files": {
+        "D:\\Users\\admin\\Desktop\\com\\Dual_Hybrid_All\\validation_35\\coupled_hybrid_wrk\\data\\cvscan_w08_h02_k05_lo\\generated.net": {
+          "file": "runs/rf_agent/dual-hybrid-35/rt35/ads/3ae8c1f75836/netlist.net",
+          "sha256": "3ae8c1f758365661a673535de03f55451fbbf1d61e0f950b788c3b3bbbc831b9"
+        },
+        "D:\\Users\\admin\\Desktop\\com\\Dual_Hybrid_All\\validation_35\\coupled_hybrid_wrk\\data\\cvscan_w08_h02_k05_lo\\cvscan_w08_h02_k05_lo.ds": {
+          "file": "runs/rf_agent/dual-hybrid-35/rt35/ads/fe241b738e2e/dataset.ds",
+          "sha256": "fe241b738e2ea8cc6dc8ab09919f64ff0fafdb18f0086cc2051b6401d586f856"
+        },
+        "D:\\Users\\admin\\Desktop\\com\\Dual_Hybrid_All\\validation_35\\coupled_hybrid_wrk\\coupled_hybrid_lib\\cvscan_w08_h02_k05_lo\\schematic\\sch.oa": {
+          "file": "runs/rf_agent/dual-hybrid-35/rt35/ads/3130e0abd505/schematic.oa",
+          "sha256": "3130e0abd505fd2eb79d5e94c72349c5183a5d891b088eee8dcb24a4185d8416"
+        },
+        "D:\\Users\\admin\\Desktop\\com\\Dual_Hybrid_All\\validation_35\\coupled_hybrid_wrk\\data\\cvscan_w08_h02_k10_lo\\generated.net": {
+          "file": "runs/rf_agent/dual-hybrid-35/rt35/ads/7c46e3604440/netlist.net",
+          "sha256": "7c46e3604440b8b8b0beac9fa7c2202ac438f6f63269ad11199fd479609fad52"
+        },
+        "D:\\Users\\admin\\Desktop\\com\\Dual_Hybrid_All\\validation_35\\coupled_hybrid_wrk\\data\\cvscan_w08_h02_k10_lo\\cvscan_w08_h02_k10_lo.ds": {
+          "file": "runs/rf_agent/dual-hybrid-35/rt35/ads/8c3be69e238a/dataset.ds",
+          "sha256": "8c3be69e238a06f532029056f4aec7ce5ed7dbe3e946cfb9395ed2a5c5df5100"
+        },
+        "D:\\Users\\admin\\Desktop\\com\\Dual_Hybrid_All\\validation_35\\coupled_hybrid_wrk\\coupled_hybrid_lib\\cvscan_w08_h02_k10_lo\\schematic\\sch.oa": {
+          "file": "runs/rf_agent/dual-hybrid-35/rt35/ads/5b0507b56cb4/schematic.oa",
+          "sha256": "5b0507b56cb48ed4bcf7729cd8f0ecacf957a140624d9d4037ff2f6c9ae792a1"
+        },
+        "D:\\Users\\admin\\Desktop\\com\\Dual_Hybrid_All\\validation_35\\coupled_hybrid_wrk\\data\\cvscan_w08_h02_k20_lo\\generated.net": {
+          "file": "runs/rf_agent/dual-hybrid-35/rt35/ads/4d53e1be46bf/netlist.net",
+          "sha256": "4d53e1be46bfad196590570fe616ec53e0123859d6fe88269997d6d2c8f60bd0"
+        },
+        "D:\\Users\\admin\\Desktop\\com\\Dual_Hybrid_All\\validation_35\\coupled_hybrid_wrk\\data\\cvscan_w08_h02_k20_lo\\cvscan_w08_h02_k20_lo.ds": {
+          "file": "runs/rf_agent/dual-hybrid-35/rt35/ads/d32daacadced/dataset.ds",
+          "sha256": "d32daacadcedc2f03530a3acb7b105a93552c89ec45b3976f3c4ab487c6bf059"
+        },
+        "D:\\Users\\admin\\Desktop\\com\\Dual_Hybrid_All\\validation_35\\coupled_hybrid_wrk\\coupled_hybrid_lib\\cvscan_w08_h02_k20_lo\\schematic\\sch.oa": {
+          "file": "runs/rf_agent/dual-hybrid-35/rt35/ads/1df73a4e7d84/schematic.oa",
+          "sha256": "1df73a4e7d843da8329242b56d7ff3146ee39a3d52fc3f2fa665d49a142f8009"
+        },
+        "D:\\Users\\admin\\Desktop\\com\\Dual_Hybrid_All\\validation_35\\coupled_hybrid_wrk\\data\\cvscan_w08_h02_k05_hi\\generated.net": {
+          "file": "runs/rf_agent/dual-hybrid-35/rt35/ads/5158aced14b2/netlist.net",
+          "sha256": "5158aced14b2bc8ae1c90ddc27033c6cf0506e660bf142f7a38d00965a7384ff"
+        },
+        "D:\\Users\\admin\\Desktop\\com\\Dual_Hybrid_All\\validation_35\\coupled_hybrid_wrk\\data\\cvscan_w08_h02_k05_hi\\cvscan_w08_h02_k05_hi.ds": {
+          "file": "runs/rf_agent/dual-hybrid-35/rt35/ads/27b2293b012a/dataset.ds",
+          "sha256": "27b2293b012a5bd501baff316d9e26b0822c61e17c6147a4ab46fd3b6e5c7adb"
+        },
+        "D:\\Users\\admin\\Desktop\\com\\Dual_Hybrid_All\\validation_35\\coupled_hybrid_wrk\\coupled_hybrid_lib\\cvscan_w08_h02_k05_hi\\schematic\\sch.oa": {
+          "file": "runs/rf_agent/dual-hybrid-35/rt35/ads/63ae5f3f60e6/schematic.oa",
+          "sha256": "63ae5f3f60e6053567ebb539009d270000ea068aa8b4b992c980bb38ab39dee2"
+        },
+        "D:\\Users\\admin\\Desktop\\com\\Dual_Hybrid_All\\validation_35\\coupled_hybrid_wrk\\data\\cvscan_w08_h02_k10_hi\\generated.net": {
+          "file": "runs/rf_agent/dual-hybrid-35/rt35/ads/40dc4c760f4b/netlist.net",
+          "sha256": "40dc4c760f4b59390313b79060bdb2931f111a10dc65bb40e0a56662b5f9481b"
+        },
+        "D:\\Users\\admin\\Desktop\\com\\Dual_Hybrid_All\\validation_35\\coupled_hybrid_wrk\\data\\cvscan_w08_h02_k10_hi\\cvscan_w08_h02_k10_hi.ds": {
+          "file": "runs/rf_agent/dual-hybrid-35/rt35/ads/f51dc94ff2af/dataset.ds",
+          "sha256": "f51dc94ff2af24827d14d4e5bb9cfbfb16c727f31a6f1562b0228ad95e0dd0b9"
+        },
+        "D:\\Users\\admin\\Desktop\\com\\Dual_Hybrid_All\\validation_35\\coupled_hybrid_wrk\\coupled_hybrid_lib\\cvscan_w08_h02_k10_hi\\schematic\\sch.oa": {
+          "file": "runs/rf_agent/dual-hybrid-35/rt35/ads/804ac55b3344/schematic.oa",
+          "sha256": "804ac55b33445c6779e58ddb37b605a9b1543e4db651be904118dc383e400079"
+        },
+        "D:\\Users\\admin\\Desktop\\com\\Dual_Hybrid_All\\validation_35\\coupled_hybrid_wrk\\data\\cvscan_w08_h02_k20_hi\\generated.net": {
+          "file": "runs/rf_agent/dual-hybrid-35/rt35/ads/42d098ab7cf9/netlist.net",
+          "sha256": "42d098ab7cf9b906a0c5cc80daa3b07239ebbba37e53addd82851ef42c2d0462"
+        },
+        "D:\\Users\\admin\\Desktop\\com\\Dual_Hybrid_All\\validation_35\\coupled_hybrid_wrk\\data\\cvscan_w08_h02_k20_hi\\cvscan_w08_h02_k20_hi.ds": {
+          "file": "runs/rf_agent/dual-hybrid-35/rt35/ads/a1b7eecc8608/dataset.ds",
+          "sha256": "a1b7eecc8608dc8520307094c892809c33c645868bb894e18ba475fd76774322"
+        },
+        "D:\\Users\\admin\\Desktop\\com\\Dual_Hybrid_All\\validation_35\\coupled_hybrid_wrk\\coupled_hybrid_lib\\cvscan_w08_h02_k20_hi\\schematic\\sch.oa": {
+          "file": "runs/rf_agent/dual-hybrid-35/rt35/ads/0244488cf9f2/schematic.oa",
+          "sha256": "0244488cf9f2d974be4ee93e1fc2c2ae6882ad3d441364f944c9ab5524f89f24"
+        },
+        "D:\\Users\\admin\\Desktop\\com\\Dual_Hybrid_All\\validation_35\\coupled_hybrid_wrk\\data\\sc79_w08_h02_k05_lo\\generated.net": {
+          "file": "runs/rf_agent/dual-hybrid-35/rt35/ads/fefe81c0290a/netlist.net",
+          "sha256": "fefe81c0290a4772f2778be52d640b026df795c9dd854637c8d15f110cbb124e"
+        },
+        "D:\\Users\\admin\\Desktop\\com\\Dual_Hybrid_All\\validation_35\\coupled_hybrid_wrk\\data\\sc79_w08_h02_k05_lo\\sc79_w08_h02_k05_lo.ds": {
+          "file": "runs/rf_agent/dual-hybrid-35/rt35/ads/636b5d1db452/dataset.ds",
+          "sha256": "636b5d1db452c431c56cd2779e41eec01c80cfa7a54d7e47209c3127aaf36a17"
+        },
+        "D:\\Users\\admin\\Desktop\\com\\Dual_Hybrid_All\\validation_35\\coupled_hybrid_wrk\\coupled_hybrid_lib\\sc79_w08_h02_k05_lo\\schematic\\sch.oa": {
+          "file": "runs/rf_agent/dual-hybrid-35/rt35/ads/a4014c8a238f/schematic.oa",
+          "sha256": "a4014c8a238f1a09d05bb66255777745e9a36ac4f4d5727bbfb9b1e99086c194"
+        },
+        "D:\\Users\\admin\\Desktop\\com\\Dual_Hybrid_All\\validation_35\\coupled_hybrid_wrk\\data\\sc79_w08_h02_k05_lo_d2\\generated.net": {
+          "file": "runs/rf_agent/dual-hybrid-35/rt35/ads/abe29f1320b3/netlist.net",
+          "sha256": "abe29f1320b31991dd93d5733168fd8961e632d8fbb55f9216fc8585c83b9d86"
+        },
+        "D:\\Users\\admin\\Desktop\\com\\Dual_Hybrid_All\\validation_35\\coupled_hybrid_wrk\\data\\sc79_w08_h02_k05_lo_d2\\sc79_w08_h02_k05_lo_d2.ds": {
+          "file": "runs/rf_agent/dual-hybrid-35/rt35/ads/64744b61a57a/dataset.ds",
+          "sha256": "64744b61a57ad993f525b6b578ad6792e3deac08a123fca6195a4133fed86674"
+        },
+        "D:\\Users\\admin\\Desktop\\com\\Dual_Hybrid_All\\validation_35\\coupled_hybrid_wrk\\coupled_hybrid_lib\\sc79_w08_h02_k05_lo_d2\\schematic\\sch.oa": {
+          "file": "runs/rf_agent/dual-hybrid-35/rt35/ads/afa9a86bf3c1/schematic.oa",
+          "sha256": "afa9a86bf3c1459f0bc0c2980d27ec456065161cd44f9770612dcd754ff4fb84"
+        },
+        "D:\\Users\\admin\\Desktop\\com\\Dual_Hybrid_All\\validation_35\\coupled_hybrid_wrk\\data\\sc79_w08_h02_k05_hi\\generated.net": {
+          "file": "runs/rf_agent/dual-hybrid-35/rt35/ads/3da49272180e/netlist.net",
+          "sha256": "3da49272180e9552d654e2d3056c4bd24f653210d17d85d7cd8ceca1d9011415"
+        },
+        "D:\\Users\\admin\\Desktop\\com\\Dual_Hybrid_All\\validation_35\\coupled_hybrid_wrk\\data\\sc79_w08_h02_k05_hi\\sc79_w08_h02_k05_hi.ds": {
+          "file": "runs/rf_agent/dual-hybrid-35/rt35/ads/969a8f93b556/dataset.ds",
+          "sha256": "969a8f93b5568bd3b132d96191cb0f0e4107e7f34bf7fa896c971e542a210e39"
+        },
+        "D:\\Users\\admin\\Desktop\\com\\Dual_Hybrid_All\\validation_35\\coupled_hybrid_wrk\\coupled_hybrid_lib\\sc79_w08_h02_k05_hi\\schematic\\sch.oa": {
+          "file": "runs/rf_agent/dual-hybrid-35/rt35/ads/7f6fa8a3fb00/schematic.oa",
+          "sha256": "7f6fa8a3fb008c4b56b0d4dff9f1d3dacc5d65a48ce00e44a457c54d6ce7143e"
+        },
+        "D:\\Users\\admin\\Desktop\\com\\Dual_Hybrid_All\\validation_35\\coupled_hybrid_wrk\\data\\sc79_w08_h02_k05_hi_d2\\generated.net": {
+          "file": "runs/rf_agent/dual-hybrid-35/rt35/ads/caacb58361ee/netlist.net",
+          "sha256": "caacb58361eee8977521f05c52e04a6303d93eeef9192882e8c4c73fefbcddd2"
+        },
+        "D:\\Users\\admin\\Desktop\\com\\Dual_Hybrid_All\\validation_35\\coupled_hybrid_wrk\\data\\sc79_w08_h02_k05_hi_d2\\sc79_w08_h02_k05_hi_d2.ds": {
+          "file": "runs/rf_agent/dual-hybrid-35/rt35/ads/39f2888fca57/dataset.ds",
+          "sha256": "39f2888fca5771b493220e35ffbbc3877daf1de480284f1e6832b980f0c149e8"
+        },
+        "D:\\Users\\admin\\Desktop\\com\\Dual_Hybrid_All\\validation_35\\coupled_hybrid_wrk\\coupled_hybrid_lib\\sc79_w08_h02_k05_hi_d2\\schematic\\sch.oa": {
+          "file": "runs/rf_agent/dual-hybrid-35/rt35/ads/563f9023a711/schematic.oa",
+          "sha256": "563f9023a711958b254702c2abc6aaeca0c100fe4fd748c42effb250bc366bbd"
+        },
+        "D:\\Users\\admin\\Desktop\\com\\Dual_Hybrid_All\\validation_35\\coupled_hybrid_wrk\\data\\rt_fewest_w08_h02_k05_lo\\generated.net": {
+          "file": "runs/rf_agent/dual-hybrid-35/rt35/ads/2671e9761006/netlist.net",
+          "sha256": "2671e9761006363a85d9ee884e902f51e9d0f43141d37643c1b7dc0cc9be8a9b"
+        },
+        "D:\\Users\\admin\\Desktop\\com\\Dual_Hybrid_All\\validation_35\\coupled_hybrid_wrk\\data\\rt_fewest_w08_h02_k05_lo\\rt_fewest_w08_h02_k05_lo.ds": {
+          "file": "runs/rf_agent/dual-hybrid-35/rt35/ads/cada637e030b/dataset.ds",
+          "sha256": "cada637e030b39c4ccb1190dd24788b3a02dcccdea8557ed71c1412f1f259413"
+        },
+        "D:\\Users\\admin\\Desktop\\com\\Dual_Hybrid_All\\validation_35\\coupled_hybrid_wrk\\coupled_hybrid_lib\\rt_fewest_w08_h02_k05_lo\\schematic\\sch.oa": {
+          "file": "runs/rf_agent/dual-hybrid-35/rt35/ads/a1d103b7c1cb/schematic.oa",
+          "sha256": "a1d103b7c1cb0e606e3933781c9deec908d46fb04c82b5315875a293d335a6f2"
+        },
+        "D:\\Users\\admin\\Desktop\\com\\Dual_Hybrid_All\\validation_35\\coupled_hybrid_wrk\\data\\rt_fewest_w08_h02_k05_lo_d2\\generated.net": {
+          "file": "runs/rf_agent/dual-hybrid-35/rt35/ads/5c979139bcfc/netlist.net",
+          "sha256": "5c979139bcfc8128366872c1d209f0b549129da96de503fcc0ad14e32ce52a00"
+        },
+        "D:\\Users\\admin\\Desktop\\com\\Dual_Hybrid_All\\validation_35\\coupled_hybrid_wrk\\data\\rt_fewest_w08_h02_k05_lo_d2\\rt_fewest_w08_h02_k05_lo_d2.ds": {
+          "file": "runs/rf_agent/dual-hybrid-35/rt35/ads/3a56585dbff2/dataset.ds",
+          "sha256": "3a56585dbff28962e233072df72d25df9534079f817beaa28b17d97aa479d42d"
+        },
+        "D:\\Users\\admin\\Desktop\\com\\Dual_Hybrid_All\\validation_35\\coupled_hybrid_wrk\\coupled_hybrid_lib\\rt_fewest_w08_h02_k05_lo_d2\\schematic\\sch.oa": {
+          "file": "runs/rf_agent/dual-hybrid-35/rt35/ads/174f2cdfb954/schematic.oa",
+          "sha256": "174f2cdfb954e619c7d9672cf26ee869b6bdd590d452a50a2758287043888fa3"
+        },
+        "D:\\Users\\admin\\Desktop\\com\\Dual_Hybrid_All\\validation_35\\coupled_hybrid_wrk\\data\\rt_fewest_w08_h02_k05_hi\\generated.net": {
+          "file": "runs/rf_agent/dual-hybrid-35/rt35/ads/b4ebea9a168e/netlist.net",
+          "sha256": "b4ebea9a168e44ed2880485e4710f338cfa1c913ec5cea7c9c3360b04f27a1b4"
+        },
+        "D:\\Users\\admin\\Desktop\\com\\Dual_Hybrid_All\\validation_35\\coupled_hybrid_wrk\\data\\rt_fewest_w08_h02_k05_hi\\rt_fewest_w08_h02_k05_hi.ds": {
+          "file": "runs/rf_agent/dual-hybrid-35/rt35/ads/496f7f28c73e/dataset.ds",
+          "sha256": "496f7f28c73ebc777c2c3ae22502a4812e155bc8ad75ab4610ad4554b1c4c82b"
+        },
+        "D:\\Users\\admin\\Desktop\\com\\Dual_Hybrid_All\\validation_35\\coupled_hybrid_wrk\\coupled_hybrid_lib\\rt_fewest_w08_h02_k05_hi\\schematic\\sch.oa": {
+          "file": "runs/rf_agent/dual-hybrid-35/rt35/ads/cc811d4d936c/schematic.oa",
+          "sha256": "cc811d4d936cd5d83f40db49a8f0175a49c420d2ee853745acead11bd77995b3"
+        },
+        "D:\\Users\\admin\\Desktop\\com\\Dual_Hybrid_All\\validation_35\\coupled_hybrid_wrk\\data\\rt_fewest_w08_h02_k05_hi_d2\\generated.net": {
+          "file": "runs/rf_agent/dual-hybrid-35/rt35/ads/7049188d08f8/netlist.net",
+          "sha256": "7049188d08f8d64bbae478dbea1dd771b6133bc096f5e8313ce191899b810ee2"
+        },
+        "D:\\Users\\admin\\Desktop\\com\\Dual_Hybrid_All\\validation_35\\coupled_hybrid_wrk\\data\\rt_fewest_w08_h02_k05_hi_d2\\rt_fewest_w08_h02_k05_hi_d2.ds": {
+          "file": "runs/rf_agent/dual-hybrid-35/rt35/ads/80a2460f56c1/dataset.ds",
+          "sha256": "80a2460f56c1d78f77b2722e24685727d206d683e4cf96a9aa29f569942858d9"
+        },
+        "D:\\Users\\admin\\Desktop\\com\\Dual_Hybrid_All\\validation_35\\coupled_hybrid_wrk\\coupled_hybrid_lib\\rt_fewest_w08_h02_k05_hi_d2\\schematic\\sch.oa": {
+          "file": "runs/rf_agent/dual-hybrid-35/rt35/ads/98e800a090b4/schematic.oa",
+          "sha256": "98e800a090b415d87db62a25db0ca63b25051b65b8021b93f673e6c630b20465"
+        },
+        "D:\\Users\\admin\\Desktop\\com\\Dual_Hybrid_All\\validation_35\\coupled_hybrid_wrk\\data\\rt_margin_w08_h02_k05_lo\\generated.net": {
+          "file": "runs/rf_agent/dual-hybrid-35/rt35/ads/99050a52583d/netlist.net",
+          "sha256": "99050a52583d1a55743580b5918d1a4ebff4e378d8c612401d2f4a3dc0fa8f9b"
+        },
+        "D:\\Users\\admin\\Desktop\\com\\Dual_Hybrid_All\\validation_35\\coupled_hybrid_wrk\\data\\rt_margin_w08_h02_k05_lo\\rt_margin_w08_h02_k05_lo.ds": {
+          "file": "runs/rf_agent/dual-hybrid-35/rt35/ads/3a07c7294609/dataset.ds",
+          "sha256": "3a07c72946095a5871dd828d674a37c9e241197788e9b1fed12d49be55630c00"
+        },
+        "D:\\Users\\admin\\Desktop\\com\\Dual_Hybrid_All\\validation_35\\coupled_hybrid_wrk\\coupled_hybrid_lib\\rt_margin_w08_h02_k05_lo\\schematic\\sch.oa": {
+          "file": "runs/rf_agent/dual-hybrid-35/rt35/ads/debde6acdc7d/schematic.oa",
+          "sha256": "debde6acdc7d57fc07b3b0361345879242d942bbbd923b88f51bf09fd7008326"
+        },
+        "D:\\Users\\admin\\Desktop\\com\\Dual_Hybrid_All\\validation_35\\coupled_hybrid_wrk\\data\\rt_margin_w08_h02_k05_lo_d2\\generated.net": {
+          "file": "runs/rf_agent/dual-hybrid-35/rt35/ads/34e17162f39b/netlist.net",
+          "sha256": "34e17162f39b6765ee905803919aa8a681a60b70a41859b88e4699f34a5fcbd4"
+        },
+        "D:\\Users\\admin\\Desktop\\com\\Dual_Hybrid_All\\validation_35\\coupled_hybrid_wrk\\data\\rt_margin_w08_h02_k05_lo_d2\\rt_margin_w08_h02_k05_lo_d2.ds": {
+          "file": "runs/rf_agent/dual-hybrid-35/rt35/ads/b79531b2aafc/dataset.ds",
+          "sha256": "b79531b2aafc54808e23a36f0d4470813e6d3b6e806396033e4df22784954578"
+        },
+        "D:\\Users\\admin\\Desktop\\com\\Dual_Hybrid_All\\validation_35\\coupled_hybrid_wrk\\coupled_hybrid_lib\\rt_margin_w08_h02_k05_lo_d2\\schematic\\sch.oa": {
+          "file": "runs/rf_agent/dual-hybrid-35/rt35/ads/9b8f480df205/schematic.oa",
+          "sha256": "9b8f480df2054660ca9600acc6b19d38317a17934fc5e7fb2f38d8efc02c811f"
+        },
+        "D:\\Users\\admin\\Desktop\\com\\Dual_Hybrid_All\\validation_35\\coupled_hybrid_wrk\\data\\rt_margin_w08_h02_k05_hi\\generated.net": {
+          "file": "runs/rf_agent/dual-hybrid-35/rt35/ads/faf0123351bd/netlist.net",
+          "sha256": "faf0123351bda041d961352e54411c644e57a3afdb5fcf9c9a64123d4b74df47"
+        },
+        "D:\\Users\\admin\\Desktop\\com\\Dual_Hybrid_All\\validation_35\\coupled_hybrid_wrk\\data\\rt_margin_w08_h02_k05_hi\\rt_margin_w08_h02_k05_hi.ds": {
+          "file": "runs/rf_agent/dual-hybrid-35/rt35/ads/da8cbf413d55/dataset.ds",
+          "sha256": "da8cbf413d55abc79e03ee2817e0f683573fd35b776f821dd2df3daea53da57a"
+        },
+        "D:\\Users\\admin\\Desktop\\com\\Dual_Hybrid_All\\validation_35\\coupled_hybrid_wrk\\coupled_hybrid_lib\\rt_margin_w08_h02_k05_hi\\schematic\\sch.oa": {
+          "file": "runs/rf_agent/dual-hybrid-35/rt35/ads/ca64d355303f/schematic.oa",
+          "sha256": "ca64d355303f27b0e5155af932fa29df18749c540e5f5b73240a70b6d42b3a2b"
+        },
+        "D:\\Users\\admin\\Desktop\\com\\Dual_Hybrid_All\\validation_35\\coupled_hybrid_wrk\\data\\rt_margin_w08_h02_k05_hi_d2\\generated.net": {
+          "file": "runs/rf_agent/dual-hybrid-35/rt35/ads/88465078775f/netlist.net",
+          "sha256": "88465078775fe6f381a4c9297a3be01b34aca59e3f1d77620317c080e7a6c65d"
+        },
+        "D:\\Users\\admin\\Desktop\\com\\Dual_Hybrid_All\\validation_35\\coupled_hybrid_wrk\\data\\rt_margin_w08_h02_k05_hi_d2\\rt_margin_w08_h02_k05_hi_d2.ds": {
+          "file": "runs/rf_agent/dual-hybrid-35/rt35/ads/48cb26445d5b/dataset.ds",
+          "sha256": "48cb26445d5b878a272d3480a605553d7b19f43a3f305ea0ac613eacf712689d"
+        },
+        "D:\\Users\\admin\\Desktop\\com\\Dual_Hybrid_All\\validation_35\\coupled_hybrid_wrk\\coupled_hybrid_lib\\rt_margin_w08_h02_k05_hi_d2\\schematic\\sch.oa": {
+          "file": "runs/rf_agent/dual-hybrid-35/rt35/ads/3999acf823d0/schematic.oa",
+          "sha256": "3999acf823d0a49f86e0889eac93333df1be0bec64b1ab8e36c74de80b584c89"
+        },
+        "D:\\Users\\admin\\Desktop\\com\\Dual_Hybrid_All\\validation_35\\coupled_hybrid_wrk\\data\\sc79_w08_h02_k10_lo\\generated.net": {
+          "file": "runs/rf_agent/dual-hybrid-35/rt35/ads/d3852658cea8/netlist.net",
+          "sha256": "d3852658cea80203409dda1fae19a21df0b4f888e5391e3a354534d7e93013ad"
+        },
+        "D:\\Users\\admin\\Desktop\\com\\Dual_Hybrid_All\\validation_35\\coupled_hybrid_wrk\\data\\sc79_w08_h02_k10_lo\\sc79_w08_h02_k10_lo.ds": {
+          "file": "runs/rf_agent/dual-hybrid-35/rt35/ads/9e325209a99c/dataset.ds",
+          "sha256": "9e325209a99c3b07893f83fdb9ba7dec85e2e9f60ea765e1b7ab46943614ffb1"
+        },
+        "D:\\Users\\admin\\Desktop\\com\\Dual_Hybrid_All\\validation_35\\coupled_hybrid_wrk\\coupled_hybrid_lib\\sc79_w08_h02_k10_lo\\schematic\\sch.oa": {
+          "file": "runs/rf_agent/dual-hybrid-35/rt35/ads/58ec2f662347/schematic.oa",
+          "sha256": "58ec2f662347a93938c8ec8be6b799c0330c4cf626def59824bd46786f3c3372"
+        },
+        "D:\\Users\\admin\\Desktop\\com\\Dual_Hybrid_All\\validation_35\\coupled_hybrid_wrk\\data\\sc79_w08_h02_k10_lo_d2\\generated.net": {
+          "file": "runs/rf_agent/dual-hybrid-35/rt35/ads/f08e620d9938/netlist.net",
+          "sha256": "f08e620d993844ec98c34db3439dd89bf5593fdf902a964cfd0d811e2667d7b4"
+        },
+        "D:\\Users\\admin\\Desktop\\com\\Dual_Hybrid_All\\validation_35\\coupled_hybrid_wrk\\data\\sc79_w08_h02_k10_lo_d2\\sc79_w08_h02_k10_lo_d2.ds": {
+          "file": "runs/rf_agent/dual-hybrid-35/rt35/ads/fdef42681355/dataset.ds",
+          "sha256": "fdef426813557c046ccfb9f7a888dfe9981d221170ae1d4eb683670089859392"
+        },
+        "D:\\Users\\admin\\Desktop\\com\\Dual_Hybrid_All\\validation_35\\coupled_hybrid_wrk\\coupled_hybrid_lib\\sc79_w08_h02_k10_lo_d2\\schematic\\sch.oa": {
+          "file": "runs/rf_agent/dual-hybrid-35/rt35/ads/1ae6ee122906/schematic.oa",
+          "sha256": "1ae6ee12290635aa735ab74111113308b7e7ef86320c2a77c7c34e5518e9a3bd"
+        },
+        "D:\\Users\\admin\\Desktop\\com\\Dual_Hybrid_All\\validation_35\\coupled_hybrid_wrk\\data\\sc79_w08_h02_k10_hi\\generated.net": {
+          "file": "runs/rf_agent/dual-hybrid-35/rt35/ads/c8197c90e823/netlist.net",
+          "sha256": "c8197c90e823c11cb9169a9c52ced0bb30cfa586374392c6dd69dd301a152894"
+        },
+        "D:\\Users\\admin\\Desktop\\com\\Dual_Hybrid_All\\validation_35\\coupled_hybrid_wrk\\data\\sc79_w08_h02_k10_hi\\sc79_w08_h02_k10_hi.ds": {
+          "file": "runs/rf_agent/dual-hybrid-35/rt35/ads/073748d88f5a/dataset.ds",
+          "sha256": "073748d88f5a220cea12a58b41c3ee05a77d36a677760f7aa2f756a4c16d10d9"
+        },
+        "D:\\Users\\admin\\Desktop\\com\\Dual_Hybrid_All\\validation_35\\coupled_hybrid_wrk\\coupled_hybrid_lib\\sc79_w08_h02_k10_hi\\schematic\\sch.oa": {
+          "file": "runs/rf_agent/dual-hybrid-35/rt35/ads/827a3d0ce5b6/schematic.oa",
+          "sha256": "827a3d0ce5b64216cba37c052a12b8d137215c99dee3035ea756a8936042613c"
+        },
+        "D:\\Users\\admin\\Desktop\\com\\Dual_Hybrid_All\\validation_35\\coupled_hybrid_wrk\\data\\sc79_w08_h02_k10_hi_d2\\generated.net": {
+          "file": "runs/rf_agent/dual-hybrid-35/rt35/ads/92d1a0fa5f94/netlist.net",
+          "sha256": "92d1a0fa5f94dc59440bb790638b715e4cd35897c0d635e1cddea72071d9469f"
+        },
+        "D:\\Users\\admin\\Desktop\\com\\Dual_Hybrid_All\\validation_35\\coupled_hybrid_wrk\\data\\sc79_w08_h02_k10_hi_d2\\sc79_w08_h02_k10_hi_d2.ds": {
+          "file": "runs/rf_agent/dual-hybrid-35/rt35/ads/f560607cae76/dataset.ds",
+          "sha256": "f560607cae76c42e7c9b9901f9d9827b6c935a4738cbd439a22f2d3b5ab7128c"
+        },
+        "D:\\Users\\admin\\Desktop\\com\\Dual_Hybrid_All\\validation_35\\coupled_hybrid_wrk\\coupled_hybrid_lib\\sc79_w08_h02_k10_hi_d2\\schematic\\sch.oa": {
+          "file": "runs/rf_agent/dual-hybrid-35/rt35/ads/c36ba742b309/schematic.oa",
+          "sha256": "c36ba742b30963b30fed257dbadd87902e98f88d88d6c3822b9e49b783ebdab6"
+        },
+        "D:\\Users\\admin\\Desktop\\com\\Dual_Hybrid_All\\validation_35\\coupled_hybrid_wrk\\data\\rt_fewest_w08_h02_k10_lo\\generated.net": {
+          "file": "runs/rf_agent/dual-hybrid-35/rt35/ads/c3791c130438/netlist.net",
+          "sha256": "c3791c1304389b810b84a882412a700a75ada551eb7bd726a3323a60d6ffbb25"
+        },
+        "D:\\Users\\admin\\Desktop\\com\\Dual_Hybrid_All\\validation_35\\coupled_hybrid_wrk\\data\\rt_fewest_w08_h02_k10_lo\\rt_fewest_w08_h02_k10_lo.ds": {
+          "file": "runs/rf_agent/dual-hybrid-35/rt35/ads/5a5c8e9b627d/dataset.ds",
+          "sha256": "5a5c8e9b627dc42658349dd82e8b3635dd3617b0da6d712bb1c62fd01834704b"
+        },
+        "D:\\Users\\admin\\Desktop\\com\\Dual_Hybrid_All\\validation_35\\coupled_hybrid_wrk\\coupled_hybrid_lib\\rt_fewest_w08_h02_k10_lo\\schematic\\sch.oa": {
+          "file": "runs/rf_agent/dual-hybrid-35/rt35/ads/f109dca84a04/schematic.oa",
+          "sha256": "f109dca84a0413e1ba391c9a9c6b4258e53aed8415e56c33371b7ee26d17a29a"
+        },
+        "D:\\Users\\admin\\Desktop\\com\\Dual_Hybrid_All\\validation_35\\coupled_hybrid_wrk\\data\\rt_fewest_w08_h02_k10_lo_d2\\generated.net": {
+          "file": "runs/rf_agent/dual-hybrid-35/rt35/ads/2e66f711c5c5/netlist.net",
+          "sha256": "2e66f711c5c5eea1f1470a65827a736cb4e58761467d7ffe2d066b1a64ce9157"
+        },
+        "D:\\Users\\admin\\Desktop\\com\\Dual_Hybrid_All\\validation_35\\coupled_hybrid_wrk\\data\\rt_fewest_w08_h02_k10_lo_d2\\rt_fewest_w08_h02_k10_lo_d2.ds": {
+          "file": "runs/rf_agent/dual-hybrid-35/rt35/ads/a1651b2e5c96/dataset.ds",
+          "sha256": "a1651b2e5c960bc358c3d850e66ae55219d6a54b80a11ff5ff10b51173d5a094"
+        },
+        "D:\\Users\\admin\\Desktop\\com\\Dual_Hybrid_All\\validation_35\\coupled_hybrid_wrk\\coupled_hybrid_lib\\rt_fewest_w08_h02_k10_lo_d2\\schematic\\sch.oa": {
+          "file": "runs/rf_agent/dual-hybrid-35/rt35/ads/90f8f003dec1/schematic.oa",
+          "sha256": "90f8f003dec10a0eb979b7b48fe2ca2f40ca4a868562ea90c7e9fbde6bf05b62"
+        },
+        "D:\\Users\\admin\\Desktop\\com\\Dual_Hybrid_All\\validation_35\\coupled_hybrid_wrk\\data\\rt_fewest_w08_h02_k10_hi\\generated.net": {
+          "file": "runs/rf_agent/dual-hybrid-35/rt35/ads/76902c892cc1/netlist.net",
+          "sha256": "76902c892cc1d897d6790ea129234354241ff5345807d79718a2cd60ce656199"
+        },
+        "D:\\Users\\admin\\Desktop\\com\\Dual_Hybrid_All\\validation_35\\coupled_hybrid_wrk\\data\\rt_fewest_w08_h02_k10_hi\\rt_fewest_w08_h02_k10_hi.ds": {
+          "file": "runs/rf_agent/dual-hybrid-35/rt35/ads/11f5d3e552b6/dataset.ds",
+          "sha256": "11f5d3e552b61e77a040d3ae1d421e0da825145599c8ae781131879b3b6eca09"
+        },
+        "D:\\Users\\admin\\Desktop\\com\\Dual_Hybrid_All\\validation_35\\coupled_hybrid_wrk\\coupled_hybrid_lib\\rt_fewest_w08_h02_k10_hi\\schematic\\sch.oa": {
+          "file": "runs/rf_agent/dual-hybrid-35/rt35/ads/35d4b790438c/schematic.oa",
+          "sha256": "35d4b790438c958aa7e9ac8a0839816bf6382ce9cbb7d77fa8e10ae153618121"
+        },
+        "D:\\Users\\admin\\Desktop\\com\\Dual_Hybrid_All\\validation_35\\coupled_hybrid_wrk\\data\\rt_fewest_w08_h02_k10_hi_d2\\generated.net": {
+          "file": "runs/rf_agent/dual-hybrid-35/rt35/ads/a1c845d4b142/netlist.net",
+          "sha256": "a1c845d4b14280a87dea5c7772ca671e870ca1504aaab0dbd51f9868fa097cb6"
+        },
+        "D:\\Users\\admin\\Desktop\\com\\Dual_Hybrid_All\\validation_35\\coupled_hybrid_wrk\\data\\rt_fewest_w08_h02_k10_hi_d2\\rt_fewest_w08_h02_k10_hi_d2.ds": {
+          "file": "runs/rf_agent/dual-hybrid-35/rt35/ads/2046112329ff/dataset.ds",
+          "sha256": "2046112329ffebac3aaf82ef0408e58eff28ae7375d1d87e67985369fe5c2cbe"
+        },
+        "D:\\Users\\admin\\Desktop\\com\\Dual_Hybrid_All\\validation_35\\coupled_hybrid_wrk\\coupled_hybrid_lib\\rt_fewest_w08_h02_k10_hi_d2\\schematic\\sch.oa": {
+          "file": "runs/rf_agent/dual-hybrid-35/rt35/ads/8ee92a207b41/schematic.oa",
+          "sha256": "8ee92a207b419813bebabdb88038b58ee9d80644f339145809d7e6ab81f4451b"
+        },
+        "D:\\Users\\admin\\Desktop\\com\\Dual_Hybrid_All\\validation_35\\coupled_hybrid_wrk\\data\\rt_margin_w08_h02_k10_lo\\generated.net": {
+          "file": "runs/rf_agent/dual-hybrid-35/rt35/ads/aa60694a0a47/netlist.net",
+          "sha256": "aa60694a0a47aaa2bb72c6abb21af95f538052c1f44d35805c37151795430d26"
+        },
+        "D:\\Users\\admin\\Desktop\\com\\Dual_Hybrid_All\\validation_35\\coupled_hybrid_wrk\\data\\rt_margin_w08_h02_k10_lo\\rt_margin_w08_h02_k10_lo.ds": {
+          "file": "runs/rf_agent/dual-hybrid-35/rt35/ads/6c229e544d48/dataset.ds",
+          "sha256": "6c229e544d48019f718b6318937702c78e4a090897e22f1d6e1a5111747190bf"
+        },
+        "D:\\Users\\admin\\Desktop\\com\\Dual_Hybrid_All\\validation_35\\coupled_hybrid_wrk\\coupled_hybrid_lib\\rt_margin_w08_h02_k10_lo\\schematic\\sch.oa": {
+          "file": "runs/rf_agent/dual-hybrid-35/rt35/ads/d856763a1726/schematic.oa",
+          "sha256": "d856763a172614df333724d1c043951607d7c2476961f5ab6b282663bebc3e37"
+        },
+        "D:\\Users\\admin\\Desktop\\com\\Dual_Hybrid_All\\validation_35\\coupled_hybrid_wrk\\data\\rt_margin_w08_h02_k10_lo_d2\\generated.net": {
+          "file": "runs/rf_agent/dual-hybrid-35/rt35/ads/b767592cdc30/netlist.net",
+          "sha256": "b767592cdc30e037b3fbff9c695ba10afa04c723a2f776afc6691528fbe9beb9"
+        },
+        "D:\\Users\\admin\\Desktop\\com\\Dual_Hybrid_All\\validation_35\\coupled_hybrid_wrk\\data\\rt_margin_w08_h02_k10_lo_d2\\rt_margin_w08_h02_k10_lo_d2.ds": {
+          "file": "runs/rf_agent/dual-hybrid-35/rt35/ads/83aa6bea229c/dataset.ds",
+          "sha256": "83aa6bea229c27eaa5a5496d17ecb554503258bcd365ab20f925c2a6ba9d4a66"
+        },
+        "D:\\Users\\admin\\Desktop\\com\\Dual_Hybrid_All\\validation_35\\coupled_hybrid_wrk\\coupled_hybrid_lib\\rt_margin_w08_h02_k10_lo_d2\\schematic\\sch.oa": {
+          "file": "runs/rf_agent/dual-hybrid-35/rt35/ads/69897397b0bc/schematic.oa",
+          "sha256": "69897397b0bca4048c5f5e5dc8b0d2723d406ed7019a9d3e6d43bcd1056c69c3"
+        },
+        "D:\\Users\\admin\\Desktop\\com\\Dual_Hybrid_All\\validation_35\\coupled_hybrid_wrk\\data\\rt_margin_w08_h02_k10_hi\\generated.net": {
+          "file": "runs/rf_agent/dual-hybrid-35/rt35/ads/1501eb410368/netlist.net",
+          "sha256": "1501eb4103685c2603bff00d137ce0f3cecb7775204846300f0d8d95d3cc736b"
+        },
+        "D:\\Users\\admin\\Desktop\\com\\Dual_Hybrid_All\\validation_35\\coupled_hybrid_wrk\\data\\rt_margin_w08_h02_k10_hi\\rt_margin_w08_h02_k10_hi.ds": {
+          "file": "runs/rf_agent/dual-hybrid-35/rt35/ads/3c2af82bc850/dataset.ds",
+          "sha256": "3c2af82bc850e273f044cc35f19b745a89270bccf7a2f4e610f377277b5d5049"
+        },
+        "D:\\Users\\admin\\Desktop\\com\\Dual_Hybrid_All\\validation_35\\coupled_hybrid_wrk\\coupled_hybrid_lib\\rt_margin_w08_h02_k10_hi\\schematic\\sch.oa": {
+          "file": "runs/rf_agent/dual-hybrid-35/rt35/ads/a1a750cc17df/schematic.oa",
+          "sha256": "a1a750cc17df9c5904007d4bd4f11e264b8e200b68f77ce80e5db6971016c901"
+        },
+        "D:\\Users\\admin\\Desktop\\com\\Dual_Hybrid_All\\validation_35\\coupled_hybrid_wrk\\data\\rt_margin_w08_h02_k10_hi_d2\\generated.net": {
+          "file": "runs/rf_agent/dual-hybrid-35/rt35/ads/e3cdd8dcffc1/netlist.net",
+          "sha256": "e3cdd8dcffc1c1b29bc6129760ec1b2011dabc17d1c8c80304bc6bf8dc26211f"
+        },
+        "D:\\Users\\admin\\Desktop\\com\\Dual_Hybrid_All\\validation_35\\coupled_hybrid_wrk\\data\\rt_margin_w08_h02_k10_hi_d2\\rt_margin_w08_h02_k10_hi_d2.ds": {
+          "file": "runs/rf_agent/dual-hybrid-35/rt35/ads/9a9fcbaabd1a/dataset.ds",
+          "sha256": "9a9fcbaabd1a667137a55314aff1aec25c9ed04fec54c7ca5ce231eea2000bd4"
+        },
+        "D:\\Users\\admin\\Desktop\\com\\Dual_Hybrid_All\\validation_35\\coupled_hybrid_wrk\\coupled_hybrid_lib\\rt_margin_w08_h02_k10_hi_d2\\schematic\\sch.oa": {
+          "file": "runs/rf_agent/dual-hybrid-35/rt35/ads/94fd25e29881/schematic.oa",
+          "sha256": "94fd25e298813886b72dc6909560b6334755737710374a811a3e1035e49329a7"
+        },
+        "D:\\Users\\admin\\Desktop\\com\\Dual_Hybrid_All\\validation_35\\coupled_hybrid_wrk\\data\\sc79_w08_h02_k20_lo\\generated.net": {
+          "file": "runs/rf_agent/dual-hybrid-35/rt35/ads/b83102e967cc/netlist.net",
+          "sha256": "b83102e967cc3126965426295fd33762b1a297dc20c1bfbe8e8bdda75cdf5394"
+        },
+        "D:\\Users\\admin\\Desktop\\com\\Dual_Hybrid_All\\validation_35\\coupled_hybrid_wrk\\data\\sc79_w08_h02_k20_lo\\sc79_w08_h02_k20_lo.ds": {
+          "file": "runs/rf_agent/dual-hybrid-35/rt35/ads/c827f5ab1409/dataset.ds",
+          "sha256": "c827f5ab140976d51f018c5251c4ce80aed83b95776347036a756ee2a5d91d91"
+        },
+        "D:\\Users\\admin\\Desktop\\com\\Dual_Hybrid_All\\validation_35\\coupled_hybrid_wrk\\coupled_hybrid_lib\\sc79_w08_h02_k20_lo\\schematic\\sch.oa": {
+          "file": "runs/rf_agent/dual-hybrid-35/rt35/ads/0be5067b899c/schematic.oa",
+          "sha256": "0be5067b899c6f2bad1b66d2a91ee37b4a9f03f26955a548320ccef7db4d8f7a"
+        },
+        "D:\\Users\\admin\\Desktop\\com\\Dual_Hybrid_All\\validation_35\\coupled_hybrid_wrk\\data\\sc79_w08_h02_k20_lo_d2\\generated.net": {
+          "file": "runs/rf_agent/dual-hybrid-35/rt35/ads/f2a773a43bd0/netlist.net",
+          "sha256": "f2a773a43bd0af514e3428e3c1da3765a51cec8180dad6392a2707298134adc2"
+        },
+        "D:\\Users\\admin\\Desktop\\com\\Dual_Hybrid_All\\validation_35\\coupled_hybrid_wrk\\data\\sc79_w08_h02_k20_lo_d2\\sc79_w08_h02_k20_lo_d2.ds": {
+          "file": "runs/rf_agent/dual-hybrid-35/rt35/ads/7fb964c14d7a/dataset.ds",
+          "sha256": "7fb964c14d7a1aa1642927920b3d2bc3d338a3c3b99d2912b3a89c060b5b8f23"
+        },
+        "D:\\Users\\admin\\Desktop\\com\\Dual_Hybrid_All\\validation_35\\coupled_hybrid_wrk\\coupled_hybrid_lib\\sc79_w08_h02_k20_lo_d2\\schematic\\sch.oa": {
+          "file": "runs/rf_agent/dual-hybrid-35/rt35/ads/40d48fcfe7b9/schematic.oa",
+          "sha256": "40d48fcfe7b9856b40e958844ca9b4adf248ad616f99a50318ac3829e0ae9139"
+        },
+        "D:\\Users\\admin\\Desktop\\com\\Dual_Hybrid_All\\validation_35\\coupled_hybrid_wrk\\data\\sc79_w08_h02_k20_hi\\generated.net": {
+          "file": "runs/rf_agent/dual-hybrid-35/rt35/ads/538f6cfb59da/netlist.net",
+          "sha256": "538f6cfb59da5334a4b5b718f25f35d05b744f69aa60f9af8eae92a6a2465a8b"
+        },
+        "D:\\Users\\admin\\Desktop\\com\\Dual_Hybrid_All\\validation_35\\coupled_hybrid_wrk\\data\\sc79_w08_h02_k20_hi\\sc79_w08_h02_k20_hi.ds": {
+          "file": "runs/rf_agent/dual-hybrid-35/rt35/ads/7d431dc1be0d/dataset.ds",
+          "sha256": "7d431dc1be0dc544758d6b3431ac3234e63c2d9ee3aacf4b3dc2f8bab4ed189a"
+        },
+        "D:\\Users\\admin\\Desktop\\com\\Dual_Hybrid_All\\validation_35\\coupled_hybrid_wrk\\coupled_hybrid_lib\\sc79_w08_h02_k20_hi\\schematic\\sch.oa": {
+          "file": "runs/rf_agent/dual-hybrid-35/rt35/ads/251660dbcc1f/schematic.oa",
+          "sha256": "251660dbcc1f7105cd09892305581e1fd1407c92841fabf2c22e89aea365a8c8"
+        },
+        "D:\\Users\\admin\\Desktop\\com\\Dual_Hybrid_All\\validation_35\\coupled_hybrid_wrk\\data\\sc79_w08_h02_k20_hi_d2\\generated.net": {
+          "file": "runs/rf_agent/dual-hybrid-35/rt35/ads/f86dcf68c1f6/netlist.net",
+          "sha256": "f86dcf68c1f66ea52742868dcdb6e9faec866eafd0f71383da070c1b18379608"
+        },
+        "D:\\Users\\admin\\Desktop\\com\\Dual_Hybrid_All\\validation_35\\coupled_hybrid_wrk\\data\\sc79_w08_h02_k20_hi_d2\\sc79_w08_h02_k20_hi_d2.ds": {
+          "file": "runs/rf_agent/dual-hybrid-35/rt35/ads/2acd7a8f6b2e/dataset.ds",
+          "sha256": "2acd7a8f6b2eae5b0c5892b989c5c01a45e66ef394dbb16e9df3d55ec5d830e8"
+        },
+        "D:\\Users\\admin\\Desktop\\com\\Dual_Hybrid_All\\validation_35\\coupled_hybrid_wrk\\coupled_hybrid_lib\\sc79_w08_h02_k20_hi_d2\\schematic\\sch.oa": {
+          "file": "runs/rf_agent/dual-hybrid-35/rt35/ads/5a42a3296fbb/schematic.oa",
+          "sha256": "5a42a3296fbb687415e841d2f5a3b70f3a8342942dabc8ef4019494d015ce70d"
+        },
+        "D:\\Users\\admin\\Desktop\\com\\Dual_Hybrid_All\\validation_35\\coupled_hybrid_wrk\\data\\rt_fewest_w08_h02_k20_lo\\generated.net": {
+          "file": "runs/rf_agent/dual-hybrid-35/rt35/ads/755cd9549d70/netlist.net",
+          "sha256": "755cd9549d70fb693c983488be9171368a6792789d3f0a4fe689874fd6f41df6"
+        },
+        "D:\\Users\\admin\\Desktop\\com\\Dual_Hybrid_All\\validation_35\\coupled_hybrid_wrk\\data\\rt_fewest_w08_h02_k20_lo\\rt_fewest_w08_h02_k20_lo.ds": {
+          "file": "runs/rf_agent/dual-hybrid-35/rt35/ads/decb212172d6/dataset.ds",
+          "sha256": "decb212172d6b55074905aa30445912120d27bf2a74ed03eda7f5837c5d414fa"
+        },
+        "D:\\Users\\admin\\Desktop\\com\\Dual_Hybrid_All\\validation_35\\coupled_hybrid_wrk\\coupled_hybrid_lib\\rt_fewest_w08_h02_k20_lo\\schematic\\sch.oa": {
+          "file": "runs/rf_agent/dual-hybrid-35/rt35/ads/1dd34bb323e6/schematic.oa",
+          "sha256": "1dd34bb323e6dfba1958cb02b8dbf8296b1be4eed783607fabc3b537c78e775a"
+        },
+        "D:\\Users\\admin\\Desktop\\com\\Dual_Hybrid_All\\validation_35\\coupled_hybrid_wrk\\data\\rt_fewest_w08_h02_k20_lo_d2\\generated.net": {
+          "file": "runs/rf_agent/dual-hybrid-35/rt35/ads/cc20fcea6885/netlist.net",
+          "sha256": "cc20fcea6885ee8ccd958773f5560b0af1842fbb740b59aa7581fefefdf70e0f"
+        },
+        "D:\\Users\\admin\\Desktop\\com\\Dual_Hybrid_All\\validation_35\\coupled_hybrid_wrk\\data\\rt_fewest_w08_h02_k20_lo_d2\\rt_fewest_w08_h02_k20_lo_d2.ds": {
+          "file": "runs/rf_agent/dual-hybrid-35/rt35/ads/8ff25ca9a690/dataset.ds",
+          "sha256": "8ff25ca9a6901cd1fa2bb46e79758631994556c7db2527cd9e66249f505eda98"
+        },
+        "D:\\Users\\admin\\Desktop\\com\\Dual_Hybrid_All\\validation_35\\coupled_hybrid_wrk\\coupled_hybrid_lib\\rt_fewest_w08_h02_k20_lo_d2\\schematic\\sch.oa": {
+          "file": "runs/rf_agent/dual-hybrid-35/rt35/ads/27c6a7b73e6f/schematic.oa",
+          "sha256": "27c6a7b73e6f258da40a0d6bf40e60db99c3047f6e74eddadae3a07ac8f2d164"
+        },
+        "D:\\Users\\admin\\Desktop\\com\\Dual_Hybrid_All\\validation_35\\coupled_hybrid_wrk\\data\\rt_fewest_w08_h02_k20_hi\\generated.net": {
+          "file": "runs/rf_agent/dual-hybrid-35/rt35/ads/5efe2d72b029/netlist.net",
+          "sha256": "5efe2d72b02953aa4810542950681ce0153785543960e88be241ecc81727ab5d"
+        },
+        "D:\\Users\\admin\\Desktop\\com\\Dual_Hybrid_All\\validation_35\\coupled_hybrid_wrk\\data\\rt_fewest_w08_h02_k20_hi\\rt_fewest_w08_h02_k20_hi.ds": {
+          "file": "runs/rf_agent/dual-hybrid-35/rt35/ads/51c6061e1e2c/dataset.ds",
+          "sha256": "51c6061e1e2c740cb4e811f587e9e8cd68171c5dbc70cca9d6a2e4a9a4840a0d"
+        },
+        "D:\\Users\\admin\\Desktop\\com\\Dual_Hybrid_All\\validation_35\\coupled_hybrid_wrk\\coupled_hybrid_lib\\rt_fewest_w08_h02_k20_hi\\schematic\\sch.oa": {
+          "file": "runs/rf_agent/dual-hybrid-35/rt35/ads/6ea1e5192cb1/schematic.oa",
+          "sha256": "6ea1e5192cb16d4009215df1d6a8669b2dee337c3b3226ed687e8c2dc23dce70"
+        },
+        "D:\\Users\\admin\\Desktop\\com\\Dual_Hybrid_All\\validation_35\\coupled_hybrid_wrk\\data\\rt_fewest_w08_h02_k20_hi_d2\\generated.net": {
+          "file": "runs/rf_agent/dual-hybrid-35/rt35/ads/993bf97b212c/netlist.net",
+          "sha256": "993bf97b212c36ea243785bce1780cd4feeb39e28ba0c6791dc96726e08e0228"
+        },
+        "D:\\Users\\admin\\Desktop\\com\\Dual_Hybrid_All\\validation_35\\coupled_hybrid_wrk\\data\\rt_fewest_w08_h02_k20_hi_d2\\rt_fewest_w08_h02_k20_hi_d2.ds": {
+          "file": "runs/rf_agent/dual-hybrid-35/rt35/ads/7b02f2ae6110/dataset.ds",
+          "sha256": "7b02f2ae611090037fb17cefc1d51b6824ade0bdb2b3cb4074a27851a2435642"
+        },
+        "D:\\Users\\admin\\Desktop\\com\\Dual_Hybrid_All\\validation_35\\coupled_hybrid_wrk\\coupled_hybrid_lib\\rt_fewest_w08_h02_k20_hi_d2\\schematic\\sch.oa": {
+          "file": "runs/rf_agent/dual-hybrid-35/rt35/ads/cf67fc028af0/schematic.oa",
+          "sha256": "cf67fc028af0148afb1b4e9794883d06ded4887f678c26b40331092265a59506"
+        },
+        "D:\\Users\\admin\\Desktop\\com\\Dual_Hybrid_All\\validation_35\\coupled_hybrid_wrk\\data\\rt_margin_w08_h02_k20_lo\\generated.net": {
+          "file": "runs/rf_agent/dual-hybrid-35/rt35/ads/6b9911ead788/netlist.net",
+          "sha256": "6b9911ead788b6aa49339cec553f7a302c8362c93a51c44f601de28c62f81c8e"
+        },
+        "D:\\Users\\admin\\Desktop\\com\\Dual_Hybrid_All\\validation_35\\coupled_hybrid_wrk\\data\\rt_margin_w08_h02_k20_lo\\rt_margin_w08_h02_k20_lo.ds": {
+          "file": "runs/rf_agent/dual-hybrid-35/rt35/ads/bbb8a7443331/dataset.ds",
+          "sha256": "bbb8a744333168c099693703539c2c39c54c186ee3284fd072201aff484b0e6a"
+        },
+        "D:\\Users\\admin\\Desktop\\com\\Dual_Hybrid_All\\validation_35\\coupled_hybrid_wrk\\coupled_hybrid_lib\\rt_margin_w08_h02_k20_lo\\schematic\\sch.oa": {
+          "file": "runs/rf_agent/dual-hybrid-35/rt35/ads/d38ffee3620b/schematic.oa",
+          "sha256": "d38ffee3620ba0cdc37089fc6ab452575b1fd89e3fb1b9454c7dede9c4d74379"
+        },
+        "D:\\Users\\admin\\Desktop\\com\\Dual_Hybrid_All\\validation_35\\coupled_hybrid_wrk\\data\\rt_margin_w08_h02_k20_lo_d2\\generated.net": {
+          "file": "runs/rf_agent/dual-hybrid-35/rt35/ads/42fab75b77c8/netlist.net",
+          "sha256": "42fab75b77c8b1ebced4837b41ceebd406ea0fadbb68c921073cfbe447742689"
+        },
+        "D:\\Users\\admin\\Desktop\\com\\Dual_Hybrid_All\\validation_35\\coupled_hybrid_wrk\\data\\rt_margin_w08_h02_k20_lo_d2\\rt_margin_w08_h02_k20_lo_d2.ds": {
+          "file": "runs/rf_agent/dual-hybrid-35/rt35/ads/445352092fd2/dataset.ds",
+          "sha256": "445352092fd23d5de02132cb23b5cc9010c002a7d5f1c60f59b872b16d69c099"
+        },
+        "D:\\Users\\admin\\Desktop\\com\\Dual_Hybrid_All\\validation_35\\coupled_hybrid_wrk\\coupled_hybrid_lib\\rt_margin_w08_h02_k20_lo_d2\\schematic\\sch.oa": {
+          "file": "runs/rf_agent/dual-hybrid-35/rt35/ads/0f5083f6ab23/schematic.oa",
+          "sha256": "0f5083f6ab231ba90e8ed88ff62f10813bf630e6f2675ec9062ef7fb07a07950"
+        },
+        "D:\\Users\\admin\\Desktop\\com\\Dual_Hybrid_All\\validation_35\\coupled_hybrid_wrk\\data\\rt_margin_w08_h02_k20_hi\\generated.net": {
+          "file": "runs/rf_agent/dual-hybrid-35/rt35/ads/a2d4e6319973/netlist.net",
+          "sha256": "a2d4e6319973a811136e472f1779486060fe20fb863f86ad4975a1765dab610b"
+        },
+        "D:\\Users\\admin\\Desktop\\com\\Dual_Hybrid_All\\validation_35\\coupled_hybrid_wrk\\data\\rt_margin_w08_h02_k20_hi\\rt_margin_w08_h02_k20_hi.ds": {
+          "file": "runs/rf_agent/dual-hybrid-35/rt35/ads/80db04fe1685/dataset.ds",
+          "sha256": "80db04fe168594ed799a82797da316d86f440445e1c462f6eaf7296ab526706c"
+        },
+        "D:\\Users\\admin\\Desktop\\com\\Dual_Hybrid_All\\validation_35\\coupled_hybrid_wrk\\coupled_hybrid_lib\\rt_margin_w08_h02_k20_hi\\schematic\\sch.oa": {
+          "file": "runs/rf_agent/dual-hybrid-35/rt35/ads/fc8edd62e037/schematic.oa",
+          "sha256": "fc8edd62e037de36231caf2ecfd679d0a3e8731e26f22553b765cba077f2e6d0"
+        },
+        "D:\\Users\\admin\\Desktop\\com\\Dual_Hybrid_All\\validation_35\\coupled_hybrid_wrk\\data\\rt_margin_w08_h02_k20_hi_d2\\generated.net": {
+          "file": "runs/rf_agent/dual-hybrid-35/rt35/ads/0c7441cf7bf4/netlist.net",
+          "sha256": "0c7441cf7bf4de809c70270c1b25ea5b8d60673df9ece55fafdde1859ecfcf59"
+        },
+        "D:\\Users\\admin\\Desktop\\com\\Dual_Hybrid_All\\validation_35\\coupled_hybrid_wrk\\data\\rt_margin_w08_h02_k20_hi_d2\\rt_margin_w08_h02_k20_hi_d2.ds": {
+          "file": "runs/rf_agent/dual-hybrid-35/rt35/ads/977025f5a9f8/dataset.ds",
+          "sha256": "977025f5a9f89a897dfe7d6b1ac9a55a32bdef530f4d54155e2a61a8e7a005f2"
+        },
+        "D:\\Users\\admin\\Desktop\\com\\Dual_Hybrid_All\\validation_35\\coupled_hybrid_wrk\\coupled_hybrid_lib\\rt_margin_w08_h02_k20_hi_d2\\schematic\\sch.oa": {
+          "file": "runs/rf_agent/dual-hybrid-35/rt35/ads/b8fcf347a6cc/schematic.oa",
+          "sha256": "b8fcf347a6cc33546866ddd4d6be6e3f27837682b98626a52582dfdb27078e93"
+        }
+      },
+      "prepared": [
+        {
+          "project": "runs/rf_agent/dual-hybrid-35/rt35/prepared/old28/presolve.aedt",
+          "command": "runs/rf_agent/dual-hybrid-35/rt35/prepared/old28/command.json",
+          "readback": "runs/rf_agent/dual-hybrid-35/rt35/prepared/old28/readback.json",
+          "session": "runs/rf_agent/dual-hybrid-35/rt35/prepared/old28/session.json"
+        },
+        {
+          "project": "runs/rf_agent/dual-hybrid-35/rt35/prepared/old29/presolve.aedt",
+          "command": "runs/rf_agent/dual-hybrid-35/rt35/prepared/old29/command.json",
+          "readback": "runs/rf_agent/dual-hybrid-35/rt35/prepared/old29/readback.json",
+          "session": "runs/rf_agent/dual-hybrid-35/rt35/prepared/old29/session.json"
+        },
+        {
+          "project": "runs/rf_agent/dual-hybrid-35/rt35/prepared/new28/presolve.aedt",
+          "command": "runs/rf_agent/dual-hybrid-35/rt35/prepared/new28/command.json",
+          "readback": "runs/rf_agent/dual-hybrid-35/rt35/prepared/new28/readback.json",
+          "session": "runs/rf_agent/dual-hybrid-35/rt35/prepared/new28/session.json"
+        },
+        {
+          "project": "runs/rf_agent/dual-hybrid-35/rt35/prepared/new29/presolve.aedt",
+          "command": "runs/rf_agent/dual-hybrid-35/rt35/prepared/new29/command.json",
+          "readback": "runs/rf_agent/dual-hybrid-35/rt35/prepared/new29/readback.json",
+          "session": "runs/rf_agent/dual-hybrid-35/rt35/prepared/new29/session.json"
+        }
+      ]
+    },
+    "cases": [
+      "dual35-loaded-power-by-board-and-fixed-table"
+    ],
+    "files": [
+      "runs/rf_agent/dual-hybrid-35/rt35/ads/0244488cf9f2/schematic.oa",
+      "runs/rf_agent/dual-hybrid-35/rt35/ads/073748d88f5a/dataset.ds",
+      "runs/rf_agent/dual-hybrid-35/rt35/ads/0be5067b899c/schematic.oa",
+      "runs/rf_agent/dual-hybrid-35/rt35/ads/0c7441cf7bf4/netlist.net",
+      "runs/rf_agent/dual-hybrid-35/rt35/ads/0f5083f6ab23/schematic.oa",
+      "runs/rf_agent/dual-hybrid-35/rt35/ads/11f5d3e552b6/dataset.ds",
+      "runs/rf_agent/dual-hybrid-35/rt35/ads/1501eb410368/netlist.net",
+      "runs/rf_agent/dual-hybrid-35/rt35/ads/174f2cdfb954/schematic.oa",
+      "runs/rf_agent/dual-hybrid-35/rt35/ads/1ae6ee122906/schematic.oa",
+      "runs/rf_agent/dual-hybrid-35/rt35/ads/1dd34bb323e6/schematic.oa",
+      "runs/rf_agent/dual-hybrid-35/rt35/ads/1df73a4e7d84/schematic.oa",
+      "runs/rf_agent/dual-hybrid-35/rt35/ads/2046112329ff/dataset.ds",
+      "runs/rf_agent/dual-hybrid-35/rt35/ads/251660dbcc1f/schematic.oa",
+      "runs/rf_agent/dual-hybrid-35/rt35/ads/2671e9761006/netlist.net",
+      "runs/rf_agent/dual-hybrid-35/rt35/ads/27b2293b012a/dataset.ds",
+      "runs/rf_agent/dual-hybrid-35/rt35/ads/27c6a7b73e6f/schematic.oa",
+      "runs/rf_agent/dual-hybrid-35/rt35/ads/2acd7a8f6b2e/dataset.ds",
+      "runs/rf_agent/dual-hybrid-35/rt35/ads/2e66f711c5c5/netlist.net",
+      "runs/rf_agent/dual-hybrid-35/rt35/ads/3130e0abd505/schematic.oa",
+      "runs/rf_agent/dual-hybrid-35/rt35/ads/34e17162f39b/netlist.net",
+      "runs/rf_agent/dual-hybrid-35/rt35/ads/35d4b790438c/schematic.oa",
+      "runs/rf_agent/dual-hybrid-35/rt35/ads/3999acf823d0/schematic.oa",
+      "runs/rf_agent/dual-hybrid-35/rt35/ads/39f2888fca57/dataset.ds",
+      "runs/rf_agent/dual-hybrid-35/rt35/ads/3a07c7294609/dataset.ds",
+      "runs/rf_agent/dual-hybrid-35/rt35/ads/3a56585dbff2/dataset.ds",
+      "runs/rf_agent/dual-hybrid-35/rt35/ads/3ae8c1f75836/netlist.net",
+      "runs/rf_agent/dual-hybrid-35/rt35/ads/3c2af82bc850/dataset.ds",
+      "runs/rf_agent/dual-hybrid-35/rt35/ads/3da49272180e/netlist.net",
+      "runs/rf_agent/dual-hybrid-35/rt35/ads/40d48fcfe7b9/schematic.oa",
+      "runs/rf_agent/dual-hybrid-35/rt35/ads/40dc4c760f4b/netlist.net",
+      "runs/rf_agent/dual-hybrid-35/rt35/ads/42d098ab7cf9/netlist.net",
+      "runs/rf_agent/dual-hybrid-35/rt35/ads/42fab75b77c8/netlist.net",
+      "runs/rf_agent/dual-hybrid-35/rt35/ads/445352092fd2/dataset.ds",
+      "runs/rf_agent/dual-hybrid-35/rt35/ads/48cb26445d5b/dataset.ds",
+      "runs/rf_agent/dual-hybrid-35/rt35/ads/496f7f28c73e/dataset.ds",
+      "runs/rf_agent/dual-hybrid-35/rt35/ads/4d53e1be46bf/netlist.net",
+      "runs/rf_agent/dual-hybrid-35/rt35/ads/5158aced14b2/netlist.net",
+      "runs/rf_agent/dual-hybrid-35/rt35/ads/51c6061e1e2c/dataset.ds",
+      "runs/rf_agent/dual-hybrid-35/rt35/ads/538f6cfb59da/netlist.net",
+      "runs/rf_agent/dual-hybrid-35/rt35/ads/563f9023a711/schematic.oa",
+      "runs/rf_agent/dual-hybrid-35/rt35/ads/58ec2f662347/schematic.oa",
+      "runs/rf_agent/dual-hybrid-35/rt35/ads/5a42a3296fbb/schematic.oa",
+      "runs/rf_agent/dual-hybrid-35/rt35/ads/5a5c8e9b627d/dataset.ds",
+      "runs/rf_agent/dual-hybrid-35/rt35/ads/5b0507b56cb4/schematic.oa",
+      "runs/rf_agent/dual-hybrid-35/rt35/ads/5c979139bcfc/netlist.net",
+      "runs/rf_agent/dual-hybrid-35/rt35/ads/5efe2d72b029/netlist.net",
+      "runs/rf_agent/dual-hybrid-35/rt35/ads/636b5d1db452/dataset.ds",
+      "runs/rf_agent/dual-hybrid-35/rt35/ads/63ae5f3f60e6/schematic.oa",
+      "runs/rf_agent/dual-hybrid-35/rt35/ads/64744b61a57a/dataset.ds",
+      "runs/rf_agent/dual-hybrid-35/rt35/ads/69897397b0bc/schematic.oa",
+      "runs/rf_agent/dual-hybrid-35/rt35/ads/6b9911ead788/netlist.net",
+      "runs/rf_agent/dual-hybrid-35/rt35/ads/6c229e544d48/dataset.ds",
+      "runs/rf_agent/dual-hybrid-35/rt35/ads/6ea1e5192cb1/schematic.oa",
+      "runs/rf_agent/dual-hybrid-35/rt35/ads/7049188d08f8/netlist.net",
+      "runs/rf_agent/dual-hybrid-35/rt35/ads/755cd9549d70/netlist.net",
+      "runs/rf_agent/dual-hybrid-35/rt35/ads/76902c892cc1/netlist.net",
+      "runs/rf_agent/dual-hybrid-35/rt35/ads/7b02f2ae6110/dataset.ds",
+      "runs/rf_agent/dual-hybrid-35/rt35/ads/7c46e3604440/netlist.net",
+      "runs/rf_agent/dual-hybrid-35/rt35/ads/7d431dc1be0d/dataset.ds",
+      "runs/rf_agent/dual-hybrid-35/rt35/ads/7f6fa8a3fb00/schematic.oa",
+      "runs/rf_agent/dual-hybrid-35/rt35/ads/7fb964c14d7a/dataset.ds",
+      "runs/rf_agent/dual-hybrid-35/rt35/ads/804ac55b3344/schematic.oa",
+      "runs/rf_agent/dual-hybrid-35/rt35/ads/80a2460f56c1/dataset.ds",
+      "runs/rf_agent/dual-hybrid-35/rt35/ads/80db04fe1685/dataset.ds",
+      "runs/rf_agent/dual-hybrid-35/rt35/ads/827a3d0ce5b6/schematic.oa",
+      "runs/rf_agent/dual-hybrid-35/rt35/ads/83aa6bea229c/dataset.ds",
+      "runs/rf_agent/dual-hybrid-35/rt35/ads/88465078775f/netlist.net",
+      "runs/rf_agent/dual-hybrid-35/rt35/ads/8c3be69e238a/dataset.ds",
+      "runs/rf_agent/dual-hybrid-35/rt35/ads/8ee92a207b41/schematic.oa",
+      "runs/rf_agent/dual-hybrid-35/rt35/ads/8ff25ca9a690/dataset.ds",
+      "runs/rf_agent/dual-hybrid-35/rt35/ads/90f8f003dec1/schematic.oa",
+      "runs/rf_agent/dual-hybrid-35/rt35/ads/92d1a0fa5f94/netlist.net",
+      "runs/rf_agent/dual-hybrid-35/rt35/ads/94fd25e29881/schematic.oa",
+      "runs/rf_agent/dual-hybrid-35/rt35/ads/969a8f93b556/dataset.ds",
+      "runs/rf_agent/dual-hybrid-35/rt35/ads/977025f5a9f8/dataset.ds",
+      "runs/rf_agent/dual-hybrid-35/rt35/ads/98e800a090b4/schematic.oa",
+      "runs/rf_agent/dual-hybrid-35/rt35/ads/99050a52583d/netlist.net",
+      "runs/rf_agent/dual-hybrid-35/rt35/ads/993bf97b212c/netlist.net",
+      "runs/rf_agent/dual-hybrid-35/rt35/ads/9a9fcbaabd1a/dataset.ds",
+      "runs/rf_agent/dual-hybrid-35/rt35/ads/9b8f480df205/schematic.oa",
+      "runs/rf_agent/dual-hybrid-35/rt35/ads/9e325209a99c/dataset.ds",
+      "runs/rf_agent/dual-hybrid-35/rt35/ads/a1651b2e5c96/dataset.ds",
+      "runs/rf_agent/dual-hybrid-35/rt35/ads/a1a750cc17df/schematic.oa",
+      "runs/rf_agent/dual-hybrid-35/rt35/ads/a1b7eecc8608/dataset.ds",
+      "runs/rf_agent/dual-hybrid-35/rt35/ads/a1c845d4b142/netlist.net",
+      "runs/rf_agent/dual-hybrid-35/rt35/ads/a1d103b7c1cb/schematic.oa",
+      "runs/rf_agent/dual-hybrid-35/rt35/ads/a2d4e6319973/netlist.net",
+      "runs/rf_agent/dual-hybrid-35/rt35/ads/a4014c8a238f/schematic.oa",
+      "runs/rf_agent/dual-hybrid-35/rt35/ads/aa60694a0a47/netlist.net",
+      "runs/rf_agent/dual-hybrid-35/rt35/ads/abe29f1320b3/netlist.net",
+      "runs/rf_agent/dual-hybrid-35/rt35/ads/afa9a86bf3c1/schematic.oa",
+      "runs/rf_agent/dual-hybrid-35/rt35/ads/b4ebea9a168e/netlist.net",
+      "runs/rf_agent/dual-hybrid-35/rt35/ads/b767592cdc30/netlist.net",
+      "runs/rf_agent/dual-hybrid-35/rt35/ads/b79531b2aafc/dataset.ds",
+      "runs/rf_agent/dual-hybrid-35/rt35/ads/b83102e967cc/netlist.net",
+      "runs/rf_agent/dual-hybrid-35/rt35/ads/b8fcf347a6cc/schematic.oa",
+      "runs/rf_agent/dual-hybrid-35/rt35/ads/bbb8a7443331/dataset.ds",
+      "runs/rf_agent/dual-hybrid-35/rt35/ads/c36ba742b309/schematic.oa",
+      "runs/rf_agent/dual-hybrid-35/rt35/ads/c3791c130438/netlist.net",
+      "runs/rf_agent/dual-hybrid-35/rt35/ads/c8197c90e823/netlist.net",
+      "runs/rf_agent/dual-hybrid-35/rt35/ads/c827f5ab1409/dataset.ds",
+      "runs/rf_agent/dual-hybrid-35/rt35/ads/ca64d355303f/schematic.oa",
+      "runs/rf_agent/dual-hybrid-35/rt35/ads/caacb58361ee/netlist.net",
+      "runs/rf_agent/dual-hybrid-35/rt35/ads/cada637e030b/dataset.ds",
+      "runs/rf_agent/dual-hybrid-35/rt35/ads/cc20fcea6885/netlist.net",
+      "runs/rf_agent/dual-hybrid-35/rt35/ads/cc811d4d936c/schematic.oa",
+      "runs/rf_agent/dual-hybrid-35/rt35/ads/cf67fc028af0/schematic.oa",
+      "runs/rf_agent/dual-hybrid-35/rt35/ads/d32daacadced/dataset.ds",
+      "runs/rf_agent/dual-hybrid-35/rt35/ads/d3852658cea8/netlist.net",
+      "runs/rf_agent/dual-hybrid-35/rt35/ads/d38ffee3620b/schematic.oa",
+      "runs/rf_agent/dual-hybrid-35/rt35/ads/d856763a1726/schematic.oa",
+      "runs/rf_agent/dual-hybrid-35/rt35/ads/da8cbf413d55/dataset.ds",
+      "runs/rf_agent/dual-hybrid-35/rt35/ads/debde6acdc7d/schematic.oa",
+      "runs/rf_agent/dual-hybrid-35/rt35/ads/decb212172d6/dataset.ds",
+      "runs/rf_agent/dual-hybrid-35/rt35/ads/e3cdd8dcffc1/netlist.net",
+      "runs/rf_agent/dual-hybrid-35/rt35/ads/f08e620d9938/netlist.net",
+      "runs/rf_agent/dual-hybrid-35/rt35/ads/f109dca84a04/schematic.oa",
+      "runs/rf_agent/dual-hybrid-35/rt35/ads/f2a773a43bd0/netlist.net",
+      "runs/rf_agent/dual-hybrid-35/rt35/ads/f51dc94ff2af/dataset.ds",
+      "runs/rf_agent/dual-hybrid-35/rt35/ads/f560607cae76/dataset.ds",
+      "runs/rf_agent/dual-hybrid-35/rt35/ads/f86dcf68c1f6/netlist.net",
+      "runs/rf_agent/dual-hybrid-35/rt35/ads/faf0123351bd/netlist.net",
+      "runs/rf_agent/dual-hybrid-35/rt35/ads/fc8edd62e037/schematic.oa",
+      "runs/rf_agent/dual-hybrid-35/rt35/ads/fdef42681355/dataset.ds",
+      "runs/rf_agent/dual-hybrid-35/rt35/ads/fe241b738e2e/dataset.ds",
+      "runs/rf_agent/dual-hybrid-35/rt35/ads/fefe81c0290a/netlist.net",
+      "runs/rf_agent/dual-hybrid-35/rt35/fewest.csv",
+      "runs/rf_agent/dual-hybrid-35/rt35/inputs/01753dba/infeasible.json",
+      "runs/rf_agent/dual-hybrid-35/rt35/inputs/2bcc5416/tandem_compact_retime.py",
+      "runs/rf_agent/dual-hybrid-35/rt35/inputs/3984fdb6/result.json",
+      "runs/rf_agent/dual-hybrid-35/rt35/inputs/49929399/voltage_step_margin.py",
+      "runs/rf_agent/dual-hybrid-35/rt35/inputs/4e501d4a/tandem_compact_margin.py",
+      "runs/rf_agent/dual-hybrid-35/rt35/inputs/747b46d8/signals.npz",
+      "runs/rf_agent/dual-hybrid-35/rt35/inputs/dc3fabb6/protocol.json",
+      "runs/rf_agent/dual-hybrid-35/rt35/margin.csv",
+      "runs/rf_agent/dual-hybrid-35/rt35/method/compact_codebook_feedback.py",
+      "runs/rf_agent/dual-hybrid-35/rt35/method/prepared.json",
+      "runs/rf_agent/dual-hybrid-35/rt35/method/protocol.json",
+      "runs/rf_agent/dual-hybrid-35/rt35/method/robust_voltage_steps.py",
+      "runs/rf_agent/dual-hybrid-35/rt35/method/tandem_retime_package.py",
+      "runs/rf_agent/dual-hybrid-35/rt35/method/tandem_retime_witness.py",
+      "runs/rf_agent/dual-hybrid-35/rt35/packages/compact8_fewest.zip",
+      "runs/rf_agent/dual-hybrid-35/rt35/packages/compact8_margin.zip",
+      "runs/rf_agent/dual-hybrid-35/rt35/portable.json",
+      "runs/rf_agent/dual-hybrid-35/rt35/prepared/new28/command.json",
+      "runs/rf_agent/dual-hybrid-35/rt35/prepared/new28/presolve.aedt",
+      "runs/rf_agent/dual-hybrid-35/rt35/prepared/new28/readback.json",
+      "runs/rf_agent/dual-hybrid-35/rt35/prepared/new28/session.json",
+      "runs/rf_agent/dual-hybrid-35/rt35/prepared/new29/command.json",
+      "runs/rf_agent/dual-hybrid-35/rt35/prepared/new29/presolve.aedt",
+      "runs/rf_agent/dual-hybrid-35/rt35/prepared/new29/readback.json",
+      "runs/rf_agent/dual-hybrid-35/rt35/prepared/new29/session.json",
+      "runs/rf_agent/dual-hybrid-35/rt35/prepared/old28/command.json",
+      "runs/rf_agent/dual-hybrid-35/rt35/prepared/old28/presolve.aedt",
+      "runs/rf_agent/dual-hybrid-35/rt35/prepared/old28/readback.json",
+      "runs/rf_agent/dual-hybrid-35/rt35/prepared/old28/session.json",
+      "runs/rf_agent/dual-hybrid-35/rt35/prepared/old29/command.json",
+      "runs/rf_agent/dual-hybrid-35/rt35/prepared/old29/presolve.aedt",
+      "runs/rf_agent/dual-hybrid-35/rt35/prepared/old29/readback.json",
+      "runs/rf_agent/dual-hybrid-35/rt35/prepared/old29/session.json",
+      "runs/rf_agent/dual-hybrid-35/rt35/protocol.json",
+      "runs/rf_agent/dual-hybrid-35/rt35/result.json",
+      "runs/rf_agent/dual-hybrid-35/rt35/scan.npz",
+      "runs/rf_agent/dual-hybrid-35/rt35/selection.json",
+      "runs/rf_agent/dual-hybrid-35/rt35/signals.npz",
+      "runs/rf_agent/dual-hybrid-35/rt35/strict.json",
+      "runs/rf_agent/dual-hybrid-35/rt35/witness.json"
+    ],
+    "notice": "电路级预测，未经 HFSS 验证"
+  }
+}

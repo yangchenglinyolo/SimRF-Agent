@@ -1,0 +1,63 @@
+{
+  "id": "dual35-method-frozen-a-passive-b-reachability",
+  "kind": "method",
+  "status": "published",
+  "layer": "L2",
+  "title": "固定 A 偏压时共用无源 B 反射负载的可达性上界",
+  "summary": "冻结 A 级逐码终接；允许 B 级两个端口逐码、逐频采用同一个任意无源反射系数。复传输反解与无源圆盘边界可分别检查指定相位目标和任意相位功率上界。电路级预测，未经 HFSS 验证。",
+  "source": "runs/rf_agent/dual-hybrid-35/ads_board01_frozen_a_b_bound_20261129/method/reachability.json",
+  "locator": "board01，原 B6 固定 A，匹配端口，128 个码 × 51 点每档",
+  "tags": "固定 A 偏压 无源 B 反射系数 可达性 条件上界 功率比 功率地板 paired_load_reachability P5 P6 单位圆",
+  "details": {
+    "topic": "ads",
+    "files": [
+      "runs/rf_agent/dual-hybrid-35/B_fixed_bypass/board/board.aedt",
+      "runs/rf_agent/dual-hybrid-35/B_fixed_bypass/board/native.s6p",
+      "runs/rf_agent/dual-hybrid-35/ads_board01_b_coded_same_phase_20261129/inputs/bank/native_101.npz",
+      "runs/rf_agent/dual-hybrid-35/ads_board01_b_coded_same_phase_20261129/inputs/ds_0/bias_retimed_lo.ds",
+      "runs/rf_agent/dual-hybrid-35/ads_board01_b_coded_same_phase_20261129/inputs/ds_1/bias_retimed_hi.ds",
+      "runs/rf_agent/dual-hybrid-35/ads_board01_b_coded_same_phase_20261129/relative_sources.json",
+      "runs/rf_agent/dual-hybrid-35/ads_board01_b_dual_stub_same_phase_20261129/inputs/B12_independent/native_101.npz",
+      "runs/rf_agent/dual-hybrid-35/ads_board01_b_dual_stub_same_phase_20261129/inputs/B12_independent/tier_0/bias_retimed_lo.ds",
+      "runs/rf_agent/dual-hybrid-35/ads_board01_b_dual_stub_same_phase_20261129/inputs/B12_independent/tier_1/bias_retimed_hi.ds",
+      "runs/rf_agent/dual-hybrid-35/ads_board01_b_dual_stub_same_phase_20261129/inputs/B12_tied/native_101.npz",
+      "runs/rf_agent/dual-hybrid-35/ads_board01_b_dual_stub_same_phase_20261129/inputs/B12_tied/tier_0/bias_retimed_lo.ds",
+      "runs/rf_agent/dual-hybrid-35/ads_board01_b_dual_stub_same_phase_20261129/inputs/B12_tied/tier_1/bias_retimed_hi.ds",
+      "runs/rf_agent/dual-hybrid-35/ads_board01_b_dual_stub_same_phase_20261129/inputs/B1_bias_feed/native_101.npz",
+      "runs/rf_agent/dual-hybrid-35/ads_board01_b_dual_stub_same_phase_20261129/inputs/B1_bias_feed/tier_0/bias_retimed_lo.ds",
+      "runs/rf_agent/dual-hybrid-35/ads_board01_b_dual_stub_same_phase_20261129/inputs/B1_bias_feed/tier_1/bias_retimed_hi.ds",
+      "runs/rf_agent/dual-hybrid-35/ads_board01_b_dual_stub_same_phase_20261129/relative_sources.json",
+      "runs/rf_agent/dual-hybrid-35/ads_board01_frozen_a_b_bound_20261129/method/b6_inverse_inputs.py",
+      "runs/rf_agent/dual-hybrid-35/ads_board01_frozen_a_b_bound_20261129/method/inputs.json",
+      "runs/rf_agent/dual-hybrid-35/ads_board01_frozen_a_b_bound_20261129/method/inputs.npz",
+      "runs/rf_agent/dual-hybrid-35/ads_board01_frozen_a_b_bound_20261129/method/native_bound_comparison.json",
+      "runs/rf_agent/dual-hybrid-35/ads_board01_frozen_a_b_bound_20261129/method/paired_load_reachability.py",
+      "runs/rf_agent/dual-hybrid-35/ads_board01_frozen_a_b_bound_20261129/method/paired_load_reachability_tests.py",
+      "runs/rf_agent/dual-hybrid-35/ads_board01_frozen_a_b_bound_20261129/method/reachability.json",
+      "runs/rf_agent/dual-hybrid-35/ads_board01_frozen_a_b_bound_20261129/method/receipt.json",
+      "runs/rf_agent/dual-hybrid-35/b6_dual_rail_codebooks/step_repair/native/fixed_commands.npz",
+      "runs/rf_agent/dual-hybrid-35/b6_dual_rail_codebooks/step_repair/native/native_101.npz",
+      "runs/rf_agent/dual-hybrid-35/b6_dual_rail_codebooks/step_repair/native/tier_0/bias_retimed_lo.ds",
+      "runs/rf_agent/dual-hybrid-35/b6_dual_rail_codebooks/step_repair/native/tier_1/bias_retimed_hi.ds"
+    ],
+    "related": [
+      "dual35-method-fixed-bias-power-bound",
+      "dual35-method-board01-phase-power-locus",
+      "dual35-method-b6-dual-rail-codebooks"
+    ],
+    "scope": "以同一板体六端口、P1/P2 匹配和本例原 A 逐码负载为前提。B 两路相等；逐频任意选取无源反射系数放宽了元件与偏压电路的可实现约束。电路级预测，未经 HFSS 验证。",
+    "principle": "消去连接于 P3/P4 的 A 级后，把 S21 写成共用 B 反射系数的有理函数。指定复目标时求单位圆盘内的根；不限制输出相位时，在反馈块严格收缩的前提下检查圆周并用插值余项界认证上界。",
+    "initialize": "输入裸板 S6P、逐码逐频完整 A 负载及已有原生 S21；先验证端口顺序、原始参考传输和严格收缩，再求上界。",
+    "geometry": "P5/P6 同接一个无源标量 ΓB。每码、每频点允许重新选择 ΓB，P3/P4 沿用该码原始 A 负载。",
+    "validation": "限于本例冻结 A，高档要使每一个原码在所有 51 个频点均超过某个功率地板，该地板的严格上界为 0.235607746（高档码 0，3592 MHz）。这不是单个最佳状态的最大透射。B1 馈电、B12 同偏压、B12 分档固定偏压三个原生方案及后续逐码 B2 表的采样复传输均有无源圆盘内解。",
+    "repair": "若要高于这一条件上界，须改变其假设并重新建模，例如改变 A 负载或板体。圆盘内的根仅支持逐点可达性，工程实现仍需在固定物理电路和码表上逐频检验。",
+    "conditional_b_reachability": {
+      "cli": "runs/rf_agent/dual-hybrid-35/ads_board01_frozen_a_b_bound_20261129/method/paired_load_reachability.py",
+      "input": "runs/rf_agent/dual-hybrid-35/ads_board01_frozen_a_b_bound_20261129/method/inputs.npz",
+      "result": "runs/rf_agent/dual-hybrid-35/ads_board01_frozen_a_b_bound_20261129/method/reachability.json",
+      "source_receipt": "runs/rf_agent/dual-hybrid-35/ads_board01_frozen_a_b_bound_20261129/method/receipt.json",
+      "native_audit": "runs/rf_agent/dual-hybrid-35/ads_board01_frozen_a_b_bound_20261129/method/native_bound_comparison.json"
+    },
+    "notice": "电路级预测，未经 HFSS 验证"
+  }
+}

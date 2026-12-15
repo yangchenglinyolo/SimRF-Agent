@@ -1018,7 +1018,7 @@ def _hard_blind_repair_prompt(case_id: str, solve_budget: int = 3) -> str:
         f"工作要求：\n"
         f"1. 仅使用可用工具自行核查起始归档的建模有效性、物理一致性、各频段/传输零点失配特征与耦合机理，禁止猜数或编造未测结果；\n"
         f"2. 根据电磁物理定位需要调节的独立几何参数组与数值提交全波试算；\n"
-        f"3. 建议优先调用 `rf_task_decompose_plan_loop`（可在后续轮次传入 `trial_archive_dirs` 查看最优试算分支建议，始终基于已取得最高 PVS 的收敛归档作为 `base_archive_dir` 继续迭代）。仅需在最终确认最优归档验收前执行 1 次 `rf_m4_submit_audit_3d`，无需对失败的中间试算重复审计 3D 模型；一旦提交后台作业拿到 `job_id`，**切勿**循环轮询 `rf_job_status`（单次 HFSS 全波求解需要数分钟至十余分钟），请立即汇报已提交的 `job_id` 与参数物理依据并结束本轮回复，评测宿主机将自动等待后台求解完成后唤醒下一轮，届时再用 `rf_m1_validity_gate` / `rf_m2_diagnose` / `rf_m3_eval_audit`（传入 `trial_archive_dirs`）核验结果；\n"
+        f"3. 自主选择诊断方法和有效的父归档。规划、物理诊断和试验建议均可跳过，工具调用次数不作为得分依据。仅需在最终确认最优归档验收前执行 1 次 `rf_m4_submit_audit_3d`，无需对失败的中间试算重复审计 3D 模型；一旦提交后台作业拿到 `job_id`，**切勿**循环轮询 `rf_job_status`（单次 HFSS 全波求解需要数分钟至十余分钟），请立即汇报已提交的 `job_id` 与参数物理依据并结束本轮回复，评测宿主机将自动等待后台求解完成后唤醒下一轮，届时依据同次工程、收敛记录和 Touchstone 核验结果；\n"
         f"4. 最终汇报修改前后的关键指标、PVS、改动参数、同次 .aedt 与 {meta['ts_ext']} 路径及 SHA-256。"
     )
     assert_no_ground_truth_leakage({"prompt": prompt})

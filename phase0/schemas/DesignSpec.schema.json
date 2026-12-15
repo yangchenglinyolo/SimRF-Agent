@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rfdesignbench.local/schema/DesignSpec/0.1.1",
+  "type": "object",
+  "required": ["schema_version", "id", "data_origin", "design_id", "geometry_id", "device_type", "frequency_bands_ghz", "constraints", "substrate", "ports", "units", "provenance", "evaluation_protocol_id"],
+  "properties": {
+    "schema_version": {"const": "0.1.1"},
+    "id": {"type": "string", "minLength": 1},
+    "data_origin": {"const": "fullwave_simulation"},
+    "design_id": {"type": "string", "minLength": 1},
+    "geometry_id": {"type": "string", "minLength": 1},
+    "device_type": {"enum": ["branch_line_coupler", "coupled_line_coupler", "filter", "phase_shifter", "power_divider"]},
+    "frequency_bands_ghz": {"type": "array", "minItems": 1, "items": {"type": "array", "prefixItems": [{"type": "number", "minimum": 0}, {"type": "number", "minimum": 0}], "minItems": 2, "maxItems": 2}},
+    "constraints": {"type": "array", "minItems": 1, "items": {"type": "object", "required": ["metric", "operator", "threshold", "unit", "evaluation", "frequency_band_ghz"], "properties": {"metric": {"type": "string"}, "operator": {"enum": ["lte", "gte"]}, "threshold": {"type": "number"}, "unit": {"enum": ["dB", "deg", "%"]}, "evaluation": {"const": "worst_over_band"}, "frequency_band_ghz": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "number", "minimum": 0}}}, "additionalProperties": false}},
+    "substrate": {"type": "object", "required": ["name", "relative_permittivity", "loss_tangent", "thickness_mm", "copper_thickness_mm"], "properties": {"name": {"type": "string"}, "relative_permittivity": {"type": "number", "minimum": 1}, "loss_tangent": {"type": "number", "minimum": 0}, "thickness_mm": {"type": "number", "minimum": 0}, "copper_thickness_mm": {"type": "number", "minimum": 0}}, "additionalProperties": false},
+    "ports": {"type": "array", "minItems": 1, "items": {"$ref": "common.schema.json#/$defs/port"}},
+    "units": {"$ref": "common.schema.json#/$defs/units"},
+    "provenance": {"$ref": "common.schema.json#/$defs/provenance"},
+    "evaluation_protocol_id": {"const": "RFDesignBench-Eval-v0.1"},
+    "notes": {"type": "string"}
+  },
+  "additionalProperties": false
+}

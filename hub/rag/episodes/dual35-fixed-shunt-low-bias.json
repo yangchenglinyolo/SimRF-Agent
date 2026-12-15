@@ -1,0 +1,70 @@
+{
+  "id": "dual35-fixed-shunt-low-bias",
+  "layer": "L3",
+  "kind": "hfss_trace",
+  "status": "published",
+  "title": "双电桥固定补偿板的内区偏压低功率探测",
+  "summary": "以同一完整板的三个已求解的 HFSS 状态为对照，只调整 B 偏压。原生离散和全带双端口扫频共同检验低档功率误差。",
+  "source": "runs/rf_agent/dual-hybrid-35/fixed_chip_bias/plan.json",
+  "locator": "完整板 201 点及八点离散的原生工程、扫频、偏压曲线及放行记录",
+  "tags": "双电桥 低功率 内区 偏压 固定电感 状态表 全波",
+  "details": {
+    "topic": "passive_rf",
+    "scope": "相位码 119，在全带使用同一偏压，P1 入射 1 W，P2 匹配。",
+    "fixed_shunt_bias_study": "runs/rf_agent/dual-hybrid-35/fixed_chip_bias/plan.json",
+    "reference_case": "dual35-fixed-shunt-loaded",
+    "ads": {
+      "dataset": "runs/rf_agent/dual-hybrid-35/fixed_chip_bias/ads/rsb_bias119_1n0.ds",
+      "netlist": "runs/rf_agent/dual-hybrid-35/fixed_chip_bias/ads/generated.net",
+      "matrix": "runs/rf_agent/dual-hybrid-35/fixed_chip_bias/ads/fixed_bias.npz"
+    },
+    "native_runs": [
+      {
+        "project": "runs/rf_agent/dual-hybrid-35/fixed_chip_bias/l2lo_c119/l2lo_c119.aedt",
+        "presolve": "runs/rf_agent/dual-hybrid-35/fixed_chip_bias/l2lo_c119/presolve.aedt",
+        "log": "runs/rf_agent/dual-hybrid-35/fixed_chip_bias/l2lo_c119/session.json",
+        "readback": "runs/rf_agent/dual-hybrid-35/fixed_chip_bias/l2lo_c119/readback.json",
+        "release": "runs/rf_agent/dual-hybrid-35/fixed_chip_bias/l2lo_c119/release.json",
+        "export": "runs/rf_agent/dual-hybrid-35/fixed_chip_bias/l2lo_c119/full.s2p",
+        "convergence": "runs/rf_agent/dual-hybrid-35/fixed_chip_bias/l2lo_c119/full.conv",
+        "profile": "runs/rf_agent/dual-hybrid-35/fixed_chip_bias/l2lo_c119/full.prof",
+        "direct": "runs/rf_agent/dual-hybrid-35/fixed_chip_bias/l2lo_c119/direct.s2p",
+        "direct_conv": "runs/rf_agent/dual-hybrid-35/fixed_chip_bias/l2lo_c119/direct.conv",
+        "direct_prof": "runs/rf_agent/dual-hybrid-35/fixed_chip_bias/l2lo_c119/direct.prof",
+        "rp": "runs/rf_agent/dual-hybrid-35/fixed_chip_bias/l2lo_c119/DtcRB.tab",
+        "cp": "runs/rf_agent/dual-hybrid-35/fixed_chip_bias/l2lo_c119/DtcCB.tab",
+        "arm": "l2lo_c119",
+        "design": "l2lo_c119",
+        "original_project": "D:/Users/admin/Desktop/com/Dual_Hybrid_All/validation_35/point_audit/chip_bias/l2lo_c119/l2lo_c119.aedt"
+      }
+    ],
+    "files": [
+      "runs/rf_agent/dual-hybrid-35/fixed_chip_bias/ads/fixed_bias.npz",
+      "runs/rf_agent/dual-hybrid-35/fixed_chip_bias/ads/generated.net",
+      "runs/rf_agent/dual-hybrid-35/fixed_chip_bias/ads/rsb_bias119_1n0.ds",
+      "runs/rf_agent/dual-hybrid-35/fixed_chip_bias/l2lo_c119/DtcCB.tab",
+      "runs/rf_agent/dual-hybrid-35/fixed_chip_bias/l2lo_c119/DtcRB.tab",
+      "runs/rf_agent/dual-hybrid-35/fixed_chip_bias/l2lo_c119/direct.conv",
+      "runs/rf_agent/dual-hybrid-35/fixed_chip_bias/l2lo_c119/direct.prof",
+      "runs/rf_agent/dual-hybrid-35/fixed_chip_bias/l2lo_c119/direct.s2p",
+      "runs/rf_agent/dual-hybrid-35/fixed_chip_bias/l2lo_c119/full.conv",
+      "runs/rf_agent/dual-hybrid-35/fixed_chip_bias/l2lo_c119/full.prof",
+      "runs/rf_agent/dual-hybrid-35/fixed_chip_bias/l2lo_c119/full.s2p",
+      "runs/rf_agent/dual-hybrid-35/fixed_chip_bias/l2lo_c119/l2lo_c119.aedt",
+      "runs/rf_agent/dual-hybrid-35/fixed_chip_bias/l2lo_c119/presolve.aedt",
+      "runs/rf_agent/dual-hybrid-35/fixed_chip_bias/l2lo_c119/readback.json",
+      "runs/rf_agent/dual-hybrid-35/fixed_chip_bias/l2lo_c119/release.json",
+      "runs/rf_agent/dual-hybrid-35/fixed_chip_bias/l2lo_c119/session.json",
+      "runs/rf_agent/dual-hybrid-35/fixed_chip_bias/plan.json",
+      "runs/rf_agent/dual-hybrid-35/fixed_chip_bias/shunt_bias_ads.json",
+      "runs/rf_agent/dual-hybrid-35/fixed_chip_bias/shunt_bias_native.py",
+      "runs/rf_agent/dual-hybrid-35/fixed_chip_bias/shunt_bias_plan.py",
+      "runs/rf_agent/dual-hybrid-35/fixed_chip_bias/shunt_bias_run.py"
+    ],
+    "project": "runs/rf_agent/dual-hybrid-35/fixed_chip_bias/l2lo_c119/l2lo_c119.aedt",
+    "log": "runs/rf_agent/dual-hybrid-35/fixed_chip_bias/l2lo_c119/session.json",
+    "exports": [
+      "runs/rf_agent/dual-hybrid-35/fixed_chip_bias/l2lo_c119/full.s2p"
+    ]
+  }
+}

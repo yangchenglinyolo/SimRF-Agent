@@ -1,0 +1,58 @@
+{
+  "id": "dual35-rect-bias-fixture",
+  "layer": "L3",
+  "kind": "hfss_trace",
+  "status": "published",
+  "title": "双电桥矩形板的十端口偏压校准夹具",
+  "summary": "保留八个负载片的物理位置，改设为内部端口，从全波数据计算吸收侧偏压候选，再用独立加载板验真。",
+  "source": "runs/rf_agent/dual-hybrid-35/bias_rect_ten/bias_candidate_index.json",
+  "locator": "矩形桥十端口及原生读回",
+  "tags": "双电桥 SMV1232 偏压 十端口 单变量",
+  "details": {
+    "scope": "3.1–3.9 GHz，SMV1232 原厂等效模型，固定 A 侧 12 V 的 B 侧偏压试验。",
+    "topic": "passive_rf",
+    "project": "runs/rf_agent/dual-hybrid-35/bias_rect_ten/bias_rect_ten.aedt",
+    "log": "runs/rf_agent/dual-hybrid-35/bias_rect_ten/session.json",
+    "native_runs": [
+      {
+        "arm": "bias_rect_ten",
+        "design": "bias_rect_ten",
+        "project": "runs/rf_agent/dual-hybrid-35/bias_rect_ten/bias_rect_ten.aedt",
+        "export": "runs/rf_agent/dual-hybrid-35/bias_rect_ten/native.s10p",
+        "readback": "runs/rf_agent/dual-hybrid-35/bias_rect_ten/readback_review.json",
+        "log": "runs/rf_agent/dual-hybrid-35/bias_rect_ten/session.json",
+        "convergence": "runs/rf_agent/dual-hybrid-35/bias_rect_ten/solve.conv",
+        "profile": "runs/rf_agent/dual-hybrid-35/bias_rect_ten/solve.prof",
+        "configuration": "runs/rf_agent/dual-hybrid-35/bias_rect_ten/design.json",
+        "original_project": "D:/Users/admin/Desktop/com/Dual_Hybrid_All/validation_35/hfss/bias_rect_ten/bias_rect_ten.aedt"
+      }
+    ],
+    "exports": [
+      "runs/rf_agent/dual-hybrid-35/bias_rect_ten/native.s10p"
+    ],
+    "files": [
+      "runs/rf_agent/dual-hybrid-35/bias_rect_ten/Skyworks_SMV123x.pdf",
+      "runs/rf_agent/dual-hybrid-35/bias_rect_ten/ads_bias_trim.py",
+      "runs/rf_agent/dual-hybrid-35/bias_rect_ten/bias_candidate_index.json",
+      "runs/rf_agent/dual-hybrid-35/bias_rect_ten/bias_rect_ten.aedt",
+      "runs/rf_agent/dual-hybrid-35/bias_rect_ten/bias_trim_screen.json",
+      "runs/rf_agent/dual-hybrid-35/bias_rect_ten/design.json",
+      "runs/rf_agent/dual-hybrid-35/bias_rect_ten/device_models.py",
+      "runs/rf_agent/dual-hybrid-35/bias_rect_ten/mapping.json",
+      "runs/rf_agent/dual-hybrid-35/bias_rect_ten/native.s10p",
+      "runs/rf_agent/dual-hybrid-35/bias_rect_ten/presolve.aedt",
+      "runs/rf_agent/dual-hybrid-35/bias_rect_ten/readback_review.json",
+      "runs/rf_agent/dual-hybrid-35/bias_rect_ten/rect_absbias_128.ds",
+      "runs/rf_agent/dual-hybrid-35/bias_rect_ten/release.json",
+      "runs/rf_agent/dual-hybrid-35/bias_rect_ten/session.json",
+      "runs/rf_agent/dual-hybrid-35/bias_rect_ten/solve.conv",
+      "runs/rf_agent/dual-hybrid-35/bias_rect_ten/solve.prof"
+    ],
+    "bias_scan": {
+      "index": "runs/rf_agent/dual-hybrid-35/bias_rect_ten/bias_candidate_index.json",
+      "mapping": "runs/rf_agent/dual-hybrid-35/bias_rect_ten/mapping.json",
+      "control_case": "dual35-series-bridge",
+      "anchor": "ht_dev_smv32_120"
+    }
+  }
+}

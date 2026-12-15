@@ -21,7 +21,7 @@ from hfss_common import (SUBSTRATE, launch_hfss, ensure_substrate, create_substr
 
 MODEL_REVISION = "solid_copper_v3"
 DEFAULT_RUN_DIR = ROOT / "runs/hfss_baselines_v3/wilkinson_3p5"
-DEFAULT_WORK_DIR = Path(os.environ.get("RFDESIGNBENCH_HFSS_WORK_ROOT", os.environ.get("RF_SOLVER_WORK_DIR", r"C:\hfss_work\rfa"))) / "wilkinson_3p5_v3"
+DEFAULT_WORK_DIR = Path(os.environ.get("RFDESIGNBENCH_HFSS_WORK_ROOT", "D:/Users/admin/Desktop/com/srf")) / "wilkinson_3p5_v3"
 PROJECT_STEM = "divider_3p5_baseline"
 TOUCHSTONE_NAME = "divider_3p5_baseline.s3p"
 

@@ -1,0 +1,79 @@
+{
+  "id": "dual35-compact-v2-inductorless-10port",
+  "layer": "L3",
+  "kind": "hfss_trace",
+  "status": "published",
+  "title": "3.50 GHz 无电感折叠紧凑双桥 v2 8-DTC 矢量调制器 10 端口 HFSS 全板验证",
+  "summary": "RO4350B 0.762 mm 裸开板无电感折叠双桥 v2（55.41×45.31 mm = 25.11 cm²，面积比 v1 -14.0%、比四桥 -51.0%；0 颗电感，用 W=0.35 mm ~100 Ω 短路微带枝节替代全部 8 颗 0402 电感，全板仅 4 颗集总阻容件），10 端口全板 HFSS 收敛（MaxDeltaS=0.006）。直通态 1.004 dB，7-bit 0.50 dB 连续 66 档 LUT 覆盖 2.31–34.50 dB（3.50G RMS_phi=0.44°，200 MHz M=4 最坏 S11=-14.64 dB，全档最坏 S11=-14.48 dB）；200 MHz 纯 H2 关断 33.63 dB / 双级协同关断 38.77 dB；500 次 ±0.03 mm 刻蚀 Monte-Carlo 重校 >=32 dB 良率 60.0%（>=30 dB 86.8%）。",
+  "locator": "10 端口 RO4350B v2 原生 HFSS 求解、200 MHz M=4 回波优化及 500 次 PCB 刻蚀 Monte-Carlo",
+  "tags": "双桥 v2 无电感 折叠枝节 紧凑 矢量调制器 8-DTC 10端口 3.5 GHz RO4350B MXD8262K02 短路微带 容性补偿 inductorless folded dual bridge",
+  "source": "runs/rf_agent/dual-hybrid-35/compact_dual_bridge_v2_inductorless_10port/dual_bridge_v2_summary.json",
+  "details": {
+    "topic": "passive_rf",
+    "scope": "RF-only 理想化 2 层 RO4350B (0.762 mm) 裸开板无电感折叠模型，3.40–3.60 GHz；仅含 2×C_dc (22 pF, ESL=0.20 nH, ESR=0.08 Ω) 与 2×R_end，全面移除 0402 亚纳亨电感；线性小信号安全评估与逐板校准边界同 v1。",
+    "project": "runs/rf_agent/dual-hybrid-35/compact_dual_bridge_v2_inductorless_10port/dual_bridge_v2_ro4350b.aedt",
+    "log": "runs/rf_agent/dual-hybrid-35/compact_dual_bridge_v2_inductorless_10port/session.json",
+    "exports": [
+      "runs/rf_agent/dual-hybrid-35/compact_dual_bridge_v2_inductorless_10port/native_10port_dual_bridge_v2.s10p"
+    ],
+    "native_runs": [
+      {
+        "arm": "dual_bridge_v2_10port",
+        "design": "dual_bridge_v2_10port",
+        "project": "runs/rf_agent/dual-hybrid-35/compact_dual_bridge_v2_inductorless_10port/dual_bridge_v2_ro4350b.aedt",
+        "export": "runs/rf_agent/dual-hybrid-35/compact_dual_bridge_v2_inductorless_10port/native_10port_dual_bridge_v2.s10p",
+        "log": "runs/rf_agent/dual-hybrid-35/compact_dual_bridge_v2_inductorless_10port/session.json",
+        "readback": "runs/rf_agent/dual-hybrid-35/compact_dual_bridge_v2_inductorless_10port/readback_review.json",
+        "convergence": "runs/rf_agent/dual-hybrid-35/compact_dual_bridge_v2_inductorless_10port/solve.conv",
+        "profile": "runs/rf_agent/dual-hybrid-35/compact_dual_bridge_v2_inductorless_10port/solve.prof",
+        "original_project": "D:/Users/admin/Desktop/com/Dual_Hybrid_All/compact_dual_bridge_35g_vm/hfss_3d/dual_bridge_v2_ro4350b.aedt"
+      }
+    ],
+    "files": [
+      "runs/rf_agent/dual-hybrid-35/compact_dual_bridge_v2_inductorless_10port/DUAL_BRIDGE_V2_SUMMARY.md",
+      "runs/rf_agent/dual-hybrid-35/compact_dual_bridge_v2_inductorless_10port/EMConvData.raw",
+      "runs/rf_agent/dual-hybrid-35/compact_dual_bridge_v2_inductorless_10port/LUT_dual_bridge_v2_128unique.csv",
+      "runs/rf_agent/dual-hybrid-35/compact_dual_bridge_v2_inductorless_10port/comparison_v2_vs_v1_vs_4bridge.json",
+      "runs/rf_agent/dual-hybrid-35/compact_dual_bridge_v2_inductorless_10port/dual_bridge_v2_cell_tuning.json",
+      "runs/rf_agent/dual-hybrid-35/compact_dual_bridge_v2_inductorless_10port/dual_bridge_v2_ro4350b.aedt",
+      "runs/rf_agent/dual-hybrid-35/compact_dual_bridge_v2_inductorless_10port/dual_bridge_v2_summary.json",
+      "runs/rf_agent/dual-hybrid-35/compact_dual_bridge_v2_inductorless_10port/fig1_dual_bridge_v2_topology_layout.png",
+      "runs/rf_agent/dual-hybrid-35/compact_dual_bridge_v2_inductorless_10port/fig7_v2_inductorless_comparison.png",
+      "runs/rf_agent/dual-hybrid-35/compact_dual_bridge_v2_inductorless_10port/hfss_dual_bridge_v2_meta.json",
+      "runs/rf_agent/dual-hybrid-35/compact_dual_bridge_v2_inductorless_10port/native_10port_dual_bridge_v2.s10p",
+      "runs/rf_agent/dual-hybrid-35/compact_dual_bridge_v2_inductorless_10port/readback_review.json",
+      "runs/rf_agent/dual-hybrid-35/compact_dual_bridge_v2_inductorless_10port/session.json",
+      "runs/rf_agent/dual-hybrid-35/compact_dual_bridge_v2_inductorless_10port/solve.conv",
+      "runs/rf_agent/dual-hybrid-35/compact_dual_bridge_v2_inductorless_10port/solve.prof"
+    ],
+    "related": [
+      "dual35-compact-8dtc-10port",
+      "dual35-method-compact-8dtc-vm"
+    ],
+    "metrics": {
+      "board_mm": [
+        55.41,
+        45.31
+      ],
+      "area_cm2": 25.11,
+      "area_reduction_vs_v1_pct": 14.0,
+      "area_reduction_vs_4bridge_pct": 51.0,
+      "n_inductors": 0,
+      "n_lumped_passives": 4,
+      "n_continuous_tiers": 66,
+      "thru_il_35g_db": 1.004,
+      "tier0_floor_db": 2.31,
+      "m4_worst_s11_200mhz_db": -14.64,
+      "all_tiers_worst_s11_200mhz_db": -14.48,
+      "shutoff_band_min_abs_s21_db": 33.63,
+      "shutoff_pure_h2_min_db": 33.63,
+      "shutoff_coop_min_db": 38.769,
+      "mc_500_pcb_etch_recal_ge32_pct": 60.0,
+      "adaptive_21f_passed": {
+        "Flat_6.0dB": 21,
+        "Flat_7.0dB": 21,
+        "Flat_10.0dB": 21
+      }
+    }
+  }
+}

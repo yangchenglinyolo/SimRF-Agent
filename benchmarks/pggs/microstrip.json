@@ -1,0 +1,15 @@
+{
+  "template": "microstrip",
+  "revision": "1.0",
+  "units": "mm",
+  "frequency_hz": 3500000000,
+  "stackup": {
+    "identifier": "demo_assumed_0p8mm",
+    "height_mm": 0.8,
+    "er": 3.55,
+    "copper_mm": 0.035,
+    "loss_tangent": 0.0027,
+    "source": "engineering_assumption; not a manufacturer-approved stackup"
+  },
+  "parameters": {"length_mm": 12, "board_width_mm": 8, "impedance_ohm": 50}
+}

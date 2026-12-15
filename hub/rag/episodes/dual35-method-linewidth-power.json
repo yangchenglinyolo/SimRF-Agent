@@ -1,0 +1,28 @@
+{
+  "id": "dual35-method-linewidth-power",
+  "layer": "L2",
+  "kind": "method",
+  "status": "published",
+  "title": "纵臂线宽、匹配夹具功分与加载带边反射的成对复算",
+  "summary": "以改变同一线宽的左右对照判定功分与正交的取舍，再用相同器件偏压的加载板，在失效带边分解输出、输入反射与两外部端口以外的功率。",
+  "source": "runs/rf_agent/dual-hybrid-35/methods/vertical_width_mcp_outcomes.json",
+  "locator": "六端口两侧试验和两档固定偏压的外部端口功率收支",
+  "tags": "电桥 纵臂线宽 带边反射 功率收支 匹配夹具 固定偏压",
+  "details": {
+    "topic": "passive_rf",
+    "scope": "微带双电桥，六端口内部负载端匹配，外部双端口使用相同的 50 Ω 参考阻抗和入射功率归一化。",
+    "principle": "夹具提取每个桥的两路输出比与正交模功率。加载板按频率读取两端口，分别计算 |S21|²、|S11|² 与 1−|S21|²−|S11|²。",
+    "initialize": "记录原生板、两个固定偏压，预登记中心、上下带边与几何候选。保留全部参考面。",
+    "geometry": "比较求解前原生工程中的盒体尺寸与位置，将四条纵臂表示为中心线和宽度，以便独立核对单变量几何。",
+    "validation": "复核同会话读回和被动收敛频扫。带内统一使用同一偏压，记录功率峰值频率及失效频点外部端口收支。",
+    "repair": "若带顶输出下降且输入反射增长，回到该频点的输入匹配与负载反射路径。未计入外部端口的余项须通过额外端口或场积分才能再分解。",
+    "cases": [
+      "dual35-rect-vertical-width",
+      "dual35-rect-vertical-width-contrast",
+      "dual35-series-vwpair"
+    ],
+    "files": [
+      "runs/rf_agent/dual-hybrid-35/methods/vertical_width_mcp_outcomes.json"
+    ]
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "task_id": "WK-DEV-003",
+  "baseline": {
+    "model_path": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\wilkinson\\j_f5f5b5aeb56348b788_seed\\divider.aedt",
+    "model_sha256": "4ee4af8b3f3c1fd10accc15b8a0e71f4696ea452a11e725307d6f6e9906c06a5",
+    "touchstone_path": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\wilkinson\\j_f5f5b5aeb56348b788_seed\\divider_acceptance.s3p",
+    "touchstone_sha256": "7da6a6fa3dd98cf2469a86bff0b2e84482bacc5435767f7b593b72e55a68e1c8",
+    "wide_touchstone_path": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\wilkinson\\j_f5f5b5aeb56348b788_seed\\divider.s3p",
+    "wide_touchstone_sha256": "ed9255af6e28c8c5bf7fbbe86ecdadf48e405acf4c6473add3768869dc0afb81",
+    "geometry_ir": {
+      "design_id": "RF_AGENT_WILKINSON",
+      "revision": 2,
+      "topology": "single_section_microstrip_wilkinson",
+      "units": "mm",
+      "parameters": {
+        "w50_mm": 1.7,
+        "w70_mm": 1.0,
+        "arm_end_x_mm": 19.0,
+        "ysep_mm": 4.0
+      }
+    },
+    "convergence": {
+      "file": "simulated_unconverged_gate_control",
+      "converged": false,
+      "passes": 3,
+      "delta_s": 0.072,
+      "target": 0.02,
+      "consecutive": 0,
+      "required_consecutive": 2,
+      "gate_passed": false
+    }
+  },
+  "interventions": {}
+}

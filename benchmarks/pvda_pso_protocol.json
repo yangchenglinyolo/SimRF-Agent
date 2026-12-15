@@ -1,0 +1,24 @@
+{
+  "id": "RFDesignBench-paired-pso-v1",
+  "case": "pvda_gate6_fault",
+  "device": "single_section_microstrip_branchline",
+  "scope": "single previously explored fault; paired engineering demonstration",
+  "score_protocol": "RFDesignBench-Eval-v0.1",
+  "budget_per_method": 4,
+  "grid_mm": 0.1,
+  "bounds_relative_to_start_mm": {"arm_length_mm": 1.3, "series_width_mm": 0.2},
+  "opportunities": "Shared solved starting case is free. Each subsequent HFSS solve consumes one opportunity, including initial particle evaluation and repeated geometries. No cached fitness. Stop when all constraints pass, budget is spent, or a method exhausts admissible proposals.",
+  "action": "One of the two allowed coordinates changes per intervention relative to its method-specific parent. All other geometry, stackup, solver configuration and port roles are held constant.",
+  "selection": "Replace incumbent only if full-band PVS increases by more than 1e-6 and no previously satisfied constraint becomes violated.",
+  "pvda": "Live local model and pinned DSH drive Planner, Builder, Diagnostician and Repair roles in the existing controller. Clip proposals to the common box, remove zero displacement, and record every handoff and fresh solve.",
+  "pso": {
+    "seed": 20261119,
+    "particles": 2,
+    "generations": 2,
+    "inertia": 0.7,
+    "cognitive": 1.4,
+    "social": 1.4,
+    "initialization": "Particle 0 perturbs length and particle 1 perturbs width by a uniformly sampled nonzero grid displacement from the fault. Initial velocity is half the displacement. Shared starting design is the initial swarm incumbent.",
+    "update": "Synchronous personal/global best update at generation boundaries. Apply standard inertia, cognitive and social terms, then choose one movable coordinate by largest absolute velocity/range. Quantize to a grid step, move at least one tick, and reflect at the boundary. Each evaluated particle is eligible to replace the swarm incumbent under the same selection rule."
+  }
+}

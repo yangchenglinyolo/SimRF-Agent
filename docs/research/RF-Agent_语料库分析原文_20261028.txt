@@ -1,0 +1,331 @@
+# RF-Agent 语料库分析：可以直接用于你的项目吗？
+
+结论：可以直接复用一部分，而且很值得借鉴，但不建议直接把整个数据集当作你的 Physics Validity & Diagnosis 语料库。
+
+我检查了 [RF-Agent 官方仓库](https://github.com/Nina-nina123/RF-Agent?utm_source=chatgpt.com) 的 README、数据集许可证、训练与检索模块说明。
+
+它很适合用来建立射频领域的基础推理能力，但你的 NAACL SRW 项目还需要增加物理约束、失效诊断、仿真证据以及设计修正轨迹。
+
+## 一、它实际公开了哪些语料？
+
+根据项目 README，作者从七本经典 RF 教材提取知识，利用三个 Agent 构建 Question–Thinking–Solution–Answer（QTSA）推理数据。
+
+[image](https://www.google.com/s2/favicons?domain=https://github.com\&sz=32)
+
+GitHub
+
+
+
+| 数据类型              | 数量    | 内容          | 对你的价值      |
+| ----------------- | ----- | ----------- | ---------- |
+| Subsection Corpus | 1,108 | 教材小节形成的知识单元 | 物理知识检索     |
+| mcQTSA            | 5,540 | 多选题及推理、解答   | RF 推理训练    |
+| ndQTSA            | 5,529 | 自然语言问答及推理过程 | RAG、SFT    |
+| RF Benchmark      | 1,000 | 独立的选择题测试集   | 基础 RF 知识评测 |
+
+两类 QTSA 数据合计 11,069 条，并分别包括概念理解、数学推导、设计实现、性能分析、应用与局限性五种问题视角。
+
+[image](https://www.google.com/s2/favicons?domain=https://github.com\&sz=32)
+
+GitHub
+
+
+
+但目前这些数据主要衡量 RF 知识和推理，不是完整的 EM 仿真故障数据集。
+
+## 二、是否允许直接使用？许可证已经明确
+
+仓库分别提供两份许可证：
+
+源代码：MIT License
+
+可以在遵守许可证条件的情况下复用、修改、集成代码。
+
+[查看代码许可证](https://github.com/Nina-nina123/RF-Agent/blob/main/LICENSE?utm_source=chatgpt.com)
+
+数据集与 Benchmark：CC BY 4.0
+
+允许复制和改编，须适当署名、提供许可链接并说明修改。
+
+[查看数据集许可证](https://github.com/Nina-nina123/RF-Agent/blob/main/LICENSE-DATASET?utm_source=chatgpt.com)
+
+不过，有一个非常重要的例外。
+
+数据许可证的第三方内容条款明确声明：来自受版权保护的教材和技术文献的摘录，不包含在仓库的 CC BY 4.0 授权中，其提供目的限于非商业学术研究。
+
+[image](https://www.google.com/s2/favicons?domain=https://raw.githubusercontent.com\&sz=32)
+
+GitHub
+
+
+
+因此：
+
+| 使用方式            | 建议                           |
+| --------------- | ---------------------------- |
+| 下载数据集研究         | 可以，保留来源和许可信息                 |
+| 复现其 SFT、RAG 实验  | 可以作为研究基线，核查具体数据和模型许可         |
+| 借鉴 QTSA 生成流程    | 推荐                           |
+| 在自己项目中使用经过筛查的数据 | 推荐                           |
+| 把全部数据直接重新打包公开   | 不建议，先审查第三方内容                 |
+| 用于商业模型训练        | 不能仅凭 CC BY 4.0 声明确认全部内容都已获授权 |
+
+所以不是“能不能下载”的问题，而是要区分学术实验复用、模型训练与公开再分发的授权范围。
+
+## 三、哪些部分最适合直接复用？
+
+我建议按照下面的优先级使用。
+
+| 仓库模块                                           | 是否直接复用   | 具体用途                |
+| ---------------------------------------------- | -------- | ------------------- |
+| `ndQTSA`                                       | 推荐筛选后使用  | RF 知识问答、RAG、领域 SFT  |
+| `mcQTSA` 训练部分                                  | 推荐筛选后使用  | 数学推理、概念辨析和选择题训练     |
+| 1,000 题 Benchmark                              | 用于独立测试   | 对比 Agent 基础 RF 推理能力 |
+| `QAs from textbooks`                           | 借鉴生成流程   | 构建自己的物理失效诊断数据       |
+| `RAG`                                          | 可以复用代码   | 基础检索组件              |
+| `SFT`                                          | 可以复用训练流程 | Qwen 等模型的领域适配       |
+| `Question difficulty scoring & categorization` | 建议改造     | 与你原来的六维难度体系结合       |
+
+主要源代码入口：
+
+- [教材语料生成与数据集](https://github.com/Nina-nina123/RF-Agent/tree/main/QAs%20from%20textbooks?utm_source=chatgpt.com)
+- [RAG 检索与评估](https://github.com/Nina-nina123/RF-Agent/tree/main/RAG?utm_source=chatgpt.com)
+- [模型微调代码](https://github.com/Nina-nina123/RF-Agent/tree/main/SFT?utm_source=chatgpt.com)
+- [难度评分与题型分类](https://github.com/Nina-nina123/RF-Agent/tree/main/Question%20difficulty%20scoring%20%26%20categorization?utm_source=chatgpt.com)
+- [RF-Agent 论文全文](https://arxiv.org/html/2607.18772?utm_source=chatgpt.com)
+
+需要说明：目前已核对 README、论文和许可证，但 GitHub 子目录的部分文件浏览受到访问限制，我尚未逐条审查 11,069 条样本，也未确认每个数据文件的完整字段结构。另外，论文所述 1,108 个教材小节以及由 950 篇论文组成的 RAG 知识源，并不意味着全部原始资料都获得了可再分发授权。
+
+### 论文中的方法值得借鉴
+
+RF-Agent 使用三个 Agent：
+
+Question Agent
+
+从教材小节生成不同推理视角的问题
+
+Answer Agent
+
+生成推理过程、详细解答与答案
+
+Process Agent
+
+规范格式、检查字段、清理引用信息
+
+论文中 Question Agent 使用 GPT-4.1-mini，Answer Agent 使用 GPT-5-mini；Process Agent 主要进行输出结构处理。
+
+[image](https://www.google.com/s2/favicons?domain=https://arxiv.org\&sz=32)
+
+arXiv
+
+
+
+这里存在一个值得你进一步突破的地方：格式正确，不代表 RF 物理推理一定正确。
+
+例如，输出 JSON 合法、公式写法正确，不意味着公式的适用条件正确；一个看起来合理的设计修正建议，也不意味着它经过 HFSS 验证后能够改善性能。
+
+这正是你可以增加 Physics Validator 的位置。
+
+## 四、我建议你怎样改造 RF-Agent 的语料？
+
+最合适的是把 RF-Agent 当作基础语料层，在上面增加自己的 RF Diagnosis Corpus。
+
+RF-Agent 数据集
+
+mcQTSA + ndQTSA
+
+RF 概念、公式推理、设计理论
+
+Physics Knowledge Extraction
+
+物理公式、适用条件、器件拓扑、参数关系
+
+Physics Constraint Validator
+
+SymPy / scikit-rf / 确定性规则检查
+
+RF Failure Task Generation
+
+可控故障、异常现象、候选根因
+
+HFSS/ADS Verification
+
+参数干预、仿真验证、修改结果
+
+你的 PG-RF Diagnosis & Repair Corpus
+
+可验证的失效分析与修正数据集
+
+### 举个实际例子：正交电桥
+
+RF-Agent 现有语料可能包含的问题类型：
+
+“理想 3 dB 正交电桥为什么能实现两路等功率输出和 90° 相位差？”
+
+这种问题用于训练 RF 理论理解。
+
+而你需要补充一种新的任务：
+
+> 某 3.5 GHz 正交电桥在 HFSS 仿真中出现幅度不平衡、输出相位偏差和隔离度恶化。给出结构参数、复数 S 参数和收敛报告，请判断数据是否可信，分析候选失效原因，并提出优先验证的参数修改方案。
+
+这样的样本可以包含：
+
+```
+
+{
+  "task_id": "BRANCHLINE_DIAG_001",
+  "device": "branch_line_coupler",
+  "design_frequency_ghz": 3.5,
+  "input_evidence": {
+    "geometry_file": "design_001.aedt",
+    "sparameters_file": "run_001.s4p",
+    "simulation_report": "run_001.json"
+  },
+  "validity": {
+    "physical_checks": [],
+    "numerical_checks": [],
+    "engineering_checks": []
+  },
+  "diagnosis": {
+    "symptoms": [
+      "amplitude_imbalance",
+      "phase_error",
+      "isolation_degradation"
+    ],
+    "candidate_causes": [],
+    "recommended_interventions": []
+  },
+  "repair": {
+    "parameter_changes": [],
+    "predicted_effects": [],
+    "verified_effects": [],
+    "success": null
+  }
+}
+
+```
+
+这是建议的数据结构模板，具体结果需由实际仿真填入。
+
+最关键的新增字段是 `recommended_interventions` 和 `verified_effects`：前者记录系统打算如何验证问题，后者记录真实仿真是否支持其判断。
+
+这样，你的 Corpus 才能支持诊断能力的研究，而不只是 RF 基础知识问答。
+
+## 五、如何从 GitHub 下载并开始使用？
+
+你使用 Windows，可以直接通过 PowerShell 下载。
+
+```
+git clone https://github.com/Nina-nina123/RF-Agent.git
+cd RF-Agent
+```
+
+然后查看文件：
+
+```
+Get-ChildItem -Recurse -File |
+    Where-Object {
+        $_.Extension -in ".json", ".jsonl", ".csv"
+    } |
+    Select-Object FullName, Length
+```
+
+主要检查仓库 README 所指向的 `QAs from textbooks` 下的 `dataset&benchmark` 目录，确认训练文件、测试集和字段格式。
+
+建议你的项目采用以下文件组织：
+
+```
+physics-rf-agent/
+│
+├── datasets/
+│   ├── rf_agent_original/
+│   │   ├── mcqtsa/
+│   │   └── ndqtsa/
+│   │
+│   ├── physics_knowledge/
+│   │   ├── formula_rules.jsonl
+│   │   └── engineering_rules.jsonl
+│   │
+│   ├── diagnosis/
+│   │   ├── fault_cases.jsonl
+│   │   └── interventions.jsonl
+│   │
+│   └── benchmark/
+│       ├── knowledge_eval/
+│       └── repair_eval/
+│
+├── validators/
+│   ├── physical_checks.py
+│   ├── simulation_checks.py
+│   └── manufacturing_checks.py
+│
+├── agents/
+│   ├── planner.py
+│   ├── drafter.py
+│   ├── reviewer.py
+│   ├── guidance.py
+│   └── builder.py
+│
+└── experiments/
+    ├── knowledge_rag/
+    ├── diagnosis/
+    └── repair/
+```
+
+注意保留 RF-Agent 原始数据的来源、版本和许可证，不要将其与自己生成的诊断数据混在一起。
+
+## 六、论文实验怎样证明直接使用它有价值？
+
+这里还有一个很重要的设计：你完全可以将 RF-Agent 作为领域适配基线。
+
+| 方案             | RF-Agent 语料 | 自建 PVS | 自建 Diagnosis | HFSS 修正 |
+| -------------- | ----------- | ------ | ------------ | ------- |
+| Base LLM       | 无           | 无      | 无            | 有       |
+| RF-Agent RAG   | 有           | 无      | 无            | 有       |
+| RF-Agent SFT   | 有           | 无      | 无            | 有       |
+| RF-Agent + PVS | 有           | 有      | 无            | 有       |
+| 完整方法           | 有           | 有      | 有            | 有       |
+
+这样可以回答一个明确的科研问题：
+
+RF 理论知识增强是否已经足以让 Agent 修正 RF 设计，还是必须增加可执行物理约束与基于仿真证据的失效诊断？
+
+另外有两个评测注意事项。
+
+首先，RF-Agent 论文中的 1,000 题 Benchmark 属于 mcQTSA 的留出测试部分。你不能把这部分混进训练数据，否则基础 RF 知识准确率会失去可信度。
+
+[image](https://www.google.com/s2/favicons?domain=https://arxiv.org\&sz=32)
+
+arXiv
+
+
+
+其次，原始教材小节可能同时派生多个问答。建议以来源小节为单位进行去重与数据划分，并对测试题进行语义近重复检查。真正用于评估 RF 修正能力的测试任务，则应尽量通过独立 HFSS 仿真生成。
+
+## 七、最终建议
+
+针对你目前的 NAACL SRW 项目，我建议采取一条比较明确的技术路线：
+
+第一步：直接利用 RF-Agent 的现有 RF 推理语料和 RAG 实现，建立一个基础知识增强 Agent。 不必重新制作一套完全相同的 RF 问答语料。
+
+第二步：建立自己的 Physics Constraint Library。 将教材公式、适用条件、S 参数约束、工程尺寸和仿真可信性转成可以实际执行的检查规则。
+
+第三步：建立 Physics Diagnosis & Repair Corpus。 从 Wilkinson 功分器、3 dB 正交电桥开始，通过受控错误注入、参数敏感性分析和 HFSS 验证，生成高质量的失效诊断及修正轨迹。
+
+第四步：做消融实验。 比较原始 LLM、RF-Agent RAG/SFT、加入 PVS 后的系统，以及完整 Diagnosis & Repair 系统。
+
+这里尤其值得注意 RF-Agent 作者自己的结论：他们指出现有选择题基准对较强模型的区分能力有限，后续需要走向更复杂的 Agentic Design 场景以及专家验证。
+
+[image](https://www.google.com/s2/favicons?domain=https://arxiv.org\&sz=32)
+
+arXiv
+
+
+
+你的研究方向正好可以在这一点上形成延伸，但需要通过真实实验验证其有效性。
+
+最终形成的贡献可以定义为：
+
+RF-Agent 提供领域知识与推理语料，你的系统提供可执行物理验证、基于证据的失效诊断和仿真验证的设计修正能力。
+
+这种组合比从零重新训练一个 RF 大模型更适合目前的工作基础，也更有利于明确区分已有成果与你的新研究贡献。

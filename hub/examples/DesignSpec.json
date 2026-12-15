@@ -1,0 +1,100 @@
+{
+  "schema_version": "0.1.0",
+  "id": "demo-coupler-001",
+  "data_origin": "synthetic",
+  "source_ref": "locally_generated_demo_not_empirical",
+  "device_type": "branch_line_coupler",
+  "geometry_id": "demo-geo-v0",
+  "frequency_bands_ghz": [
+    [
+      3.3,
+      3.7
+    ]
+  ],
+  "constraints": [
+    {
+      "metric": "s11_db",
+      "operator": "lte",
+      "threshold": -15,
+      "unit": "dB",
+      "evaluation": "worst_over_band",
+      "frequency_band_ghz": [
+        3.3,
+        3.7
+      ]
+    },
+    {
+      "metric": "s41_db",
+      "operator": "lte",
+      "threshold": -15,
+      "unit": "dB",
+      "evaluation": "worst_over_band",
+      "frequency_band_ghz": [
+        3.3,
+        3.7
+      ]
+    },
+    {
+      "metric": "amplitude_imbalance_db",
+      "operator": "lte",
+      "threshold": 1,
+      "unit": "dB",
+      "evaluation": "worst_over_band",
+      "frequency_band_ghz": [
+        3.3,
+        3.7
+      ]
+    },
+    {
+      "metric": "quadrature_error_deg",
+      "operator": "lte",
+      "threshold": 5,
+      "unit": "deg",
+      "evaluation": "worst_over_band",
+      "frequency_band_ghz": [
+        3.3,
+        3.7
+      ]
+    }
+  ],
+  "substrate": {
+    "name": "FR4_demo",
+    "relative_permittivity": 4.3,
+    "loss_tangent": 0.018,
+    "thickness_mm": 0.8
+  },
+  "manufacturing_rules": {
+    "min_trace_width_mm": 0.2,
+    "min_trace_gap_mm": 0.2,
+    "max_board_x_mm": 80.0,
+    "max_board_y_mm": 80.0,
+    "fab_source_url": "https://jlcpcb.com/capabilities/pcb-capabilities/"
+  },
+  "ports": [
+    {
+      "port": 1,
+      "name": "P1",
+      "role": "input",
+      "reference_ohm": 50.0
+    },
+    {
+      "port": 2,
+      "name": "P2",
+      "role": "through",
+      "reference_ohm": 50.0
+    },
+    {
+      "port": 3,
+      "name": "P3",
+      "role": "coupled",
+      "reference_ohm": 50.0
+    },
+    {
+      "port": 4,
+      "name": "P4",
+      "role": "isolated",
+      "reference_ohm": 50.0
+    }
+  ],
+  "notes": "DEMO ONLY. RF dimensions and rules are illustrative, not physically validated or approved for fabrication."
+}

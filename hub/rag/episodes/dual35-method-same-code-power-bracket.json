@@ -1,0 +1,50 @@
+{
+  "id": "dual35-method-same-code-power-bracket",
+  "layer": "L2",
+  "kind": "method",
+  "status": "published",
+  "title": "同一相位码切换功率档的端点范围和相位偏移",
+  "summary": "按同一固定码核对功率档与切档相位。先核对独立离散复算的工程沿革，再按其实际频点更新读数，并保留两次求解相反的记录。",
+  "locator": "含宽扫与离散复算的工程、原生 Touchstone、网格与同会话读回，另列 3.5 GHz 场功率复核。",
+  "source": "runs/rf_agent/dual-hybrid-35/same_code_power_method/direct_review/power_bracket_baseline_direct_review_mcp.json",
+  "tags": "相位码 功率档 调幅 同码 0.3 0.9 功率比 档位反转 380度 七度",
+  "details": {
+    "topic": "passive_rf",
+    "scope": "固定双档码表，匹配 P2，归一 P1 入射功率。比较登记频点上的 |S21|²，切档相位沿用同一端口参考面。",
+    "principle": "在同一物理设计与冻结码表中按码号和频率配对。高档输出减中低档输出给出实际档差；同码相位差按复传输比值求主值。",
+    "initialize": "登记两档的偏压、码序、端点功率目标和频率；使用 HFSS 原生导出，区分直接频点与插值扫频。",
+    "geometry": "为每个偏压核对原生工程、材料、端口与读回；将不同设计和重排码表分开复算。",
+    "validation": "低端、高端和功率排序按同一设计、冻结码号和频点配对。核对独立离散工程的父工程与父 Touchstone，匹配后只替换实际求解的频点。比较档差、切档相位与端口功率收支。稀疏状态不能证明整表达标。",
+    "repair": "当宽扫与离散求解的排序相反，公布两次读数和来源，以独立离散读数复核。按实际保存的频点做场归因，在其他频点取得的积分只作为该频点证据。",
+    "cases": [
+      "dual35-phase-first-l1-screen",
+      "dual35-phase-first-interior",
+      "dual35-coupler-two-section-endpoints",
+      "dual35-phase-shared-mesh-first",
+      "dual35-order-crossing",
+      "dual35-resistor-power-readouts"
+    ],
+    "files": [
+      "runs/rf_agent/dual-hybrid-35/same_code_power_method/power_bracket_original_mcp.json",
+      "runs/rf_agent/dual-hybrid-35/same_code_power_method/power_bracket_baseline_mcp.json",
+      "runs/rf_agent/dual-hybrid-35/same_code_power_method/power_bracket_interior_mcp.json",
+      "runs/rf_agent/dual-hybrid-35/same_code_power_method/power_bracket_topology_mcp.json",
+      "runs/rf_agent/dual-hybrid-35/same_code_power_method/command_power_bracket.py",
+      "runs/rf_agent/dual-hybrid-35/same_code_power_method/dual_hybrid_steps.py",
+      "runs/rf_agent/dual-hybrid-35/same_code_power_method/tandem_code_power_report.py",
+      "runs/rf_agent/dual-hybrid-35/same_code_power_method/direct_review/power_bracket_baseline_direct_review_mcp.json",
+      "runs/rf_agent/dual-hybrid-35/same_code_power_method/direct_review/power_bracket_interior_mcp.json",
+      "runs/rf_agent/dual-hybrid-35/same_code_power_method/direct_review/power_bracket_topology_mcp.json",
+      "runs/rf_agent/dual-hybrid-35/same_code_power_method/direct_review/power_bracket_original_mcp.json",
+      "runs/rf_agent/dual-hybrid-35/same_code_power_method/direct_review/order_cross_mcp.json",
+      "runs/rf_agent/dual-hybrid-35/same_code_power_method/direct_review/load_power_result.json",
+      "runs/rf_agent/dual-hybrid-35/same_code_power_method/direct_review/command_power_repeats.py",
+      "runs/rf_agent/dual-hybrid-35/same_code_power_method/direct_review/command_power_bracket.py",
+      "runs/rf_agent/dual-hybrid-35/same_code_power_method/direct_review/dual_hybrid_steps.py",
+      "runs/rf_agent/dual-hybrid-35/same_code_power_method/direct_review/tandem_code_power_report.py",
+      "runs/rf_agent/dual-hybrid-35/same_code_power_method/direct_review/previous_method.json"
+    ],
+    "correction": "原插值扫频给出码 119 在 3.4 GHz 切至高档后下降，独立离散求解显示上升。撤回用原宽扫读数判定该频点档位反转的结论。两次求解同时改变了网格和扫频方法。",
+    "prior_method": "runs/rf_agent/dual-hybrid-35/same_code_power_method/direct_review/previous_method.json"
+  }
+}

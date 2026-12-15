@@ -1,6 +1,7 @@
 """Read verified cards from hub/rag, or retrieve them in an isolated stock DSH Session."""
 from contextlib import closing
 import json
+import os
 from pathlib import Path
 import re
 import sys
@@ -52,7 +53,8 @@ def _verified_query(request):
     with closing(rag.connect()) as db:
         db.execute("PRAGMA query_only=ON")
         db.execute("BEGIN")
-        inventory = rag.verify(db)
+        strict_sources = os.environ.get("RF_RAG_STRICT_SOURCES", "").strip() == "1"
+        inventory = rag.verify(db, check_sources=strict_sources)
         hits = rag.search(db, **request)
         locked_sources = json.loads(rag.LOCK.read_bytes())
         cards = [

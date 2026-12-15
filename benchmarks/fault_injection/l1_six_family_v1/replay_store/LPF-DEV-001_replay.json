@@ -1,0 +1,92 @@
+{
+  "task_id": "LPF-DEV-001",
+  "baseline": {
+    "model_path": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\passive_faults_20261130\\lpf_f1_cap_short\\lpf_f1_cap_short.aedt",
+    "model_sha256": "b795cd3c16ac3cdd519b34fff8cd238c17dd7ed7ba7e6eacb581a3f7a68bf0c3",
+    "touchstone_path": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\passive_faults_20261130\\lpf_f1_cap_short\\native.s2p",
+    "touchstone_sha256": "9874108609b04eddeadf2f8d2b8cea2770be6a2bd2475a6fe184ded48d8b4f6c",
+    "geometry_ir": {
+      "design_id": "lpf_f1_cap_short",
+      "revision": 1,
+      "topology": "stepped_impedance_lpf_2p4",
+      "units": "mm",
+      "parameters": {
+        "cap_length_mm": 5.4,
+        "cap_width_mm": 4.7,
+        "ind_width_mm": 0.5,
+        "end_ind_length_mm": 3.4,
+        "mid_ind_length_mm": 10.9
+      }
+    },
+    "convergence": {
+      "file": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\passive_faults_20261130\\lpf_f1_cap_short\\solve.conv",
+      "converged": true,
+      "passes": 8,
+      "delta_s": 0.010057,
+      "target": 0.02,
+      "consecutive": 2,
+      "required_consecutive": 2,
+      "gate_passed": true
+    }
+  },
+  "interventions": {
+    "I1": {
+      "model_path": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\passive-designs-20261126\\stepped_lpf\\stepped_lpf.aedt",
+      "model_sha256": "b4f8162e72abe336af6b8ad14f113634629f0c82a3997d4968ea87e7276f21e1",
+      "touchstone_path": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\passive-designs-20261126\\stepped_lpf\\native.s2p",
+      "touchstone_sha256": "e93bf5c32f1e40d9b2664bc98d0ee7239472d7ff5ecd71e019229fdf69e702dd",
+      "geometry_ir": {
+        "design_id": "stepped_lpf",
+        "revision": 1,
+        "topology": "stepped_impedance_lpf_2p4",
+        "units": "mm",
+        "parameters": {
+          "cap_length_mm": 7.8,
+          "cap_width_mm": 4.7,
+          "ind_width_mm": 0.5,
+          "end_ind_length_mm": 3.4,
+          "mid_ind_length_mm": 10.9
+        }
+      },
+      "convergence": {
+        "file": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\passive-designs-20261126\\stepped_lpf\\solve.conv",
+        "converged": true,
+        "passes": 6,
+        "delta_s": 0.017687,
+        "target": 0.02,
+        "consecutive": 2,
+        "required_consecutive": 2,
+        "gate_passed": true
+      }
+    },
+    "I2": {
+      "model_path": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\passive_faults_20261130\\lpf_f1_alt_indw\\lpf_f1_alt_indw.aedt",
+      "model_sha256": "28c22543a0aaa4df089c90235ddf8fe47c54d0cd31daee3998713791d88c18da",
+      "touchstone_path": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\passive_faults_20261130\\lpf_f1_alt_indw\\native.s2p",
+      "touchstone_sha256": "dac9166c6452990ca1b311924e1051f583a4f1defeb22597d12d876e00c79346",
+      "geometry_ir": {
+        "design_id": "lpf_f1_alt_indw",
+        "revision": 1,
+        "topology": "stepped_impedance_lpf_2p4",
+        "units": "mm",
+        "parameters": {
+          "cap_length_mm": 5.4,
+          "cap_width_mm": 4.7,
+          "ind_width_mm": 0.8,
+          "end_ind_length_mm": 3.4,
+          "mid_ind_length_mm": 10.9
+        }
+      },
+      "convergence": {
+        "file": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\passive_faults_20261130\\lpf_f1_alt_indw\\solve.conv",
+        "converged": true,
+        "passes": 7,
+        "delta_s": 0.014927,
+        "target": 0.02,
+        "consecutive": 2,
+        "required_consecutive": 2,
+        "gate_passed": true
+      }
+    }
+  }
+}

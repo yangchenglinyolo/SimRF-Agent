@@ -1,0 +1,473 @@
+\documentclass[11pt]{article}
+
+% Unabridged Preprint style (*ACL preprint: clean two-column layout with page numbers)
+\usepackage[preprint]{acl}
+
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{inconsolata}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+
+\title{RFDesignBench: Full-Wave Simulation-Grounded Evaluation, Low-Friction Tooling, and Trajectory Audits for Passive RF Design Agents}
+
+\author{
+  RFDesignBench Contributors \\
+  Preprint Edition (Repository Snapshot \texttt{2026-12-15}, \texttt{v0.9.1})
+}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Large language model (LLM) agents are increasingly deployed in iterative engineering workflows, yet evaluation protocols risk rewarding unverified analytic formulas or idealized 1D circuit netlists rather than realizable physical performance. We present the complete, unabridged \texttt{2026-12-15} technical report of \textbf{RFDesignBench}, a full-wave electromagnetic (EM) benchmark for passive radio-frequency (RF) component synthesis and diagnosis. RFDesignBench enforces five hard invariants (\textbf{G1--G5}): Touchstone S-parameters exported by Ansys HFSS 2026.1 via PyAEDT 1.9.0 constitute the sole performance authority; all analytic and netlist outputs are explicitly tagged as \emph{circuit-level predictions, unverified by HFSS}; adjustable geometry obeys a $0.1$\,mm manufacturing grid with $\ge 0.2$\,mm minimum trace width and spacing; promotion obeys strict bottom-up $\text{line}\rightarrow\text{unit}\rightarrow\text{device}$ gating; and infrastructure blocks, timeouts, and autonomous HOLDs are categorized separately from measured RF failures.
+
+This preprint consolidates Phase-I foundational validation (\texttt{2026-12-12}) and a pre-registered Phase-II cross-family benchmark (\texttt{v0.8.1--v0.9.1}). Phase~I spans a 9-device HFSS 2026.1 reference library (7 passing benchmarks at PVS $1.0000$ plus 2 partial-pass reproductions), staged Wilkinson calibration (\texttt{wk35\_ladder\_01}, \texttt{wk35\_line\_pair\_01}), 7 specification ablations, 24 \textbf{Hard1212} trajectories (122 total charged solves, 0/12 unit-passing trajectories per model), 12 \textbf{Ablation v2} zero-coercion runs (0/4 legacy vs.\ 4/4 general-tool adoption), and 14 \textbf{H05/H06} closed-loop HFSS iterations (where \texttt{H06\_opus\_B} passed 7/7 in round~4 while \texttt{H05} peaked at 6/8 and revealed a 1D-vs-3D discrepancy under Rule~G2). Phase~II expands evaluation to: (1) a \textbf{Tier-1 cross-family zero-coercion benchmark} ($N=162$ cells across \texttt{claude-opus-5.5}, \texttt{deepseek-v4.1-flash}, and \texttt{glm-5.3-flash}, $R=3$), where fused \texttt{rf\_design\_assist} raised voluntary tool adoption from 30/54 (55.6\%) to \textbf{47/54 (87.0\%)} (CMH $p=0.000242$, $\text{OR}=8.286$; 97.2\% on reliable models); and (2) a \textbf{Tier-2 74-trajectory real-HFSS closed-loop suite} across seven passive tasks (T1--T7) and five experimental arms (\textbf{237 converged HFSS 2026.1 solves}, 0 cache hits, 27 passing trajectories). After \texttt{v0.8.2} eliminated model timeouts ($2\to 0$) while leaving Pass@4 tied at 3/10, forensic analysis exposed a 10$\times$ substrate-thickness unit error in Kirschning--Jansen dispersion, multi-resistor override clobbering, and lumped copper-overlap shorting; fixing all three alongside 2.5D layout-circuit extraction, HFSS-calibrated Space Mapping, and bounded preflight retries in \textbf{\texttt{v0.9.1}} lifted matched $n=24$ Pass@4 from \textbf{7/24 (29.2\%)} in Arm~A to \textbf{12/24 (50.0\%)} in Arm~D (discordant $6:1$, McNemar $p=0.125$; $4:0$ on DeepSeek), eliminated preflight-blocked rounds ($14\to \mathbf{0}$), and shifted median worst-gate margin from $-0.3083$ to \textbf{$+0.2013$}.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+Autonomous scientific and engineering agents commonly rely on iterative propose--critique--revise loops \citep{shinn2023reflexion,madaan2023selfrefine} augmented by external simulators, symbolic calculators, or code execution engines \citep{gou2024critic,huang2025popper}. In passive microwave and millimeter-wave engineering \citep{pozar2011microwave}, ungrounded self-critique introduces two characteristic failure modes:
+\begin{enumerate}[leftmargin=1.2em,itemsep=2pt,topsep=2pt]
+  \item \textbf{Analytical substitution.} Language models fluently manipulate lossless transmission-line equations, characteristic-impedance approximations, and lumped equivalent circuits. Without full-wave 3D solver grounding, agents frequently claim specification compliance from closed-form predictions that overlook junction discontinuities, dispersion, radiation leakage, or finite-ground return paths.
+  \item \textbf{Tool-friction non-adoption.} Even when read-only physical calculators or geometry checkers are exposed alongside the prompt, high schema complexity, rigid catalog assumptions, and opaque internal tool exceptions deter models from calling optional helpers unless forced.
+\end{enumerate}
+
+RFDesignBench addresses both failure modes by pairing strict physical verification rules with auditable run ledgers. No analytic formula or 1D netlist can earn a passing label: only HFSS 2026.1 Touchstone exports passed through deterministic Python evaluators count as device evidence. Inspired by first-principles diagnostic separation \citep{reiter1987theory}, our ledger further prevents conflating simulator capability gaps, model timeouts, or agent-initiated HOLDs with intrinsic RF circuit failures.
+
+Whereas conference workshop formats require condensing protocols and trajectory-level logs, this unabridged preprint documents both Phase-I foundational validation (\texttt{2026-12-12}, through 24 Hard1212 trajectories and H05/H06 probes) and the unified Phase-II cross-family benchmark (\texttt{v0.8.1--v0.9.1}, \S\ref{sec:tier12}: $N=162$ zero-coercion Tier-1 runs plus 74 closed-loop Tier-2 HFSS trajectories totaling 237 solves, including an $n=24$ matched comparison of Arm~A vs.\ Arm~D \texttt{v0.9.1}), complete with disk-verified artifact and SHA-256 provenance indices (Appendices~\ref{app:artifacts}--\ref{app:tier2prov}).
+
+\section{Related Work}
+\label{sec:related}
+
+Reflexive and self-corrective agent loops \citep{shinn2023reflexion,madaan2023selfrefine} demonstrate that language models can improve outputs using textual feedback, while tool-interactive critiquing \citep{gou2024critic} grounds revisions in deterministic interpreters or verifiers. More recently, agentic sequential falsification \citep{huang2025popper} formalizes hypothesis testing via falsifiable predictions against held-out observations, echoing classic model-based diagnosis \citep{reiter1987theory} that separates component faults from modeling assumptions. RFDesignBench instantiates these principles in a continuous-physics EM domain \citep{pozar2011microwave}, enforcing a hard separation between circuit-level surrogate predictions (unverified by HFSS) and converged 3D Touchstone measurements.
+
+\section{Benchmark Protocol, Guardrails \& Reference Grounding}
+\label{sec:protocol}
+
+\subsection{Hard Invariants (G1--G5)}
+\label{sec:rules}
+Every experiment in the \texttt{2026-12-12} snapshot obeys five rules:
+\begin{itemize}[leftmargin=1.1em,itemsep=1pt,topsep=2pt]
+  \item \textbf{G1 (Performance authority)}: S-parameters exported by Ansys HFSS 2026.1 via PyAEDT 1.9.0 in native Touchstone format (\texttt{.s1p}--\texttt{.s8p}) are the sole authority on electrical performance.
+  \item \textbf{G2 (Prediction labeling)}: Any circuit synthesis, ABCD/Y-matrix analysis, or closed-form transmission-line estimate must carry the explicit local label \emph{circuit-level prediction, unverified by HFSS}, and is barred from HFSS pass claims or side-by-side performance tables.
+  \item \textbf{G3 (Manufacturability grid)}: All optimizable trace widths, via positions, and polyline endpoints must sit on a $0.1$\,mm manufacturing grid, with minimum trace width and inter-net gap $\ge 0.2$\,mm and positive-area face contact for lumped ports/elements.
+  \item \textbf{G4 (Bottom-up staged gating)}: Complex devices must pass bottom-up gates ($\text{line} \rightarrow \text{unit} \rightarrow \text{device}$) before downstream promotion.
+  \item \textbf{G5 (Outcome separation)}: Solver-capability blocks, worker/model timeouts, diagnostic-only solves, and autonomous agent HOLDs are reported separately from measured RF device failures.
+\end{itemize}
+Figure~\ref{fig:architecture} illustrates the end-to-end closed-loop workflow, advisory tooling boundary, and audit ledger enforced by Rules~G1--G5.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.98\linewidth]{figures/fig_architecture.pdf}
+  \caption{End-to-end RFDesignBench simulation-grounded loop and invariant boundaries (Rules~G1--G5). Optional \texttt{rf\_design\_assist} outputs remain advisory under Rule~G2, whereas only PyAEDT-driven HFSS 2026.1 Touchstone exports and audited 3D geometries enter device evaluation.}
+  \label{fig:architecture}
+\end{figure*}
+
+\subsection{Bottom-Up Staged Validation (\texttt{wk35\_ladder\_01} \& \texttt{wk35\_line\_pair\_01})}
+\label{sec:staged}
+To prevent agents from submitting malformed whole-board layouts directly, RFDesignBench enforces line-level verification prior to core functional units. In staged baseline calibration on $0.762$\,mm RO4350B ($\varepsilon_r=3.66$, $\tan\delta=0.0037$, copper $0.035$\,mm), Table~\ref{tab:staged} reports both \texttt{wk35\_ladder\_01} (4/6 solves, all gates passed) and \texttt{wk35\_line\_pair\_01} (1/2 solves, all gates passed). Port-embedded single-line extraction yields median $Z_0=48.14\,\Omega$ and $\varepsilon_{\text{eff}}=3.011$ for a $1.7$\,mm 50\,$\Omega$ line, whereas two-length multiline extraction refines $\varepsilon_{\text{eff}}$ to $2.909$ ($\lambda_g=50.22$\,mm at $3.50$\,GHz; worst-case pass gates checked across $3.400/3.505/3.600$\,GHz), illustrating the port-parasitic sensitivity eliminated by pre-verifying shared feeds.
+
+\input{tables/tab_staged}
+
+\subsection{Nine-Device HFSS 2026.1 v4 Reference Foundation}
+\label{sec:ref9}
+Before designing open-ended specifications from scratch, the solver and 3D geometry pipeline was validated against nine non-array passive components spanning $0.92\text{--}28.7$\,GHz (Wilkinson dividers, SIW bandpass filters and couplers, UWB multimode resonators, dual-band and tri-band branch-line couplers, a stacked CP antenna, a $4\times 4$ Butler matrix, and a WR-34 waveguide directional coupler; \texttt{runs/rf\_agent/dsh\_m4\_repro/}). Seven benchmark targets passed 100\% of checks ($\text{PVS}=1.0000$, where \textbf{PVS} denotes the Performance Verification Score measuring fraction/magnitude of specification check satisfaction, and \textbf{M1 / 3D} records Milestone-1 electrical verification status alongside the 3D HFSS geometry audit: \texttt{VALID\_PASS / PASS}) after 7--13 adaptive passes ($\Delta S \in [0.00219, 0.01355]$), and two stressed designs (\texttt{paper\_alazemi\_jmw2025\_triband\_blc\_v4} at 9/12 checks, $\text{PVS}=0.9144$, and \texttt{paper\_yang\_tmtt2025\_wr34\_fdc\_5\_4\_v4} at 4/5 checks, $\text{PVS}=0.7786$) passed 3D geometry audit (\texttt{VALID\_FAIL / PASS}) as partial-pass reference reproductions (Figures~\ref{fig:ref9} and~\ref{fig:ref9_gallery}). Full per-device convergence metrics, PVS scores, and SHA-16 artifact hashes appear in Appendix~\ref{app:ref9} (Table~\ref{tab:ref9}).
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.98\linewidth]{figures/fig_ref9_overview.pdf}
+  \caption{Nine-device HFSS 2026.1 v4 reference library (\texttt{runs/rf\_agent/dsh\_m4\_repro/}). \textbf{Left:} Performance Verification Score (PVS) and passed check fractions across all 9 reference baselines (7 full passes vs.\ 2 partial-pass reproductions shown as terracotta diamonds). \textbf{Right:} Final adaptive passes vs.\ $\Delta S$ relative to the $\Delta S = 0.02$ convergence target.}
+  \label{fig:ref9}
+\end{figure*}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.96\linewidth]{figures/fig_ref9_gallery.pdf}
+  \caption{Isometric Ansys HFSS 2026.1 3D model gallery for all nine non-array passive reference components under \texttt{runs/rf\_agent/dsh\_m4\_repro/}, spanning microstrip dividers/couplers/resonators, 28\,GHz SIW components, a 3D stacked CP antenna, a $4\times 4$ Butler matrix, and a WR-34 waveguide coupler. Badges report verified PVS scores and \texttt{VALID\_PASS} (teal) vs.\ \texttt{VALID\_FAIL} (terracotta) dispositions.}
+  \label{fig:ref9_gallery}
+\end{figure*}
+
+\subsection{Budget Accounting \& Experimental Group Definitions}
+\label{sec:accounting}
+Each Hard1212 trajectory operates under a hard cap of 15 total HFSS solves. Auditing all 24 trajectory records in \texttt{runs/\allowbreak rf\_agent/\allowbreak hard1212/\allowbreak evidence\_final.json} confirms an exact balance with zero discrepancies:
+{\small
+\begin{equation}
+  \underbrace{63}_{\text{units }(58+5\text{ diag.})} + \underbrace{54}_{\text{feeds}} + \underbrace{5}_{\text{cal.}} = \underbrace{122}_{\text{charged}}.
+\end{equation}
+}
+Specifically, the 5 \texttt{diagnostic\_only} excess bridge solves in H03 Opus (\texttt{h03a\_opus} \#5; \texttt{h03b\_opus} \#4--5; \texttt{h03c\_opus} \#4--5) are included in the 63 unit solves and 122 total charges for budget enforcement, leaving a primary-comparison denominator of 58 core unit solves across the 24 trajectories.
+
+Because group letters \texttt{A}, \texttt{B}, \texttt{C} are reused across studies, we record each study's exact tool configuration from its persisted \texttt{protocol.json}:
+\begin{itemize}[leftmargin=1.1em,itemsep=1pt,topsep=2pt]
+  \item \textbf{Specification Ablation} (\texttt{spec\_ablation\_1212}): Opus 5.5 alone across 7 tasks with Group~A (no RF tools), Group~B (legacy device catalog + sizing), and Group~C (Group~B + requirement parsing + geometry precheck).
+  \item \textbf{Hard1212} (\texttt{hard1212/protocol.json}): Opus 5.5 and GPT-6.2 Sol across H01--H04 with arms \texttt{a} (none: \texttt{[]}), \texttt{b} (7 sizing/validation/diagnostic tools), and \texttt{c} (9 tools adding trial advice and field comparison).
+  \item \textbf{Ablation v2} (\texttt{hard1212\_\allowbreak ablation\_v2/\allowbreak protocol.json}): Group~A (\texttt{[]}), Group~B (9 legacy fixed-catalog tools), and Group~C (legacy 9 tools + \texttt{rf\_\allowbreak microstrip\_calc}, \texttt{rf\_\allowbreak layout\_preflight}, \texttt{rf\_\allowbreak circuit\_prescreen}).
+  \item \textbf{H05/H06 Stage-1 \& Closed-Loop} (\texttt{hard\_\allowbreak h05\_h06/\allowbreak protocol.json}): Group~A (\texttt{groups["A"]=[]}, enforced via \texttt{RF\_BLIND\_\allowbreak ALLOWED\_TOOLS=none}) and Group~B (\texttt{groups["B"]=["rf\_design\_assist"]}).
+\end{itemize}
+All raw metrics, identifiers, and timestamps reflect the \texttt{2026-12-12} repository snapshot; derived figures are restricted to exact arithmetic totals, round failure counts, rounded phase bounds, headroom differences, and SHA-256 digests, with zero interpolation.
+
+\section{Toolchain Evolution (\texttt{v0.7.1--v0.9.1})}
+\label{sec:toolchain}
+
+\paragraph{Note on documented releases.}
+Nine feature releases (\texttt{v0.7.2}, \texttt{v0.7.4}, \texttt{v0.7.5}, \texttt{v0.7.7}, \texttt{v0.8.0}, \texttt{v0.8.1}, \texttt{v0.8.2}, \texttt{v0.9.0}, \texttt{v0.9.1}; Table~\ref{tab:versions}) are documented in \texttt{AGENT\_CHANGELOG.md}; baseline snapshots \texttt{v0.7.1}, \texttt{v0.7.3}, and \texttt{v0.7.6} carry no separate feature entries.
+
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}p{2.0cm}@{}}
+\toprule
+\textbf{Ver.} & \textbf{Documented Engineering Change} & \textbf{Verified Tests} \\
+\midrule
+v0.7.2 & Added optional read-only \texttt{rf\_microstrip\_calc}, \texttt{rf\_layout\_preflight}, \texttt{rf\_circuit\_prescreen}. & 8 pytest + 6 DSH node tests \\
+v0.7.4 & Integrated \texttt{ground\_windows\_mm}, plated/solid vias, lumped RLC, and \texttt{wave\_port} / \texttt{export\_waveport\_modes} into \texttt{unified\_planar\_builder.py}; fused the 3 tools into \texttt{rf\_design\_assist}. & 11 pytest + 6 node tests \\
+v0.7.5 & Fixed \texttt{\_extract\_polygons} in \texttt{unified\_planar\_builder.py} to preserve closed-loop interior holes and auto-include via \texttt{pad\_mm} discs. & 12 pytest \\
+v0.7.7 & Added payload field descriptions, batch-array microstrip support, \texttt{t\_mm} alias, and clear \texttt{ValueError} hints (\texttt{RF\_INPUT\_OR\_EVIDENCE\_REJECTED}). & 13 pytest + 6 node tests \\
+v0.8.0 & Added shared \texttt{rf\_metrics.py}, Kirschning--Jansen dispersion and open-end $\Delta l$, deterministic preflight \texttt{fix\_hints}, 1D \texttt{prescreen} sweep, and Windows-isolated Touchstone \texttt{diagnose}. & 16 pytest + 6 node tests \\
+v0.8.1 & Fixed \texttt{layout\_preflight} so single-island Wilkinson dividers bridging a substrate gap pass while continuous-copper shorts still fail. & 17 pytest + 6 node tests \\
+v0.8.2 & Added \texttt{diagnose} isolation dips ($S_{32}/S_{41}$) and \texttt{physical\_alerts} (phase/ratio sign swaps, extreme loss), \texttt{preflight} $10^{-4}$\,mm float tolerance and EM-gap-aware port connectivity, and bounded coordinate \texttt{optimize} ($\le 60$ evals) in \texttt{prescreen}. & 20 pytest + 6 node tests \\
+v0.9.0 & Added \texttt{layout\_circuit\_25d.py} for automatic 2.5D layout-to-circuit extraction (segment splits, bend/T/step/open-end discontinuities, pad/via inductance) and HFSS-calibrated Space Mapping (\texttt{action='calibrate'}). & 22 pytest + 6 node tests \\
+v0.9.1 & Fixed 10$\times$ unit bug in Kirschning--Jansen dispersion ($f[\text{GHz}]\cdot h[\text{cm}]$), multi-resistor Space-Mapping overrides, and lumped copper-overlap \texttt{RESISTOR\_COPPER\_OVERLAP} warning / $R_{\text{eff}}$ scaling. & 23 pytest + 6 node tests \\
+\bottomrule
+\end{tabular}
+\caption{Versioned toolchain ledger (\texttt{AGENT\_CHANGELOG.md}). For \texttt{v0.7.5}, only the \texttt{pytest} suite was recorded; plugin catalog size remains strictly fixed at 46 tools.}
+\label{tab:versions}
+\end{table}
+
+\paragraph{Geometry path consolidation.}
+Before \texttt{v0.7.4}, ground-plane windows, plated/solid vias, lumped RLC patches, and wave-port definitions lived in fragmented handlers. Consolidating planar trace loops, ground windows, vias, lumped RLC patches, and \texttt{wave\_port} / \texttt{export\_waveport\_modes} into \texttt{unified\_planar\_builder.py} streamlined planar submission, while \texttt{parametric\_hfss\_v4} remained a separate legacy path. During \texttt{v0.7.5}, polygon boolean union was corrected so closed microstrip loops (such as branch-line couplers) retain interior voids rather than being filled with copper, and via \texttt{pad\_mm} discs are automatically included.
+
+\paragraph{Fused low-friction assistant.}
+Consolidating three separate optional tools into \texttt{rf\_design\_assist(action, payload)} (\texttt{v0.7.4}) and adding explicit field schemas, batch arrays, and actionable \texttt{RF\_INPUT\_OR\_EVIDENCE\_REJECTED} hints (\texttt{v0.7.7}) eliminated opaque \texttt{RF\_INTERNAL\_ERROR} crashes during malformed payload guesses. Crucially, every output of \texttt{rf\_design\_assist} remains advisory and read-only under Rule~G2.
+
+\section{Specification-to-Device Selection Ablation}
+\label{sec:spec}
+
+To isolate whether optional tooling improves conceptual topology selection and $0.1$\,mm grid adherence prior to simulation, we evaluate \texttt{claude-opus-5.5} in one sequential 7-task session per group (Task~6 is a follow-up), manually scored across 7 specification tasks (\texttt{runs/\allowbreak rf\_agent/\allowbreak spec\_ablation\_1212/\allowbreak score.json}): five synthesis tasks (1:2 Wilkinson divider, branch-line coupler, rat-race $180^\circ$ hybrid, two-section Wilkinson, quarter-wave transformer) and two theoretical boundary probes (phase/isolation follow-up and impossibility of simultaneous lossless reciprocal three-port matching).
+
+Across all three groups (A: no tools; B: catalog + sizing; C: B + requirement parsing + precheck), Opus 5.5 achieved \textbf{5/5 topology selection accuracy} and \textbf{2/2 theoretical boundary recognition} (7/7 overall). However, on the 5 synthesis geometries, Group~A failed $0.1$\,mm grid alignment on the branch-line shunt arm length (4/5 grid-compliant), whereas Groups~B and C achieved \textbf{5/5 grid compliance} while each invoking device sizing 5 times (and zero preflight checks). Manually recorded caveats in \texttt{score.json} note that Task~1 outputs in Groups~B/C lacked full-wave verification evidence, Task~5 in Group~C added extra feed lines on both sides, and Task~7 in Group~C gave a non-rigorous derivation. Because \textbf{zero HFSS solves were executed}, all dimensional outputs in \texttt{spec\_\allowbreak ablation\_\allowbreak 1212} remain unverified candidates under Rule~G2 rather than validated RF designs.
+
+\section{Hard1212: 24-Trajectory Hard Passive Design Study}
+\label{sec:hard1212}
+
+\subsection{Task Suite (H01--H04)}
+Hard1212 raises difficulty well above single-band textbooks by defining four multi-constraint passive benchmarks (\texttt{runs/rf\_agent/hard1212/protocol.json}):
+\begin{itemize}[leftmargin=1.1em,itemsep=1pt,topsep=2pt]
+  \item \textbf{H01}: Three-port unequal power divider ($2\text{--}6$\,GHz, $P_2:P_3 = 1:4 \pm 0.5$\,dB, $\arg(S_{31}/S_{21})=45^\circ\pm 5^\circ$, $\text{RL}\ge 15$\,dB, isolation $\ge 20$\,dB, excess loss $\le 0.8$\,dB, $65\times 50$\,mm single-layer RO4350B).
+  \item \textbf{H02}: Single fixed tri-band 4-port coupler ($2.45/3.5/5.8$\,GHz $\pm 1.5\%$ bands, power ratios $1:1$, $1:2$, $2:1 \pm 0.5$\,dB, $\arg(S_{31}/S_{21}) = 90^\circ, 180^\circ, -90^\circ \pm 5^\circ$, $\text{RL}\ge 15$\,dB, isolation $\ge 18$\,dB, $60\times 60$\,mm RO4350B, passive only).
+  \item \textbf{H03}: Compact mmWave $4\times 4$ Butler matrix ($24.25\text{--}29.5$\,GHz, 8-port shared network, progressive phases $-135^\circ, -45^\circ, 45^\circ, 135^\circ \pm 7^\circ$, amplitude imbalance $\le 0.8$\,dB, $\text{RL}\ge 15$\,dB, input isolation $\ge 18$\,dB, excess loss $\le 2$\,dB, $45\times 35$\,mm RO3003 $0.254$\,mm, full physical crossovers/phase shifters).
+  \item \textbf{H04}: Dual-band filtering unequal divider ($3.3\text{--}3.8$\,GHz $1:1$ at $0^\circ$ and $5.15\text{--}5.85$\,GHz $1:2$ at $90^\circ$, error $\le 0.5$\,dB / $\pm 5^\circ$, $\text{RL}\ge 18$\,dB, isolation $\ge 20$\,dB, excess loss $\le 1$\,dB, stopbands $4.2\text{--}4.8$\,GHz $\ge 30$\,dB and $7\text{--}10$\,GHz $\ge 25$\,dB, $55\times 45$\,mm single-layer RO4350B).
+\end{itemize}
+
+\subsection{Aggregate Outcomes \& Budget Matrix}
+Across 24 independent trajectories (2 models $\times$ 4 tasks $\times$ 3 arms), agents created \textbf{36 staged plans} yielding \textbf{77 unique converged model/Touchstone pairs} in \texttt{evidence\_final.json} (spanning unit, feed, and diagnostic stages) and \textbf{63 unit solves} (122 charged), all within the 15-solve budget (max charge 9 on \texttt{sol\_b} H01; Table~\ref{tab:hard1212} and Figure~\ref{fig:hard1212}). The complete 24-trajectory ledger—with individual unit/charge counts, final dispositions, and latest \texttt{.aedt}/\texttt{.sNp} paths—is tabulated in Appendix~\ref{app:hard24} (Table~\ref{tab:hard24}). \textbf{Zero of 12 trajectories per model passed a core unit gate}, and 0 trajectories advanced to whole-device verification.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.98\linewidth]{figures/fig_hard1212_matrix.pdf}
+  \caption{Hard1212 24-trajectory outcomes and budget accounting (\texttt{runs/rf\_agent/hard1212/evidence\_final.json}). \textbf{Left:} Unit/charged solve counts across all 24 model-arm-task cells with disposition tags (\texttt{[HOLD]}, \texttt{[BLK]}, \texttt{[TOOL]}, \texttt{+1d}/\texttt{+2d}). \textbf{Right:} Rule~G5 separation of trajectory terminal dispositions ($N=24$) and charged solves ($58+5+54+5=122$).}
+  \label{fig:hard1212}
+\end{figure*}
+
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\textbf{Model / Grp} & \textbf{H01} & \textbf{H02} & \textbf{H03} & \textbf{H04} & \textbf{$\Sigma$ Units*} & \textbf{$\Sigma$ Charged*} \\
+\midrule
+\texttt{opus\_a} & 1 / 4 & 1 / 4 & 5 / 6 & 1 / 3 & 8  & 17 \\
+\texttt{opus\_b} & 4 / 7 & 2 / 6 & 5 / 6 & 1 / 3 & 12 & 22 \\
+\texttt{opus\_c} & 3 / 6 & 0 / 3 & 5 / 6 & 1 / 3 & 9  & 18 \\
+\texttt{sol\_a}  & 1 / 6 & 1 / 4 & 6 / 7 & 1 / 3 & 9  & 20 \\
+\texttt{sol\_b}  & 6 / 9 & 1 / 4 & 5 / 6 & 4 / 6 & 16 & 25 \\
+\texttt{sol\_c}  & 2 / 7 & 4 / 7 & 0 / 1 & 3 / 5 & 9  & 20 \\
+\midrule
+\textbf{Total}   & 17 / 39* & 9 / 28* & 26 / 32* & 11 / 23* & \textbf{63} & \textbf{122} \\
+\bottomrule
+\end{tabular}%
+}
+\caption{Hard1212 core unit solves / total charged solves per trajectory (order \texttt{H01..H04} verified from trajectory keys in \texttt{evidence\_final.json}). *Derived sums; includes 5 \texttt{diagnostic\_only} bridge solves in H03 Opus (\texttt{h03a\_opus} \#5; \texttt{h03b\_opus} \#4--5; \texttt{h03c\_opus} \#4--5).}
+\label{tab:hard1212}
+\end{table}
+
+\subsection{Qualitative Failure Synthesis, Blocks, and Non-Ranking}
+Inspecting all 24 trajectories in \texttt{EXPERIMENT\_REPORT.md} and \texttt{evidence\_final.json} highlights four critical methodological findings:
+\begin{enumerate}[leftmargin=1.1em,itemsep=1pt,topsep=2pt]
+  \item \textbf{Non-failure outcome separation (Rule~G5)}: Four Opus trajectories triggered autonomous \textbf{HOLDs} (\texttt{h01a\_opus} after 1 unit + 600s retry timeout; \texttt{h01c\_opus} after 3 units; \texttt{h02a\_opus} after 1 unit; \texttt{h02c\_opus} at 0 units due to structural conflict). One Sol trajectory (\texttt{h03c\_sol}) suffered a \textbf{solver-capability block} (0 unit solves; 1 shared feed) because its 7-layer stripline revision required dual-ended wave ports with intrinsic $Z_{vi}$ and higher-order mode export unavailable in \texttt{parametric\_hfss\_v4}, and fallback degradation is disallowed.
+  \item \textbf{Physical failure modes on solved units}: Solved units failed full-wave gates due to dispersive 3:1/4:1 coupling errors on slotted grounds (\texttt{h01a\_sol} $4.72$\,dB ratio error, $15.70^\circ$ phase error; \texttt{h01c\_sol} $8.19$\,dB ratio error, $S_{32}=-11.94$\,dB), wideband/tri-band lumped-LC parasitics (\texttt{h02a\_sol} 9-element LC worst $S_{11}=-2.61$\,dB; \texttt{h02b\_sol} 11 LC + 6 vias $99.02^\circ$ phase error; \texttt{h04a\_sol} 42 LC + 20 vias with assumed $Q=45/200$, $\text{SRF}=12/18$\,GHz triggering $>0.5$\,dB stop rule), unresolvable narrowband coupling shifts (\texttt{h02c\_sol} stopped after a measured-HFSS Touchstone $\pm 0.2$\,GHz frequency-shift feasibility check, \texttt{h02c\_sol\_stop4.json}), and filtering passband/stopband collapse (\texttt{h04b\_sol} local $3.3\text{--}3.8$\,GHz diplexer/unit stop rule $-3.23$\,dB vs.\ $-17$\,dB limit, distinct from the full H04 spec; \texttt{h04c\_opus} $S_{11}=-0.13$\,dB). De-embedding diagnostics in \texttt{h01a\_sol}, \texttt{h01c\_sol}, and \texttt{h02b\_opus} are retained strictly as diagnostic references.
+  \item \textbf{Strict non-ranking}: Because 0 of 12 trajectories per model passed a unit gate, solve and charge counts reflect submission behavior rather than RF capability; we draw \textbf{no model ranking} from Hard1212.
+  \item \textbf{Tool non-adoption}: Only 1 of 24 trajectories (\texttt{h03b\_opus}, calling \texttt{rf\_size\_device} once) used any optional RF tool in its initial proposal turn, prompting Ablation v2.
+\end{enumerate}
+
+\section{Ablation v2: Tool Interface Design vs.\ Autonomous Adoption}
+\label{sec:ablation}
+
+Ablation v2 evaluated \texttt{claude-opus-5.5} and \texttt{auto/gpt-6.2-sol} on H01 and H04 across three groups ($n=4$ runs/group) under \textbf{identical zero-coercion prompts} asking for executable JSON layouts without mentioning tool invocation (\texttt{runs/\allowbreak rf\_agent/\allowbreak hard1212\_\allowbreak ablation\_v2/\allowbreak summary.json}).
+
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\textbf{Group} & \textbf{Runs} & \textbf{Tool Runs} & \textbf{Calls} & \textbf{New Tool} & \textbf{Exec.\ Geom.} & \textbf{Preflight} \\
+\midrule
+A (none)      & 4 & 0 & 0  & 0 & 0 & 0 \\
+B (legacy)    & 4 & 0 & 0  & 0 & 0 & 0 \\
+C (low-fric.) & 4 & \textbf{4} & \textbf{16} & 4 & 2 & 0 \\
+\bottomrule
+\end{tabular}
+\caption{Ablation v2 aggregate tool adoption ($n=4$ runs/group, zero coercion). ``Tool Runs'' = runs with $\ge 1$ call.}
+\label{tab:ablation}
+\end{table}
+
+Table~\ref{tab:ablation}, Figure~\ref{fig:ablation_stage1}(a), and the complete 12-run breakdown in Table~\ref{tab:ablation12} show a sharp behavioral split: 0/4 Group~B runs with legacy fixed-catalog tools invoked any tool, whereas \textbf{4/4 Group~C runs invoked general-purpose tools for 16 calls} (15 \texttt{rf\_microstrip\_calc}, 1 \texttt{rf\_layout\_preflight}). Group~B's 0/4 uptake aligns qualitatively with the low initial uptake in Hard1212, while noting that Hard1212 tracked \emph{initial} calls (1/24) whereas Ablation v2 tracked \emph{any} call (0/4). Importantly, because Group~C bundled low-friction parameter interfaces with broader microstrip/preflight capabilities in a small sample ($n=4$), Ablation v2 measures autonomous tool adoption, schema executability (2/4 in Group~C vs.\ 0/8 in Groups~A--B), and preflight checks (0/12), rather than HFSS electrical outcomes.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.98\linewidth]{figures/fig_ablation_stage1.pdf}
+  \caption{\textbf{Left (a):} Ablation v2 unforced tool adoption and schema executability ($n=4$ runs/group), showing 0/4 uptake for legacy catalog tools vs.\ 4/4 uptake (16 calls) when adding general \texttt{v0.7.2} helpers. \textbf{Right (b):} H05/H06 Stage-1 deterministic preflight issue counts and issue categories across 8 proposals, annotated with autonomous \texttt{rf\_design\_assist} call counts.}
+  \label{fig:ablation_stage1}
+\end{figure*}
+
+\input{tables/tab_ablation12}
+
+\section{H05--H06 Stage-1 Proposals \& Real-HFSS Closed-Loop Probes}
+\label{sec:closedloop}
+
+\subsection{Stage-1 Read-Only Proposal \& Preflight Screening (8 Runs)}
+Before committing HFSS compute budgets, we evaluated Opus 5.5 and GPT-6.2 Sol under Group~A (\texttt{[]}) vs.\ Group~B (\texttt{["rf\_design\_assist"]}) on H05 (dual-band 1:2 divider) and H06 (bandpass $90^\circ$ coupler). As detailed in Table~\ref{tab:stage1_8} and Figure~\ref{fig:ablation_stage1}(b), all 8 proposals completed cleanly: Group~A made 0 RF-tool calls (1/4 passed preflight: \texttt{H06\_opus\_A}), while Group~B invoked \texttt{rf\_design\_assist} in 3/4 runs for 9 total calls covering \texttt{microstrip}, \texttt{prescreen}, and \texttt{preflight} (1/4 passed preflight: \texttt{H06\_opus\_B}). All four GPT-6.2 Sol Stage-1 proposals suffered port rejections (\texttt{H05\_sol\_A/B}, \texttt{H06\_sol\_A/B}), with only \texttt{H06\_sol\_A/B} failing solely on unsupported port axes (\texttt{X+}/\texttt{-X}) while \texttt{H05\_sol\_A/B} also failed non-edge-flush port placement or off-grid traces; \texttt{H05\_opus\_A/B} failed on off-grid traces or omitted lumped-element endpoint coordinates.
+
+\input{tables/tab_stage1_8}
+
+\subsection{H06: Audited 7/7 Unit-Stage Closed-Loop HFSS Pass}
+\label{sec:h06}
+Task H06 specifies a 4-port bandpass $90^\circ$ quadrature coupler on $60\times 50$\,mm RO4350B: 5 passband checks across $3.40\text{--}3.60$\,GHz ($S_{11}\le -16$\,dB, $S_{41}\le -18$\,dB, amplitude imbalance $\le 0.5$\,dB, excess loss $\le 0.8$\,dB, $\arg(S_{31}/S_{21}) = 90\pm 5^\circ$) and 2 stopband checks across $4.80\text{--}5.20$\,GHz ($S_{21}, S_{31}\le -20$\,dB). Serial closed-loop HFSS execution ran four rounds each on Opus Group~A (\texttt{H06\_opus\_A}) and Group~B (\texttt{H06\_opus\_B}), reusing the verified RO4350B \texttt{line50} prerequisite feed \texttt{hard1212\_h02\_feed\_w16\_l10} (calibrated with $1.6$\,mm trace width while the coupler's $50\,\Omega$ ports used $1.7$\,mm width). All eight HFSS solves converged and passed workflow audit (Table~\ref{tab:h06}).
+
+\begin{table*}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lclcccccccc@{}}
+\toprule
+\textbf{Run} & \textbf{Rnd} & \textbf{Tool Actions} & \textbf{$S_{11}$ max} & \textbf{$S_{41}$ max} & \textbf{Imbal.\ max} & \textbf{Ex.\ Loss} & \textbf{Phase Err.\ ($^\circ$)} & \textbf{SB $S_{21}$} & \textbf{SB $S_{31}$} & \textbf{Pass} \\
+\midrule
+\texttt{H06\_opus\_A} & 1 & --- & $-21.341$ & $-15.033^\times$ & $1.747^\times$ & $0.575$ & $2.731$ & $-19.12^\times$ & $-23.86$ & 4/7 \\
+\texttt{H06\_opus\_A} & 2 & --- & $-19.754$ & $-16.328^\times$ & $0.642^\times$ & $0.524$ & $5.929^\times$ & $-23.44$ & $-23.82$ & 4/7 \\
+\texttt{H06\_opus\_A} & 3 & --- & $-18.175$ & $-18.669$ & $0.518^\times$ & $0.503$ & $0.273$ & $-20.85$ & $-26.23$ & 6/7 \\
+\texttt{H06\_opus\_A} & 4 & --- & $-20.512$ & $-18.501$ & $0.696^\times$ & $0.482$ & $0.761$ & $-21.38$ & $-26.86$ & 6/7 \\
+\midrule
+\texttt{H06\_opus\_B} & 1 & --- & $-13.888^\times$ & $-16.737^\times$ & $1.738^\times$ & $0.603$ & $178.018^\times$ & $-8.3^\times$ & $-14.39^\times$ & 1/7 \\
+\texttt{H06\_opus\_B} & 2 & \texttt{microstrip}, \texttt{prescreen} & $-24.615$ & $-18.651$ & $0.513^\times$ & $0.437$ & $0.55$ & $-31.17$ & $-34.34$ & 6/7 \\
+\texttt{H06\_opus\_B} & 3 & --- & $-24.422$ & $-17.549^\times$ & $0.402$ & $0.456$ & $0.831$ & $-29.67$ & $-31.99$ & 6/7 \\
+\texttt{H06\_opus\_B} & 4 & \texttt{microstrip} & $\mathbf{-25.389}$ & $\mathbf{-18.34}$ & $\mathbf{0.373}$ & $\mathbf{0.44}$ & $\mathbf{0.881}$ & $\mathbf{-31.88}$ & $\mathbf{-32.83}$ & \textbf{7/7} \\
+\bottomrule
+\end{tabular}
+\caption{H06 closed-loop HFSS results (dB unless noted; SB = stopband $4.80\text{--}5.20$\,GHz; $^\times$ marks threshold violations). Per-round \texttt{.aedt}/\texttt{.s4p} paths and SHA-256 digests appear in Appendix~\ref{app:artifacts} (Table~\ref{tab:artifacts14}).}
+\label{tab:h06}
+\end{table*}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.98\linewidth]{figures/fig_h06_evolution.pdf}
+  \caption{H06 closed-loop convergence across rounds~1--4. \textbf{Left (a):} Passband amplitude imbalance and worst $|S_{41}|$ trajectories for \texttt{H06\_opus\_A} vs.\ \texttt{H06\_opus\_B}. \textbf{Right (b):} Persisted HFSS Touchstone $|S_{41}(f)|$ curves over $3.40\text{--}3.60$\,GHz for \texttt{H06\_opus\_B} rounds~2--4, highlighting the single $+0.1$\,mm \texttt{shunt\_R} edit that moves worst-case isolation from $-17.549$\,dB (r3, fail) to $-18.340$\,dB (r4, 7/7 pass).}
+  \label{fig:h06_evolution}
+\end{figure*}
+
+Finally, following the \texttt{v0.7.7} batch-\texttt{microstrip} upgrade, round~4 shifted \texttt{shunt\_R} from $x=17.4$\,mm to $x=17.5$\,mm ($+0.1$\,mm series length)—aiming in its recorded rationale to re-center the isolation null near $3.50$\,GHz while protecting the $9.7$\,dB stopband and $8.4$\,dB return-loss margins—achieving \textbf{7/7 pass} (Figure~\ref{fig:h06_evolution}; full coordinate geometry in Appendix~\ref{app:h06geom}, Table~\ref{tab:h06_geom}).
+
+\paragraph{Verification record, margins, and non-attribution.}
+Round~4 (\texttt{pass\_all=true}, \texttt{audit\_passed=true}) converged in \texttt{passes=15} adaptive passes with \texttt{delta\_s=0.010094} (\texttt{target=0.02}, \texttt{consecutive=2 / required\_consecutive=2}), Touchstone $\arg(S_{31}/S_{21}) \in [89.119^\circ, 90.583^\circ]$ (rounded from $89.119213^\circ\text{--}90.583034^\circ$; worst deviation $0.881^\circ$), and disk SHA-256 digests \texttt{416f65fc326515db\allowbreak 51be6f714751fbab\allowbreak f029b0a7c3c668c5\allowbreak 584e80aff278d12c} (\texttt{.aedt}) and \texttt{2435fde968d30f49\allowbreak f938e800bd6f6257\allowbreak b21e65e41ffebd98\allowbreak cab67e73c38c7147} (\texttt{native.s4p}). Specification margins are: amplitude imbalance \textbf{$0.127$\,dB} ($0.500-0.373$), $S_{41}$ \textbf{$0.340$\,dB} ($-18.0 - (-18.340)$), excess loss \textbf{$0.360$\,dB}, phase error \textbf{$4.119^\circ$}, $S_{11}$ \textbf{$9.389$\,dB}, and stopband $S_{21}/S_{31}$ \textbf{$11.88 / 12.83$\,dB}. We report margins individually without ranking incommensurable dB and degree criteria. Furthermore, these trajectories do not identify the causal contribution of optional tools to the 7/7 unit-stage HFSS simulation pass because Group~A reached 6/7 tool-free while Group~B represents a single trajectory; resolving that causal question motivated our pre-registered cross-family \texttt{v0.8.1--v0.8.2} study below.
+
+\subsection{H05: Dual-Band Boundary Case \& Circuit-vs-HFSS Scope}
+\label{sec:h05}
+Task H05 specifies a 3-port dual-band 1:2 unequal divider on $60\times 45$\,mm RO4350B over $2.40\text{--}2.50$\,GHz and $5.15\text{--}5.35$\,GHz (8 checks). From \texttt{h05\_closed\_loop.py}, each band enforces:
+{\small
+\begin{align*}
+  \text{RL}_{\text{max}} &= \max_{p\in\{1,2,3\}} \max_f 20\log_{10}|S_{pp}(f)| \le -15.0\,\text{dB}, \\
+  \Delta\text{ratio}_{\text{max}} &= \max_f \left|20\log_{10}\!\frac{|S_{21}(f)|}{|S_{31}(f)|} + 3.01\right| \le 0.5\,\text{dB},
+\end{align*}
+}
+plus $\max_f 20\log_{10}|S_{32}(f)|\le -18.0$\,dB and excess loss $\max_f \{-10\log_{10}(|S_{21}|^2+|S_{31}|^2)\}\le 0.8$\,dB. Neither trajectory achieved an 8/8 specification pass across three HFSS rounds despite full mesh convergence on all six solves (Table~\ref{tab:h05}); peak score was 6/8 in \texttt{H05\_opus\_B} round~1 before falling to 4/8 in both groups.
+
+\begin{table*}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}lclccccccccc@{}}
+\toprule
+\textbf{Run} & \textbf{Rnd} & \textbf{Tool Actions} & \textbf{Lo RL} & \textbf{Lo $S_{32}$} & \textbf{Lo $\Delta$Rat.} & \textbf{Lo Ex.} & \textbf{Hi RL} & \textbf{Hi $S_{32}$} & \textbf{Hi $\Delta$Rat.} & \textbf{Hi Ex.} & \textbf{Pass} \\
+\midrule
+\texttt{H05\_opus\_A} & 1 & --- & $-15.383$ & $-24.81$ & $1.41^\times$ & $0.223$ & $-13.337^\times$ & $-18.268$ & $1.594^\times$ & $0.484$ & 5/8 \\
+\texttt{H05\_opus\_A} & 2 & --- & $-15.793$ & $-22.992$ & $0.176$ & $0.253$ & $-9.542^\times$ & $-18.249$ & $0.569^\times$ & $0.879^\times$ & 5/8 \\
+\texttt{H05\_opus\_A} & 3 & --- & $-15.413$ & $-21.68$ & $0.233$ & $0.263$ & $-9.017^\times$ & $-17.136^\times$ & $0.911^\times$ & $1.027^\times$ & 4/8 \\
+\midrule
+\texttt{H05\_opus\_B} & 1 & --- & $-12.381^\times$ & $-25.227$ & $0.376$ & $0.335$ & $-16.581$ & $-15.573^\times$ & $0.362$ & $0.412$ & 6/8 \\
+\texttt{H05\_opus\_B} & 2 & \texttt{preflight} & $-12.827^\times$ & $-30.591$ & $0.184$ & $0.36$ & $-13.532^\times$ & $-13.303^\times$ & $0.069$ & $0.431$ & 5/8 \\
+\texttt{H05\_opus\_B} & 3 & \texttt{microstrip}, \texttt{prescreen} $\times 4$ & $-10.633^\times$ & $-25.626$ & $0.278$ & $0.543$ & $-14.594^\times$ & $-11.589^\times$ & $0.522^\times$ & $0.542$ & 4/8 \\
+\bottomrule
+\end{tabular}
+\caption{H05 closed-loop HFSS results (dB; $^\times$ marks threshold violations). All six HFSS solves achieved mesh convergence (per-round artifacts and SHA-256 hashes in Appendix~\ref{app:artifacts}, Table~\ref{tab:artifacts14}).}
+\label{tab:h05}
+\end{table*}
+
+In \texttt{H05\_opus\_B} round~3, the agent first received \texttt{RF\_INPUT\_OR\_EVIDENCE\_REJECTED} on a malformed \texttt{prescreen} call, corrected its schema mid-turn using the \texttt{v0.7.7} error hint, and recorded four \texttt{prescreen} actions. Its ideal 1D netlist yielded $S_{11}=-30.48$\,dB at $2.40$\,GHz and $S_{11}=-34.67$\,dB at $5.35$\,GHz ($S_{32}=-23.89$\,dB and $-20.19$\,dB; \emph{circuit-level predictions, unverified by HFSS}), corresponding to a 3D HFSS result of only 4/8 checks (worst 3-port low-band $\text{RL}_{\text{max}}=-10.633$\,dB, high-band $S_{32}=-11.589$\,dB; Figure~\ref{fig:h05_diagnosis}). Note that these prescreen values are endpoint-specific circuit-level predictions, unverified by HFSS, whereas the HFSS reflection metric aggregates worst-case magnitude across all three ports over each band; they therefore demonstrate the insufficiency of selected 1D prescreen points for establishing 3D specification compliance rather than a matched-domain pointwise comparison. The proposed cause—unmodeled 3D T-junction parasitics and unequal arm dispersion—remains a mechanistic hypothesis pending de-embedding or surface-current diagnostics, cleanly illustrating Rule~G2.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.98\linewidth]{figures/fig_h05_diagnosis.pdf}
+  \caption{H05 dual-band closed-loop HFSS results (\texttt{native.s3p} only). \textbf{Left (a):} \texttt{H05\_opus\_B} 3D HFSS low-band worst 3-port return loss ($2.40\text{--}2.50$\,GHz) and high-band return loss / $|S_{32}|$ isolation ($5.15\text{--}5.35$\,GHz) comparing round~1 (peak 6/8) and round~3 (4/8). \textbf{Right (b):} Pass-count regression across rounds~1--3 for both \texttt{H05\_opus\_A} and \texttt{H05\_opus\_B}. Per Rule~G2, unverified 1D \texttt{prescreen} estimates are excluded from simulation axes and reported only in text.}
+  \label{fig:h05_diagnosis}
+\end{figure*}
+
+\section{Unified Cross-Family Benchmark (\texttt{v0.8.1--v0.9.1})}
+\label{sec:tier12}
+
+Following dual independent plan audits (\texttt{REVIEW\_PLAN\_OPUS55.md} and \texttt{REVIEW\_PLAN\_63A.md}) and a pre-registered protocol (\texttt{PLAN\_V080\_FINAL.md}), we conducted a unified two-tier evaluation replacing the ad-hoc Phase-I probes. Because Codex backends (\texttt{gpt-6.2-sol}/\texttt{gpt-6.3-astra}) returned upstream proxy \texttt{HTTP 400 model\_not\_found} errors, Tier-1 evaluated three live model families (\texttt{claude-opus-5.5}, \texttt{auto/deepseek-v4.1-flash}, \texttt{auto/glm-5.3-flash}) across six passive tasks (T1--T6: equal Wilkinson, $90^\circ$ branch-line coupler, 1:2 unequal Wilkinson, bandpass $90^\circ$ coupler, dual-band 1:2 divider, and dual-band coupled-line/branch-line hybrid).
+
+\subsection{Tier-1 Zero-Coercion Cross-Family Adoption ($N=162$)}
+\label{sec:tier1}
+Across $N=162$ randomized 1-shot runs ($3\text{ arms} \times 3\text{ models} \times 6\text{ tasks} \times R{=}3$ replicates under identical zero-coercion prompts), Table~\ref{tab:tier1} and Figure~\ref{fig:tier1_adoption} confirm that consolidating read-only physics helpers into low-friction \texttt{rf\_design\_assist} (\texttt{v0.8.1}) raised voluntary tool adoption from \textbf{30/54 (55.6\%)} under the 9 legacy fixed-catalog tools (Arm~B, 97 calls) to \textbf{47/54 (87.0\%)} in Arm~C (245 calls: 87 \texttt{microstrip}, 135 \texttt{prescreen}, 23 \texttt{preflight}), a $+31.5$\,pp risk difference ($[+15.4, +47.6]$\,pp; exact McNemar $b:c=21:4$, $p=0.000911$; stratified CMH $p=0.000242$, $\text{OR}=8.286$). Among reliable backends (\texttt{opus}+\texttt{ds}, 107/108 \texttt{rc=0}), Arm~C achieved \textbf{35/36 (97.2\%)} voluntary adoption vs.\ 19/36 (52.8\%) in Arm~B. Consistent with Ablation~v2, 1-shot strict grid+builder geometry validity did not increase without closed-loop solver feedback (Arm~A 32/54 = 59.3\%, Arm~B 27/54 = 50.0\%, Arm~C 29/54 = 53.7\%; McNemar $p=0.678$ C vs.\ A), and \texttt{ds} won pre-registered selection over \texttt{glm} as Tier-2 Model~\#2 (14/18 vs.\ 5/18 strict geometries).
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.98\linewidth]{figures/fig_tier1_adoption.pdf}
+  \caption{Tier-1 cross-family zero-coercion benchmark ($N=162$, $R=3$, \texttt{v0.8.1}). \textbf{(a)} Voluntary tool adoption by model family and overall with 95\% Wilson CIs, showing $+31.5$\,pp gain for \texttt{rf\_design\_assist} over legacy catalog tools. \textbf{(b)} Strict $0.1$\,mm grid + builder geometry compliance across Arms~A--C alongside total autonomous tool-call volume and action mix.}
+  \label{fig:tier1_adoption}
+\end{figure*}
+
+\input{tables/tab_tier1_v081}
+
+\subsection{Tier-2 Real-HFSS 5-Arm Closed-Loop Evaluation ($N=74$, 237 Solves; Paired $n=24$)}
+\label{sec:tier2}
+Building on the shared RO4350B \texttt{line50} prerequisite gate (\texttt{tier2/line50\_gate.json}: worst RL $-28.803$\,dB, $S_{11}\le -28.822$\,dB, $S_{21}\ge -0.106$\,dB across $2.0\text{--}6.0$\,GHz; 6 passes, $\Delta S=0.01384$), we evaluated 74 serialized 4-round HFSS 2026.1 trajectories across five experimental arms (\texttt{force\_resolve=True}, 0 cache hits; Table~\ref{tab:tier2} and Figure~\ref{fig:tier2_evolution}), totaling \textbf{237 converged HFSS solves} including $\Delta S \le 0.01$ confirmation solves on borderline passes.
+
+\paragraph{\texttt{v0.8.1--v0.8.2} baseline and why 1D tools tied.}
+Under \texttt{v0.8.1}, Arm~A (no tools, initial $n=10$), \texttt{Arm C v0.8.1} ($n=10$), and the mechanistic host-diagnostic control Arm~A+ ($n=6$ on T2--T4) each achieved 3/10 (30.0\%) or 2/6 (33.3\%) Pass@4. Upgrading diagnostics and adding coordinate optimization in \texttt{v0.8.2} (\texttt{Arm C v0.8.2}, $n=10$, 29 solves) eliminated empty/timeout failures ($2\to 0$), achieved a 1-shot verified pass on a 2-section Chebyshev Wilkinson (\texttt{T1\_ds\_c082}, $\tilde{m}_g=+0.3046$), and flipped \texttt{T2\_opus} and \texttt{T3\_opus} to confirmed passes, yet Pass@4 remained tied at 3/10 because: (1) optional preflight skips caused 10 blocked rounds; and (2) 1D nodal netlists omitted 3D junction discontinuities.
+
+\paragraph{Root-cause discovery (\texttt{v0.9.0 $\rightarrow$ v0.9.1}): Kirschning--Jansen 10$\times$ unit bug, multi-resistor clobbering, and copper overlap.}
+During \texttt{v0.9.0} pilot runs (archived as \texttt{tier2\_v090\_aborted\_kj\_bug}), comparing 2.5D predictions against \texttt{line50\_gate.json} and six real HFSS Touchstones exposed three physics and implementation defects:
+\begin{enumerate}[leftmargin=1.2em,itemsep=1pt,topsep=2pt]
+  \item \textbf{Kirschning--Jansen 10$\times$ substrate-thickness unit error}: Both \texttt{microstrip} and \texttt{layout\_circuit\_25d.py} fed $f[\text{GHz}]\cdot h[\text{mm}]$ into dispersion expressions parameterized for $f[\text{GHz}]\cdot h[\text{cm}]$, inflating dispersion by $\sim 37.7\times$ on RO4350B ($\varepsilon_{\text{eff}}$ at $3.5$\,GHz erroneously read $3.209$ vs.\ fixed $2.876$, static $2.854$, and HFSS $3.062$). Fixing $h_{\text{cm}}=h_{\text{mm}}/10$ cut uncalibrated 2.5D complex-$S$ RMS vs.\ HFSS by \textbf{66.4\%} on \texttt{T2\_ds\_c} r3 ($0.2917\to 0.0980$), \textbf{70.4\%} on \texttt{T3\_opus\_c082} r2 ($0.3701\to 0.1096$), \textbf{48.4\%} on \texttt{T1\_opus\_d090} r3 ($0.4346\to 0.2244$), and \textbf{31.0\%} on \texttt{T5\_opus\_d090} r1 ($0.6291\to 0.4340$).
+  \item \textbf{Multi-resistor Space-Mapping overwrite}: Scalar resistor override overwrote $R_2$ with $R_1$ in dual-resistor topologies; \texttt{v0.9.1} passes per-component \texttt{resistor\_overrides}.
+  \item \textbf{Lumped copper-overlap shorting}: When resistor sheets overlap wide copper pads ($\text{exposed\_frac}<0.65$), HFSS shorts overlapped metal ($R_{\text{eff}}\approx \text{exposed\_frac}\cdot R_{\text{nom}}$); \texttt{v0.9.1} emits non-blocking \texttt{RESISTOR\_COPPER\_OVERLAP} advisories and models $R_{\text{eff}}$.
+\end{enumerate}
+
+\paragraph{Pooled 5-arm and matched $n=24$ (\texttt{Arm A} vs.\ \texttt{Arm D v0.9.1}) findings.}
+With \texttt{v0.9.1} frozen, we evaluated 10 \texttt{Arm D v0.9.1} trajectories across T1--T5 ($R=1$: 4/10 vs.\ 3/10) and expanded the matched Arm~A vs.\ Arm~D comparison via 28 interleaved trajectories (\texttt{tier2\_n24}: T1--T5 $R=2$ plus two new tasks—T6 $180^\circ$ rat-race hybrid and T7 wideband 2-section Wilkinson $2.60\text{--}4.40$\,GHz), yielding \textbf{$n=24$ matched pairs} (74 trajectories, 237 HFSS solves). Arm~D allows up to 2 free in-round preflight retries and injects compact post-HFSS \texttt{diagnose} and 2.5D Space-Mapping \texttt{calibrate} summaries while preserving identical 4-round HFSS budgets and optional tool selection:
+\begin{itemize}[leftmargin=1.1em,itemsep=1pt,topsep=2pt]
+  \item \textbf{50.0\% Pass@4 and positive median margin}: Across all $n=24$ matched pairs, \textbf{\texttt{Arm D v0.9.1}} reached \textbf{12/24 (50.0\%, [31.4, 68.6]\%)} Pass@4 vs.\ \textbf{7/24 (29.2\%, [14.9, 49.2]\%)} for Arm~A ($+20.8$\,pp; discordant pairs $D\text{-only}:A\text{-only} = \mathbf{6:1}$, exact McNemar $p=0.125$; Wilcoxon $W=113.0, p=0.6789$). Arm~D achieved the benchmark's only positive median worst-gate margin (\textbf{$+0.2013$} vs.\ $-0.3083$ in A, $-0.3088$ in \texttt{C\_v081}, and $-1.3529$ in \texttt{C\_v082}) and highest mean margin ($-1.1519$ vs.\ $-2.0538$ in A).
+  \item \textbf{Zero preflight blocks and strong DeepSeek lift}: Bounded free retries (10 across 24 trajs) eliminated preflight-blocked rounds completely ($14 \to \mathbf{0}$ in A vs.\ D) and cut empty/timeout rounds ($8\to 1$). On \texttt{DeepSeek-v4.1-Flash} ($n=12$), Arm~D went \textbf{4:0} in discordant pairs ($6/12 = 50.0\%$ vs.\ $2/12 = 16.7\%$, McNemar $p=0.125$), notably conquering both replicates of the bandpass $90^\circ$ coupler \texttt{T4\_ds} ($+0.2478$ and $+0.2013$, Figure~\ref{fig:tier2_showcase}) and 1-shot wideband Wilkinson \texttt{T7\_ds\_d091\_r1} ($+0.2355$), where all prior Arm~A and \texttt{v0.8.x} DeepSeek attempts failed.
+\end{itemize}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.98\linewidth]{figures/fig_tier2_evolution.pdf}
+  \caption{Tier-2 real-HFSS 2026.1 closed-loop benchmark across \textbf{74 trajectories} and \textbf{237 converged solves}. \textbf{(a)} Complete $n=24$ matched paired matrix comparing Arm~A (no tools) vs.\ Arm~D (\texttt{v0.9.1}, 2.5D+SM) across T1--T5 ($R=2$) and T6--T7 ($R=1$). \textbf{(b)} Pooled Pass@4 with 95\% Wilson CIs across all 5 arms (reaching 12/24 = 50.0\% on \texttt{D\_v091}; discordant $D:A=6:1$, DS $4:0$). \textbf{(c)} Preflight blocks ($14\to 0$), empty/timeout rounds ($8\to 1$), and median worst-gate margin ($-0.3083 \to +0.2013$).}
+  \label{fig:tier2_evolution}
+\end{figure*}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.99\linewidth]{figures/fig_tier2_showcase.pdf}
+  \caption{Verified Tier-2 HFSS 2026.1 showcase under \texttt{Arm D v0.9.1}: \texttt{T4\_ds\_d091} round~3 bandpass $90^\circ$ quadrature coupler (\texttt{t4\_ds\_d091\_r3c.aedt}, \texttt{native.s4p}, confirmed in 17 adaptive passes at $\Delta S = 0.00411 \le 0.01$; all prior Arm~A and \texttt{v0.8.x} DeepSeek attempts failed T4). \textbf{(a)} Full-band $2.0\text{--}7.0$\,GHz native Touchstone response showing $3.40\text{--}3.60$\,GHz passband ($S_{11} \le -17.01$\,dB, $|S_{41}| \le -19.24$\,dB) and $4.80\text{--}5.20$\,GHz stopband rejection ($|S_{21}| \le -25.63$\,dB, $|S_{31}| \le -26.02$\,dB). \textbf{(b)} Passband balance ($|P_2{:}P_3| \le 0.376$\,dB), excess loss ($\le 0.510$\,dB), and quadrature phase ($89.26^\circ\text{--}89.81^\circ$). \textbf{(c)} Single-layer $60\times 50$\,mm RO4350B filtering-branchline layout on the $0.1$\,mm grid.}
+  \label{fig:tier2_showcase}
+\end{figure*}
+
+\input{tables/tab_tier2_combined}
+
+\section{Outcome Taxonomy \& Agent Design Lessons}
+\label{sec:taxonomy}
+
+Following Rule~G5, Table~\ref{tab:taxonomy} indexes the distinct outcome, budget-accounting, and tool-event views recorded across Hard1212, Ablation v2, and H05/H06 without mixing unverified circuit figures into HFSS result cells. A trajectory without a unit pass need not contain an evaluable unit-level RF violation; measured threshold failures, terminal HOLDs, and solver-capability blocks are tracked on separate axes.
+
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.65cm}>{\raggedright\arraybackslash}p{1.45cm}>{\raggedright\arraybackslash}p{3.05cm}@{}}
+\toprule
+\textbf{Category} & \textbf{RF Failure?} & \textbf{Dataset Instances} \\
+\midrule
+Violated $\ge 1$ Touchstone threshold & Yes & 6/6 H05 rounds; 7/8 H06 rounds (repeated revisions across 4 trajectories) \\
+Hard1212 unit-gate outcome & Requires solve-level classification & 0/24 trajectories achieved a unit pass (22/24 solved a unit, 19/24 failed HFSS unit gates, 3/4 HOLDs after solves; accounting: 58 primary + 5 diag.\ = 63 unit solves) \\
+Solver capability block & No & 1 (\texttt{h03c\_sol}, \texttt{parametric\_hfss\_v4} wave-port $Z_{vi}$/modes) \\
+Autonomous HOLD & No & 4 (\texttt{h01a\_opus}, \texttt{h01c\_opus}, \texttt{h02a\_opus}, \texttt{h02c\_opus}) \\
+Model timeout & No & 0 initial-turn timeouts; 1 retry 600s timeout on \texttt{h01a\_opus} \\
+Empty model response & No & 1 (Ablation v2 \texttt{H04/opus/A}: 0 chars, empty G5 event) \\
+Diagnostic-only excess bridge solves & No (excluded from primary comp.) & 5 in H03 Opus (charged in 122 total; excluded from 58 primary units) \\
+Recoverable tool rejection & No & 1 (\texttt{H05\_opus\_B} r3 \texttt{RF\_INPUT\_\allowbreak OR\_\allowbreak EVIDENCE\_\allowbreak REJECTED}) \\
+1D/3D discrepancy & Governed by HFSS & \texttt{H05\_opus\_B} r3; qualitative divergence detailed in \S\ref{sec:h05} \\
+\bottomrule
+\end{tabular}
+\caption{Non-exclusive outcome taxonomy enforcing Rules~G2 and G5. Rows capture trajectory, round, accounting, and tool-event views; the 5 \texttt{diagnostic\_only} solves are counted in the 63-unit budget accounting row and excluded from the 58-unit primary comparison.}
+\label{tab:taxonomy}
+\end{table}
+
+Three operational lessons emerge for LLM agents in simulation-grounded RF engineering:
+\begin{itemize}[leftmargin=1.1em,itemsep=1pt,topsep=2pt]
+  \item \textbf{General, schema-documented interfaces drive unforced tool adoption.} Augmenting legacy fixed-catalog tools with three standalone \texttt{v0.7.2} geometry/precheck tools coincided with an autonomous uptake jump from 0/4 to 4/4 in Ablation v2 under zero-coercion prompts; consolidating read-only helpers into unified \texttt{rf\_design\_assist} (\texttt{v0.7.4}) sustained 3/4 uptake in Stage-1 and 2/2 trajectories in H05/H06 Group~B.
+  \item \textbf{Deterministic synthesis/preflight tools catch grid and syntax errors cheaply, not EM physics.} Device sizing in \texttt{spec\_ablation\_1212} Groups~B/C improved $0.1$\,mm grid compliance from 4/5 to 5/5 (without calling preflight), and microstrip/preflight helpers catch trace/port geometry errors prior to meshing, yet none substitute for 3D full-wave EM simulation on dispersive multi-band dividers (H05).
+  \item \textbf{Single-variable EM feedback loops work when constraints decouple cleanly.} On H06, once initial band topology and port order stabilized, incremental $0.1$\,mm single-parameter edits guided by Touchstone feedback moved \texttt{H06\_opus\_B} from 6/7 to an audited 7/7 pass.
+\end{itemize}
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+RFDesignBench provides an auditable, HFSS-grounded evaluation suite spanning 9 reference v4 devices, staged line/unit calibration, specification ablations, 24 Hard1212 trajectories, 12 Ablation~v2 probes, 14 H05/H06 probes, $N=162$ cross-family Tier-1 zero-coercion evaluations, and 74 real-HFSS Tier-2 closed-loop trajectories (237 solves, 0 cache hits). Across Tier-1, consolidated \texttt{rf\_design\_assist} drives 87.0\% voluntary adoption (vs.\ 55.6\% for legacy catalog tools, CMH $p=0.00024$). Across Tier-2, isolating and fixing a 10$\times$ Kirschning--Jansen dispersion unit error alongside 2.5D layout-circuit extraction, HFSS-calibrated Space Mapping, and bounded preflight retries (\texttt{v0.9.1}) raised matched $n=24$ Pass@4 from 7/24 (29.2\%) to \textbf{12/24 (50.0\%)} (discordant $6:1$, McNemar $p=0.125$; $4:0$ on DeepSeek), eliminated preflight-blocked rounds ($14\to 0$), and turned median worst-gate margin positive ($-0.3083\to +0.2013$), while confirming that full-wave EM simulation remains indispensable on tightly coupled dual-band dividers (T5).
+
+\section*{Limitations}
+\begin{enumerate}[leftmargin=1.1em,itemsep=1pt,topsep=2pt]
+  \item \textbf{Tier-2 sample power ($n=24$ matched pairs)}: Although expanding Arm~A and \texttt{Arm D v0.9.1} to $n=24$ matched pairs yielded a consistent $+20.8$\,pp Pass@4 gain ($12/24$ vs.\ $7/24$, discordant $6:1$), exact McNemar ($p=0.125$) and Wilcoxon ($p=0.679$) tests remain conservatively powered for binary pass-rate differences and multi-dB outlier variance; larger replicate budgets would narrow confidence intervals further.
+  \item \textbf{Upstream backend availability}: Codex backends (\texttt{gpt-6.2-sol}/\texttt{gpt-6.3-astra}) returned \texttt{HTTP 400 model\_not\_found} during Phase~II setup and are excluded from Tier-1/Tier-2, while \texttt{glm-5.3-flash} exhibited elevated empty/timeout failures in Tier-1 (excluded from Tier-2 per pre-registered selection).
+  \item \textbf{Cross-version boundary refinements}: In \texttt{v0.8.1}, \texttt{T3\_opus\_ap} round~1 hit a $0.04999999<0.05$\,mm binary floating-point preflight reject fixed in \texttt{v0.8.2}; in \texttt{Arm D v0.9.1}, bounded in-round preflight retries (2 free retries per round) were introduced specifically to test whether decoupling syntax recovery from HFSS solve budgets eliminates non-RF blocks without forcing tool calls.
+  \item \textbf{Persistent dual-band failure (T5)}: Even with 2.5D extraction and Space Mapping, all T5 dual-band 1:2 divider trajectories (0/10 across arms) failed HFSS gates, marking dual-band multi-section optimization as an open frontier.
+  \item \textbf{Unverified H03 capability rerun \& simulation-only scope}: All RF results derive from converged Ansys HFSS 2026.1 simulations ($\Delta S \le 0.02$ primary, $\Delta S \le 0.01$ confirmation) without PCB fabrication or VNA bench measurements, and \texttt{h03c\_sol}'s stripline wave-port block remains un-retested on \texttt{v0.7.4+}.
+\end{enumerate}
+
+\section*{Reproducibility and Artifact Availability}
+All experiments are backed by persisted JSON ledgers, HFSS \texttt{.aedt} projects, and native Touchstone files under \texttt{runs/rf\_agent/} in the project repository (snapshot \texttt{2026-12-15}, \texttt{v0.9.1}). Legacy Phase-I facts are archived in \texttt{preprint\_facts\_full.json}, and unified Phase-I+II disk-verified facts across all 162 Tier-1 cells and 74 Tier-2 trajectories are consolidated in \texttt{runs/\allowbreak rf\_agent/\allowbreak bench\_v080/\allowbreak preprint\_facts\_v091.json}, with SHA-256 digests in Appendices~\ref{app:artifacts}--\ref{app:tier2prov}.
+
+\bibliography{references}
+
+\appendix
+
+\section{Per-Round H05/H06 Artifact \& SHA-256 Index}
+\label{app:artifacts}
+All 14 closed-loop HFSS rounds in H06 (Table~\ref{tab:h06}) and H05 (Table~\ref{tab:h05}) are backed by persisted \texttt{.aedt} models and native Touchstone exports verified on disk (Table~\ref{tab:artifacts14}).
+\input{tables/tab_artifacts14}
+
+\section{Complete 24-Trajectory Hard1212 Ledger}
+\label{app:hard24}
+Table~\ref{tab:hard24} reconciles all 24 Hard1212 trajectories against \texttt{runs/\allowbreak rf\_agent/\allowbreak hard1212/\allowbreak evidence\_final.json} and \texttt{EXPERIMENT\_REPORT.md}.
+\input{tables/tab_hard24}
+
+\section{Nine-Device Non-Array HFSS 2026.1 Reference Library}
+\label{app:ref9}
+Table~\ref{tab:ref9} documents all nine reference devices solved under \texttt{runs/rf\_agent/dsh\_m4\_repro/}.
+\input{tables/tab_ref9}
+
+\section{\texttt{H06\_opus\_B} Round-4 Delivered Geometry}
+\label{app:h06geom}
+Table~\ref{tab:h06_geom} lists all 14 centerline microstrip trace segments defining the passing \texttt{H06\_opus\_B} round~4 quadrature coupler on the $0.1$\,mm manufacturing grid (Figure~\ref{fig:h06_evolution}).
+\input{tables/tab_h06_geom}
+
+\section{Tier-2 \texttt{line50} Gate \& Passing Artifact Provenance}
+\label{app:tier2prov}
+Table~\ref{tab:tier2_prov} records disk-verified SHA-256 digests and convergence telemetry for the shared RO4350B \texttt{line50} gate and all 27 passing Tier-2 trajectories across Arms~A, A+, \texttt{C\_v081}, \texttt{C\_v082}, and \texttt{D\_v091}.
+\input{tables/tab_tier2_provenance}
+
+\end{document}

@@ -1,0 +1,55 @@
+{
+  "schema": "rfdesignbench.agent_version.v1",
+  "version": "v0.4.1",
+  "timestamp": "2026-12-11T07:46:42.778922+00:00",
+  "title": "m2_diagnose joint-hint + Muntoni case_h rules + bottom-up staged workflow audit",
+  "summary": "Wired budget_aware_joint_hint into m2_diagnose, blended S11+AR scaling and under-split valley widening for case_h, added bottom-up antenna stages (antenna_unit -> antenna_unit_mod -> antenna_array), per-design design_changelog.jsonl/DESIGN_CHANGELOG.md, and rf_stage_workflow_audit.",
+  "evidence": "9-module pytest: 75 passed, 26 subtests passed in 10.26s; pending Step 5 HFSS case_h verification",
+  "files": [
+    {
+      "path": "rf_agent/m1_m4_tools.py",
+      "sha256": "8a407e0f4f51fde255e58adf9e92e0bc548300f7fe6fe23d6347439dc28594f1",
+      "bytes": 186963
+    },
+    {
+      "path": "rf_agent/m1_m4_closed_loop.py",
+      "sha256": "1ff4c9e8afb234b1096bda0c8b1200dfd2eee7f58bea573436136db63f2d6b23",
+      "bytes": 36178
+    },
+    {
+      "path": "rf_agent/staged_build.py",
+      "sha256": "34102fccbff955bb8e3b8bd06abaebe433a48729a6dfe714a66d4696f2e5d87d",
+      "bytes": 33690
+    },
+    {
+      "path": "rf_agent/capabilities.py",
+      "sha256": "a9a29b7d252aa0618bcbfc49b11d4928b0f3d8b3e091b44443e90ba277b79860",
+      "bytes": 155575
+    },
+    {
+      "path": "docs/staged_build.md",
+      "sha256": "5914b634a96479853f9514f81b94b2d213f6b3ef74d4f23fa161ae57b96002ab",
+      "bytes": 7478
+    },
+    {
+      "path": "AGENTS.md",
+      "sha256": "637167093602a141dac15ed81859059cc64ae15a8a6cda17e603bf913feb0e59",
+      "bytes": 6440
+    },
+    {
+      "path": "scripts/agent_version.py",
+      "sha256": "b03d209d839698d07984f5c80726ab8d44264c72c81d2bff0fa54e135bccd3b9",
+      "bytes": 9669
+    },
+    {
+      "path": "tests/test_m1_m4_tools.py",
+      "sha256": "5d9387f78e10318886def6d00fbdd846aa9b55ec8c5a71473d6a09461934214e",
+      "bytes": 61555
+    },
+    {
+      "path": "tests/test_agent_version_and_staged_audit.py",
+      "sha256": "d3ba614a22af7be181cc4670fab2975f9b1de36086a87880d3233e831cb9a281",
+      "bytes": 7359
+    }
+  ]
+}

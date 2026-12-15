@@ -1,0 +1,378 @@
+{
+  "id": "dual35-method-center-tier-switch",
+  "layer": "L2",
+  "kind": "method",
+  "status": "published",
+  "title": "中心选定高档码后的带内切档相位与功率",
+  "tags": "双电桥 保相调幅 切档相位 固定码表 首末码 功率比 中心校准 跨频复核",
+  "summary": "在三套已求解五档码表上，按低档中心相位选定一个高档状态。复核其他频点的切档相位、两端功率与高档码复用。",
+  "source": "runs/rf_agent/dual-hybrid-35/center_tier/calibration.json",
+  "locator": "三套历史五档双电桥的已求解低高档、HFSS 原始复数矩阵与导出的两端口数据",
+  "details": {
+    "topic": "passive_rf",
+    "scope": "固定实际端口与功率档。任意相位码只用于单对端点诊断；重复高档码与相位绕圈需要整张有序表另验。",
+    "principle": "用高低档复数 S21 比值的主值相角判断切档变化，并同时比较两态输出对入射功率比。",
+    "initialize": "只用中心频率在已实测高档状态中选码，固定以后在全带验证，保留同码对照。",
+    "geometry": "在同一版图和参考面内对照每个偏压态的端口和接触面积，检查原生工程与求解时的读回。",
+    "validation": "逐文件核对工程、收敛、参考阻抗、复数矩阵与 S2P。只有参与比较的各态都存有矩阵时，该频点才可标为共同求解点。",
+    "repair": "保留中心改善而带边恶化的实例；若不同低档码选中同一高档码，保持完整码表的有序约束并复验相邻步进。",
+    "files": [
+      "runs/rf_agent/dual-hybrid-35/align_p0_c000/align_p0_c000.aedtresults/align_p0_c000.asol",
+      "runs/rf_agent/dual-hybrid-35/align_p0_c000/align_p0_c000.aedtresults/align_p0_c000.results/DV98_SOL101_M0_V0.sd",
+      "runs/rf_agent/dual-hybrid-35/align_p0_c127/align_p0_c127.aedtresults/align_p0_c127.asol",
+      "runs/rf_agent/dual-hybrid-35/align_p0_c127/align_p0_c127.aedtresults/align_p0_c127.results/DV98_SOL101_M0_V0.sd",
+      "runs/rf_agent/dual-hybrid-35/align_p4_c127/align_p4_c127.aedtresults/align_p4_c127.asol",
+      "runs/rf_agent/dual-hybrid-35/align_p4_c127/align_p4_c127.aedtresults/align_p4_c127.results/DV98_SOL101_M0_V0.sd",
+      "runs/rf_agent/dual-hybrid-35/cal_p0_c000/cal_p0_c000.aedtresults/cal_p0_c000.asol",
+      "runs/rf_agent/dual-hybrid-35/cal_p0_c000/cal_p0_c000.aedtresults/cal_p0_c000.results/DV98_SOL101_M0_V0.sd",
+      "runs/rf_agent/dual-hybrid-35/cal_p0_c016/cal_p0_c016.aedtresults/cal_p0_c016.asol",
+      "runs/rf_agent/dual-hybrid-35/cal_p0_c016/cal_p0_c016.aedtresults/cal_p0_c016.results/DV98_SOL101_M0_V0.sd",
+      "runs/rf_agent/dual-hybrid-35/cal_p0_c032/cal_p0_c032.aedtresults/cal_p0_c032.asol",
+      "runs/rf_agent/dual-hybrid-35/cal_p0_c032/cal_p0_c032.aedtresults/cal_p0_c032.results/DV98_SOL101_M0_V0.sd",
+      "runs/rf_agent/dual-hybrid-35/cal_p0_c048/cal_p0_c048.aedtresults/cal_p0_c048.asol",
+      "runs/rf_agent/dual-hybrid-35/cal_p0_c048/cal_p0_c048.aedtresults/cal_p0_c048.results/DV98_SOL101_M0_V0.sd",
+      "runs/rf_agent/dual-hybrid-35/cal_p0_c064/cal_p0_c064.aedtresults/cal_p0_c064.asol",
+      "runs/rf_agent/dual-hybrid-35/cal_p0_c064/cal_p0_c064.aedtresults/cal_p0_c064.results/DV98_SOL101_M0_V0.sd",
+      "runs/rf_agent/dual-hybrid-35/cal_p0_c080/cal_p0_c080.aedtresults/cal_p0_c080.asol",
+      "runs/rf_agent/dual-hybrid-35/cal_p0_c080/cal_p0_c080.aedtresults/cal_p0_c080.results/DV98_SOL101_M0_V0.sd",
+      "runs/rf_agent/dual-hybrid-35/cal_p0_c096/cal_p0_c096.aedtresults/cal_p0_c096.asol",
+      "runs/rf_agent/dual-hybrid-35/cal_p0_c096/cal_p0_c096.aedtresults/cal_p0_c096.results/DV98_SOL101_M0_V0.sd",
+      "runs/rf_agent/dual-hybrid-35/cal_p0_c112/cal_p0_c112.aedtresults/cal_p0_c112.asol",
+      "runs/rf_agent/dual-hybrid-35/cal_p0_c112/cal_p0_c112.aedtresults/cal_p0_c112.results/DV98_SOL101_M0_V0.sd",
+      "runs/rf_agent/dual-hybrid-35/cal_p0_c127/cal_p0_c127.aedtresults/cal_p0_c127.asol",
+      "runs/rf_agent/dual-hybrid-35/cal_p0_c127/cal_p0_c127.aedtresults/cal_p0_c127.results/DV98_SOL101_M0_V0.sd",
+      "runs/rf_agent/dual-hybrid-35/cal_p4_c000/cal_p4_c000.aedtresults/cal_p4_c000.asol",
+      "runs/rf_agent/dual-hybrid-35/cal_p4_c000/cal_p4_c000.aedtresults/cal_p4_c000.results/DV98_SOL101_M0_V0.sd",
+      "runs/rf_agent/dual-hybrid-35/cal_p4_c016/cal_p4_c016.aedtresults/cal_p4_c016.asol",
+      "runs/rf_agent/dual-hybrid-35/cal_p4_c016/cal_p4_c016.aedtresults/cal_p4_c016.results/DV98_SOL101_M0_V0.sd",
+      "runs/rf_agent/dual-hybrid-35/cal_p4_c032/cal_p4_c032.aedtresults/cal_p4_c032.asol",
+      "runs/rf_agent/dual-hybrid-35/cal_p4_c032/cal_p4_c032.aedtresults/cal_p4_c032.results/DV98_SOL101_M0_V0.sd",
+      "runs/rf_agent/dual-hybrid-35/cal_p4_c048/cal_p4_c048.aedtresults/cal_p4_c048.asol",
+      "runs/rf_agent/dual-hybrid-35/cal_p4_c048/cal_p4_c048.aedtresults/cal_p4_c048.results/DV98_SOL101_M0_V0.sd",
+      "runs/rf_agent/dual-hybrid-35/cal_p4_c064/cal_p4_c064.aedtresults/cal_p4_c064.asol",
+      "runs/rf_agent/dual-hybrid-35/cal_p4_c064/cal_p4_c064.aedtresults/cal_p4_c064.results/DV98_SOL101_M0_V0.sd",
+      "runs/rf_agent/dual-hybrid-35/cal_p4_c080/cal_p4_c080.aedtresults/cal_p4_c080.asol",
+      "runs/rf_agent/dual-hybrid-35/cal_p4_c080/cal_p4_c080.aedtresults/cal_p4_c080.results/DV98_SOL101_M0_V0.sd",
+      "runs/rf_agent/dual-hybrid-35/cal_p4_c096/cal_p4_c096.aedtresults/cal_p4_c096.asol",
+      "runs/rf_agent/dual-hybrid-35/cal_p4_c096/cal_p4_c096.aedtresults/cal_p4_c096.results/DV98_SOL101_M0_V0.sd",
+      "runs/rf_agent/dual-hybrid-35/cal_p4_c112/cal_p4_c112.aedtresults/cal_p4_c112.asol",
+      "runs/rf_agent/dual-hybrid-35/cal_p4_c112/cal_p4_c112.aedtresults/cal_p4_c112.results/DV98_SOL101_M0_V0.sd",
+      "runs/rf_agent/dual-hybrid-35/cal_p4_c127/cal_p4_c127.aedtresults/cal_p4_c127.asol",
+      "runs/rf_agent/dual-hybrid-35/cal_p4_c127/cal_p4_c127.aedtresults/cal_p4_c127.results/DV98_SOL101_M0_V0.sd",
+      "runs/rf_agent/dual-hybrid-35/res_p0_c000/res_p0_c000.aedtresults/res_p0_c000.asol",
+      "runs/rf_agent/dual-hybrid-35/res_p0_c000/res_p0_c000.aedtresults/res_p0_c000.results/DV98_SOL101_M0_V0.sd",
+      "runs/rf_agent/dual-hybrid-35/res_p0_c016/res_p0_c016.aedtresults/res_p0_c016.asol",
+      "runs/rf_agent/dual-hybrid-35/res_p0_c016/res_p0_c016.aedtresults/res_p0_c016.results/DV98_SOL101_M0_V0.sd",
+      "runs/rf_agent/dual-hybrid-35/res_p0_c032/res_p0_c032.aedtresults/res_p0_c032.asol",
+      "runs/rf_agent/dual-hybrid-35/res_p0_c032/res_p0_c032.aedtresults/res_p0_c032.results/DV98_SOL101_M0_V0.sd",
+      "runs/rf_agent/dual-hybrid-35/res_p0_c048/res_p0_c048.aedtresults/res_p0_c048.asol",
+      "runs/rf_agent/dual-hybrid-35/res_p0_c048/res_p0_c048.aedtresults/res_p0_c048.results/DV98_SOL101_M0_V0.sd",
+      "runs/rf_agent/dual-hybrid-35/res_p0_c064/res_p0_c064.aedtresults/res_p0_c064.asol",
+      "runs/rf_agent/dual-hybrid-35/res_p0_c064/res_p0_c064.aedtresults/res_p0_c064.results/DV98_SOL101_M0_V0.sd",
+      "runs/rf_agent/dual-hybrid-35/res_p0_c080/res_p0_c080.aedtresults/res_p0_c080.asol",
+      "runs/rf_agent/dual-hybrid-35/res_p0_c080/res_p0_c080.aedtresults/res_p0_c080.results/DV98_SOL101_M0_V0.sd",
+      "runs/rf_agent/dual-hybrid-35/res_p0_c096/res_p0_c096.aedtresults/res_p0_c096.asol",
+      "runs/rf_agent/dual-hybrid-35/res_p0_c096/res_p0_c096.aedtresults/res_p0_c096.results/DV98_SOL101_M0_V0.sd",
+      "runs/rf_agent/dual-hybrid-35/res_p0_c112/res_p0_c112.aedtresults/res_p0_c112.asol",
+      "runs/rf_agent/dual-hybrid-35/res_p0_c112/res_p0_c112.aedtresults/res_p0_c112.results/DV98_SOL101_M0_V0.sd",
+      "runs/rf_agent/dual-hybrid-35/res_p0_c127/res_p0_c127.aedtresults/res_p0_c127.asol",
+      "runs/rf_agent/dual-hybrid-35/res_p0_c127/res_p0_c127.aedtresults/res_p0_c127.results/DV98_SOL101_M0_V0.sd",
+      "runs/rf_agent/dual-hybrid-35/res_p4_c000/res_p4_c000.aedtresults/res_p4_c000.asol",
+      "runs/rf_agent/dual-hybrid-35/res_p4_c000/res_p4_c000.aedtresults/res_p4_c000.results/DV98_SOL101_M0_V0.sd",
+      "runs/rf_agent/dual-hybrid-35/res_p4_c016/res_p4_c016.aedtresults/res_p4_c016.asol",
+      "runs/rf_agent/dual-hybrid-35/res_p4_c016/res_p4_c016.aedtresults/res_p4_c016.results/DV98_SOL101_M0_V0.sd",
+      "runs/rf_agent/dual-hybrid-35/res_p4_c032/res_p4_c032.aedtresults/res_p4_c032.asol",
+      "runs/rf_agent/dual-hybrid-35/res_p4_c032/res_p4_c032.aedtresults/res_p4_c032.results/DV98_SOL101_M0_V0.sd",
+      "runs/rf_agent/dual-hybrid-35/res_p4_c048/res_p4_c048.aedtresults/res_p4_c048.asol",
+      "runs/rf_agent/dual-hybrid-35/res_p4_c048/res_p4_c048.aedtresults/res_p4_c048.results/DV98_SOL101_M0_V0.sd",
+      "runs/rf_agent/dual-hybrid-35/res_p4_c064/res_p4_c064.aedtresults/res_p4_c064.asol",
+      "runs/rf_agent/dual-hybrid-35/res_p4_c064/res_p4_c064.aedtresults/res_p4_c064.results/DV98_SOL101_M0_V0.sd",
+      "runs/rf_agent/dual-hybrid-35/res_p4_c080/res_p4_c080.aedtresults/res_p4_c080.asol",
+      "runs/rf_agent/dual-hybrid-35/res_p4_c080/res_p4_c080.aedtresults/res_p4_c080.results/DV98_SOL101_M0_V0.sd",
+      "runs/rf_agent/dual-hybrid-35/res_p4_c096/res_p4_c096.aedtresults/res_p4_c096.asol",
+      "runs/rf_agent/dual-hybrid-35/res_p4_c096/res_p4_c096.aedtresults/res_p4_c096.results/DV98_SOL101_M0_V0.sd",
+      "runs/rf_agent/dual-hybrid-35/res_p4_c112/res_p4_c112.aedtresults/res_p4_c112.asol",
+      "runs/rf_agent/dual-hybrid-35/res_p4_c112/res_p4_c112.aedtresults/res_p4_c112.results/DV98_SOL101_M0_V0.sd",
+      "runs/rf_agent/dual-hybrid-35/res_p4_c127/res_p4_c127.aedtresults/res_p4_c127.asol",
+      "runs/rf_agent/dual-hybrid-35/res_p4_c127/res_p4_c127.aedtresults/res_p4_c127.results/DV98_SOL101_M0_V0.sd"
+    ],
+    "cases": {
+      "dual35-series-resonant": {
+        "res_p0_c000": {
+          "index": "runs/rf_agent/dual-hybrid-35/res_p0_c000/res_p0_c000.aedtresults/res_p0_c000.asol",
+          "matrix": "runs/rf_agent/dual-hybrid-35/res_p0_c000/res_p0_c000.aedtresults/res_p0_c000.results/DV98_SOL101_M0_V0.sd",
+          "sweep": "Sweep1"
+        },
+        "res_p0_c016": {
+          "index": "runs/rf_agent/dual-hybrid-35/res_p0_c016/res_p0_c016.aedtresults/res_p0_c016.asol",
+          "matrix": "runs/rf_agent/dual-hybrid-35/res_p0_c016/res_p0_c016.aedtresults/res_p0_c016.results/DV98_SOL101_M0_V0.sd",
+          "sweep": "Sweep1"
+        },
+        "res_p0_c032": {
+          "index": "runs/rf_agent/dual-hybrid-35/res_p0_c032/res_p0_c032.aedtresults/res_p0_c032.asol",
+          "matrix": "runs/rf_agent/dual-hybrid-35/res_p0_c032/res_p0_c032.aedtresults/res_p0_c032.results/DV98_SOL101_M0_V0.sd",
+          "sweep": "Sweep1"
+        },
+        "res_p0_c048": {
+          "index": "runs/rf_agent/dual-hybrid-35/res_p0_c048/res_p0_c048.aedtresults/res_p0_c048.asol",
+          "matrix": "runs/rf_agent/dual-hybrid-35/res_p0_c048/res_p0_c048.aedtresults/res_p0_c048.results/DV98_SOL101_M0_V0.sd",
+          "sweep": "Sweep1"
+        },
+        "res_p0_c064": {
+          "index": "runs/rf_agent/dual-hybrid-35/res_p0_c064/res_p0_c064.aedtresults/res_p0_c064.asol",
+          "matrix": "runs/rf_agent/dual-hybrid-35/res_p0_c064/res_p0_c064.aedtresults/res_p0_c064.results/DV98_SOL101_M0_V0.sd",
+          "sweep": "Sweep1"
+        },
+        "res_p0_c080": {
+          "index": "runs/rf_agent/dual-hybrid-35/res_p0_c080/res_p0_c080.aedtresults/res_p0_c080.asol",
+          "matrix": "runs/rf_agent/dual-hybrid-35/res_p0_c080/res_p0_c080.aedtresults/res_p0_c080.results/DV98_SOL101_M0_V0.sd",
+          "sweep": "Sweep1"
+        },
+        "res_p0_c096": {
+          "index": "runs/rf_agent/dual-hybrid-35/res_p0_c096/res_p0_c096.aedtresults/res_p0_c096.asol",
+          "matrix": "runs/rf_agent/dual-hybrid-35/res_p0_c096/res_p0_c096.aedtresults/res_p0_c096.results/DV98_SOL101_M0_V0.sd",
+          "sweep": "Sweep1"
+        },
+        "res_p0_c112": {
+          "index": "runs/rf_agent/dual-hybrid-35/res_p0_c112/res_p0_c112.aedtresults/res_p0_c112.asol",
+          "matrix": "runs/rf_agent/dual-hybrid-35/res_p0_c112/res_p0_c112.aedtresults/res_p0_c112.results/DV98_SOL101_M0_V0.sd",
+          "sweep": "Sweep1"
+        },
+        "res_p0_c127": {
+          "index": "runs/rf_agent/dual-hybrid-35/res_p0_c127/res_p0_c127.aedtresults/res_p0_c127.asol",
+          "matrix": "runs/rf_agent/dual-hybrid-35/res_p0_c127/res_p0_c127.aedtresults/res_p0_c127.results/DV98_SOL101_M0_V0.sd",
+          "sweep": "Sweep1"
+        },
+        "res_p4_c000": {
+          "index": "runs/rf_agent/dual-hybrid-35/res_p4_c000/res_p4_c000.aedtresults/res_p4_c000.asol",
+          "matrix": "runs/rf_agent/dual-hybrid-35/res_p4_c000/res_p4_c000.aedtresults/res_p4_c000.results/DV98_SOL101_M0_V0.sd",
+          "sweep": "Sweep1"
+        },
+        "res_p4_c016": {
+          "index": "runs/rf_agent/dual-hybrid-35/res_p4_c016/res_p4_c016.aedtresults/res_p4_c016.asol",
+          "matrix": "runs/rf_agent/dual-hybrid-35/res_p4_c016/res_p4_c016.aedtresults/res_p4_c016.results/DV98_SOL101_M0_V0.sd",
+          "sweep": "Sweep1"
+        },
+        "res_p4_c032": {
+          "index": "runs/rf_agent/dual-hybrid-35/res_p4_c032/res_p4_c032.aedtresults/res_p4_c032.asol",
+          "matrix": "runs/rf_agent/dual-hybrid-35/res_p4_c032/res_p4_c032.aedtresults/res_p4_c032.results/DV98_SOL101_M0_V0.sd",
+          "sweep": "Sweep1"
+        },
+        "res_p4_c048": {
+          "index": "runs/rf_agent/dual-hybrid-35/res_p4_c048/res_p4_c048.aedtresults/res_p4_c048.asol",
+          "matrix": "runs/rf_agent/dual-hybrid-35/res_p4_c048/res_p4_c048.aedtresults/res_p4_c048.results/DV98_SOL101_M0_V0.sd",
+          "sweep": "Sweep1"
+        },
+        "res_p4_c064": {
+          "index": "runs/rf_agent/dual-hybrid-35/res_p4_c064/res_p4_c064.aedtresults/res_p4_c064.asol",
+          "matrix": "runs/rf_agent/dual-hybrid-35/res_p4_c064/res_p4_c064.aedtresults/res_p4_c064.results/DV98_SOL101_M0_V0.sd",
+          "sweep": "Sweep1"
+        },
+        "res_p4_c080": {
+          "index": "runs/rf_agent/dual-hybrid-35/res_p4_c080/res_p4_c080.aedtresults/res_p4_c080.asol",
+          "matrix": "runs/rf_agent/dual-hybrid-35/res_p4_c080/res_p4_c080.aedtresults/res_p4_c080.results/DV98_SOL101_M0_V0.sd",
+          "sweep": "Sweep1"
+        },
+        "res_p4_c096": {
+          "index": "runs/rf_agent/dual-hybrid-35/res_p4_c096/res_p4_c096.aedtresults/res_p4_c096.asol",
+          "matrix": "runs/rf_agent/dual-hybrid-35/res_p4_c096/res_p4_c096.aedtresults/res_p4_c096.results/DV98_SOL101_M0_V0.sd",
+          "sweep": "Sweep1"
+        },
+        "res_p4_c112": {
+          "index": "runs/rf_agent/dual-hybrid-35/res_p4_c112/res_p4_c112.aedtresults/res_p4_c112.asol",
+          "matrix": "runs/rf_agent/dual-hybrid-35/res_p4_c112/res_p4_c112.aedtresults/res_p4_c112.results/DV98_SOL101_M0_V0.sd",
+          "sweep": "Sweep1"
+        },
+        "res_p4_c127": {
+          "index": "runs/rf_agent/dual-hybrid-35/res_p4_c127/res_p4_c127.aedtresults/res_p4_c127.asol",
+          "matrix": "runs/rf_agent/dual-hybrid-35/res_p4_c127/res_p4_c127.aedtresults/res_p4_c127.results/DV98_SOL101_M0_V0.sd",
+          "sweep": "Sweep1"
+        }
+      },
+      "dual35-series-compensated": {
+        "cal_p0_c000": {
+          "index": "runs/rf_agent/dual-hybrid-35/cal_p0_c000/cal_p0_c000.aedtresults/cal_p0_c000.asol",
+          "matrix": "runs/rf_agent/dual-hybrid-35/cal_p0_c000/cal_p0_c000.aedtresults/cal_p0_c000.results/DV98_SOL101_M0_V0.sd",
+          "sweep": "Sweep1"
+        },
+        "cal_p4_c000": {
+          "index": "runs/rf_agent/dual-hybrid-35/cal_p4_c000/cal_p4_c000.aedtresults/cal_p4_c000.asol",
+          "matrix": "runs/rf_agent/dual-hybrid-35/cal_p4_c000/cal_p4_c000.aedtresults/cal_p4_c000.results/DV98_SOL101_M0_V0.sd",
+          "sweep": "Sweep1"
+        },
+        "cal_p0_c127": {
+          "index": "runs/rf_agent/dual-hybrid-35/cal_p0_c127/cal_p0_c127.aedtresults/cal_p0_c127.asol",
+          "matrix": "runs/rf_agent/dual-hybrid-35/cal_p0_c127/cal_p0_c127.aedtresults/cal_p0_c127.results/DV98_SOL101_M0_V0.sd",
+          "sweep": "Sweep1"
+        },
+        "cal_p4_c127": {
+          "index": "runs/rf_agent/dual-hybrid-35/cal_p4_c127/cal_p4_c127.aedtresults/cal_p4_c127.asol",
+          "matrix": "runs/rf_agent/dual-hybrid-35/cal_p4_c127/cal_p4_c127.aedtresults/cal_p4_c127.results/DV98_SOL101_M0_V0.sd",
+          "sweep": "Sweep1"
+        },
+        "cal_p0_c064": {
+          "index": "runs/rf_agent/dual-hybrid-35/cal_p0_c064/cal_p0_c064.aedtresults/cal_p0_c064.asol",
+          "matrix": "runs/rf_agent/dual-hybrid-35/cal_p0_c064/cal_p0_c064.aedtresults/cal_p0_c064.results/DV98_SOL101_M0_V0.sd",
+          "sweep": "Sweep1"
+        },
+        "cal_p4_c064": {
+          "index": "runs/rf_agent/dual-hybrid-35/cal_p4_c064/cal_p4_c064.aedtresults/cal_p4_c064.asol",
+          "matrix": "runs/rf_agent/dual-hybrid-35/cal_p4_c064/cal_p4_c064.aedtresults/cal_p4_c064.results/DV98_SOL101_M0_V0.sd",
+          "sweep": "Sweep1"
+        },
+        "cal_p0_c032": {
+          "index": "runs/rf_agent/dual-hybrid-35/cal_p0_c032/cal_p0_c032.aedtresults/cal_p0_c032.asol",
+          "matrix": "runs/rf_agent/dual-hybrid-35/cal_p0_c032/cal_p0_c032.aedtresults/cal_p0_c032.results/DV98_SOL101_M0_V0.sd",
+          "sweep": "Sweep1"
+        },
+        "cal_p4_c032": {
+          "index": "runs/rf_agent/dual-hybrid-35/cal_p4_c032/cal_p4_c032.aedtresults/cal_p4_c032.asol",
+          "matrix": "runs/rf_agent/dual-hybrid-35/cal_p4_c032/cal_p4_c032.aedtresults/cal_p4_c032.results/DV98_SOL101_M0_V0.sd",
+          "sweep": "Sweep1"
+        },
+        "cal_p0_c096": {
+          "index": "runs/rf_agent/dual-hybrid-35/cal_p0_c096/cal_p0_c096.aedtresults/cal_p0_c096.asol",
+          "matrix": "runs/rf_agent/dual-hybrid-35/cal_p0_c096/cal_p0_c096.aedtresults/cal_p0_c096.results/DV98_SOL101_M0_V0.sd",
+          "sweep": "Sweep1"
+        },
+        "cal_p4_c096": {
+          "index": "runs/rf_agent/dual-hybrid-35/cal_p4_c096/cal_p4_c096.aedtresults/cal_p4_c096.asol",
+          "matrix": "runs/rf_agent/dual-hybrid-35/cal_p4_c096/cal_p4_c096.aedtresults/cal_p4_c096.results/DV98_SOL101_M0_V0.sd",
+          "sweep": "Sweep1"
+        },
+        "cal_p0_c016": {
+          "index": "runs/rf_agent/dual-hybrid-35/cal_p0_c016/cal_p0_c016.aedtresults/cal_p0_c016.asol",
+          "matrix": "runs/rf_agent/dual-hybrid-35/cal_p0_c016/cal_p0_c016.aedtresults/cal_p0_c016.results/DV98_SOL101_M0_V0.sd",
+          "sweep": "Sweep1"
+        },
+        "cal_p4_c016": {
+          "index": "runs/rf_agent/dual-hybrid-35/cal_p4_c016/cal_p4_c016.aedtresults/cal_p4_c016.asol",
+          "matrix": "runs/rf_agent/dual-hybrid-35/cal_p4_c016/cal_p4_c016.aedtresults/cal_p4_c016.results/DV98_SOL101_M0_V0.sd",
+          "sweep": "Sweep1"
+        },
+        "cal_p0_c048": {
+          "index": "runs/rf_agent/dual-hybrid-35/cal_p0_c048/cal_p0_c048.aedtresults/cal_p0_c048.asol",
+          "matrix": "runs/rf_agent/dual-hybrid-35/cal_p0_c048/cal_p0_c048.aedtresults/cal_p0_c048.results/DV98_SOL101_M0_V0.sd",
+          "sweep": "Sweep1"
+        },
+        "cal_p4_c048": {
+          "index": "runs/rf_agent/dual-hybrid-35/cal_p4_c048/cal_p4_c048.aedtresults/cal_p4_c048.asol",
+          "matrix": "runs/rf_agent/dual-hybrid-35/cal_p4_c048/cal_p4_c048.aedtresults/cal_p4_c048.results/DV98_SOL101_M0_V0.sd",
+          "sweep": "Sweep1"
+        },
+        "cal_p0_c080": {
+          "index": "runs/rf_agent/dual-hybrid-35/cal_p0_c080/cal_p0_c080.aedtresults/cal_p0_c080.asol",
+          "matrix": "runs/rf_agent/dual-hybrid-35/cal_p0_c080/cal_p0_c080.aedtresults/cal_p0_c080.results/DV98_SOL101_M0_V0.sd",
+          "sweep": "Sweep1"
+        },
+        "cal_p4_c080": {
+          "index": "runs/rf_agent/dual-hybrid-35/cal_p4_c080/cal_p4_c080.aedtresults/cal_p4_c080.asol",
+          "matrix": "runs/rf_agent/dual-hybrid-35/cal_p4_c080/cal_p4_c080.aedtresults/cal_p4_c080.results/DV98_SOL101_M0_V0.sd",
+          "sweep": "Sweep1"
+        },
+        "cal_p0_c112": {
+          "index": "runs/rf_agent/dual-hybrid-35/cal_p0_c112/cal_p0_c112.aedtresults/cal_p0_c112.asol",
+          "matrix": "runs/rf_agent/dual-hybrid-35/cal_p0_c112/cal_p0_c112.aedtresults/cal_p0_c112.results/DV98_SOL101_M0_V0.sd",
+          "sweep": "Sweep1"
+        },
+        "cal_p4_c112": {
+          "index": "runs/rf_agent/dual-hybrid-35/cal_p4_c112/cal_p4_c112.aedtresults/cal_p4_c112.asol",
+          "matrix": "runs/rf_agent/dual-hybrid-35/cal_p4_c112/cal_p4_c112.aedtresults/cal_p4_c112.results/DV98_SOL101_M0_V0.sd",
+          "sweep": "Sweep1"
+        }
+      },
+      "dual35-series-aligned": {
+        "align_p0_c000": {
+          "index": "runs/rf_agent/dual-hybrid-35/align_p0_c000/align_p0_c000.aedtresults/align_p0_c000.asol",
+          "matrix": "runs/rf_agent/dual-hybrid-35/align_p0_c000/align_p0_c000.aedtresults/align_p0_c000.results/DV98_SOL101_M0_V0.sd",
+          "sweep": "Sweep1"
+        },
+        "align_p0_c127": {
+          "index": "runs/rf_agent/dual-hybrid-35/align_p0_c127/align_p0_c127.aedtresults/align_p0_c127.asol",
+          "matrix": "runs/rf_agent/dual-hybrid-35/align_p0_c127/align_p0_c127.aedtresults/align_p0_c127.results/DV98_SOL101_M0_V0.sd",
+          "sweep": "Sweep1"
+        },
+        "align_p4_c127": {
+          "index": "runs/rf_agent/dual-hybrid-35/align_p4_c127/align_p4_c127.aedtresults/align_p4_c127.asol",
+          "matrix": "runs/rf_agent/dual-hybrid-35/align_p4_c127/align_p4_c127.aedtresults/align_p4_c127.results/DV98_SOL101_M0_V0.sd",
+          "sweep": "Sweep1"
+        },
+        "cal_p0_c016": {
+          "index": "runs/rf_agent/dual-hybrid-35/cal_p0_c016/cal_p0_c016.aedtresults/cal_p0_c016.asol",
+          "matrix": "runs/rf_agent/dual-hybrid-35/cal_p0_c016/cal_p0_c016.aedtresults/cal_p0_c016.results/DV98_SOL101_M0_V0.sd",
+          "sweep": "Sweep1"
+        },
+        "cal_p0_c032": {
+          "index": "runs/rf_agent/dual-hybrid-35/cal_p0_c032/cal_p0_c032.aedtresults/cal_p0_c032.asol",
+          "matrix": "runs/rf_agent/dual-hybrid-35/cal_p0_c032/cal_p0_c032.aedtresults/cal_p0_c032.results/DV98_SOL101_M0_V0.sd",
+          "sweep": "Sweep1"
+        },
+        "cal_p0_c048": {
+          "index": "runs/rf_agent/dual-hybrid-35/cal_p0_c048/cal_p0_c048.aedtresults/cal_p0_c048.asol",
+          "matrix": "runs/rf_agent/dual-hybrid-35/cal_p0_c048/cal_p0_c048.aedtresults/cal_p0_c048.results/DV98_SOL101_M0_V0.sd",
+          "sweep": "Sweep1"
+        },
+        "cal_p0_c064": {
+          "index": "runs/rf_agent/dual-hybrid-35/cal_p0_c064/cal_p0_c064.aedtresults/cal_p0_c064.asol",
+          "matrix": "runs/rf_agent/dual-hybrid-35/cal_p0_c064/cal_p0_c064.aedtresults/cal_p0_c064.results/DV98_SOL101_M0_V0.sd",
+          "sweep": "Sweep1"
+        },
+        "cal_p0_c080": {
+          "index": "runs/rf_agent/dual-hybrid-35/cal_p0_c080/cal_p0_c080.aedtresults/cal_p0_c080.asol",
+          "matrix": "runs/rf_agent/dual-hybrid-35/cal_p0_c080/cal_p0_c080.aedtresults/cal_p0_c080.results/DV98_SOL101_M0_V0.sd",
+          "sweep": "Sweep1"
+        },
+        "cal_p0_c096": {
+          "index": "runs/rf_agent/dual-hybrid-35/cal_p0_c096/cal_p0_c096.aedtresults/cal_p0_c096.asol",
+          "matrix": "runs/rf_agent/dual-hybrid-35/cal_p0_c096/cal_p0_c096.aedtresults/cal_p0_c096.results/DV98_SOL101_M0_V0.sd",
+          "sweep": "Sweep1"
+        },
+        "cal_p0_c112": {
+          "index": "runs/rf_agent/dual-hybrid-35/cal_p0_c112/cal_p0_c112.aedtresults/cal_p0_c112.asol",
+          "matrix": "runs/rf_agent/dual-hybrid-35/cal_p0_c112/cal_p0_c112.aedtresults/cal_p0_c112.results/DV98_SOL101_M0_V0.sd",
+          "sweep": "Sweep1"
+        },
+        "cal_p4_c000": {
+          "index": "runs/rf_agent/dual-hybrid-35/cal_p4_c000/cal_p4_c000.aedtresults/cal_p4_c000.asol",
+          "matrix": "runs/rf_agent/dual-hybrid-35/cal_p4_c000/cal_p4_c000.aedtresults/cal_p4_c000.results/DV98_SOL101_M0_V0.sd",
+          "sweep": "Sweep1"
+        },
+        "cal_p4_c016": {
+          "index": "runs/rf_agent/dual-hybrid-35/cal_p4_c016/cal_p4_c016.aedtresults/cal_p4_c016.asol",
+          "matrix": "runs/rf_agent/dual-hybrid-35/cal_p4_c016/cal_p4_c016.aedtresults/cal_p4_c016.results/DV98_SOL101_M0_V0.sd",
+          "sweep": "Sweep1"
+        },
+        "cal_p4_c032": {
+          "index": "runs/rf_agent/dual-hybrid-35/cal_p4_c032/cal_p4_c032.aedtresults/cal_p4_c032.asol",
+          "matrix": "runs/rf_agent/dual-hybrid-35/cal_p4_c032/cal_p4_c032.aedtresults/cal_p4_c032.results/DV98_SOL101_M0_V0.sd",
+          "sweep": "Sweep1"
+        },
+        "cal_p4_c048": {
+          "index": "runs/rf_agent/dual-hybrid-35/cal_p4_c048/cal_p4_c048.aedtresults/cal_p4_c048.asol",
+          "matrix": "runs/rf_agent/dual-hybrid-35/cal_p4_c048/cal_p4_c048.aedtresults/cal_p4_c048.results/DV98_SOL101_M0_V0.sd",
+          "sweep": "Sweep1"
+        },
+        "cal_p4_c064": {
+          "index": "runs/rf_agent/dual-hybrid-35/cal_p4_c064/cal_p4_c064.aedtresults/cal_p4_c064.asol",
+          "matrix": "runs/rf_agent/dual-hybrid-35/cal_p4_c064/cal_p4_c064.aedtresults/cal_p4_c064.results/DV98_SOL101_M0_V0.sd",
+          "sweep": "Sweep1"
+        },
+        "cal_p4_c080": {
+          "index": "runs/rf_agent/dual-hybrid-35/cal_p4_c080/cal_p4_c080.aedtresults/cal_p4_c080.asol",
+          "matrix": "runs/rf_agent/dual-hybrid-35/cal_p4_c080/cal_p4_c080.aedtresults/cal_p4_c080.results/DV98_SOL101_M0_V0.sd",
+          "sweep": "Sweep1"
+        },
+        "cal_p4_c096": {
+          "index": "runs/rf_agent/dual-hybrid-35/cal_p4_c096/cal_p4_c096.aedtresults/cal_p4_c096.asol",
+          "matrix": "runs/rf_agent/dual-hybrid-35/cal_p4_c096/cal_p4_c096.aedtresults/cal_p4_c096.results/DV98_SOL101_M0_V0.sd",
+          "sweep": "Sweep1"
+        },
+        "cal_p4_c112": {
+          "index": "runs/rf_agent/dual-hybrid-35/cal_p4_c112/cal_p4_c112.aedtresults/cal_p4_c112.asol",
+          "matrix": "runs/rf_agent/dual-hybrid-35/cal_p4_c112/cal_p4_c112.aedtresults/cal_p4_c112.results/DV98_SOL101_M0_V0.sd",
+          "sweep": "Sweep1"
+        }
+      }
+    }
+  }
+}

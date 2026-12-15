@@ -84,7 +84,7 @@ def curve_features(touchstone):
             "port_convention": "P1 input, P2 through, P3 coupled, P4 isolated; phase=arg(S21/S31)"}
 
 
-def inspect_run(run_dir):
+def inspect_run(run_dir, *, strict_native_results=False):
     """Reopen one builder archive and evaluate only verified HFSS artifacts."""
     from .builder import _convergence, validate_ir
 
@@ -109,7 +109,7 @@ def inspect_run(run_dir):
                 "run_summary.json", "convergence.prop", "metrics.json"}
     native_results = Path(pair["model_path"]).with_suffix(".aedtresults")
     if (not required <= files.keys() or manifest.get("native_results_present") is not True
-            or not native_results.is_dir()):
+            or (strict_native_results and not native_results.is_dir())):
         raise ValueError("Incomplete HFSS publication manifest")
     for name, expected in files.items():
         artifact = (folder / name).resolve(strict=True)

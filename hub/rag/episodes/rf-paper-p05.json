@@ -12,7 +12,7 @@
     "scope": "闭式公式、规格复算及理想两端口的电容扫样点。另附已读回设置的未求解六端口候选。物理偏置映射、制造、全波性能和实测待验证。",
     "paper_doi": "10.1109/LMWC.2007.915094",
     "paper_sha256": "35765b35708de4223fff2f076827cbd8641a7b184d421e10dbe7f7a53880bb7f",
-    "workspace": "<HFSS_WORK_DIR>/paper-reproduction/P05_Reflection_Phase_Shifter",
+    "workspace": "D:/Users/admin/Desktop/com/test/paper-reproduction/P05_Reflection_Phase_Shifter",
     "claims": [
       "r_Z=2：360° 于 ΔX/Z_o=0.5125，论文主张 ≈0.5 成立",
       "r_Z=1.25：360° 于 0.808，与 Fig.2 曲线读数一致",

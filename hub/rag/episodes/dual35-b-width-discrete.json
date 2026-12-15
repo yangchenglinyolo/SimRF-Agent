@@ -1,0 +1,51 @@
+{
+  "id": "dual35-b-width-discrete",
+  "layer": "L3",
+  "kind": "hfss_trace",
+  "status": "published",
+  "title": "B 桥横臂加宽在同频点的功率分配与独立离散验证",
+  "summary": "按低频端原谷值和带顶的功率方向选择检查点，完整加载板在对照板已有的独立自适应条件下重建网格，以相同 24 点离散解复核。",
+  "tags": "横臂 加宽 功率分配 输入阻抗 独立网格 离散 高频 带顶",
+  "source": "runs/rf_agent/dual-hybrid-35/manifests/b_width_channels_outcome.json",
+  "locator": "B 桥横臂 3.0 与 3.1 mm 的高档完整板",
+  "details": {
+    "topic": "passive_rf",
+    "scope": "高档 A/B 偏压为 12/6 V，P1 照射，P2 匹配，按两端口归一化。",
+    "width_discrete": "runs/rf_agent/dual-hybrid-35/manifests/b_width_channels_outcome.json",
+    "reference_case": "dual35-frequency-mesh",
+    "width_case": "dual35-b-transverse-result",
+    "files": [
+      "runs/rf_agent/dual-hybrid-35/manifests/b_width_channels_outcome.json",
+      "runs/rf_agent/dual-hybrid-35/width_discrete/bhor_1_125/bhor_1_125.aedt",
+      "runs/rf_agent/dual-hybrid-35/width_discrete/bhor_1_125/points.s2p",
+      "runs/rf_agent/dual-hybrid-35/width_discrete/bhor_1_125/presolve.aedt",
+      "runs/rf_agent/dual-hybrid-35/width_discrete/bhor_1_125/readback.json",
+      "runs/rf_agent/dual-hybrid-35/width_discrete/bhor_1_125/session.json",
+      "runs/rf_agent/dual-hybrid-35/width_discrete/bhor_1_125/solve.prof",
+      "runs/rf_agent/dual-hybrid-35/width_discrete/bhor_1_125/solve.conv",
+      "runs/rf_agent/dual-hybrid-35/width_discrete/bhor_1_125/release.json",
+      "runs/rf_agent/dual-hybrid-35/width_discrete/bhor_1_125/mesh.ngmesh"
+    ],
+    "native_runs": [
+      {
+        "project": "runs/rf_agent/dual-hybrid-35/width_discrete/bhor_1_125/bhor_1_125.aedt",
+        "export": "runs/rf_agent/dual-hybrid-35/width_discrete/bhor_1_125/points.s2p",
+        "presolve": "runs/rf_agent/dual-hybrid-35/width_discrete/bhor_1_125/presolve.aedt",
+        "readback": "runs/rf_agent/dual-hybrid-35/width_discrete/bhor_1_125/readback.json",
+        "log": "runs/rf_agent/dual-hybrid-35/width_discrete/bhor_1_125/session.json",
+        "profile": "runs/rf_agent/dual-hybrid-35/width_discrete/bhor_1_125/solve.prof",
+        "convergence": "runs/rf_agent/dual-hybrid-35/width_discrete/bhor_1_125/solve.conv",
+        "release": "runs/rf_agent/dual-hybrid-35/width_discrete/bhor_1_125/release.json",
+        "arm": "bhor_1_125",
+        "design": "bhor_1_125",
+        "mesh": "runs/rf_agent/dual-hybrid-35/width_discrete/bhor_1_125/mesh.ngmesh",
+        "original_project": "D:/Users/admin/Desktop/com/Dual_Hybrid_All/validation_35/point_audit/bw_mesh/bhor_1_125/bhor_1_125.aedt"
+      }
+    ],
+    "project": "runs/rf_agent/dual-hybrid-35/width_discrete/bhor_1_125/bhor_1_125.aedt",
+    "log": "runs/rf_agent/dual-hybrid-35/width_discrete/bhor_1_125/session.json",
+    "exports": [
+      "runs/rf_agent/dual-hybrid-35/width_discrete/bhor_1_125/points.s2p"
+    ]
+  }
+}

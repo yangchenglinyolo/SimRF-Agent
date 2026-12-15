@@ -1,0 +1,150 @@
+{
+  "task_id": "BL-DEV-001",
+  "baseline": {
+    "model_path": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\pvda_gate6_fault\\coupler.aedt",
+    "model_sha256": "13a945ee3efe836f3e8cbbf33fd7026f9c2628df8cd3f010f20e4d1ed23f7c7c",
+    "touchstone_path": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\pvda_gate6_fault\\coupler.s4p",
+    "touchstone_sha256": "2d1aad314c6b7e4c984b2611551ce82f6b16c78912b7dfb1a73a68d1e1abad16",
+    "geometry_ir": {
+      "design_id": "RF_AGENT_BRANCHLINE",
+      "revision": 2,
+      "topology": "single_section_microstrip_branchline",
+      "units": "mm",
+      "parameters": {
+        "series_width_mm": 2.8,
+        "shunt_width_mm": 1.7,
+        "arm_length_mm": 11.6,
+        "feed_width_mm": 1.7,
+        "feed_length_mm": 5.0
+      }
+    },
+    "convergence": {
+      "file": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\pvda_gate6_fault\\convergence.prop",
+      "converged": true,
+      "passes": 9,
+      "delta_s": 0.011734,
+      "target": 0.02,
+      "consecutive": 2,
+      "required_consecutive": 2,
+      "gate_passed": true
+    }
+  },
+  "interventions": {
+    "I1": {
+      "model_path": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\pvda_gate6_r1\\coupler.aedt",
+      "model_sha256": "8d16833b6b201b93e7f962d18ee9365ffc29ff5685bd9f6acd0282b51a58863c",
+      "touchstone_path": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\pvda_gate6_r1\\coupler.s4p",
+      "touchstone_sha256": "ab2793dd82d8d6524ab588e0e48ec36b1a816145a0c2c517fb3a1420f6d55ee6",
+      "geometry_ir": {
+        "design_id": "RF_AGENT_BRANCHLINE",
+        "revision": 3,
+        "topology": "single_section_microstrip_branchline",
+        "units": "mm",
+        "parameters": {
+          "series_width_mm": 2.8,
+          "shunt_width_mm": 1.7,
+          "arm_length_mm": 12.9,
+          "feed_width_mm": 1.7,
+          "feed_length_mm": 5.0
+        }
+      },
+      "convergence": {
+        "file": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\pvda_gate6_r1\\convergence.prop",
+        "converged": true,
+        "passes": 9,
+        "delta_s": 0.010489,
+        "target": 0.02,
+        "consecutive": 2,
+        "required_consecutive": 2,
+        "gate_passed": true
+      }
+    },
+    "I2": {
+      "model_path": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\baseline_002\\coupler.aedt",
+      "model_sha256": "bd2ca606f1e8c1802454246704b06996565767bd93d1c1ee6b27f2e54d1565b1",
+      "touchstone_path": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\baseline_002\\coupler.s4p",
+      "touchstone_sha256": "b1328d7dc530cc1760674e46a4d02fa2a55b8444e9429e1c2d2675d5a466e2a4",
+      "geometry_ir": {
+        "design_id": "RF_AGENT_BRANCHLINE",
+        "revision": 1,
+        "topology": "single_section_microstrip_branchline",
+        "units": "mm",
+        "parameters": {
+          "series_width_mm": 2.8,
+          "shunt_width_mm": 1.7,
+          "arm_length_mm": 12.5,
+          "feed_width_mm": 1.7,
+          "feed_length_mm": 5.0
+        }
+      },
+      "convergence": {
+        "file": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\baseline_002\\convergence.prop",
+        "converged": true,
+        "passes": 10,
+        "delta_s": 0.013727,
+        "target": 0.02,
+        "consecutive": 2,
+        "required_consecutive": 2,
+        "gate_passed": true
+      }
+    },
+    "I3": {
+      "model_path": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\pair_gate8_p12\\coupler.aedt",
+      "model_sha256": "c87e6aa30dd2af3cec852d2e9fa2b276cca7e8cfea0f333f972d2638e4e0350b",
+      "touchstone_path": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\pair_gate8_p12\\coupler.s4p",
+      "touchstone_sha256": "94444e050c93dfa6394f75c13707b4bb49a3c780381025f415dfc90bf75d88d3",
+      "geometry_ir": {
+        "design_id": "RF_AGENT_BRANCHLINE",
+        "revision": 4,
+        "topology": "single_section_microstrip_branchline",
+        "units": "mm",
+        "parameters": {
+          "series_width_mm": 3.0,
+          "shunt_width_mm": 1.7,
+          "arm_length_mm": 11.6,
+          "feed_width_mm": 1.7,
+          "feed_length_mm": 5.0
+        }
+      },
+      "convergence": {
+        "file": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\pair_gate8_p12\\convergence.prop",
+        "converged": true,
+        "passes": 10,
+        "delta_s": 0.0075287,
+        "target": 0.02,
+        "consecutive": 2,
+        "required_consecutive": 2,
+        "gate_passed": true
+      }
+    },
+    "I4": {
+      "model_path": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\cma_gate8_c2\\coupler.aedt",
+      "model_sha256": "c235477aaa48b08954cdc8408e702bc9919a20492e305043d9a391b967b64355",
+      "touchstone_path": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\cma_gate8_c2\\coupler.s4p",
+      "touchstone_sha256": "300a3f39c2f9db2850c2351442ac4ab3983d345492081cd6a2a638b8d4a3eb7a",
+      "geometry_ir": {
+        "design_id": "RF_AGENT_BRANCHLINE",
+        "revision": 4,
+        "topology": "single_section_microstrip_branchline",
+        "units": "mm",
+        "parameters": {
+          "series_width_mm": 2.7,
+          "shunt_width_mm": 1.7,
+          "arm_length_mm": 11.6,
+          "feed_width_mm": 1.7,
+          "feed_length_mm": 5.0
+        }
+      },
+      "convergence": {
+        "file": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\cma_gate8_c2\\convergence.prop",
+        "converged": true,
+        "passes": 8,
+        "delta_s": 0.015515,
+        "target": 0.02,
+        "consecutive": 2,
+        "required_consecutive": 2,
+        "gate_passed": true
+      }
+    }
+  }
+}

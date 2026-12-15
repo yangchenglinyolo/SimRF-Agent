@@ -1,0 +1,32 @@
+{
+  "id": "dual35-method-coupler-topology-winding",
+  "title": "双节桥等板框对照与稀疏移相轨迹补点",
+  "layer": "L2",
+  "kind": "method",
+  "status": "published",
+  "source": "runs/rf_agent/dual-hybrid-35/topology_winding_method/bridge_topology_result.json",
+  "locator": "两种功率档、相同外部参考面、整板三频点直接解及 ADS 模型",
+  "summary": "当需要放宽功率指令或改变电桥拓扑时，用固定码表比较共同有序相位，再评估功率档距。",
+  "tags": "双节桥 枝节 板框控制 相位漏圈 单调性 补码 共同移相 功率间隔",
+  "details": {
+    "topic": "passive_rf",
+    "scope": "固定负载模型、公共端口参考面和离散器件指令。",
+    "principle": "首末码的相角差仅确定到整周。结合全码电路预测的区间相角行程与直接解复相位的回退定位待解内部码。",
+    "initialize": "冻结两档偏压、初始几何与复数原始数据；每个候选拓扑先对照同参数单节 ADS 电路。",
+    "geometry": "为加宽板框独立建立等板框单节对照；从实际 AEDT 核对上下臂、纵臂、器件片、地与端口积分线。",
+    "validation": "每组三频点、两个功率档、相同内部指令顺序；追踪同一状态工程的 M4 放行、原生读回、收敛与 Touchstone。",
+    "repair": "结合最差功率端点与不确定相角区间，选择补码或更换吸收支路结构，一次区分一项物理影响。",
+    "cases": [
+      "dual35-phase-first-interior",
+      "dual35-coupler-topology-screen",
+      "dual35-coupler-two-section-endpoints",
+      "dual35-fixed-power-gap-screen"
+    ],
+    "files": [
+      "runs/rf_agent/dual-hybrid-35/topology_winding_method/winding_result.json",
+      "runs/rf_agent/dual-hybrid-35/topology_winding_method/bridge_topology_screen.json",
+      "runs/rf_agent/dual-hybrid-35/topology_winding_method/bridge_topology_plan.json",
+      "runs/rf_agent/dual-hybrid-35/topology_winding_method/bridge_topology_result.json"
+    ]
+  }
+}

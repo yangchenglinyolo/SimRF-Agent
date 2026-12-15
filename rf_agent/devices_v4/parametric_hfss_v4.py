@@ -40,8 +40,8 @@ from rf_agent.evidence_reliability import (
 )
 from tools.hfss import hfss_common as hf
 
-# Project-mandated ASCII work path for HFSS solves (NEVER non-ASCII in AEDT path).
-WORK_V4 = Path(os.environ.get("RF_SOLVER_WORK_DIR", r"C:\hfss_work\rfa")) / "dv4"
+# Project-mandated ASCII work path off C drive (NEVER C drive, NEVER non-ASCII in AEDT solve).
+WORK_V4 = Path(os.environ.get("RF_SOLVER_WORK_DIR_V4", r"D:\Users\admin\Desktop\com\srf\dv4"))
 ARCHIVE_V4 = ROOT / "runs/rf_agent/devices_v4_20261202"
 
 APPEARANCE = {

@@ -27,7 +27,7 @@
         "readback": "runs/rf_agent/passive-designs-20261126/tee_divider/readback_review.json",
         "convergence": "runs/rf_agent/passive-designs-20261126/tee_divider/solve.conv",
         "profile": "runs/rf_agent/passive-designs-20261126/tee_divider/solve.prof",
-        "original_project": "<HFSS_WORK_DIR>/rf-v5/chapter9/passive_set/tee_divider/tee_divider.aedt",
+        "original_project": "D:/Users/admin/Desktop/com/test/rf-v5/chapter9/passive_set/tee_divider/tee_divider.aedt",
         "design": "tee_divider",
         "arm": "tee_divider"
       }

@@ -1,0 +1,148 @@
+{
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "id": {
+      "type": "string"
+    },
+    "data_origin": {
+      "type": "string",
+      "enum": [
+        "synthetic",
+        "circuit_simulation",
+        "fullwave_simulation",
+        "measurement",
+        "reference"
+      ]
+    },
+    "source_ref": {
+      "type": "string"
+    },
+    "design_id": {
+      "type": "string"
+    },
+    "prototype_id": {
+      "type": "string"
+    },
+    "measurement_id": {
+      "type": "string"
+    },
+    "instrument": {
+      "type": "string"
+    },
+    "calibration_method": {
+      "type": "string"
+    },
+    "reference_plane": {
+      "type": "string"
+    },
+    "deembedding": {
+      "type": "string"
+    },
+    "touchstone": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "format": {
+          "type": "string",
+          "enum": [
+            "touchstone",
+            "json",
+            "csv",
+            "aedt",
+            "hdf5"
+          ]
+        }
+      },
+      "required": [
+        "path",
+        "sha256",
+        "format"
+      ],
+      "additionalProperties": false
+    },
+    "ports": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "port": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "name": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "input",
+              "through",
+              "coupled",
+              "isolated"
+            ]
+          },
+          "reference_ohm": {
+            "type": "number",
+            "minimum": 0.1
+          }
+        },
+        "required": [
+          "port",
+          "name",
+          "role",
+          "reference_ohm"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "measurement_conditions": {
+      "type": "object",
+      "properties": {
+        "temperature_c": {
+          "type": "number"
+        },
+        "notes": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "temperature_c",
+        "notes"
+      ],
+      "additionalProperties": false
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "id",
+    "data_origin",
+    "source_ref",
+    "design_id",
+    "prototype_id",
+    "measurement_id",
+    "instrument",
+    "calibration_method",
+    "reference_plane",
+    "deembedding",
+    "touchstone",
+    "ports",
+    "measurement_conditions",
+    "notes"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/rfagent/schema/MeasurementResult/v0.1"
+}

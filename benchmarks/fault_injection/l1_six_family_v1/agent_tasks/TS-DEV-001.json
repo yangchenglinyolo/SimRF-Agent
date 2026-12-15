@@ -1,0 +1,97 @@
+{
+  "schema_version": "rfdesignbench.task_bundle.v1",
+  "task_id": "TS-DEV-001",
+  "device_family": "two_section_transformer",
+  "stack_spec": {
+    "substrate": "RO4350B",
+    "er": 3.66,
+    "loss_tangent": 0.0037,
+    "height_mm": 0.762,
+    "copper_mm": 0.035
+  },
+  "port_roles": {
+    "P1": "input",
+    "P2": "output"
+  },
+  "target_protocol": "passive_2p4_two_section_transformer",
+  "solve_budget": 3,
+  "baseline_geometry_ir": {
+    "design_id": "TS-DEV-001",
+    "revision": 1,
+    "topology": "two_section_qwt_2p4",
+    "units": "mm",
+    "parameters": {
+      "sec1_length_mm": 14.7,
+      "sec1_width_mm": 1.3,
+      "sec2_length_mm": 19.1,
+      "sec2_width_mm": 0.7
+    }
+  },
+  "baseline_metrics": {
+    "evaluation_band_ghz": [
+      1.2,
+      4.8
+    ],
+    "frequency_points": 301,
+    "all_constraints_passed": false,
+    "pvs": 0.9254333383444315,
+    "metrics": [
+      {
+        "metric": "G100_2p4_db",
+        "worst_value": -23.655710997351726,
+        "worst_frequency_ghz": 2.4,
+        "threshold": -22.0,
+        "unit": "dB",
+        "passed": true,
+        "violation": 0.0
+      },
+      {
+        "metric": "G100_worst_1p92_2p88_db",
+        "worst_value": -18.450136454330575,
+        "worst_frequency_ghz": 2.88,
+        "threshold": -20.0,
+        "unit": "dB",
+        "passed": false,
+        "violation": 1.5498635456694245
+      }
+    ]
+  },
+  "baseline_features": {
+    "center_ghz": 2.4,
+    "G100_null_ghz": 2.04,
+    "G100_null_db": -44.71564610063623
+  },
+  "baseline_validity_summary": {
+    "converged": true,
+    "convergence_gate_passed": true,
+    "passes": 8,
+    "delta_s": 0.0084535,
+    "port_names": [
+      "P1",
+      "P2"
+    ]
+  },
+  "empirical_tolerances": {
+    "G100_2p4_db": 2.9112,
+    "G100_worst_1p92_2p88_db": 4.3585,
+    "overall_violation_sum": 0.05
+  },
+  "permitted_interventions": [
+    {
+      "intervention_id": "I1",
+      "parameter": "sec1_length_mm",
+      "from_value": 14.7,
+      "to_value": 18.7,
+      "units": "mm",
+      "solve_cost": 1
+    },
+    {
+      "intervention_id": "I2",
+      "parameter": "sec2_width_mm",
+      "from_value": 0.7,
+      "to_value": 1.0,
+      "units": "mm",
+      "solve_cost": 1
+    }
+  ]
+}

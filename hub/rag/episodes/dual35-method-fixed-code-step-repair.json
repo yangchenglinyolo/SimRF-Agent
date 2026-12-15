@@ -1,0 +1,94 @@
+{
+  "id": "dual35-method-fixed-code-step-repair",
+  "layer": "L2",
+  "kind": "method",
+  "status": "published",
+  "title": "切档相位校准后的最少码位修正",
+  "source": "runs/rf_agent/dual-hybrid-35/high_A_step_repair/repair/result.json",
+  "summary": "将切档相移随码变化的一部分从高档中心相位目标中扣除。量化后以最少物理指令改动修复邻码超限，再在更密的 ADS 扫频上复算。电路级预测，未经 HFSS 验证。",
+  "locator": "原生 ADS 原理图、两份 101 点原生数据集、未改低档及已冻结的高档 A/B 指令。",
+  "tags": "幅相校准 电压量化 相邻步进 保相调幅 最少改码 128码",
+  "details": {
+    "topic": "passive_rf",
+    "scope": "15.4 mm 级间线的串联双电桥，固定几何、低档、两档 B 表及高档首码 A。",
+    "principle": "按 3.5 GHz 相位反求严格递增的离散电压。在全频点使用一张码表，动态规划选取改动最少的可行路径。",
+    "initialize": "登记校准比例和偏压网格，先冻结原码表再检查带内失效。",
+    "geometry": "复用原生六端口裸板与固定电感和电阻，只改高档 A 支路的量化偏压。",
+    "validation": "原生 ADS 校验改变的两侧步进，并在未参与修复的交错频点复核全部 128 码。电路级预测，未经 HFSS 验证。",
+    "repair": "以同一物理命令跨频点约束正步进、最大步进和功率下限，记录两端、电压网格和未达指标。",
+    "cases": [
+      "dual35-intact-tandem-high-power-anchor"
+    ],
+    "files": [
+      "runs/rf_agent/dual-hybrid-35/high_A_step_repair/ads/b_ramp_422_490/b_ramp_422_490.ds",
+      "runs/rf_agent/dual-hybrid-35/high_A_step_repair/ads/b_ramp_422_490/generated.net",
+      "runs/rf_agent/dual-hybrid-35/high_A_step_repair/ads/b_ramp_422_490/sch.oa",
+      "runs/rf_agent/dual-hybrid-35/high_A_step_repair/ads/bias_retimed_lo/bias_retimed_lo.ds",
+      "runs/rf_agent/dual-hybrid-35/high_A_step_repair/ads/bias_retimed_lo/generated.net",
+      "runs/rf_agent/dual-hybrid-35/high_A_step_repair/ads/bias_retimed_lo/sch.oa",
+      "runs/rf_agent/dual-hybrid-35/high_A_step_repair/ads/bias_retimed_lo_d2/bias_retimed_lo_d2.ds",
+      "runs/rf_agent/dual-hybrid-35/high_A_step_repair/ads/bias_retimed_lo_d2/generated.net",
+      "runs/rf_agent/dual-hybrid-35/high_A_step_repair/ads/bias_retimed_lo_d2/sch.oa",
+      "runs/rf_agent/dual-hybrid-35/high_A_step_repair/ads/switch_a_pull_010/generated.net",
+      "runs/rf_agent/dual-hybrid-35/high_A_step_repair/ads/switch_a_pull_010/sch.oa",
+      "runs/rf_agent/dual-hybrid-35/high_A_step_repair/ads/switch_a_pull_010/switch_a_pull_010.ds",
+      "runs/rf_agent/dual-hybrid-35/high_A_step_repair/ads/switch_a_pull_100/generated.net",
+      "runs/rf_agent/dual-hybrid-35/high_A_step_repair/ads/switch_a_pull_100/sch.oa",
+      "runs/rf_agent/dual-hybrid-35/high_A_step_repair/ads/switch_a_pull_100/switch_a_pull_100.ds",
+      "runs/rf_agent/dual-hybrid-35/high_A_step_repair/ads/switch_a_step_local/generated.net",
+      "runs/rf_agent/dual-hybrid-35/high_A_step_repair/ads/switch_a_step_local/sch.oa",
+      "runs/rf_agent/dual-hybrid-35/high_A_step_repair/ads/switch_a_step_local/switch_a_step_local.ds",
+      "runs/rf_agent/dual-hybrid-35/high_A_step_repair/ads/switch_a_step_local_d2/generated.net",
+      "runs/rf_agent/dual-hybrid-35/high_A_step_repair/ads/switch_a_step_local_d2/sch.oa",
+      "runs/rf_agent/dual-hybrid-35/high_A_step_repair/ads/switch_a_step_local_d2/switch_a_step_local_d2.ds",
+      "runs/rf_agent/dual-hybrid-35/high_A_step_repair/board.aedt",
+      "runs/rf_agent/dual-hybrid-35/high_A_step_repair/board.s6p",
+      "runs/rf_agent/dual-hybrid-35/high_A_step_repair/calibration/protocol.json",
+      "runs/rf_agent/dual-hybrid-35/high_A_step_repair/calibration/result.json",
+      "runs/rf_agent/dual-hybrid-35/high_A_step_repair/calibration/selected_at_anchors.json",
+      "runs/rf_agent/dual-hybrid-35/high_A_step_repair/calibration/signals.npz",
+      "runs/rf_agent/dual-hybrid-35/high_A_step_repair/method/device_models.py",
+      "runs/rf_agent/dual-hybrid-35/high_A_step_repair/method/fixed_code_step_repair.py",
+      "runs/rf_agent/dual-hybrid-35/high_A_step_repair/method/fixed_step_feedback.py",
+      "runs/rf_agent/dual-hybrid-35/high_A_step_repair/method/switch_bias_calibration.py",
+      "runs/rf_agent/dual-hybrid-35/high_A_step_repair/method/tandem_switch_bias_design.py",
+      "runs/rf_agent/dual-hybrid-35/high_A_step_repair/method/tandem_switch_step_repair.py",
+      "runs/rf_agent/dual-hybrid-35/high_A_step_repair/repair/alternatives.npz",
+      "runs/rf_agent/dual-hybrid-35/high_A_step_repair/repair/frozen.json",
+      "runs/rf_agent/dual-hybrid-35/high_A_step_repair/repair/protocol.json",
+      "runs/rf_agent/dual-hybrid-35/high_A_step_repair/repair/result.json",
+      "runs/rf_agent/dual-hybrid-35/high_A_step_repair/repair/signals.npz"
+    ],
+    "fixed_step_repair": {
+      "protocol": "runs/rf_agent/dual-hybrid-35/high_A_step_repair/repair/protocol.json",
+      "freeze": "runs/rf_agent/dual-hybrid-35/high_A_step_repair/repair/frozen.json",
+      "result": "runs/rf_agent/dual-hybrid-35/high_A_step_repair/repair/result.json",
+      "bank": "runs/rf_agent/dual-hybrid-35/high_A_step_repair/repair/signals.npz",
+      "parent_protocol": "runs/rf_agent/dual-hybrid-35/high_A_step_repair/calibration/protocol.json",
+      "parent_freeze": "runs/rf_agent/dual-hybrid-35/high_A_step_repair/calibration/selected_at_anchors.json",
+      "parent_result": "runs/rf_agent/dual-hybrid-35/high_A_step_repair/calibration/result.json",
+      "parent_bank": "runs/rf_agent/dual-hybrid-35/high_A_step_repair/calibration/signals.npz",
+      "board": "runs/rf_agent/dual-hybrid-35/high_A_step_repair/board.s6p",
+      "board_project": "runs/rf_agent/dual-hybrid-35/high_A_step_repair/board.aedt",
+      "ads": [
+        {
+          "netlist": "runs/rf_agent/dual-hybrid-35/high_A_step_repair/ads/switch_a_step_local/generated.net",
+          "dataset": "runs/rf_agent/dual-hybrid-35/high_A_step_repair/ads/switch_a_step_local/switch_a_step_local.ds",
+          "schematic": "runs/rf_agent/dual-hybrid-35/high_A_step_repair/ads/switch_a_step_local/sch.oa"
+        },
+        {
+          "netlist": "runs/rf_agent/dual-hybrid-35/high_A_step_repair/ads/bias_retimed_lo_d2/generated.net",
+          "dataset": "runs/rf_agent/dual-hybrid-35/high_A_step_repair/ads/bias_retimed_lo_d2/bias_retimed_lo_d2.ds",
+          "schematic": "runs/rf_agent/dual-hybrid-35/high_A_step_repair/ads/bias_retimed_lo_d2/sch.oa"
+        },
+        {
+          "netlist": "runs/rf_agent/dual-hybrid-35/high_A_step_repair/ads/switch_a_step_local_d2/generated.net",
+          "dataset": "runs/rf_agent/dual-hybrid-35/high_A_step_repair/ads/switch_a_step_local_d2/switch_a_step_local_d2.ds",
+          "schematic": "runs/rf_agent/dual-hybrid-35/high_A_step_repair/ads/switch_a_step_local_d2/sch.oa"
+        }
+      ],
+      "alternatives": "runs/rf_agent/dual-hybrid-35/high_A_step_repair/repair/alternatives.npz"
+    },
+    "notice": "电路级预测，未经 HFSS 验证"
+  }
+}

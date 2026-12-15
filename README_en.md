@@ -5,8 +5,15 @@
 <p align="center"><img alt="Platform" src="https://img.shields.io/badge/platform-Windows-blue"> <img alt="HFSS" src="https://img.shields.io/badge/Ansys%20HFSS-2026.1-orange"> <img alt="Python" src="https://img.shields.io/badge/python-3.10%2B-green"> <img alt="License" src="https://img.shields.io/badge/license-MIT-lightgrey"></p>
 
 <p align="center">
-  <a href="#start">🚀 Try it</a> · <a href="#connect">Connect an LLM</a> · <a href="#results">Blind tests</a> · <a href="#workflow">Architecture</a> · <a href="#devices">Components</a>
+  <a href="#start">🚀 Try it</a> · <a href="#connect">Connect an LLM</a> · <a href="#results">Blind tests</a> · <a href="#workflow">Architecture</a> · <a href="#devices">Components</a> · <a href="paper/preprint_arxiv/main.pdf">Preprint PDF</a> · <a href="hub/rag/README.md">4-Layer RAG</a>
 </p>
+
+## Latest Preprint, Tier-2 Benchmark & 4-Layer Offline RAG (`v0.9.1` / `v0.9.2`)
+
+- **Preprint & Facts Ledger**: See [`paper/preprint_arxiv/main.pdf`](paper/preprint_arxiv/main.pdf) ([LaTeX source](paper/preprint_arxiv/main.tex)) and [`runs/rf_agent/bench_v080/preprint_facts_v091.json`](runs/rf_agent/bench_v080/preprint_facts_v091.json).
+- **Tier-1 ($N=162$, $R=3$) & Tier-2 ($n=24$ paired, 74 trajectories / 237 HFSS 2026.1 solves, 0 cache hits)**: Exposing optional `rf_design_assist` lifts voluntary tool adoption from `30/54 (55.6%)` to `47/54 (87.0%)` (CMH $p=0.000242$, $\text{OR}=8.286$; [`tier1_v081_summary.json`](runs/rf_agent/bench_v080/tier1_v081_summary.json)). In Tier-2 full-wave evaluation, `Arm D v0.9.1` improves Pass@4 from **`7/24 (29.2%)`** to **`12/24 (50.0%)`** (median worst normalized margin `-0.3083` → **`+0.2013`**, preflight-blocked rounds `14` → **`0`**; [`tier2_n24_report.md`](runs/rf_agent/bench_v080/tier2_n24_report.md)).
+- **`RF-Agent v0.9.2` (`2026-12-15`)**: Adds bounded built-in 2.5D layout optimization and multi-branch/dual-band calibration inside `rf_design_assist` (all circuit/space-mapping outputs are explicitly tagged as *circuit-level predictions, unverified by HFSS*). In an isolated real-HFSS 2026.1 probe ([`summary.json`](runs/rf_agent/bench_v080/tier2_v092_probe/summary.json), kept separate from the frozen `v0.9.1` $n=24$ main benchmark), `T3_opus_d092` passed all 5 gates with worst normalized margin `+0.2478` using 3 `prescreen` calls (`runs/rf_agent/bench_v080/tier2_v092_probe/hfss_archives/t3_opus_d092_r4c/t3_opus_d092_r4c.aedt` and `native.s3p`).
+- **4-Layer Offline RAG (`hub/rag/`)**: Ships 465 L1–L4 cards locked across 10,056 source files with a portable SQLite FTS5 index ([`rf_knowledge.sqlite3`](hub/rag/rf_knowledge.sqlite3), ~5.4 MB); verify locally via `pytest tests/test_rag_portable.py -q`.
 
 ### The passband shifted. What would you change on the next solve?
 

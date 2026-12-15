@@ -1,0 +1,124 @@
+{
+  "schema_version": "0.1.1",
+  "id": "COUPLER_3P5_BRANCHLINE",
+  "data_origin": "fullwave_simulation",
+  "design_id": "COUPLER_3P5_BRANCHLINE",
+  "geometry_id": "COUPLER_3P5_BRANCHLINE__geo__rev1",
+  "device_type": "branch_line_coupler",
+  "frequency_bands_ghz": [
+    [
+      3.1,
+      3.9
+    ]
+  ],
+  "constraints": [
+    {
+      "metric": "return_loss_db",
+      "operator": "gte",
+      "threshold": 10,
+      "unit": "dB",
+      "evaluation": "worst_over_band",
+      "frequency_band_ghz": [
+        3.1,
+        3.9
+      ]
+    },
+    {
+      "metric": "coupling_error_db",
+      "operator": "lte",
+      "threshold": 1,
+      "unit": "dB",
+      "evaluation": "worst_over_band",
+      "frequency_band_ghz": [
+        3.1,
+        3.9
+      ]
+    },
+    {
+      "metric": "isolation_db",
+      "operator": "gte",
+      "threshold": 15,
+      "unit": "dB",
+      "evaluation": "worst_over_band",
+      "frequency_band_ghz": [
+        3.1,
+        3.9
+      ]
+    },
+    {
+      "metric": "amplitude_imbalance_db",
+      "operator": "lte",
+      "threshold": 1,
+      "unit": "dB",
+      "evaluation": "worst_over_band",
+      "frequency_band_ghz": [
+        3.1,
+        3.9
+      ]
+    },
+    {
+      "metric": "phase_imbalance_deg",
+      "operator": "lte",
+      "threshold": 10,
+      "unit": "deg",
+      "evaluation": "worst_over_band",
+      "frequency_band_ghz": [
+        3.1,
+        3.9
+      ]
+    }
+  ],
+  "substrate": {
+    "name": "RO4350B",
+    "relative_permittivity": 3.66,
+    "loss_tangent": 0.0037,
+    "thickness_mm": 0.762,
+    "copper_thickness_mm": 0.035
+  },
+  "ports": [
+    {
+      "port": 1,
+      "name": "P1",
+      "role": "input",
+      "reference_ohm": 50
+    },
+    {
+      "port": 2,
+      "name": "P2",
+      "role": "through",
+      "reference_ohm": 50
+    },
+    {
+      "port": 3,
+      "name": "P3",
+      "role": "coupled",
+      "reference_ohm": 50
+    },
+    {
+      "port": 4,
+      "name": "P4",
+      "role": "isolated",
+      "reference_ohm": 50
+    }
+  ],
+  "units": {
+    "frequency": "GHz",
+    "length": "mm",
+    "angle": "deg",
+    "impedance": "ohm",
+    "s_parameter_format": "MA",
+    "reference_impedance_ohm": 50
+  },
+  "provenance": {
+    "source_kind": "fullwave_simulation",
+    "project_path": "runs/hfss_baselines_v011/branchline_3p5_protocol_v1/coupler_3p5_baseline.aedt",
+    "data_path": "runs/hfss_baselines_v011/branchline_3p5_protocol_v1/design.json",
+    "project_sha256": "5096aa6013baab0a8ef28fab96d21c3ff8e1fca4e31b56f359d537e72b0c83fb",
+    "data_sha256": "14a6e3b06c2331783c71ce0e0734fdf0fc9237100b4297f18193d40c220b88ec",
+    "source_ref": "runs/hfss_baselines_v011/branchline_3p5_protocol_v1",
+    "created_at": "2026-10-27T02:12:48Z",
+    "git_commit": null
+  },
+  "evaluation_protocol_id": "RFDesignBench-Eval-v0.1",
+  "notes": "真实 HFSS 2026.1 分支线电桥基准。原工程尺寸含连续值，交付前必须按 0.1 mm 栅格取整并重新求解。"
+}

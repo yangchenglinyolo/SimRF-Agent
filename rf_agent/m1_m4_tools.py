@@ -100,7 +100,7 @@ from tools.hfss import hfss_common as hf
 
 DEFAULT_M4_ARCHIVE_ROOT = ROOT / "runs" / "rf_agent" / "dsh_m4_repro"
 DEFAULT_M4_TRIALS_ROOT = ROOT / "runs" / "rf_agent" / "m4_t"
-DEFAULT_M4_WORK_DIR = os.environ.get("RF_SOLVER_WORK_DIR", r"C:\hfss_work\rfa")
+DEFAULT_M4_WORK_DIR = os.environ.get("RF_SOLVER_WORK_DIR", r"D:\Users\admin\Desktop\com\srf\dsh_m4")
 ARRAY_EXCLUDED_IDS = (
     "patch_array_2x2_corp_v4",
     "mmw_28g_patch_array_2x2_v4",
