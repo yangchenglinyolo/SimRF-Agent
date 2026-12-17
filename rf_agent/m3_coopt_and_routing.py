@@ -9,7 +9,9 @@ Pure NumPy + Shapely + Python stdlib (no scipy / skrf dependencies).
 
 from __future__ import annotations
 
+import json
 import math
+from pathlib import Path
 import re
 from typing import Any
 
@@ -1379,6 +1381,122 @@ def m4_route_decision(
     }
 
 
+def build_stagnation_field_linkage(
+    baseline_archive_dir: str | Path | None,
+    current_archive_dir: str | Path | None,
+    *,
+    device_id: str | None = None,
+    physics_reduction: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Resolve AGENTS.md §6 surface-current / field diagnosis actions when 2 rounds stagnate."""
+    def _inspect_dir(raw_path: str | Path | None) -> dict[str, Any]:
+        if raw_path is None or not str(raw_path).strip():
+            return {"exists": False}
+        p = Path(str(raw_path))
+        if not p.is_dir():
+            return {"exists": False, "path": str(raw_path)}
+        has_samples = (p / "field_samples.json").is_file()
+        aedt_files = sorted(p.glob("*.aedt"))
+        results_dirs = [c for c in p.iterdir() if c.is_dir() and c.name.endswith(".aedtresults")]
+        spec: dict[str, Any] = {}
+        preflight: dict[str, Any] = {}
+        for name, target in (("spec.json", spec), ("preflight.json", preflight)):
+            fp = p / name
+            if fp.is_file():
+                try:
+                    loaded = json.loads(fp.read_text(encoding="utf-8-sig"))
+                    if isinstance(loaded, dict):
+                        target.update(loaded)
+                except Exception:
+                    pass
+        return {
+            "exists": True,
+            "path": str(p),
+            "has_samples": has_samples,
+            "has_saved_fields": bool(aedt_files and results_dirs),
+            "spec": spec,
+            "preflight": preflight,
+        }
+
+    base_info = _inspect_dir(baseline_archive_dir)
+    curr_info = _inspect_dir(current_archive_dir)
+
+    if base_info.get("has_samples") and curr_info.get("has_samples"):
+        return {
+            "rule": "AGENTS.md §6",
+            "field_status": "READY_TO_COMPARE",
+            "recommended_field_tool": "rf_field_compare",
+            "cost_solves": 0,
+            "compare_args": {
+                "archive_dir": base_info["path"],
+                "compare_dir": curr_info["path"],
+                "limit": 8,
+            },
+            "action": "Compare baseline vs current Jsurf surface currents on identical coordinates (0 HFSS solves).",
+        }
+
+    export_candidates = [
+        info for info in (base_info, curr_info)
+        if info.get("exists") and info.get("has_saved_fields") and not info.get("has_samples")
+    ]
+    if export_candidates:
+        from .field_job import auto_generate_probe_points
+
+        fallback_freq = float((physics_reduction or {}).get("target_center_ghz") or 3.5)
+        export_requests: list[dict[str, Any]] = []
+        seen_paths: set[str] = set()
+        for info in export_candidates:
+            p_str = str(info["path"])
+            if p_str in seen_paths:
+                continue
+            seen_paths.add(p_str)
+            spec = info.get("spec") or {}
+            preflight = info.get("preflight") or {}
+            freq_val = ((spec.get("meta") or {}).get("center_ghz")) or ((spec.get("freq_cfg") or [None])[0]) or fallback_freq
+            ports = preflight.get("ports") if isinstance(preflight.get("ports"), dict) else {}
+            first_port = next(iter(ports.keys()), "P1")
+            pts = auto_generate_probe_points(p_str, max_points=16)
+            req: dict[str, Any] = {
+                "archive_dir": p_str,
+                "quantity": "Jsurf",
+                "solution": "Setup1 : LastAdaptive",
+                "frequency_ghz": round(float(freq_val), 4),
+                "excitation_hint": first_port,
+                "component": "x",
+                "probe_point_count": len(pts),
+                "sample_points_preview": pts[:4],
+                "cost_solves": 0,
+            }
+            export_requests.append(req)
+        return {
+            "rule": "AGENTS.md §6",
+            "field_status": "NEEDS_EXPORT_WITH_SAVED_FIELDS",
+            "recommended_field_tool": "rf_field_export",
+            "followup_tool": "rf_field_compare",
+            "cost_solves": 0,
+            "export_requests": export_requests,
+            "action": "Export zero-solve Jsurf field samples on identical coordinates from archived .aedtresults, then call rf_field_compare.",
+        }
+
+    return {
+        "rule": "AGENTS.md §6",
+        "field_status": "SAVED_FIELDS_UNAVAILABLE",
+        "recommended_field_tool": "rf_m1_physics_reduce",
+        "cost_solves": 0,
+        "required_export_spec": {
+            "quantity": "Jsurf",
+            "solution": "Setup1 : LastAdaptive",
+            "component": "x",
+            "termination": "matched",
+            "normalization": "1W incident, 0deg",
+        },
+        "action": (
+            f"Saved .aedtresults fields are unavailable for {device_id or 'current archives'}; "
+            "run physical M1/Smith/TDR diagnosis first and preserve fields on the next comparable HFSS run."
+        ),
+    }
+
+
 def build_rf_task_plan_loop(
     *,
     m1_result: dict[str, Any],
@@ -1598,6 +1716,7 @@ def build_rf_task_plan_loop(
         and all((t.get("step_delta_pvs") is not None and float(t["step_delta_pvs"]) <= 0.02) for t in stag_source[-2:])
     )
 
+    field_linkage: dict[str, Any] | None = None
     if overall_status == "BLOCKED_VALIDITY":
         loop_action = "BLOCK_FIX_VALIDITY"
         recommended_tool = "rf_m4_submit_audit_3d" if mv_status == "UNKNOWN" else "rf_m1_validity_gate"
@@ -1612,7 +1731,23 @@ def build_rf_task_plan_loop(
         recommended_tool = "rf_m3_eval_audit"
     elif stagnation_detected:
         loop_action = "SWITCH_DIAGNOSIS_STAGNATED"
-        recommended_tool = "rf_m1_physics_reduce"
+        prev_arch = (
+            stag_source[-2].get("archive_dir")
+            if len(stag_source) >= 2
+            else (trajectory[0].get("archive_dir") if trajectory else m1_result.get("archive_dir"))
+        )
+        curr_arch = (
+            stag_source[-1].get("archive_dir")
+            if stag_source
+            else (trajectory[-1].get("archive_dir") if trajectory else m1_result.get("archive_dir"))
+        )
+        field_linkage = build_stagnation_field_linkage(
+            prev_arch,
+            curr_arch,
+            device_id=m1_result.get("device_id"),
+            physics_reduction=physics_reduction,
+        )
+        recommended_tool = str(field_linkage["recommended_field_tool"])
     elif not actionable_subtasks:
         loop_action = "BLOCK_NO_ACTIVE_HYPOTHESIS"
         recommended_tool = "rf_m1_physics_reduce"
@@ -1667,6 +1802,18 @@ def build_rf_task_plan_loop(
                 "description": "Two consecutive comparable HFSS trials had step_delta_pvs <= 0.02; pause sweeps and run physical input-impedance/port/current diagnosis (AGENTS.md §6).",
             }
         )
+        if field_linkage is not None:
+            plan_steps.append(
+                {
+                    "step_id": "S2_FIELD_CURRENT_DIAGNOSIS",
+                    "subtask_id": "DIAG_FIELD_CURRENT",
+                    "cost_solves": 0,
+                    "status": "pending",
+                    "tool": field_linkage["recommended_field_tool"],
+                    "field_status": field_linkage["field_status"],
+                    "description": field_linkage["action"],
+                }
+            )
     elif loop_action == "BLOCK_NO_ACTIVE_HYPOTHESIS":
         plan_steps.append(
             {
@@ -1781,6 +1928,7 @@ def build_rf_task_plan_loop(
             "invalid_trials": invalid_trials,
             "last_delta_pvs": last_delta_pvs,
             "stagnation_detected": stagnation_detected,
+            **({"stagnation_field_linkage": field_linkage} if field_linkage is not None else {}),
             "loop_action": loop_action,
             "next_step_id": next_step_id,
             "recommended_tool": recommended_tool,

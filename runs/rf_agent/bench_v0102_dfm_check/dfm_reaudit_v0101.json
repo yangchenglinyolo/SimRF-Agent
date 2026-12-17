@@ -1,0 +1,100 @@
+[
+  {
+    "trial_id": "B1_branchline_3p5g__A__dsf",
+    "arm": "A",
+    "round": 3,
+    "v0101_em_passed": false,
+    "v0102_preflight_passed": true,
+    "v0102_preflight_hint_codes": [],
+    "v0102_preflight_issues": [],
+    "v0102_visual_passed": true,
+    "v0102_visual_defects": []
+  },
+  {
+    "trial_id": "B2_wilkinson_2p45g__A__dsf",
+    "arm": "A",
+    "round": 1,
+    "v0101_em_passed": true,
+    "v0102_preflight_passed": false,
+    "v0102_preflight_hint_codes": [
+      "LUMPED_UNREALISTIC_FOOTPRINT",
+      "PORT_IMPEDANCE_WIDTH_MISMATCH",
+      "PORT_IMPEDANCE_WIDTH_MISMATCH"
+    ],
+    "v0102_preflight_issues": [
+      "Port P2 width 0.90 mm implies Z0~69.3 ohm (>28% mismatch vs declared 50.0 ohm; add a 1.6 mm feedline)",
+      "Port P3 width 0.90 mm implies Z0~69.3 ohm (>28% mismatch vs declared 50.0 ohm; add a 1.6 mm feedline)",
+      "Lumped element R1 (5.00x0.60 mm, gap=4.10 mm) is not a realizable SMD footprint: body 5.00x0.60 mm / clear_gap 4.10 mm exceeds max standard RF SMD package 1206 (3.2x1.6 mm, max clear gap <= 2.8 mm); clear_gap/width aspect ratio 6.83 (>5.5) is an unrealistic slender aspect ratio for a physical SMD chip"
+    ],
+    "v0102_visual_passed": false,
+    "v0102_visual_defects": [
+      "resistor_unrealistic_size:R1"
+    ]
+  },
+  {
+    "trial_id": "B2_wilkinson_2p45g__C__dsf",
+    "arm": "C",
+    "round": 1,
+    "v0101_em_passed": true,
+    "v0102_preflight_passed": true,
+    "v0102_preflight_hint_codes": [],
+    "v0102_preflight_issues": [],
+    "v0102_visual_passed": true,
+    "v0102_visual_defects": []
+  },
+  {
+    "trial_id": "B3_dual_stub_bsf_3p5g__A__dsf",
+    "arm": "A",
+    "round": 4,
+    "v0101_em_passed": false,
+    "v0102_preflight_passed": true,
+    "v0102_preflight_hint_codes": [],
+    "v0102_preflight_issues": [],
+    "v0102_visual_passed": true,
+    "v0102_visual_defects": []
+  },
+  {
+    "trial_id": "B1_branchline_3p5g__C__dsf",
+    "arm": "C",
+    "round": 2,
+    "v0101_em_passed": true,
+    "v0102_preflight_passed": true,
+    "v0102_preflight_hint_codes": [],
+    "v0102_preflight_issues": [],
+    "v0102_visual_passed": true,
+    "v0102_visual_defects": []
+  },
+  {
+    "trial_id": "B3_dual_stub_bsf_3p5g__C__dsf",
+    "arm": "C",
+    "round": 4,
+    "v0101_em_passed": true,
+    "v0102_preflight_passed": true,
+    "v0102_preflight_hint_codes": [],
+    "v0102_preflight_issues": [],
+    "v0102_visual_passed": true,
+    "v0102_visual_defects": []
+  },
+  {
+    "trial_id": "B1_branchline_3p5g__C__glm",
+    "arm": "C",
+    "round": 3,
+    "v0101_em_passed": true,
+    "v0102_preflight_passed": true,
+    "v0102_preflight_hint_codes": [],
+    "v0102_preflight_issues": [],
+    "v0102_visual_passed": true,
+    "v0102_visual_defects": []
+  },
+  {
+    "trial_id": "B2_wilkinson_2p45g__C__glm",
+    "arm": "C",
+    "round": 1,
+    "v0101_em_passed": true,
+    "v0102_preflight_passed": true,
+    "v0102_preflight_hint_codes": [],
+    "v0102_preflight_issues": [],
+    "v0102_visual_passed": true,
+    "v0102_visual_defects": []
+  }
+]

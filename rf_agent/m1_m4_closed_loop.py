@@ -539,6 +539,8 @@ def _trim_packet(packet: dict[str, Any], budget_bytes: int = _MAX_BRIEF_BYTES) -
         for sym in pr_blk["first_principle_symptoms"]:
             if isinstance(sym, dict) and isinstance(sym.get("detail"), str) and len(sym["detail"]) > 48:
                 sym["detail"] = sym["detail"][:45] + "..."
+    if isinstance(pr_blk, dict) and isinstance(pr_blk.get("symptom_to_action"), list) and len(pr_blk["symptom_to_action"]) > 2:
+        pr_blk["symptom_to_action"] = pr_blk["symptom_to_action"][:2]
     vf = (packet.get("m1") or {}).get("physics_reduction", {}).get("vector_fitting")
     if isinstance(vf, dict) and isinstance(vf.get("poles"), list) and len(vf["poles"]) > 2:
         vf["poles"] = vf["poles"][:2]
@@ -583,13 +585,26 @@ def build_m1_m4_closed_loop_brief(
         archive_dir=current_archive,
         eps_eff=eps_eff,
         s11_limit_db=s11_limit_db,
+        include_raw_tools=True,
     )
 
     n_ports = int(m1_phys.get("n_ports") or len(scored_ports) or 2)
     phys_compact: dict[str, Any] = {
         "observed_center_ghz": m1_phys.get("observed_center_ghz"),
         "warm_start_length_scale_hint": m1_phys.get("warm_start_length_scale_hint"),
-        "first_principle_symptoms": m1_phys.get("first_principle_symptoms"),
+        "first_principle_symptoms": [
+            f"{s.get('axiom')}:{s.get('severity')}"
+            for s in (m1_phys.get("first_principle_symptoms") or [])[:3]
+            if isinstance(s, dict)
+        ],
+        "symptom_to_action": [
+            {
+                "id": a.get("id") or a.get("symptom_id"),
+                "dir": a.get("dir") or a.get("direction_hint"),
+                "act": str(a.get("action") or a.get("parameter_action") or "")[:40],
+            }
+            for a in (m1_phys.get("symptom_to_action") or [])[:2]
+        ],
         "dissipation_svd": _compact_dissipation(m1_phys.get("dissipation_svd")),
         "bode_fano": _compact_bode_fano(m1_phys.get("bode_fano")),
         "kramers_kronig": _compact_kramers_kronig(m1_phys.get("kramers_kronig")),

@@ -21,6 +21,7 @@ Pure NumPy + Python stdlib implementations grounded in microwave first principle
 
 from __future__ import annotations
 
+import json
 import math
 from typing import Any
 
@@ -1556,6 +1557,495 @@ def _extract_2port_filter_pole_zero_summary(
     }
 
 
+_COLD_OR_VERBOSE_TOOL_KEYS: tuple[str, ...] = (
+    "dissipation_svd",
+    "symmetry_eigenmodes",
+    "group_delay_dispersion",
+    "bode_fano",
+    "impedance_and_notch",
+    "tdr_impulse",
+    "cma",
+    "vector_fitting",
+    "coupling_matrix",
+    "active_tarc",
+    "kramers_kronig",
+    "rollett_stability",
+)
+
+_SEVERITY_ORDER: dict[str, int] = {"critical": 0, "high": 1, "moderate": 2, "info": 3}
+
+
+def _safe_clean_round(val: Any, digits: int = 4) -> float | None:
+    if val is None or isinstance(val, bool):
+        return None
+    try:
+        f = float(val)
+    except (TypeError, ValueError):
+        return None
+    if not math.isfinite(f):
+        return None
+    return _clean_round(f, digits)
+
+
+_SHORT_TOOL_MAP: dict[str, str] = {
+    "tool_1_dissipation_svd": "T1",
+    "tool_2_symmetry_eigenmodes": "T2",
+    "tool_4_group_delay": "T4",
+    "tool_5_bode_fano": "T5",
+    "tool_6_impedance_and_notch": "T6",
+    "tool_7_tdr_ifft": "T7",
+    "tool_15_cma": "T15",
+    "tool_16_vector_fitting": "T16",
+    "tool_17_coupling_matrix": "T17",
+    "tool_19_active_tarc": "T19",
+    "tool_20_kramers_kronig": "T20",
+    "tool_22_rollett_stability": "T22",
+}
+
+
+def build_symptom_to_action_plan(raw_reduction: dict[str, Any]) -> list[dict[str, Any]]:
+    """Map Tools 1-22 raw physics diagnostics into unified concise symptom -> parameter actions."""
+    actions: list[dict[str, Any]] = []
+    seen_ids: set[str] = set()
+
+    def _add(
+        symptom_id: str,
+        *,
+        source_tools: list[str],
+        severity: str,
+        symptom: str,
+        physical_cause: str,
+        parameter_action: str,
+        direction_hint: str,
+        metrics: dict[str, Any],
+    ) -> None:
+        if symptom_id in seen_ids:
+            return
+        seen_ids.add(symptom_id)
+        del physical_cause, metrics  # Folded into compact symptom/action guidance for token efficiency.
+        short_codes = [_SHORT_TOOL_MAP.get(t, t) for t in source_tools]
+        sym_txt = symptom if len(symptom) <= 72 else symptom[:69] + "..."
+        act_txt = parameter_action if len(parameter_action) <= 96 else parameter_action[:93] + "..."
+        actions.append(
+            {
+                "id": symptom_id,
+                "tools": short_codes,
+                "sev": severity,
+                "dir": direction_hint,
+                "symptom": sym_txt,
+                "action": act_txt,
+            }
+        )
+
+    f0 = _safe_clean_round(raw_reduction.get("target_center_ghz"), 4)
+    f_obs = _safe_clean_round(raw_reduction.get("observed_center_ghz"), 4)
+    scale_ratio = _safe_clean_round(raw_reduction.get("warm_start_length_scale_hint"), 5)
+    scale_ok = bool(raw_reduction.get("scale_hint_applicable"))
+    multi_band = bool(raw_reduction.get("multi_band"))
+    n_ports = int(raw_reduction.get("n_ports") or 0)
+    mba = raw_reduction.get("matched_band_analysis") or {}
+
+    t1 = raw_reduction.get("dissipation_svd") or {}
+    t2 = raw_reduction.get("symmetry_eigenmodes") or {}
+    t4 = raw_reduction.get("group_delay_dispersion") or {}
+    t5 = raw_reduction.get("bode_fano") or {}
+    t6 = raw_reduction.get("impedance_and_notch") or {}
+    t7 = raw_reduction.get("tdr_impulse") or {}
+    t15 = raw_reduction.get("cma") or {}
+    t16 = raw_reduction.get("vector_fitting") or {}
+    t17 = raw_reduction.get("coupling_matrix") or {}
+    t19 = raw_reduction.get("active_tarc") or {}
+    t20 = raw_reduction.get("kramers_kronig") or {}
+    t22 = raw_reduction.get("rollett_stability") or {}
+    fpz = raw_reduction.get("filter_pole_zero_summary") or {}
+
+    # 1. Passivity / Kramers-Kronig fast-sweep validity (Tools 1, 20)
+    passivity_ok = t1.get("passivity_ok")
+    causality_ok = t20.get("causality_ok")
+    if (passivity_ok is False) or (causality_ok is False):
+        _add(
+            "passivity_or_kk_violation",
+            source_tools=["tool_1_dissipation_svd", "tool_20_kramers_kronig"],
+            severity="critical",
+            symptom="S-parameter matrix violates passivity or Kramers-Kronig causality check",
+            physical_cause="Interpolating sweep artifacts, overlapping port/waveport planes, or unconverged mesh",
+            parameter_action="Re-run with denser discrete/interpolating sweep or tighten Delta-S and inspect port reference planes before geometry changes",
+            direction_hint="re_run_dense_sweep_or_fix_port_setup",
+            metrics={
+                "passivity_ok": passivity_ok,
+                "causality_ok": causality_ok,
+                "lambda_max": t1.get("lambda_max"),
+            },
+        )
+
+    # 2. Electrical length resonance shift (Band checkpoints + Tool 16 Vector Fitting)
+    if scale_ok and f0 and f_obs and scale_ratio and abs(f_obs - f0) / max(f0, 1e-6) >= 0.015:
+        pct = _clean_round((scale_ratio - 1.0) * 100.0, 2)
+        verb = "Shorten" if scale_ratio < 1.0 else "Lengthen"
+        _add(
+            "electrical_length_detuning",
+            source_tools=["tool_16_vector_fitting", "tool_17_coupling_matrix"],
+            severity="high",
+            symptom=f"Operating band centered at {f_obs:.4f} GHz instead of target {f0:.4f} GHz",
+            physical_cause="Resonant cavity/patch/stub electrical length is misaligned with target center wavelength",
+            parameter_action=f"{verb} dominant resonant or quarter-wave lengths proportionally by factor {scale_ratio:.4f} ({pct:+.2f}%)",
+            direction_hint="scale_electrical_length",
+            metrics={
+                "observed_center_ghz": f_obs,
+                "target_center_ghz": f0,
+                "length_scale_factor": scale_ratio,
+            },
+        )
+    elif (not scale_ok) and mba.get("unmatched_edge") in ("high_band_edge", "low_band_edge") and mba.get("frequency_shift_note"):
+        edge = str(mba.get("unmatched_edge"))
+        _add(
+            "band_edge_cutoff_mismatch",
+            source_tools=["tool_6_impedance_and_notch", "tool_17_coupling_matrix"],
+            severity="high",
+            symptom=f"Reflection degrades toward {edge} ({mba.get('frequency_shift_note')})",
+            physical_cause="Upper/lower cutoff or matching transformer pole stops short of target band edge",
+            parameter_action=(
+                "Shorten resonant stubs/cavities or widen aperture coupling to push upper band edge higher"
+                if edge == "high_band_edge"
+                else "Lengthen resonant stubs/cavities or reduce high-pass cutoff to extend lower band edge downward"
+            ),
+            direction_hint="shift_band_edge_impedance_match",
+            metrics={"unmatched_edge": edge},
+        )
+
+    # 3. Smith normalized impedance quadrant & deep-notch slope fragility (Tool 6)
+    imp_w = t6.get("impedance_worst") or {}
+    imp_tag = str(imp_w.get("tag") or "")
+    r_norm = _safe_clean_round(imp_w.get("r_norm"), 4)
+    x_norm = _safe_clean_round(imp_w.get("x_norm"), 4)
+    if imp_tag and imp_tag != "matched":
+        sub_actions: list[str] = []
+        dir_hint = "tune_feed_width_z0"
+        if r_norm is not None and r_norm > 1.15:
+            sub_actions.append("normalized R > 1.15: widen feed/transformer trace (lower Z0) or tighten coupling tap")
+            dir_hint = "widen_line_lower_z0"
+        elif r_norm is not None and r_norm < 0.85:
+            sub_actions.append("normalized R < 0.85: narrow feed/transformer trace (raise Z0) or loosen tap")
+            dir_hint = "narrow_line_raise_z0"
+        if x_norm is not None and x_norm > 0.15:
+            sub_actions.append("excess +jX (inductive): shorten feed/stub length or add shunt capacitive step compensation")
+            if dir_hint == "tune_feed_width_z0":
+                dir_hint = "reduce_inductive_reactance"
+        elif x_norm is not None and x_norm < -0.15:
+            sub_actions.append("excess -jX (capacitive): widen coupling gap, trim open stub, or lengthen series inductive section")
+            if dir_hint == "tune_feed_width_z0":
+                dir_hint = "reduce_capacitive_reactance"
+        if not sub_actions:
+            sub_actions.append(str(imp_w.get("directional_hint") or "adjust feed transformer impedance/length"))
+        _add(
+            f"impedance_quadrant_{imp_tag}",
+            source_tools=["tool_6_impedance_and_notch"],
+            severity="high",
+            symptom=f"Worst in-band mismatch is {imp_tag} at {imp_w.get('freq_ghz')} GHz (z_norm={r_norm}{x_norm:+.3f}j)" if (r_norm is not None and x_norm is not None) else f"Worst mismatch tag={imp_tag}",
+            physical_cause="Port-plane characteristic impedance ratio or reactive parasitic offset shifts trajectory away from z0=50 ohm",
+            parameter_action="; ".join(sub_actions),
+            direction_hint=dir_hint,
+            metrics={
+                "freq_ghz": imp_w.get("freq_ghz"),
+                "r_norm": r_norm,
+                "x_norm": x_norm,
+            },
+        )
+    rflags = t6.get("robustness_flags") or []
+    if rflags:
+        top_rf = rflags[0]
+        _add(
+            "steep_notch_fragility",
+            source_tools=["tool_6_impedance_and_notch", "tool_4_group_delay"],
+            severity="moderate",
+            symptom=f"Steep narrowband notch on {top_rf.get('param')} ({top_rf.get('slope_db_per_ghz')} dB/GHz at {top_rf.get('freq_ghz')} GHz)",
+            physical_cause="Accidental destructive cancellation or high-Q trapped pole sensitive to 0.1 mm fabrication grid",
+            parameter_action="Increase coupling bandwidth or replace narrow stub resonance with multi-section tapered matching",
+            direction_hint="widen_coupled_bandwidth",
+            metrics={
+                "freq_ghz": top_rf.get("freq_ghz"),
+                "slope_db_per_ghz": top_rf.get("slope_db_per_ghz"),
+            },
+        )
+
+    # 4. Coupling Matrix + Vector Fitting external Q_e & k12 + filter poles (Tools 16, 17)
+    qe_est = _safe_clean_round(t17.get("estimated_q_e"), 3)
+    k12_est = _safe_clean_round(t17.get("estimated_k12"), 5)
+    cm_dips = list(t17.get("in_band_reflection_dips_ghz") or [])
+    vf_poles = list(t16.get("poles") or [])
+    if t17.get("available"):
+        if qe_est is not None and qe_est > 25.0 and len(cm_dips) <= 1:
+            _add(
+                "high_external_qe_weak_feed",
+                source_tools=["tool_17_coupling_matrix", "tool_16_vector_fitting"],
+                severity="high",
+                symptom=f"High external Q_e={qe_est} with <=1 in-band reflection dip ({cm_dips})",
+                physical_cause="Input/output external feed coupling is under-coupled, compressing bandwidth below target",
+                parameter_action="Strengthen external feed coupling (deeper tap inset, wider feed slot/aperture, or smaller input coupling gap) to lower Q_e",
+                direction_hint="strengthen_external_coupling_lower_qe",
+                metrics={"estimated_q_e": qe_est, "peak_delay_freq_ghz": t17.get("peak_delay_freq_ghz")},
+            )
+        if (k12_est is not None and k12_est < 0.015) or (fpz and len(fpz.get("s11_inband_poles_ghz") or []) >= 2 and not multi_band and (k12_est is None or k12_est < 0.01)):
+            _add(
+                "weak_inter_resonator_coupling",
+                source_tools=["tool_17_coupling_matrix", "tool_16_vector_fitting"],
+                severity="moderate",
+                symptom=f"Under-coupled poles / narrow pole splitting (k12={k12_est}, dips={cm_dips})",
+                physical_cause="Adjacent resonator coupling window is too narrow or gap spacing is too wide",
+                parameter_action="Widen inter-resonator iris/window or decrease coupling gap to increase k12 toward required FBW",
+                direction_hint="increase_inter_resonator_k12",
+                metrics={"estimated_k12": k12_est, "dip_count": len(cm_dips)},
+            )
+    if vf_poles and f0 and not scale_ok and not multi_band:
+        dom = vf_poles[0]
+        f_pole = _safe_clean_round(dom.get("freq_ghz"), 4)
+        if f_pole and f_pole > 0.1 and abs(f_pole - f0) / max(f0, 1e-6) >= 0.03:
+            vf_scale = _clean_round(f_pole / f0, 4)
+            _add(
+                "vector_fitting_pole_detuned",
+                source_tools=["tool_16_vector_fitting"],
+                severity="moderate",
+                symptom=f"Dominant VF pole at {f_pole:.4f} GHz deviates from f0={f0:.4f} GHz (Q_L={dom.get('q_loaded')})",
+                physical_cause="Primary complex pole location sits outside target passband center",
+                parameter_action=f"Scale primary resonant dimension by ~{vf_scale:.4f}x to pull dominant VF pole toward {f0:.4f} GHz",
+                direction_hint="recenter_dominant_vf_pole",
+                metrics={"pole_freq_ghz": f_pole, "q_loaded": dom.get("q_loaded"), "target_center_ghz": f0},
+            )
+
+    # 5. Bode-Fano matching bandwidth ceiling (Tool 5)
+    if t5.get("near_physical_limit"):
+        _add(
+            "bode_fano_bandwidth_ceiling",
+            source_tools=["tool_5_bode_fano"],
+            severity="high",
+            symptom=f"Target RL margin to Bode-Fano bound is tight ({t5.get('margin_to_bode_fano_db')} dB, Q_L={t5.get('estimated_q_l')})",
+            physical_cause="Loaded Q of single-stage matching topology approaches physical reflection-bandwidth integral limit",
+            parameter_action="Add a multi-section quarter-wave transformer, dual-stub branch, or thicker/lower-Q substrate topology rather than minor dimension tweaks",
+            direction_hint="add_matching_section_or_lower_q",
+            metrics={
+                "margin_to_bode_fano_db": t5.get("margin_to_bode_fano_db"),
+                "bode_fano_gamma_min_db": t5.get("bode_fano_gamma_min_db"),
+                "estimated_q_l": t5.get("estimated_q_l"),
+            },
+        )
+
+    # 6. Symmetry / C4 AR & Active TARC mutual coupling (Tools 2, 19)
+    c4 = t2.get("c4_eigenmode") or {}
+    ar_val = _safe_clean_round(c4.get("implied_AR_dB"), 3)
+    mc_max = _safe_clean_round(c4.get("mode_conversion_max"), 4)
+    if (ar_val is not None and ar_val > 3.0) or (mc_max is not None and mc_max > 0.2):
+        _add(
+            "quadrature_mode_imbalance",
+            source_tools=["tool_2_symmetry_eigenmodes"],
+            severity="high",
+            symptom=f"C4 eigenmode asymmetry (implied_AR={ar_val} dB, mode_conv={mc_max})",
+            physical_cause="Amplitude/phase imbalance or mutual mode conversion between quadrature output branches",
+            parameter_action="Equalize branch physical lengths (~90 deg phase step) and balance branch impedance ratio to suppress cross-mode conversion",
+            direction_hint="equalize_quadrature_balance",
+            metrics={"implied_AR_dB": ar_val, "mode_conversion_max": mc_max},
+        )
+    worst_tarc_db = _safe_clean_round(t19.get("worst_tarc_db"), 3)
+    if n_ports >= 3 and worst_tarc_db is not None and worst_tarc_db > -6.0 and not t19.get("out_of_band_fallback"):
+        _add(
+            "elevated_active_tarc",
+            source_tools=["tool_19_active_tarc"],
+            severity="moderate",
+            symptom=f"Active multi-port TARC reaches {worst_tarc_db} dB at {t19.get('worst_tarc_freq_ghz')} GHz",
+            physical_cause="Simultaneous port excitation exposes residual inter-port reflection or finite isolation",
+            parameter_action="Tune isolation resistor/bridge, output branch matching, or decoupling path to lower simultaneous active reflection",
+            direction_hint="improve_port_isolation_and_tarc",
+            metrics={"worst_tarc_db": worst_tarc_db, "worst_tarc_freq_ghz": t19.get("worst_tarc_freq_ghz")},
+        )
+
+    # 7. Group-delay dispersion & branch phase skew (Tool 4)
+    if t4.get("available"):
+        spread_deg = _safe_clean_round(t4.get("band_edge_phase_spread_deg"), 3)
+        tau_var = _safe_clean_round(t4.get("tau_g_variation_ps"), 3)
+        gd_diff = _safe_clean_round(t4.get("group_delay_diff_ps"), 3)
+        if (spread_deg is not None and spread_deg > 12.0) or (tau_var is not None and tau_var > 250.0):
+            _add(
+                "dispersion_or_phase_skew",
+                source_tools=["tool_4_group_delay"],
+                severity="moderate",
+                symptom=f"High dispersion/phase skew across band (spread={spread_deg} deg, tau_var={tau_var} ps, dtau={gd_diff} ps)",
+                physical_cause="Differential electrical length imbalance or sharp filter group-delay peaking near band edge",
+                parameter_action="Trim differential branch meander/phase-delay length to cancel group_delay_diff_ps or widen band-edge pole spacing",
+                direction_hint="equalize_branch_group_delay",
+                metrics={
+                    "band_edge_phase_spread_deg": spread_deg,
+                    "tau_g_variation_ps": tau_var,
+                    "group_delay_diff_ps": gd_diff,
+                },
+            )
+
+    # 8. Dissipation SVD loss & TDR spatial fault / ringing (Tools 1, 7)
+    lmax = _safe_clean_round(t1.get("lambda_max"), 4)
+    if lmax is not None and lmax > 0.35:
+        _add(
+            "excess_dissipation_or_leakage",
+            source_tools=["tool_1_dissipation_svd"],
+            severity="moderate",
+            symptom=f"High modal loss/radiation ({t1.get('lossiest_mode')}, lambda_max={lmax})",
+            physical_cause="Surface-wave radiation leakage, dielectric/copper ohmic dissipation, or resistor power absorption in unmatched mode",
+            parameter_action="Export Jsurf surface current to locate hot-spot current concentration, check via fence/airbox clearance, and minimize high-current narrow throats",
+            direction_hint="check_dissipation_loss_path",
+            metrics={"lossiest_mode": t1.get("lossiest_mode"), "lambda_max": lmax},
+        )
+    if t7.get("available"):
+        gate_ok = bool((t7.get("resolution_gate") or {}).get("localizable"))
+        peaks = list(t7.get("top_peaks") or [])
+        if gate_ok and peaks:
+            pk0 = peaks[0]
+            if float(pk0.get("magnitude") or 0.0) >= 0.15:
+                _add(
+                    "localized_tdr_discontinuity",
+                    source_tools=["tool_7_tdr_ifft"],
+                    severity="moderate",
+                    symptom=f"Localized TDR reflection peak at z={pk0.get('z_mm')} mm (|h|={pk0.get('magnitude')})",
+                    physical_cause="Abrupt width step, bend miter, via transition, or port launch discontinuity",
+                    parameter_action=f"Inspect and taper/miter the physical transition located ~{pk0.get('z_mm')} mm from Port 1",
+                    direction_hint="taper_tdr_discontinuity",
+                    metrics={"z_mm": pk0.get("z_mm"), "magnitude": pk0.get("magnitude")},
+                )
+        elif t7.get("resonant_ringing_detected"):
+            _add(
+                "tdr_late_ringing",
+                source_tools=["tool_7_tdr_ifft"],
+                severity="info",
+                symptom=f"Elevated TDR late-time ringing (ratio={t7.get('late_ringing_ratio')})",
+                physical_cause="Trapped high-Q standing wave or weakly damped parasitic resonance",
+                parameter_action="Check stub/slot higher-order modes or load isolation resistor damping",
+                direction_hint="damp_spurious_standing_wave",
+                metrics={"late_ringing_ratio": t7.get("late_ringing_ratio")},
+            )
+
+    # 9. Characteristic Mode Analysis (Tool 15) & Rollett Stability (Tool 22)
+    if t15.get("available") and not t15.get("radiator_resonant"):
+        ms_list = list(t15.get("modal_significance") or [])
+        lam_list = list(t15.get("eigenvalues") or [])
+        _add(
+            "cma_non_resonant_mode",
+            source_tools=["tool_15_cma"],
+            severity="info",
+            symptom=f"Dominant CMA mode not at natural resonance at f_center (MS={ms_list[:2]}, lambda={lam_list[:2]})",
+            physical_cause="Reactive modal energy (|lambda| > 0.1); capacitive if lambda<0, inductive if lambda>0 (applicable mainly to radiating elements)",
+            parameter_action="For antennas/radiators: lengthen/slot radiator if lambda<0 or shrink/load capacitively if lambda>0 to bring MS>=0.707; ignore for closed guided-wave networks",
+            direction_hint="tune_cma_mode_to_resonance",
+            metrics={
+                "significant_mode_count": t15.get("significant_mode_count"),
+                "cma_top_ms": _safe_clean_round(ms_list[0], 4) if ms_list else None,
+            },
+        )
+    if t22.get("available") and (t22.get("unconditionally_stable") is False):
+        _add(
+            "rollett_stability_alert",
+            source_tools=["tool_22_rollett_stability"],
+            severity="high",
+            symptom=f"Rollett stability margin violated at {t22.get('k_min_freq_ghz')} GHz (K_min={t22.get('k_min')}, mu_min={t22.get('mu_min')})",
+            physical_cause="Non-passive numerical swing (|S|>1) or active reflection excursion inside band",
+            parameter_action="For passive networks verify sweep convergence/port renormalization; for active paths add source/load resistive stabilization outside circles",
+            direction_hint="check_rollett_stability_margin",
+            metrics={"k_min": t22.get("k_min"), "mu_min": t22.get("mu_min")},
+        )
+
+    high_pri = [a for a in actions if str(a.get("sev") or "info") != "info"]
+    filtered = high_pri if high_pri else actions
+    filtered.sort(key=lambda item: _SEVERITY_ORDER.get(str(item.get("sev") or "info"), 9))
+    return filtered
+
+
+def _build_compressed_tool_digest(raw_reduction: dict[str, Any]) -> dict[str, Any]:
+    """Produce a compact flat scalar-only digest covering cold tools 1-22."""
+    t1 = raw_reduction.get("dissipation_svd") or {}
+    t2 = raw_reduction.get("symmetry_eigenmodes") or {}
+    c4 = t2.get("c4_eigenmode") or {}
+    t4 = raw_reduction.get("group_delay_dispersion") or {}
+    t5 = raw_reduction.get("bode_fano") or {}
+    t6 = raw_reduction.get("impedance_and_notch") or {}
+    t7 = raw_reduction.get("tdr_impulse") or {}
+    t15 = raw_reduction.get("cma") or {}
+    t16 = raw_reduction.get("vector_fitting") or {}
+    t17 = raw_reduction.get("coupling_matrix") or {}
+    t19 = raw_reduction.get("active_tarc") or {}
+    t20 = raw_reduction.get("kramers_kronig") or {}
+    t22 = raw_reduction.get("rollett_stability") or {}
+    vf_poles = list(t16.get("poles") or [])
+    dom_pole = vf_poles[0] if vf_poles else {}
+    ms_list = list(t15.get("modal_significance") or [])
+    imp_w = t6.get("impedance_worst") or {}
+
+    flat = {
+        "passivity_ok": t1.get("passivity_ok"),
+        "kk_ok": t20.get("causality_ok"),
+        "loss_max": _safe_clean_round(t1.get("lambda_max"), 3),
+        "z_worst": imp_w.get("tag"),
+        "bf_margin_db": _safe_clean_round(t5.get("margin_to_bode_fano_db"), 2),
+        "vf_f0_ghz": _safe_clean_round(dom_pole.get("freq_ghz"), 4),
+        "vf_q": _safe_clean_round(dom_pole.get("q_loaded"), 1),
+        "cm_qe": _safe_clean_round(t17.get("estimated_q_e"), 2),
+        "cm_k12": _safe_clean_round(t17.get("estimated_k12"), 5),
+        "tarc_db": _safe_clean_round(t19.get("worst_tarc_db"), 2),
+        "c4_ar_db": _safe_clean_round(c4.get("implied_AR_dB"), 2),
+        "gd_var_ps": _safe_clean_round(t4.get("tau_g_variation_ps"), 1),
+        "cma_ms": _safe_clean_round(ms_list[0], 3) if ms_list else None,
+        "tdr_loc": (t7.get("resolution_gate") or {}).get("localizable"),
+        "k_min": _safe_clean_round(t22.get("k_min"), 3),
+    }
+    return {k: v for k, v in flat.items() if v is not None}
+
+
+def compress_physics_reduction(
+    full_reduction: dict[str, Any],
+    *,
+    keep_raw: bool = False,
+) -> dict[str, Any]:
+    """Compress verbose raw Tools 1-22 outputs into unified symptom->action guidance + flat scalar digest."""
+    baseline_keys = {
+        k: v
+        for k, v in full_reduction.items()
+        if k not in ("symptom_to_action", "compressed_summary", "compression_stats", "circuit_level_prediction_unverified_by_hfss")
+    }
+    orig_raw_bytes = len(json.dumps(baseline_keys, ensure_ascii=False))
+    actions = list(full_reduction.get("symptom_to_action") or build_symptom_to_action_plan(full_reduction))
+    digest = _build_compressed_tool_digest(full_reduction)
+    out = dict(full_reduction)
+    collapsed_keys: list[str] = []
+    if not keep_raw:
+        for key in _COLD_OR_VERBOSE_TOOL_KEYS:
+            if key in out:
+                out.pop(key, None)
+                collapsed_keys.append(key)
+        actions = actions[:4]
+        out["first_principle_symptoms"] = [
+            {"axiom": s.get("axiom"), "severity": s.get("severity")}
+            for s in (out.get("first_principle_symptoms") or [])[:4]
+            if isinstance(s, dict)
+        ]
+    out["symptom_to_action"] = actions
+    out["compressed_summary"] = digest
+    out["circuit_level_prediction_unverified_by_hfss"] = True
+    out["compression_stats"] = {
+        "orig_raw_bytes": int(orig_raw_bytes),
+        "compressed_bytes": 0,
+        "bytes_saved": 0,
+        "reduction_ratio": 0.0,
+        "collapsed_count": len(collapsed_keys),
+        "raw_tools_retained": bool(keep_raw),
+    }
+    comp_bytes = len(json.dumps(out, ensure_ascii=False))
+    saved = max(0, int(orig_raw_bytes) - int(comp_bytes))
+    ratio = _clean_round(saved / max(int(orig_raw_bytes), 1), 4)
+    out["compression_stats"] = {
+        "orig_raw_bytes": int(orig_raw_bytes),
+        "compressed_bytes": int(comp_bytes),
+        "bytes_saved": int(saved),
+        "reduction_ratio": ratio,
+        "collapsed_count": len(collapsed_keys),
+        "raw_tools_retained": bool(keep_raw),
+    }
+    return out
+
+
 def compile_first_principle_symptom_vector(
     ts_parsed: dict[str, Any],
     *,
@@ -1652,6 +2142,7 @@ def compile_first_principle_symptom_vector(
             lo_t,
             hi_t,
         )
+    out["symptom_to_action"] = build_symptom_to_action_plan(out)
     return out
 
 

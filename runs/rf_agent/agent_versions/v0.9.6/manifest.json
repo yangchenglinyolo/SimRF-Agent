@@ -1,0 +1,40 @@
+{
+  "schema": "rfdesignbench.agent_version.v1",
+  "version": "v0.9.6",
+  "timestamp": "2026-12-16T14:52:21.795723+00:00",
+  "title": "P2: Multilayer Stripline, Via Fences, Per-Layer Volume Conservation and Wave-Port Mode Audit",
+  "summary": "Extended rf_agent/devices_v4/unified_planar_builder.py to declarative multi-layer stripline/SIW stackups, expand_via_fences (polyline and perimeter_margin_mm with pitch/drill/clearance/lambda_g audit), antipad ground clearances, strict per-layer dielectric/copper/via volume conservation verification, and stripline/microstrip wave-port framing plus audit_waveport_modes (fixing PyAEDT 1.9.0 primary_sweep_values ndarray and get_expression_data(formula='real')). Added flush_planes support to hfss_common.create_airbox, wired multi-mode waveport audit/Touchstone handling into parametric_hfss_v4.py, and updated visual_self_check.py and audit_3d_aedt_v4.py for multilayer grounds.",
+  "evidence": "pytest 16-suite run: 178 passed (10 subtests) in 10.96s; node --test rf_agent/integrations/dsh/plugin.test.mjs: 6/6 passed (tools.size=46); HFSS 2026.1 3-layer via-fenced 50ohm stripline p2_stripline_viafence_v1 (RO4350B h0=h1=0.508mm, W=0.5mm, 48 fence vias, 2x 2-mode wave ports, 2-12 GHz): converged 5 passes MaxDeltaS=0.005101; aedt=runs/rf_agent/p2_multilayer_verify/p2_stripline_viafence_v1/p2_stripline_viafence_v1.aedt (sha256=d4a88d50274cd2c9844a6541e0e1186732ad1b994d8c9658329fd1ee2f827233), s4p=runs/rf_agent/p2_multilayer_verify/p2_stripline_viafence_v1/native.s4p (sha256=55b4f08799432bee27f1f9358f55ec0ac91821a2d3d00d36ff8d40bf6bbe7378); per-layer volume conservation PASSED across all 6 solids (max rel_err=1.6e-5); waveport_mode_audit PASSED (P1:1 Zo=50.77ohm err=1.63%, P2:1 Zo=50.88ohm err=1.84%, Mode 2 evanescent min_alpha=567.8 Np/m); S11_max=-31.34dB, S22_max=-31.40dB, S21=[-0.240,-0.062]dB, audit3d checks_passed=true (runs/rf_agent/p2_multilayer_verify/p2_stripline_viafence_v1/audit3d/multiview_grid.png).",
+  "files": [
+    {
+      "path": "rf_agent/devices_v4/unified_planar_builder.py",
+      "sha256": "50ff9064f97011af13d3a3dcf27867cb4ed5f5d1628bbfa5bd7ca6c8ad423ea7",
+      "bytes": 63978
+    },
+    {
+      "path": "rf_agent/devices_v4/parametric_hfss_v4.py",
+      "sha256": "84b8161826a74b3ee1c7d954c55533f67dc83e9638f1753c1cc3275d50adcf12",
+      "bytes": 51652
+    },
+    {
+      "path": "rf_agent/visual_self_check.py",
+      "sha256": "12298f44b45b540716748beb9d2a572fb954140a28ac463a7e38b308d47814f2",
+      "bytes": 27339
+    },
+    {
+      "path": "rf_agent/devices_v4/audit_3d_aedt_v4.py",
+      "sha256": "0fd7136664d01e01289add2ca612adbab4825f89e4c1a6930c8abc9d262f506a",
+      "bytes": 20175
+    },
+    {
+      "path": "tools/hfss/hfss_common.py",
+      "sha256": "e6cad281acc924b2b089f9d896e9e73246187f0c0d4ef56fd7c63ab382202332",
+      "bytes": 28389
+    },
+    {
+      "path": "tests/test_p2_multilayer_siw_builder.py",
+      "sha256": "6e71b48f95ab97faeb6943f92edc0361b63554db2ee9a33282e0557b87d90360",
+      "bytes": 12287
+    }
+  ]
+}

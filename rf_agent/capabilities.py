@@ -99,7 +99,8 @@ def _job_output(job, *, include_result=True):
     result = json.loads(raw)
     if job["kind"] == "field_export":
         dest = (builder.ARCHIVE / job["id"]).resolve()
-        if (Path(result["archive_dir"]).resolve() != dest or result["source_run"] != job["payload"]["run_id"]
+        expected_src = job["payload"].get("run_id") or job["payload"].get("archive_dir")
+        if (Path(result["archive_dir"]).resolve() != dest or result["source_run"] != expected_src
                 or result["field_sha256"] != m1_m4_tools.sha256_file(dest / "field_samples.json")):
             raise ValueError("Field export receipt does not match archived data")
         output.update(result)
@@ -140,7 +141,9 @@ def _job_output(job, *, include_result=True):
     elif job["kind"] == "m4_audit_3d":
         if result.get("device_id") != job["payload"].get("device_id"):
             raise ValueError("M4 3D audit receipt refers to a different device")
-        output.update(device_id=result["device_id"], audit_3d=result)
+        output.update(device_id=result.get("device_id"), audit_3d=result)
+        if isinstance(result.get("visual_self_check"), dict):
+            output["visual_self_check"] = result["visual_self_check"]
     elif job["kind"] == "model_audit":
         checks = result["checks"]
         output.update(run_id=result["run_id"], model_audit={
@@ -1667,7 +1670,7 @@ def _trial_digest(policy, job_id=None, archive_dir=None, device_id=None, custom_
     }
 
 
-def _m1_physics_reduce(policy, device_id=None, archive_dir=None, array_archive_dir=None, eps_eff=2.5, s11_limit_db=None):
+def _m1_physics_reduce(policy, device_id=None, archive_dir=None, array_archive_dir=None, eps_eff=2.5, s11_limit_db=None, include_raw_tools=False):
     resolved = _resolve_m4_archive_arg(policy, archive_dir, allow_blind_default=True)
     resolved_arr = _resolve_m4_archive_arg(policy, array_archive_dir) if array_archive_dir is not None else None
     try:
@@ -1677,6 +1680,7 @@ def _m1_physics_reduce(policy, device_id=None, archive_dir=None, array_archive_d
             array_archive_dir=resolved_arr,
             eps_eff=float(eps_eff),
             s11_limit_db=(float(s11_limit_db) if s11_limit_db is not None else None),
+            include_raw_tools=bool(include_raw_tools),
         )
     except ValueError as exc:
         raise _fail("INVALID_INPUT", str(exc), "archive_dir") from exc
@@ -1835,17 +1839,21 @@ def _capture_blind_sandbox_env() -> dict[str, str] | None:
     return env
 
 
-def _submit_m4_audit_3d(policy, device_id, request_id=None, archive_scope=None, archive_dir=None):
+def _submit_m4_audit_3d(policy, device_id=None, request_id=None, archive_scope=None, archive_dir=None):
     import re as _re
+    if device_id is None and archive_dir is None:
+        raise _fail("INVALID_INPUT", "Provide device_id or archive_dir for 3D audit", "archive_dir")
     if archive_dir is not None or _blind_sandbox_active():
         arch = _resolve_m4_archive_arg(policy, archive_dir, allow_blind_default=True)
     else:
         arch_root = (builder.ARCHIVE / archive_scope) if archive_scope else m1_m4_tools.DEFAULT_M4_ARCHIVE_ROOT
         arch = arch_root / device_id
-    has_aedt = (arch / f"{device_id}.aedt").is_file() or bool(list(arch.glob("*.aedt")))
+    has_aedt = (bool(device_id) and (arch / f"{device_id}.aedt").is_file()) or bool(list(arch.glob("*.aedt")))
     if not has_aedt:
-        raise _fail("ARTIFACT_NOT_FOUND", f"No archived .aedt for {device_id} in {arch}", "device_id")
-    payload = {"device_id": device_id, "archive_dir": str(arch.resolve())}
+        raise _fail("ARTIFACT_NOT_FOUND", f"No archived .aedt for {device_id or arch.name} in {arch}", "archive_dir" if device_id is None else "device_id")
+    payload = {"archive_dir": str(arch.resolve())}
+    if device_id is not None:
+        payload["device_id"] = device_id
     if archive_scope is not None:
         payload["archive_scope"] = archive_scope
     if _blind_sandbox_active():
@@ -1926,14 +1934,16 @@ _TOOLS = {
                  "candidates": {"type":"array", "maxItems":12, "items":_TRIAL_CHOICE}},
                 ("device_id","archive_dir")), advise, {"status": {"type":"string"}}),
     "rf_field_export": Tool(
-        "Optional queued postprocessing of a saved native job copy. One matched excitation at 1 W, 0 deg. No solve. Pass completed archive_dir to rf_field_compare.",
-        _object({"run_id": {"type": "string", "pattern": "^j_[0-9a-f]{18}$"}, "request_id": _ID,
+        "Optional queued postprocessing of a saved native job copy or archive_dir (.aedt + .aedtresults). One matched excitation at 1 W, 0 deg. No solve. Pass completed archive_dir to rf_field_compare.",
+        _object({"run_id": {"type": "string", "pattern": "^j_[0-9a-f]{18}$"},
+                 "archive_dir": {"type": "string", "minLength": 1, "maxLength": 240, "description": "Archived run directory with saved .aedtresults (alternative to run_id)."},
+                 "request_id": _ID,
                  "quantity": {"type":"string", "enum": ["E", "H", "Jsurf"]}, "solution": {"type":"string", "maxLength":128},
                  "frequency_ghz": _FREQUENCY, "excitation": {"type":"string", "maxLength":64},
                  "component": {"type":"string", "enum":["x","y","z"]},
                  "points_mm": {"type":"array", "minItems":1,"maxItems":512,
                                "items":{"type":"array", "items":{"type":"number"}, "minItems":3,"maxItems":3}}},
-                ("run_id","request_id","quantity","solution","frequency_ghz","excitation","component","points_mm")),
+                ("request_id","quantity","solution","frequency_ghz","excitation","component")),
         submit_field_export, _JOB, ("queue","solver","archive"), lambda args: 0),
     "rf_field_compare": Tool(
         "Optional, read-only. Inspect saved field_samples.json or compare two HFSS samples on identical coordinates. No solve or acceptance decision.",
@@ -2062,19 +2072,20 @@ _TOOLS = {
         },
     ),
     "rf_m1_physics_reduce": Tool(
-        "M1 Zero-Cost First-Principle Physics & Math Reduction Toolbox (D-matrix SVD, C4/U2 eigenmodes, group delay, Bode-Fano limit, impedance quadrant, notch slope, TDR IFFT, CMA, Vector Fitting, coupling matrix, TARC, Kramers-Kronig, Rollett K).",
+        "M1 Zero-Cost First-Principle Physics & Math Reduction Toolbox (Tools 1-22 compressed into symptom_to_action + scalar digest by default; pass include_raw_tools=true for verbose raw payloads).",
         _object({
             "device_id": _M4_DEVICE,
             "archive_dir": {"type": "string", "minLength": 1, "maxLength": 240, "description": "Optional in blind sandbox (defaults to case root)."},
             "array_archive_dir": {"type": "string", "minLength": 1, "maxLength": 240},
             "eps_eff": {"type": "number", "exclusiveMinimum": 0, "maximum": 30},
             "s11_limit_db": {"type": "number", "minimum": -60, "maximum": 0},
+            "include_raw_tools": {"type": "boolean", "description": "Default false compresses Tools 1-22 into symptom_to_action and compressed_summary; set true only to inspect full raw sub-tool dicts."},
         }, ()),
         _m1_physics_reduce,
         {
             "module": {"type": "string"}, "warm_start_length_scale_hint": {"type": "number"},
-            "first_principle_symptoms": {"type": "array"}, "dissipation_svd": {"type": "object"},
-            "bode_fano": {"type": "object"}, "impedance_and_notch": {"type": "object"},
+            "first_principle_symptoms": {"type": "array"}, "symptom_to_action": {"type": "array"},
+            "compressed_summary": {"type": "object"}, "compression_stats": {"type": "object"},
         },
         output_schema_override={
             "type": "object",
@@ -2094,6 +2105,9 @@ _TOOLS = {
                 "band_checkpoints": {"type": "array"},
                 "per_port_worst_rl_db": {"type": "object"},
                 "first_principle_symptoms": {"type": "array"},
+                "symptom_to_action": {"type": "array"},
+                "compressed_summary": {"type": "object"},
+                "compression_stats": {"type": "object"},
                 "dissipation_svd": {"type": "object"},
                 "symmetry_eigenmodes": {"type": "object"},
                 "group_delay_dispersion": {"type": "object"},
@@ -2110,9 +2124,7 @@ _TOOLS = {
             },
             "required": [
                 "module", "warm_start_length_scale_hint", "first_principle_symptoms",
-                "dissipation_svd", "bode_fano", "impedance_and_notch",
-                "group_delay_dispersion", "cma", "vector_fitting",
-                "coupling_matrix", "active_tarc", "kramers_kronig", "rollett_stability",
+                "symptom_to_action", "compressed_summary", "compression_stats",
             ],
         },
     ),
@@ -2232,13 +2244,13 @@ _TOOLS = {
         _submit_m4_reproduce, _JOB, ("queue", "archive", "solver"), lambda args: 1,
     ),
     "rf_m4_submit_audit_3d": Tool(
-        "Queue independent headless HFSS 2026.1 3D geometry/mesh/solve_inside/variable/screenshot audit for an archived M4 device (no new solve).",
+        "Queue independent headless HFSS 2026.1 3D geometry/mesh/solve_inside/variable/4-view multimodal self-check audit for an archived .aedt device or archive_dir (no new solve).",
         _object({
             "device_id": _M4_DEVICE,
             "request_id": _KEY,
             "archive_scope": _ID,
-            "archive_dir": {"type": "string", "minLength": 1, "maxLength": 240},
-        }, ("device_id",)),
+            "archive_dir": {"type": "string", "minLength": 1, "maxLength": 240, "description": "Archived run directory with .aedt (can be used without device_id)."},
+        }, ()),
         _submit_m4_audit_3d, _JOB, ("queue", "archive", "solver", "audit"), lambda args: 0,
     ),
     "rf_m4_submit_trial": Tool(
@@ -2523,13 +2535,14 @@ _TOOLS = {
     "rf_design_assist": Tool(
         "Optional fused read-only RF design assistant. Actions & payload keys: "
         "(1) action='microstrip': {freq_ghz, z0_ohm (number or list) | width_mm/widths_mm | (z0e_ohm,z0o_ohm) | (length_mm,freqs_ghz), optional er,h_mm,t_mm,tand}; "
-        "(2) action='preflight': {board_mm:[xmin,ymin,xmax,ymax], traces:[{name,width_mm,points}], ports:[{name,axis:'X'|'Y',x,y,width}], optional vias,resistors,lc}; "
-        "(3) action='prescreen': 1D {n_ports:2..6, start_ghz, stop_ghz, points, elements:[...], optional bands, sweep, optimize} OR 2.5D {geometry:{board_mm,traces,ports,...}, start_ghz, stop_ghz, points, optional substrate, bands, optimize:true|{max_evals}}; "
-        "(4) action='diagnose': {touchstone_path|artifact_id, bands:[{name,band_ghz:[lo,hi],...gates}]} (active-trial HFSS Touchstone readout with isolation dips & physical alerts); "
-        "(5) action='calibrate': {touchstone_path|artifact_id, geometry, bands, optional substrate} (HFSS-calibrated 2.5D Space-Mapping surrogate & candidate geometry sensitivity advice). "
+        "(2) action='preflight': {board_mm:[xmin,ymin,xmax,ymax], traces:[{name,width_mm,points}], ports:[{name,axis:'X'|'Y',x,y,width}], optional vias,resistors,lc} OR PlanarGraphIR {components,connections,ports}; "
+        "(3) action='compile_topology': PlanarGraphIR ({components,connections,ports,vias?,via_fences?,resistors?,attach_sma_connectors?,substrate}) OR Solid3DIR ({name,ops,ports,fillet_edges_mm}) OR {template:'branchline'|'wilkinson'|'wilkinson_1to4'|'wilkinson_unequal'|'siw_bpf'|'coupled_line_bpf'|'hairpin_bpf'|'wr34_hplane_tee'|'waveguide_iris_filter', ...params} (2D/2.5D/3D STEP compiler, optional attach_sma_connectors/render_3d); "
+        "(4) action='prescreen': 1D {n_ports:2..6, start_ghz, stop_ghz, points, elements:[...], optional bands, sweep, optimize}, 2.5D {geometry:{board_mm,traces,ports,...}, start_ghz, stop_ghz, points, optional substrate, bands, optimize:true|{max_evals}}, OR analytical initial-value synthesis {synthesize:'dual_band_unequal_wilkinson'|'dual_band_stub_unequal', f1_ghz, f2_ghz, power_ratio_p3_over_p2, optional variant, substrate, bands, include_geometry, prescreen_25d}; "
+        "(5) action='diagnose': {touchstone_path|artifact_id, bands:[{name,band_ghz:[lo,hi],...gates}]} (active-trial HFSS Touchstone readout with isolation dips & physical alerts); "
+        "(6) action='calibrate': {touchstone_path|artifact_id, geometry, bands, optional substrate} (HFSS-calibrated 2.5D Space-Mapping surrogate & candidate geometry sensitivity advice). "
         "Circuit/extrapolation outputs are advisory only, never HFSS verified.",
         _object({
-            "action": {"type": "string", "enum": ["microstrip", "preflight", "prescreen", "diagnose", "calibrate"]},
+            "action": {"type": "string", "enum": ["microstrip", "preflight", "compile_topology", "prescreen", "diagnose", "calibrate"]},
             "payload": {"type": "object"},
         }, ("action", "payload")),
         general_rf_tools.handle_design_assist,

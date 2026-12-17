@@ -1,0 +1,60 @@
+{
+  "schema": "rfdesignbench.agent_version.v1",
+  "version": "v0.10.2",
+  "timestamp": "2026-12-17T08:16:49.042105+00:00",
+  "title": "Modeling v0.10.2: EIA SMD resistor footprint (0201-1206), edge-clearance, and port-impedance width DFM guards",
+  "summary": "Fixed unmanufacturable oversized/slender resistor strips (e.g. 5.0x0.6 mm at board edge) and mismatched high-Z port widths passing preflight: (1) added SMD_PACKAGES (0201-1206), validate_smd_footprint, and ResistorBindIR.smd_package in rf_agent/modeling/ir.py & compiler_2d.py; (2) updated build_wilkinson_graph in pcells.py with package-matched shunt pads and auto-fit EIA footprint; (3) added LUMPED_UNREALISTIC_FOOTPRINT, LUMPED_EDGE_CLEARANCE, and PORT_IMPEDANCE_WIDTH_MISMATCH guards in general_rf_tools.py (layout_preflight + compile_topology schema); (4) added resistor_unrealistic_size mark in visual_self_check.py; (5) re-audited v0.10.1 12-trial benchmark (catching B2__A__dsf while all 5 Arm C passes stay 100% DFM-clean) and verified live B2_wilkinson_2p45g in HFSS 2026.1 with generous timeouts.",
+  "evidence": "pytest 11-suite: 84 passed, 10 subtests passed in 10.28s; node --test plugin.test.mjs: 6 passed; showcase dry-run: 4/4 drc_passed=true; DFM re-audit catches v0.10.1 B2__A__dsf (LUMPED_UNREALISTIC_FOOTPRINT, PORT_IMPEDANCE_WIDTH_MISMATCH, resistor_unrealistic_size:R1) while 5/5 Arm C passes remain DFM-clean; live B2_wilkinson_2p45g v0.10.2 dsf check: Arm A repaired & passed R3 (margin +0.199, runs/rf_agent/bench_v0102_dfm_check/trials/B2_wilkinson_2p45g__A__dsf/B2_wilkinson_2p45g__A__dsf_r3/native.s3p), Arm C R1 first-try pass (margin +0.299, maxS11=-17.551dB, maxS32=-18.868dB, imb=0.001dB, native.s3p sha256:f348d417580d).",
+  "files": [
+    {
+      "path": "rf_agent/VERSION",
+      "sha256": "22b338099aa2f173dda116a3985f56aa3e61f8e35c3b2e7e1771bd2d33e7fad9",
+      "bytes": 7
+    },
+    {
+      "path": "rf_agent/modeling/__init__.py",
+      "sha256": "fa3156789ecca7a7e230551cb1e79f01c1871f2d7517c9e55ccef06175a1c99b",
+      "bytes": 1613
+    },
+    {
+      "path": "rf_agent/modeling/ir.py",
+      "sha256": "d4e7cb70826d7e9f4d89cd0560ab7fc98701f0e8b2e4eeac114a2d19077f70d5",
+      "bytes": 10473
+    },
+    {
+      "path": "rf_agent/modeling/compiler_2d.py",
+      "sha256": "db1d494d6ac9c317e6cf717183b81605307acfbcea75286e0fa363cbebee4468",
+      "bytes": 28953
+    },
+    {
+      "path": "rf_agent/modeling/pcells.py",
+      "sha256": "57751e36ecd630c2fd674f0a3460821d7fd297dd6b39687a177b8df9912e1d2c",
+      "bytes": 20577
+    },
+    {
+      "path": "rf_agent/general_rf_tools.py",
+      "sha256": "acbe3258cd4e264e965c5caa2bf808fcef9b60f76ab85c729462f91432d43bc5",
+      "bytes": 90642
+    },
+    {
+      "path": "rf_agent/visual_self_check.py",
+      "sha256": "47f2ed00de89a8e4d21b107f89ca0692224b1a2bf0c57e1a27c7b60c78f78a43",
+      "bytes": 58880
+    },
+    {
+      "path": "tests/test_modeling_refactor.py",
+      "sha256": "a3129b1807473453c436d3d0a545c53f800fc4f2f9e19cc6a9172472eea7407d",
+      "bytes": 15399
+    },
+    {
+      "path": "tests/test_p1_2_visual_self_check.py",
+      "sha256": "4d959816ebcb4efd8cda833f79f702f41ef16f0f7c25d4c3fe3922903fc562f9",
+      "bytes": 16372
+    },
+    {
+      "path": "scripts/run_v0101_dsh_e2e_bench.py",
+      "sha256": "c8711fc5f2030fa894d38be0c59cb64dcfb3eb575d6be410313c0cea4da76774",
+      "bytes": 43172
+    }
+  ]
+}

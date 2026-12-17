@@ -1,0 +1,55 @@
+{
+  "schema": "rfdesignbench.agent_version.v1",
+  "version": "v0.11.0",
+  "timestamp": "2026-12-17T14:40:27.923061+00:00",
+  "title": "Modeling v0.11.0: 2.5D SIW BPF & 3D OCCT/STEP waveguide templates in rf_design_assist and full-stack DSH benchmark",
+  "summary": "Exposed 2.5D multilayer/SIW (build_siw_bpf_graph, siw_leakage_violation check, aligned shift for vias/via_fences/ground_windows_mm) and 3D OCCT/STEP (build_wr34_hplane_tee_ir, build_waveguide_iris_filter_ir, Solid3DIR) directly inside rf_design_assist(action='compile_topology') and capabilities schema; benchmarked Stock DSH Arm A vs Arm C across 2 models x 2 complex 2.5D/3D tasks (M1_siw_bpf_10g, M2_wr34_tee_25g) in HFSS 2026.1.",
+  "evidence": "pytest 11-suite: 85 passed, 10 subtests passed in 11.32s; node --test plugin.test.mjs: 6 passed; complex showcase dry-run: 4/4 drc_passed=true; Full-stack DSH 8-trial benchmark (runs/rf_agent/bench_v0110_fullstack_dsh/summary.json): Arm C 1st-Try Valid Geom = 75.0% (3/4, 11 HFSS solves, ds=100% 2/2) vs Arm A = 25.0% (1/4, 8 HFSS solves, caught SIW open/landing fail, non-manifold TopoDS_Builder::Add, and OCCT fillet fail); all 3D WR34 solves volume_rel_err=0.0 & waveport_mode_audit_passed=true; best M1_siw_bpf_10g__C__dsf R4 IL=-1.914dB/RL=-9.694dB (vs Arm A -34.66dB); 0/8 passed strict 4-round EM gates revealing small-model coupling-tuning limit and motivating Phase B synthesis/SMA/DFM upgrades.",
+  "files": [
+    {
+      "path": "rf_agent/VERSION",
+      "sha256": "795d6bc79574d2aec03ad9cfec404bb95083c9dd210e6521e0d4199772d28d44",
+      "bytes": 7
+    },
+    {
+      "path": "rf_agent/modeling/__init__.py",
+      "sha256": "84d5cfaeedd5a7ca49beb2e2d67316ea35ee0fa7f86c8c8c5de3364696332d0f",
+      "bytes": 1814
+    },
+    {
+      "path": "rf_agent/modeling/pcells.py",
+      "sha256": "aa7122f3f4e82e6eaaf1723f3b0569c7bdeedb1d544e55dd810d21a49c52d3d4",
+      "bytes": 24856
+    },
+    {
+      "path": "rf_agent/modeling/compiler_2d.py",
+      "sha256": "799731d56caae8969b0144e16ad4ce711bd1555d0987f0e8d67d26215c067740",
+      "bytes": 31100
+    },
+    {
+      "path": "rf_agent/modeling/compiler_3d.py",
+      "sha256": "20abebea3c1245c9b8dfa66d4e01b80a106f0e8670ea3eba74ed2550e9942eda",
+      "bytes": 16110
+    },
+    {
+      "path": "rf_agent/general_rf_tools.py",
+      "sha256": "354444951d89f04c8ad6addc215ca51e7d464b2576670359f4283e85d54b1711",
+      "bytes": 96765
+    },
+    {
+      "path": "rf_agent/capabilities.py",
+      "sha256": "ceacad579c78fbc64ca40eae064d4141f9e9f21f80a99293b5c7ec645c07d07b",
+      "bytes": 177459
+    },
+    {
+      "path": "tests/test_modeling_refactor.py",
+      "sha256": "0e62c9b5b1e7fb31ea13464ae309edb0f376d38107511e63cc291bf3143347fb",
+      "bytes": 19759
+    },
+    {
+      "path": "scripts/run_v0110_fullstack_dsh_bench.py",
+      "sha256": "5985c5c8b53fb18bf7ac8b736b4187963de41949d8c4b6d0a1e59d3f6e1105f2",
+      "bytes": 39102
+    }
+  ]
+}

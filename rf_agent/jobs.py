@@ -71,7 +71,7 @@ def _validate(kind, payload, timeout_s):
               "standalone": {"ir", "baseline_run_id", "synthesis_run_id", "calibration_run_ids", "max_repairs"},
               **dict.fromkeys(NATIVE_DEVICE_JOBS, {"ir", "baseline_run_id", "max_repairs"}),
               "m4_reproduce": {"device_id", "archive_scope", "force_resolve"},
-              "field_export": {"run_id", "quantity", "solution", "frequency_ghz", "points_mm", "excitation", "component"},
+              "field_export": {"run_id", "archive_dir", "quantity", "solution", "frequency_ghz", "points_mm", "excitation", "component"},
               "m4_audit_3d": {"device_id", "archive_scope", "archive_dir", "output_dir", "blind_sandbox_env"},
               "m4_trial": {"device_id", "base_archive_dir", "trial_name", "parameter_overrides", "archive_scope", "blind_sandbox_env", "structural_change", "change_rationale"},
               "a_short_match": {"stub_length_mm"},
@@ -753,7 +753,7 @@ def _execute(base, job_id):
             arch_root = (builder.ARCHIVE / opts["archive_scope"]) if opts.get("archive_scope") else DEFAULT_M4_ARCHIVE_ROOT
             arch_target = arch_root / opts["device_id"]
         result = m4_audit_3d_device(
-            opts["device_id"],
+            opts.get("device_id"),
             archive_dir=arch_target,
             output_dir=opts.get("output_dir"),
         )

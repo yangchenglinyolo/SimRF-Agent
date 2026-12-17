@@ -1,0 +1,70 @@
+{
+  "schema": "rfdesignbench.agent_version.v1",
+  "version": "v0.11.1",
+  "timestamp": "2026-12-17T15:16:45.027066+00:00",
+  "title": "Phase B: 3D SMA Edge-Launch Auto-Assembly, 4 Expanded PCell Templates & Via/SIW Visual DFM Audit",
+  "summary": "Implemented 3D coax edge-launch SMA builder (sma_launch.py), added allow_em_coupling & 4 PCell templates (wilkinson_1to4, wilkinson_unequal, coupled_line_bpf, hairpin_bpf), fixed Shapely precision polygon union, added via annular-ring/clearance/SIW leakage guards in layout_preflight, and added via/stackup/SMA visual overlays in visual_self_check.py.",
+  "evidence": "11-suite pytest: 86 passed, 10 subtests passed in 15.98s; DSH plugin test: 6 passed; HFSS 2026.1 verify_v0111_phase_b_hfss.py: b1_thru_sma converged 7 passes (delta_s=0.011142, P1 Zo=49.996 ohm, P2 Zo=50.030 ohm, 1-10GHz S11<=-28.432 dB, audit3d=True), b2a_wilkinson_1to4 converged 8 passes (delta_s=0.01481, spread=0.117 dB @ 3.5GHz, audit3d=True), b2b_hairpin_bpf converged 20 passes (delta_s=0.016783, peak S21=-1.214 dB @ 4.19GHz, audit3d=True).",
+  "files": [
+    {
+      "path": "rf_agent/VERSION",
+      "sha256": "fe8b23410c0d9003e70c141ca726f3c669bbc0bf7e3acb7ba35f23cf7260332b",
+      "bytes": 7
+    },
+    {
+      "path": "rf_agent/modeling/sma_launch.py",
+      "sha256": "2129f672b5176fd49fb2d037d82bb9101bd592e9eb554672bdc8863e6e83479c",
+      "bytes": 11766
+    },
+    {
+      "path": "rf_agent/modeling/ir.py",
+      "sha256": "be5e7e273b9e3e21980941139192d18c282fc5d93e30b85adcd7eb7fb4c6f50a",
+      "bytes": 10556
+    },
+    {
+      "path": "rf_agent/modeling/compiler_2d.py",
+      "sha256": "53137f009db848e4f49f3fe28c7600ba0c0565cfef8102695b3a33d60a492c58",
+      "bytes": 31766
+    },
+    {
+      "path": "rf_agent/modeling/pcells.py",
+      "sha256": "5b25f9ea8d2467fd6d0350cc1085289200fe898a70e93c220d64b8b220b20983",
+      "bytes": 48697
+    },
+    {
+      "path": "rf_agent/modeling/__init__.py",
+      "sha256": "b4ae3e054614ccb520d980d89e65ee3bb1535518b063cc5d6489bd8bdd5269c9",
+      "bytes": 2320
+    },
+    {
+      "path": "rf_agent/devices_v4/unified_planar_builder.py",
+      "sha256": "d847b92c27e079392896b603ac5b0875bf6c9d3b9f45b6acbac8d83e82beeb91",
+      "bytes": 64786
+    },
+    {
+      "path": "rf_agent/general_rf_tools.py",
+      "sha256": "3feb710b9ecd98c6f8b58ce6bb8c683f357a224d3f6468b50ed335820ace0694",
+      "bytes": 106696
+    },
+    {
+      "path": "rf_agent/capabilities.py",
+      "sha256": "af2689304e30c08b7d68b0a207536d1c9a46bb25ebd25076eef3bf9cb815842b",
+      "bytes": 177574
+    },
+    {
+      "path": "rf_agent/visual_self_check.py",
+      "sha256": "2186a65a3d632a12dae37dccaf64f19ae21e92f5fd843cad756c77986dfa7c67",
+      "bytes": 69471
+    },
+    {
+      "path": "tests/test_modeling_refactor.py",
+      "sha256": "5f96f3d15265751f0b5bd975db3f7ae7e227cd4ced2ac5e7859000a960f2b597",
+      "bytes": 24299
+    },
+    {
+      "path": "scripts/verify_v0111_phase_b_hfss.py",
+      "sha256": "71d06e6b4d6b941c04a6244a870ccf52cb09d55a0c6549c09a7204a6ae969726",
+      "bytes": 10163
+    }
+  ]
+}

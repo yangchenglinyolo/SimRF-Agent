@@ -93,6 +93,7 @@ from .physics_reduction import (
     cascade_feed_array_srf,
     compact_physics_brief,
     compile_first_principle_symptom_vector,
+    compress_physics_reduction,
     group_delay_dispersion,
     jacobian_sensitivity_svd,
 )
@@ -908,6 +909,15 @@ def m1_validity_gate(
             "gate_passed": conv_data.get("gate_passed"),
         } if conv_data else None,
     }
+    if isinstance(audit3d_data, dict) and isinstance(audit3d_data.get("visual_self_check"), dict):
+        vsc = audit3d_data["visual_self_check"]
+        model_validity["visual_self_check"] = {
+            "passed": vsc.get("overall_visual_passed", vsc.get("deterministic_passed")),
+            "contact_sheet_png": vsc.get("contact_sheet_png"),
+            "roi_zoom_png": vsc.get("roi_zoom_png"),
+            "defects": list(vsc.get("defects") or [])[:6],
+            "repair_hints": list(vsc.get("repair_hints") or [])[:4],
+        }
 
     # Layer 2: physical_consistency
     if ts_parsed is None:
@@ -2346,7 +2356,7 @@ def m2_task_plan_loop(
     try:
         if arch is not None:
             ts_parsed, _arch_ts, _ts_path = _load_touchstone_for_archive(device_id, arch, None)
-        phys = m1_physics_reduce(device_id=device_id, archive_dir=arch)
+        phys = m1_physics_reduce(device_id=device_id, archive_dir=arch, include_raw_tools=True)
     except (FileNotFoundError, ValueError) as exc:
         msg_low = str(exc).lower()
         if "sandbox" not in msg_low and ("touchstone" in msg_low or "missing" in msg_low):
@@ -2446,7 +2456,7 @@ def m2_task_plan_loop(
     active_phys = phys
     if beats_baseline and active_arch is not None:
         try:
-            active_phys = m1_physics_reduce(device_id=device_id, archive_dir=active_arch)
+            active_phys = m1_physics_reduce(device_id=device_id, archive_dir=active_arch, include_raw_tools=True)
         except Exception:
             active_phys = phys
 
@@ -3195,42 +3205,47 @@ def _bbox_overlaps(a: list[float], b: list[float], tol: float = 1e-6) -> bool:
 
 
 def m4_audit_3d_device(
-    device_id: str,
+    device_id: str | None = None,
     *,
     archive_dir: str | Path | None = None,
     work_root: str | Path | None = None,
     output_dir: str | Path | None = None,
+    vlm_callable: Any = None,
 ) -> dict[str, Any]:
-    """Independently inspect the solved `.aedt` in headless HFSS 2026.1 and capture 3D views."""
-    if device_id not in M4_NON_ARRAY_DEVICES:
+    """Independently inspect a solved `.aedt` in headless HFSS 2026.1, capture 4 views, and run 3D visual self-check."""
+    if device_id is not None and device_id not in M4_NON_ARRAY_DEVICES:
         raise ValueError(f"Unsupported M4 non-array device: {device_id}")
+    if device_id is None and archive_dir is None:
+        raise ValueError("Provide device_id or archive_dir for 3D audit")
     arch = resolve_m4_archive_dir(device_id, archive_dir)
     assert arch is not None
     ev_path = arch / "evidence.json"
     ev_data = json.loads(_validate_artifact_path_in_sandbox(ev_path).read_text(encoding="utf-8-sig")) if ev_path.is_file() else {}
-    aedt_src = arch / f"{device_id}.aedt"
-    if not aedt_src.is_file() and ev_data.get("model_path"):
+
+    aedt_src: Path | None = (arch / f"{device_id}.aedt") if device_id else None
+    if (aedt_src is None or not aedt_src.is_file()) and ev_data.get("model_path"):
         cand = _validate_artifact_path_in_sandbox(Path(ev_data["model_path"]))
         if cand.is_file() and cand.is_relative_to(arch):
             aedt_src = cand
-    if not aedt_src.is_file():
+    if aedt_src is None or not aedt_src.is_file():
         cands = [p for p in sorted(arch.glob("*.aedt")) if p.is_file()]
         if cands:
             aedt_src = cands[0]
-    dv_path = arch / "design_variables.json"
-    if not aedt_src.is_file() or not dv_path.is_file():
-        raise FileNotFoundError(f"Missing archived .aedt or design_variables.json for {device_id} in {arch}")
-
+    if aedt_src is None or not aedt_src.is_file():
+        raise FileNotFoundError(f"Missing archived .aedt in {arch}")
     aedt_src = _validate_artifact_path_in_sandbox(aedt_src)
-    dv = json.loads(_validate_artifact_path_in_sandbox(dv_path).read_text(encoding="utf-8-sig"))
-    expected_vars = [v["name"] for v in dv["variables"]]
-    resolved_work = resolve_m4_work_dir(work_root)
-    tmp_dir = resolved_work / f"_3d_{device_id[:12]}"
-    if tmp_dir.exists():
-        shutil.rmtree(tmp_dir, ignore_errors=True)
-    tmp_dir.mkdir(parents=True, exist_ok=True)
-    staged_aedt = tmp_dir / f"{device_id[:12]}.aedt"
-    shutil.copy2(aedt_src, staged_aedt)
+
+    dv_path = arch / "design_variables.json"
+    if device_id is not None and not dv_path.is_file():
+        raise FileNotFoundError(f"Missing design_variables.json for {device_id} in {arch}")
+    expected_vars: list[str] = []
+    if dv_path.is_file():
+        dv = json.loads(_validate_artifact_path_in_sandbox(dv_path).read_text(encoding="utf-8-sig"))
+        expected_vars = [v["name"] for v in (dv.get("variables") or []) if isinstance(v, dict) and v.get("name")]
+
+    pf_file = arch / "preflight.json"
+    pf_data = json.loads(pf_file.read_text(encoding="utf-8-sig")) if pf_file.is_file() else {}
+    pf_mesh_names = {str(x["name"]) for x in pf_data.get("mesh_operations", []) if isinstance(x, dict) and x.get("name")}
 
     if output_dir is not None:
         out_dir = Path(output_dir).resolve()
@@ -3244,184 +3259,22 @@ def m4_audit_3d_device(
         out_dir = scoped_root.resolve() / "audit" / arch.name
     else:
         out_dir = arch / "audit_3d"
-    out_dir.mkdir(parents=True, exist_ok=True)
 
-    from ansys.aedt.core import Desktop, Hfss
+    from .devices_v4.audit_3d_aedt_v4 import audit_and_render_aedt_3d
 
-    desktop = Desktop(version="2026.1", non_graphical=True, new_desktop=True)
-    time.sleep(1.5)
-    try:
-        app = Hfss(
-            project=str(staged_aedt),
-            version="2026.1",
-            non_graphical=True,
-            new_desktop=False,
-            close_on_exit=False,
-        )
-        try:
-            m = app.modeler
-            units = str(m.model_units)
-            all_names = list(m.object_names)
-            solids = sorted(str(n) for n in m.solid_names)
-            sheets = sorted(str(n) for n in m.sheet_names)
-
-            copper_solids = [
-                n for n in solids
-                if str(getattr(m[n], "material_name", "")).lower() == "copper"
-            ]
-            copper_solve_inside_false = bool(copper_solids) and all(
-                not bool(m[n].solve_inside) for n in copper_solids
-            )
-            pec_solids = [
-                n for n in solids
-                if str(getattr(m[n], "material_name", "")).lower() == "pec"
-            ]
-
-            sig_bb = [float(v) for v in m["SignalCopper"].bounding_box] if "SignalCopper" in m.object_names else None
-            pf_file = arch / "preflight.json"
-            pf_data = json.loads(pf_file.read_text(encoding="utf-8-sig")) if pf_file.is_file() else {}
-            pf_mesh_names = {str(x["name"]) for x in pf_data.get("mesh_operations", []) if isinstance(x, dict) and x.get("name")}
-            mesh_objs = [n for n in all_names if n.startswith("Mesh_") or n in pf_mesh_names]
-            mesh_checks: list[dict[str, Any]] = []
-            mesh_all_ok = True
-            for mn in mesh_objs:
-                mo = m[mn]
-                is_non_model = not bool(getattr(mo, "is_model", True))
-                mbb = [float(v) for v in mo.bounding_box]
-                overlaps_sig = _bbox_overlaps(mbb, sig_bb) if sig_bb is not None else True
-                ok = bool(is_non_model and overlaps_sig)
-                if not ok:
-                    mesh_all_ok = False
-                mesh_checks.append(
-                    {
-                        "name": mn,
-                        "is_model": bool(getattr(mo, "is_model", True)),
-                        "is_non_model": is_non_model,
-                        "bounds_mm": [round(v, 5) for v in mbb],
-                        "overlaps_signal_copper": overlaps_sig,
-                        "passed": ok,
-                    }
-                )
-
-            solid_checks = {}
-            for name in ("SignalCopper", "Ground", "Substrate", "AirBox", "WaveguideAir"):
-                if name in m.object_names:
-                    o = m[name]
-                    solid_checks[name] = {
-                        "material": getattr(o, "material_name", None),
-                        "solve_inside": bool(getattr(o, "solve_inside", True)),
-                        "is_model": bool(getattr(o, "is_model", True)),
-                        "color": list(o.color) if getattr(o, "color", None) is not None else None,
-                        "bounding_box": [round(float(v), 5) for v in o.bounding_box],
-                    }
-
-            live_vars = sorted(str(k) for k in app.variable_manager.design_variables.keys())
-            project_vars = sorted(str(k) for k in app.variable_manager.project_variables.keys())
-            missing_vars = sorted(set(expected_vars) - set(live_vars))
-            boundaries = [{"name": str(b.name), "type": str(b.type)} for b in app.boundaries]
-            port_sheets = [n for n in sheets if n.startswith("P") and n.endswith("_sheet")]
-            is_wg = bool(M4_NON_ARRAY_DEVICES[device_id].get("is_waveguide_cavity", False))
-
-            views: list[dict[str, str]] = []
-            # Capture true isometric, true perpendicular XY top-down (with translucent copper for buried vias/mesh), and XZ cross-section
-            orig_sig_t = float(m["SignalCopper"].transparency) if "SignalCopper" in m.object_names else None
-            orig_gnd_t = float(m["Ground"].transparency) if "Ground" in m.object_names else None
-            for view_tag, view_name in (("iso", "isometric"), ("top", "xy"), ("side", "xz")):
-                if view_tag == "top":
-                    if "SignalCopper" in m.object_names:
-                        m["SignalCopper"].transparency = 0.45
-                    if "Ground" in m.object_names:
-                        m["Ground"].transparency = 0.78
-                else:
-                    if orig_sig_t is not None and "SignalCopper" in m.object_names:
-                        m["SignalCopper"].transparency = orig_sig_t
-                    if orig_gnd_t is not None and "Ground" in m.object_names:
-                        m["Ground"].transparency = orig_gnd_t
-                tmp_png = tmp_dir / f"{view_tag}.png"
-                dst_png = out_dir / f"{device_id}_{view_tag}.png"
-                if len(str(dst_png)) > 225:
-                    dst_png = out_dir / f"{view_tag}.png"
-                app.plot(
-                    show=False,
-                    output_file=str(tmp_png),
-                    plot_air_objects=is_wg,
-                    view=view_name,
-                    show_grid=True,
-                    clean_files=True,
-                )
-                if tmp_png.is_file() and tmp_png.stat().st_size > 512:
-                    dst_png.parent.mkdir(parents=True, exist_ok=True)
-                    shutil.copy2(tmp_png, dst_png)
-                    views.append({"view": view_tag, "filename": dst_png.name, "path": str(dst_png)})
-
-            if is_wg:
-                wg_info = solid_checks.get("WaveguideAir", {})
-                wg_ok = bool("WaveguideAir" in solids and str(wg_info.get("material", "")).lower() == "vacuum")
-                has_waveport = any("wave" in b["type"].lower() for b in boundaries)
-                checks_passed = bool(
-                    units == "mm"
-                    and wg_ok
-                    and not pec_solids
-                    and not project_vars
-                    and not missing_vars
-                    and mesh_all_ok
-                    and has_waveport
-                    and len(views) >= 1
-                )
-            else:
-                gnd_info = solid_checks.get("Ground", {})
-                sub_info = solid_checks.get("Substrate", {})
-                checks_passed = bool(
-                    units == "mm"
-                    and "Ground" in solids
-                    and "Substrate" in solids
-                    and copper_solve_inside_false
-                    and not pec_solids
-                    and not project_vars
-                    and not missing_vars
-                    and mesh_all_ok
-                    and bool(port_sheets)
-                    and bool(boundaries)
-                    and gnd_info.get("color") == list(APPEARANCE["Ground"]["color"])
-                    and sub_info.get("color") == list(APPEARANCE["Substrate"]["color"])
-                    and len(views) >= 1
-                )
-            audit_payload = {
-                "status": "PASS" if checks_passed else "FAIL",
-                "checks_passed": checks_passed,
-                "device_id": device_id,
-                "aedt_path": str(aedt_src),
-                "aedt_sha256": sha256_file(aedt_src),
-                "units": units,
-                "copper_solids_count": len(copper_solids),
-                "copper_solve_inside_false": copper_solve_inside_false,
-                "pec_solids": pec_solids,
-                "project_vars_dollar": project_vars,
-                "live_var_count": len(live_vars),
-                "expected_var_count": len(expected_vars),
-                "missing_vars": missing_vars,
-                "mesh_box_checks": mesh_checks,
-                "mesh_all_ok": mesh_all_ok,
-                "port_sheets": port_sheets,
-                "boundaries": boundaries,
-                "solid_checks": solid_checks,
-                "views": views,
-                "audited_utc": datetime.now(timezone.utc).isoformat(),
-            }
-        finally:
-            try:
-                app.close_project(save=False)
-            except Exception:
-                pass
-    finally:
-        try:
-            desktop.release_desktop(close_projects=True, close_on_exit=True)
-        except Exception:
-            pass
-        shutil.rmtree(tmp_dir, ignore_errors=True)
-
-    hf.write_json(out_dir / "audit_3d.json", audit_payload)
-    return audit_payload
+    is_wg = bool(M4_NON_ARRAY_DEVICES[device_id].get("is_waveguide_cavity", False)) if device_id else False
+    return audit_and_render_aedt_3d(
+        aedt_src,
+        out_dir,
+        device_id=device_id,
+        expected_vars=expected_vars,
+        preflight_mesh_names=pf_mesh_names,
+        is_waveguide=is_wg,
+        check_v4_appearance=bool(device_id is not None),
+        work_root=resolve_m4_work_dir(work_root),
+        vlm_callable=vlm_callable,
+        aedt_sha256_override=sha256_file(aedt_src),
+    )
 
 
 def _load_touchstone_for_archive(
@@ -3475,8 +3328,9 @@ def m1_physics_reduce(
     array_archive_dir: str | Path | None = None,
     eps_eff: float = 2.5,
     s11_limit_db: float | None = None,
+    include_raw_tools: bool = False,
 ) -> dict[str, Any]:
-    """Run full zero-HFSS-cost M1 physics & mathematical reduction toolbox (Tools 1-9,15-17,19-22)."""
+    """Run M1 physics & mathematical reduction toolbox (Tools 1-22) and compress into symptom->action guidance by default."""
     ts_parsed, arch, resolved_ts = _load_touchstone_for_archive(device_id, archive_dir, touchstone_path)
     spec = M4_NON_ARRAY_DEVICES.get(device_id) if device_id else None
     tband = spec["target_band_ghz"] if spec else None
@@ -3499,7 +3353,7 @@ def m1_physics_reduce(
     if array_archive_dir is not None:
         arr_ts, _a_arch, _a_ts = _load_touchstone_for_archive(None, array_archive_dir, None)
         out["srf_cascade"] = cascade_feed_array_srf(ts_parsed, arr_ts, target_band_ghz=tband)
-    return out
+    return compress_physics_reduction(out, keep_raw=bool(include_raw_tools))
 
 
 def m3_coopt_propose(

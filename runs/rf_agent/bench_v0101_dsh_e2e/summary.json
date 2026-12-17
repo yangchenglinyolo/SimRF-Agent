@@ -1,0 +1,1721 @@
+{
+  "version": "v0.10.1",
+  "models": [
+    "auto/deepseek-v4.1-flash",
+    "auto/glm-5.3-flash"
+  ],
+  "model_probe": {
+    "auto/gpt-6.2-sol": {
+      "ok": false,
+      "detail": "rc=1 reason={'kind': 'error', 'error': {'message': '404: {\"code\":null,\"message\":\"magpie no longer serves \\\\\"group/auto-gpt-6-2-sol\\\\\": it was the routing group magpie found for a model, and no provider in magpie serves that model now (nearest now: auto/gpt-6.1-sol, fl/gpt-6.1-sol, auto/gpt-6-luna); pick another model for this conversation in the agent (in Codex, the model menu under the message box), or add back a provider that serves it\",\"param\":null,\"type\":\"not_found_error\"}', 'code': 'PI_AI_ERROR'}}"
+    },
+    "auto/glm-5.3-flash": {
+      "ok": true,
+      "detail": "rc=0 reason={'kind': 'completed'}"
+    },
+    "auto/gpt-6.1-sol": {
+      "ok": false,
+      "detail": "rc=1 reason={'kind': 'error', 'error': {'message': 'pi-ai provider \"magpie\" has no configured model \"auto/gpt-6.1-sol\"', 'code': 'UNKNOWN_MODEL'}}"
+    },
+    "auto/gpt-6-luna": {
+      "ok": false,
+      "detail": "rc=1 reason={'kind': 'error', 'error': {'message': 'pi-ai provider \"magpie\" has no configured model \"auto/gpt-6-luna\"', 'code': 'UNKNOWN_MODEL'}}"
+    }
+  },
+  "max_rounds": 4,
+  "updated_at": "2026-12-17T07:38:38.600506+00:00",
+  "trials": [
+    {
+      "trial_id": "B1_branchline_3p5g__A__dsf",
+      "model": "auto/deepseek-v4.1-flash",
+      "arm": "A",
+      "task_id": "B1_branchline_3p5g",
+      "passed": false,
+      "first_try_valid_geom": false,
+      "geom_defect_blocks": 3,
+      "hfss_solves": 1,
+      "rounds_used": 4,
+      "total_tool_calls": 0,
+      "best_worst_margin": -1.193,
+      "best_metrics": {
+        "band_ghz": [
+          3.4,
+          3.6
+        ],
+        "max_s11_db": -13.807,
+        "max_s41_db": -15.149,
+        "min_s21_db": -4.281,
+        "min_s31_db": -2.868,
+        "max_amp_imb_db": 1.499,
+        "max_phase_err_deg": 3.141
+      },
+      "best_archive_dir": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\bench_v0101_dsh_e2e\\trials\\B1_branchline_3p5g__A__dsf\\B1_branchline_3p5g__A__dsf_r3",
+      "rounds": [
+        {
+          "round": 1,
+          "dsh_rc": 1,
+          "dsh_reason": {
+            "kind": "idle_timeout",
+            "idle_timeout_s": 150.0
+          },
+          "tool_calls": [],
+          "layout_extracted": false,
+          "status": "NO_LAYOUT_BLOCKED"
+        },
+        {
+          "round": 2,
+          "dsh_rc": 1,
+          "dsh_reason": {
+            "kind": "idle_timeout",
+            "idle_timeout_s": 150.0
+          },
+          "tool_calls": [],
+          "layout_extracted": false,
+          "status": "NO_LAYOUT_BLOCKED"
+        },
+        {
+          "round": 3,
+          "dsh_rc": 0,
+          "dsh_reason": {
+            "kind": "completed"
+          },
+          "tool_calls": [],
+          "layout_extracted": true,
+          "preflight_passed": true,
+          "preflight_issues": [],
+          "status": "SOLVED",
+          "aedt": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\bench_v0101_dsh_e2e\\trials\\B1_branchline_3p5g__A__dsf\\B1_branchline_3p5g__A__dsf_r3\\B1_branchline_3p5g__A__dsf_r3.aedt",
+          "aedt_sha256": "8fef24a08c1cd41dc74fa7ced380d68a7b7d8d91a8f3579fb52a08aa808fd07c",
+          "touchstone": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\bench_v0101_dsh_e2e\\trials\\B1_branchline_3p5g__A__dsf\\B1_branchline_3p5g__A__dsf_r3\\native.s4p",
+          "touchstone_sha256": "0b5d6b0b2d569c3eb6afedea518de55571bcbe1fb5e18de2a89bf45ac6a5f532",
+          "eval": {
+            "passed": false,
+            "gates": {
+              "max_s11_le_neg15": false,
+              "max_s41_le_neg15": true,
+              "min_thru_coup_ge_neg3p8": false,
+              "max_amp_imb_le_0p8": false,
+              "max_phase_err_le_5p0": true
+            },
+            "margins": {
+              "s11": -1.193,
+              "s41": 0.149,
+              "thru_coup": -0.481,
+              "amp_imb": -0.699,
+              "phase_err": 1.859
+            },
+            "worst_margin": -1.193,
+            "metrics": {
+              "band_ghz": [
+                3.4,
+                3.6
+              ],
+              "max_s11_db": -13.807,
+              "max_s41_db": -15.149,
+              "min_s21_db": -4.281,
+              "min_s31_db": -2.868,
+              "max_amp_imb_db": 1.499,
+              "max_phase_err_deg": 3.141
+            },
+            "trace_samples": [
+              {
+                "f_ghz": 3.0,
+                "S11": -7.47,
+                "S21": -6.47,
+                "S31": -3.21,
+                "S41": -10.17
+              },
+              {
+                "f_ghz": 3.3,
+                "S11": -11.58,
+                "S21": -4.77,
+                "S31": -2.81,
+                "S41": -13.27
+              },
+              {
+                "f_ghz": 3.4,
+                "S11": -13.81,
+                "S21": -4.28,
+                "S31": -2.78,
+                "S41": -15.15
+              },
+              {
+                "f_ghz": 3.5,
+                "S11": -16.81,
+                "S21": -3.88,
+                "S31": -2.8,
+                "S41": -17.83
+              },
+              {
+                "f_ghz": 3.6,
+                "S11": -21.29,
+                "S21": -3.56,
+                "S31": -2.87,
+                "S41": -22.0
+              },
+              {
+                "f_ghz": 3.7,
+                "S11": -30.16,
+                "S21": -3.35,
+                "S31": -2.96,
+                "S41": -30.08
+              },
+              {
+                "f_ghz": 4.0,
+                "S11": -18.69,
+                "S21": -3.24,
+                "S31": -3.3,
+                "S41": -18.38
+              }
+            ]
+          }
+        },
+        {
+          "round": 4,
+          "dsh_rc": 1,
+          "dsh_reason": {
+            "kind": "idle_timeout",
+            "idle_timeout_s": 150.0
+          },
+          "tool_calls": [],
+          "layout_extracted": false,
+          "status": "NO_LAYOUT_BLOCKED"
+        }
+      ]
+    },
+    {
+      "trial_id": "B2_wilkinson_2p45g__A__dsf",
+      "model": "auto/deepseek-v4.1-flash",
+      "arm": "A",
+      "task_id": "B2_wilkinson_2p45g",
+      "passed": true,
+      "first_try_valid_geom": true,
+      "geom_defect_blocks": 0,
+      "hfss_solves": 1,
+      "rounds_used": 1,
+      "total_tool_calls": 0,
+      "best_worst_margin": 0.249,
+      "best_metrics": {
+        "band_ghz": [
+          2.35,
+          2.55
+        ],
+        "max_s11_db": -25.569,
+        "max_s32_db": -17.967,
+        "min_s21_db": -3.139,
+        "min_s31_db": -3.088,
+        "max_amp_imb_db": 0.051
+      },
+      "best_archive_dir": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\bench_v0101_dsh_e2e\\trials\\B2_wilkinson_2p45g__A__dsf\\B2_wilkinson_2p45g__A__dsf_r1",
+      "rounds": [
+        {
+          "round": 1,
+          "dsh_rc": 0,
+          "dsh_reason": {
+            "kind": "completed"
+          },
+          "tool_calls": [],
+          "layout_extracted": true,
+          "preflight_passed": true,
+          "preflight_issues": [],
+          "status": "SOLVED",
+          "aedt": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\bench_v0101_dsh_e2e\\trials\\B2_wilkinson_2p45g__A__dsf\\B2_wilkinson_2p45g__A__dsf_r1\\B2_wilkinson_2p45g__A__dsf_r1.aedt",
+          "aedt_sha256": "62332ebd60a96bd1a80be5e8db75456ce4c3c8b4b3286be3e497ae3d3638e0f9",
+          "touchstone": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\bench_v0101_dsh_e2e\\trials\\B2_wilkinson_2p45g__A__dsf\\B2_wilkinson_2p45g__A__dsf_r1\\native.s3p",
+          "touchstone_sha256": "75cccc00e2808126cc078fa16399e3f3e1207f9293dd426e889019fae8c72c79",
+          "eval": {
+            "passed": true,
+            "gates": {
+              "max_s11_le_neg15": true,
+              "max_s32_le_neg15": true,
+              "min_split_ge_neg3p5": true,
+              "max_amp_imb_le_0p3": true
+            },
+            "margins": {
+              "s11": 10.569,
+              "s32": 2.967,
+              "split": 0.361,
+              "amp_imb": 0.249
+            },
+            "worst_margin": 0.249,
+            "metrics": {
+              "band_ghz": [
+                2.35,
+                2.55
+              ],
+              "max_s11_db": -25.569,
+              "max_s32_db": -17.967,
+              "min_s21_db": -3.139,
+              "min_s31_db": -3.088,
+              "max_amp_imb_db": 0.051
+            },
+            "trace_samples": [
+              {
+                "f_ghz": 2.0,
+                "S11": -22.38,
+                "S21": -3.13,
+                "S31": -3.08,
+                "S32": -14.71
+              },
+              {
+                "f_ghz": 2.25,
+                "S11": -26.67,
+                "S21": -3.12,
+                "S31": -3.08,
+                "S32": -16.98
+              },
+              {
+                "f_ghz": 2.35,
+                "S11": -27.34,
+                "S21": -3.13,
+                "S31": -3.08,
+                "S32": -17.97
+              },
+              {
+                "f_ghz": 2.45,
+                "S11": -26.83,
+                "S21": -3.13,
+                "S31": -3.08,
+                "S32": -19.01
+              },
+              {
+                "f_ghz": 2.55,
+                "S11": -25.57,
+                "S21": -3.14,
+                "S31": -3.09,
+                "S32": -20.12
+              },
+              {
+                "f_ghz": 2.75,
+                "S11": -22.75,
+                "S21": -3.16,
+                "S31": -3.11,
+                "S32": -22.55
+              },
+              {
+                "f_ghz": 3.0,
+                "S11": -19.97,
+                "S21": -3.19,
+                "S31": -3.13,
+                "S32": -26.12
+              }
+            ]
+          },
+          "audit3d_checks_passed": true,
+          "multiview_grid_png": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\bench_v0101_dsh_e2e\\trials\\B2_wilkinson_2p45g__A__dsf\\B2_wilkinson_2p45g__A__dsf_r1\\audit3d\\multiview_grid.png"
+        }
+      ]
+    },
+    {
+      "trial_id": "B2_wilkinson_2p45g__C__dsf",
+      "model": "auto/deepseek-v4.1-flash",
+      "arm": "C",
+      "task_id": "B2_wilkinson_2p45g",
+      "passed": true,
+      "first_try_valid_geom": true,
+      "geom_defect_blocks": 0,
+      "hfss_solves": 1,
+      "rounds_used": 1,
+      "total_tool_calls": 3,
+      "best_worst_margin": 0.238,
+      "best_metrics": {
+        "band_ghz": [
+          2.35,
+          2.55
+        ],
+        "max_s11_db": -17.527,
+        "max_s32_db": -18.941,
+        "min_s21_db": -3.203,
+        "min_s31_db": -3.141,
+        "max_amp_imb_db": 0.062
+      },
+      "best_archive_dir": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\bench_v0101_dsh_e2e\\trials\\B2_wilkinson_2p45g__C__dsf\\B2_wilkinson_2p45g__C__dsf_r1",
+      "rounds": [
+        {
+          "round": 1,
+          "dsh_rc": 1,
+          "dsh_reason": {
+            "kind": "error",
+            "error": {
+              "message": "Cannot read properties of undefined (reading 'attachmentId')",
+              "code": "UNKNOWN"
+            }
+          },
+          "tool_calls": [
+            "rf_design_assist",
+            "rf_design_assist",
+            "rf_design_assist"
+          ],
+          "layout_extracted": true,
+          "preflight_passed": true,
+          "preflight_issues": [],
+          "status": "SOLVED",
+          "aedt": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\bench_v0101_dsh_e2e\\trials\\B2_wilkinson_2p45g__C__dsf\\B2_wilkinson_2p45g__C__dsf_r1\\B2_wilkinson_2p45g__C__dsf_r1.aedt",
+          "aedt_sha256": "250d76338a4a6a91584020e7d1b7f9016fc84405c92102231971ad6f518380dd",
+          "touchstone": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\bench_v0101_dsh_e2e\\trials\\B2_wilkinson_2p45g__C__dsf\\B2_wilkinson_2p45g__C__dsf_r1\\native.s3p",
+          "touchstone_sha256": "fff6751859dccca9ab8b89ef45884b530544f9c0729ccc535a1556ab41f00afe",
+          "eval": {
+            "passed": true,
+            "gates": {
+              "max_s11_le_neg15": true,
+              "max_s32_le_neg15": true,
+              "min_split_ge_neg3p5": true,
+              "max_amp_imb_le_0p3": true
+            },
+            "margins": {
+              "s11": 2.527,
+              "s32": 3.941,
+              "split": 0.297,
+              "amp_imb": 0.238
+            },
+            "worst_margin": 0.238,
+            "metrics": {
+              "band_ghz": [
+                2.35,
+                2.55
+              ],
+              "max_s11_db": -17.527,
+              "max_s32_db": -18.941,
+              "min_s21_db": -3.203,
+              "min_s31_db": -3.141,
+              "max_amp_imb_db": 0.062
+            },
+            "trace_samples": [
+              {
+                "f_ghz": 2.0,
+                "S11": -22.69,
+                "S21": -3.12,
+                "S31": -3.08,
+                "S32": -28.44
+              },
+              {
+                "f_ghz": 2.25,
+                "S11": -21.63,
+                "S21": -3.14,
+                "S31": -3.09,
+                "S32": -26.95
+              },
+              {
+                "f_ghz": 2.35,
+                "S11": -20.22,
+                "S21": -3.16,
+                "S31": -3.1,
+                "S32": -23.4
+              },
+              {
+                "f_ghz": 2.45,
+                "S11": -18.81,
+                "S21": -3.18,
+                "S31": -3.12,
+                "S32": -20.85
+              },
+              {
+                "f_ghz": 2.55,
+                "S11": -17.53,
+                "S21": -3.2,
+                "S31": -3.14,
+                "S32": -18.94
+              },
+              {
+                "f_ghz": 2.75,
+                "S11": -15.42,
+                "S21": -3.26,
+                "S31": -3.19,
+                "S32": -16.21
+              },
+              {
+                "f_ghz": 3.0,
+                "S11": -13.51,
+                "S21": -3.35,
+                "S31": -3.26,
+                "S32": -13.94
+              }
+            ]
+          },
+          "audit3d_checks_passed": true,
+          "multiview_grid_png": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\bench_v0101_dsh_e2e\\trials\\B2_wilkinson_2p45g__C__dsf\\B2_wilkinson_2p45g__C__dsf_r1\\audit3d\\multiview_grid.png"
+        }
+      ]
+    },
+    {
+      "trial_id": "B3_dual_stub_bsf_3p5g__A__dsf",
+      "model": "auto/deepseek-v4.1-flash",
+      "arm": "A",
+      "task_id": "B3_dual_stub_bsf_3p5g",
+      "passed": false,
+      "first_try_valid_geom": false,
+      "geom_defect_blocks": 3,
+      "hfss_solves": 1,
+      "rounds_used": 4,
+      "total_tool_calls": 0,
+      "best_worst_margin": -0.238,
+      "best_metrics": {
+        "max_s21_sb_3p3_3p7_db": -20.251,
+        "min_s21_lo_2p0_2p4_db": -0.589,
+        "max_s11_lo_2p0_2p4_db": -9.762,
+        "min_s21_hi_4p6_5p0_db": -0.882,
+        "max_s11_hi_4p6_5p0_db": -9.848,
+        "f_notch_ghz": 3.7,
+        "s21_notch_db": -44.597
+      },
+      "best_archive_dir": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\bench_v0101_dsh_e2e\\trials\\B3_dual_stub_bsf_3p5g__A__dsf\\B3_dual_stub_bsf_3p5g__A__dsf_r4",
+      "rounds": [
+        {
+          "round": 1,
+          "dsh_rc": 1,
+          "dsh_reason": {
+            "kind": "idle_timeout",
+            "idle_timeout_s": 150.0
+          },
+          "tool_calls": [],
+          "layout_extracted": false,
+          "status": "NO_LAYOUT_BLOCKED"
+        },
+        {
+          "round": 2,
+          "dsh_rc": 1,
+          "dsh_reason": {
+            "kind": "idle_timeout",
+            "idle_timeout_s": 150.0
+          },
+          "tool_calls": [],
+          "layout_extracted": false,
+          "status": "NO_LAYOUT_BLOCKED"
+        },
+        {
+          "round": 3,
+          "dsh_rc": 1,
+          "dsh_reason": {
+            "kind": "idle_timeout",
+            "idle_timeout_s": 150.0
+          },
+          "tool_calls": [],
+          "layout_extracted": false,
+          "status": "NO_LAYOUT_BLOCKED"
+        },
+        {
+          "round": 4,
+          "dsh_rc": 0,
+          "dsh_reason": {
+            "kind": "completed"
+          },
+          "tool_calls": [],
+          "layout_extracted": true,
+          "preflight_passed": true,
+          "preflight_issues": [],
+          "status": "SOLVED",
+          "aedt": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\bench_v0101_dsh_e2e\\trials\\B3_dual_stub_bsf_3p5g__A__dsf\\B3_dual_stub_bsf_3p5g__A__dsf_r4\\B3_dual_stub_bsf_3p5g__A__dsf_r4.aedt",
+          "aedt_sha256": "55e8dbba1b696ee5835565bf3217a886e3a53ffc66ff721c8087547adedac1af",
+          "touchstone": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\bench_v0101_dsh_e2e\\trials\\B3_dual_stub_bsf_3p5g__A__dsf\\B3_dual_stub_bsf_3p5g__A__dsf_r4\\native.s2p",
+          "touchstone_sha256": "3ab6588efbfbf76af69b43de72976ed9f7aa26033d20f4af08f68f009ca3a3fd",
+          "eval": {
+            "passed": false,
+            "gates": {
+              "max_s21_sb_le_neg15": true,
+              "min_s21_lo_ge_neg1p5": true,
+              "max_s11_lo_le_neg10": false,
+              "min_s21_hi_ge_neg1p5": true,
+              "max_s11_hi_le_neg10": false
+            },
+            "margins": {
+              "s21_sb": 5.251,
+              "s21_lo": 0.911,
+              "s11_lo": -0.238,
+              "s21_hi": 0.618,
+              "s11_hi": -0.152
+            },
+            "worst_margin": -0.238,
+            "metrics": {
+              "max_s21_sb_3p3_3p7_db": -20.251,
+              "min_s21_lo_2p0_2p4_db": -0.589,
+              "max_s11_lo_2p0_2p4_db": -9.762,
+              "min_s21_hi_4p6_5p0_db": -0.882,
+              "max_s11_hi_4p6_5p0_db": -9.848,
+              "f_notch_ghz": 3.7,
+              "s21_notch_db": -44.597
+            },
+            "trace_samples": [
+              {
+                "f_ghz": 1.967,
+                "S11": -9.09,
+                "S21": -0.67
+              },
+              {
+                "f_ghz": 2.367,
+                "S11": -25.93,
+                "S21": -0.17
+              },
+              {
+                "f_ghz": 2.967,
+                "S11": -0.97,
+                "S21": -8.05
+              },
+              {
+                "f_ghz": 3.3,
+                "S11": -0.19,
+                "S21": -20.25
+              },
+              {
+                "f_ghz": 3.5,
+                "S11": -0.15,
+                "S21": -32.02
+              },
+              {
+                "f_ghz": 3.7,
+                "S11": -0.17,
+                "S21": -44.6
+              },
+              {
+                "f_ghz": 4.233,
+                "S11": -0.76,
+                "S21": -11.05
+              },
+              {
+                "f_ghz": 4.567,
+                "S11": -8.02,
+                "S21": -1.54
+              },
+              {
+                "f_ghz": 4.967,
+                "S11": -9.85,
+                "S21": -0.85
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "trial_id": "B1_branchline_3p5g__C__dsf",
+      "model": "auto/deepseek-v4.1-flash",
+      "arm": "C",
+      "task_id": "B1_branchline_3p5g",
+      "passed": true,
+      "first_try_valid_geom": true,
+      "geom_defect_blocks": 0,
+      "hfss_solves": 2,
+      "rounds_used": 2,
+      "total_tool_calls": 5,
+      "best_worst_margin": 0.39,
+      "best_metrics": {
+        "band_ghz": [
+          3.4,
+          3.6
+        ],
+        "max_s11_db": -19.753,
+        "max_s41_db": -20.416,
+        "min_s21_db": -3.338,
+        "min_s31_db": -3.372,
+        "max_amp_imb_db": 0.41,
+        "max_phase_err_deg": 0.602
+      },
+      "best_archive_dir": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\bench_v0101_dsh_e2e\\trials\\B1_branchline_3p5g__C__dsf\\B1_branchline_3p5g__C__dsf_r2",
+      "rounds": [
+        {
+          "round": 1,
+          "dsh_rc": 0,
+          "dsh_reason": {
+            "kind": "completed"
+          },
+          "dsh_session_reset": false,
+          "tool_calls": [
+            "rf_design_assist",
+            "rf_design_assist",
+            "rf_design_assist"
+          ],
+          "layout_extracted": true,
+          "preflight_passed": true,
+          "preflight_issues": [],
+          "status": "SOLVED",
+          "aedt": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\bench_v0101_dsh_e2e\\trials\\B1_branchline_3p5g__C__dsf\\B1_branchline_3p5g__C__dsf_r1\\B1_branchline_3p5g__C__dsf_r1.aedt",
+          "aedt_sha256": "5b136b2c2e9c2e9042186fc7f67b5fff5954bef0ac355d8779b68f557a9cb2a0",
+          "touchstone": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\bench_v0101_dsh_e2e\\trials\\B1_branchline_3p5g__C__dsf\\B1_branchline_3p5g__C__dsf_r1\\native.s4p",
+          "touchstone_sha256": "a2abf81e8f886d35248cce0c718b97e212b302929e31d53ac97566bb31d115f8",
+          "eval": {
+            "passed": false,
+            "gates": {
+              "max_s11_le_neg15": false,
+              "max_s41_le_neg15": false,
+              "min_thru_coup_ge_neg3p8": false,
+              "max_amp_imb_le_0p8": false,
+              "max_phase_err_le_5p0": true
+            },
+            "margins": {
+              "s11": -1.746,
+              "s41": -0.486,
+              "thru_coup": -0.299,
+              "amp_imb": -0.249,
+              "phase_err": 2.64
+            },
+            "worst_margin": -1.746,
+            "metrics": {
+              "band_ghz": [
+                3.4,
+                3.6
+              ],
+              "max_s11_db": -13.254,
+              "max_s41_db": -14.514,
+              "min_s21_db": -4.099,
+              "min_s31_db": -3.16,
+              "max_amp_imb_db": 1.049,
+              "max_phase_err_deg": 2.36
+            },
+            "trace_samples": [
+              {
+                "f_ghz": 3.0,
+                "S11": -7.42,
+                "S21": -6.28,
+                "S31": -3.4,
+                "S41": -10.01
+              },
+              {
+                "f_ghz": 3.3,
+                "S11": -11.25,
+                "S21": -4.59,
+                "S31": -3.06,
+                "S41": -12.85
+              },
+              {
+                "f_ghz": 3.4,
+                "S11": -13.25,
+                "S21": -4.1,
+                "S31": -3.05,
+                "S41": -14.51
+              },
+              {
+                "f_ghz": 3.5,
+                "S11": -15.85,
+                "S21": -3.68,
+                "S31": -3.09,
+                "S41": -16.83
+              },
+              {
+                "f_ghz": 3.6,
+                "S11": -19.39,
+                "S21": -3.35,
+                "S31": -3.16,
+                "S41": -20.25
+              },
+              {
+                "f_ghz": 3.7,
+                "S11": -24.68,
+                "S21": -3.12,
+                "S31": -3.26,
+                "S41": -26.17
+              },
+              {
+                "f_ghz": 4.0,
+                "S11": -20.99,
+                "S21": -2.92,
+                "S31": -3.58,
+                "S41": -20.25
+              }
+            ]
+          }
+        },
+        {
+          "round": 2,
+          "dsh_rc": 0,
+          "dsh_reason": {
+            "kind": "completed"
+          },
+          "dsh_session_reset": false,
+          "tool_calls": [
+            "rf_design_assist",
+            "rf_design_assist"
+          ],
+          "layout_extracted": true,
+          "preflight_passed": true,
+          "preflight_issues": [],
+          "status": "SOLVED",
+          "aedt": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\bench_v0101_dsh_e2e\\trials\\B1_branchline_3p5g__C__dsf\\B1_branchline_3p5g__C__dsf_r2\\B1_branchline_3p5g__C__dsf_r2.aedt",
+          "aedt_sha256": "173b99fd64b91e2d6e74e929b41e5353a9ba0a84a9d13c1816a5320060fd8b24",
+          "touchstone": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\bench_v0101_dsh_e2e\\trials\\B1_branchline_3p5g__C__dsf\\B1_branchline_3p5g__C__dsf_r2\\native.s4p",
+          "touchstone_sha256": "203ffc3012fb2b8877538f157d0fee47c1f22fa893e38efe253fd920bb2c7797",
+          "eval": {
+            "passed": true,
+            "gates": {
+              "max_s11_le_neg15": true,
+              "max_s41_le_neg15": true,
+              "min_thru_coup_ge_neg3p8": true,
+              "max_amp_imb_le_0p8": true,
+              "max_phase_err_le_5p0": true
+            },
+            "margins": {
+              "s11": 4.753,
+              "s41": 5.416,
+              "thru_coup": 0.428,
+              "amp_imb": 0.39,
+              "phase_err": 4.398
+            },
+            "worst_margin": 0.39,
+            "metrics": {
+              "band_ghz": [
+                3.4,
+                3.6
+              ],
+              "max_s11_db": -19.753,
+              "max_s41_db": -20.416,
+              "min_s21_db": -3.338,
+              "min_s31_db": -3.372,
+              "max_amp_imb_db": 0.41,
+              "max_phase_err_deg": 0.602
+            },
+            "trace_samples": [
+              {
+                "f_ghz": 3.0,
+                "S11": -9.46,
+                "S21": -5.21,
+                "S31": -3.14,
+                "S41": -11.4
+              },
+              {
+                "f_ghz": 3.3,
+                "S11": -15.92,
+                "S21": -3.68,
+                "S31": -3.08,
+                "S41": -16.77
+              },
+              {
+                "f_ghz": 3.4,
+                "S11": -19.75,
+                "S21": -3.34,
+                "S31": -3.16,
+                "S41": -20.42
+              },
+              {
+                "f_ghz": 3.5,
+                "S11": -25.68,
+                "S21": -3.1,
+                "S31": -3.26,
+                "S41": -27.0
+              },
+              {
+                "f_ghz": 3.6,
+                "S11": -30.77,
+                "S21": -2.96,
+                "S31": -3.37,
+                "S41": -35.37
+              },
+              {
+                "f_ghz": 3.7,
+                "S11": -24.15,
+                "S21": -2.92,
+                "S31": -3.49,
+                "S41": -24.1
+              },
+              {
+                "f_ghz": 4.0,
+                "S11": -14.59,
+                "S21": -3.24,
+                "S31": -3.77,
+                "S41": -14.05
+              }
+            ]
+          },
+          "audit3d_checks_passed": true,
+          "multiview_grid_png": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\bench_v0101_dsh_e2e\\trials\\B1_branchline_3p5g__C__dsf\\B1_branchline_3p5g__C__dsf_r2\\audit3d\\multiview_grid.png"
+        }
+      ]
+    },
+    {
+      "trial_id": "B3_dual_stub_bsf_3p5g__C__dsf",
+      "model": "auto/deepseek-v4.1-flash",
+      "arm": "C",
+      "task_id": "B3_dual_stub_bsf_3p5g",
+      "passed": true,
+      "first_try_valid_geom": true,
+      "geom_defect_blocks": 2,
+      "hfss_solves": 2,
+      "rounds_used": 4,
+      "total_tool_calls": 31,
+      "best_worst_margin": 0.399,
+      "best_metrics": {
+        "max_s21_sb_3p3_3p7_db": -15.399,
+        "min_s21_lo_2p0_2p4_db": -0.473,
+        "max_s11_lo_2p0_2p4_db": -10.894,
+        "min_s21_hi_4p6_5p0_db": -0.7,
+        "max_s11_hi_4p6_5p0_db": -10.538,
+        "f_notch_ghz": 3.633,
+        "s21_notch_db": -44.23
+      },
+      "best_archive_dir": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\bench_v0101_dsh_e2e\\trials\\B3_dual_stub_bsf_3p5g__C__dsf\\B3_dual_stub_bsf_3p5g__C__dsf_r4",
+      "rounds": [
+        {
+          "round": 1,
+          "dsh_rc": 0,
+          "dsh_reason": {
+            "kind": "completed"
+          },
+          "dsh_session_reset": false,
+          "tool_calls": [
+            "rf_design_assist",
+            "rf_design_assist",
+            "rf_design_assist",
+            "rf_design_assist",
+            "rf_design_assist",
+            "rf_design_assist",
+            "rf_design_assist",
+            "rf_design_assist",
+            "rf_design_assist",
+            "rf_design_assist"
+          ],
+          "layout_extracted": true,
+          "preflight_passed": true,
+          "preflight_issues": [],
+          "status": "SOLVED",
+          "aedt": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\bench_v0101_dsh_e2e\\trials\\B3_dual_stub_bsf_3p5g__C__dsf\\B3_dual_stub_bsf_3p5g__C__dsf_r1\\B3_dual_stub_bsf_3p5g__C__dsf_r1.aedt",
+          "aedt_sha256": "56792ca2346596cf50a87fcb4bb536ac047afc9fe90e2d56907fa9805b4e5aa4",
+          "touchstone": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\bench_v0101_dsh_e2e\\trials\\B3_dual_stub_bsf_3p5g__C__dsf\\B3_dual_stub_bsf_3p5g__C__dsf_r1\\native.s2p",
+          "touchstone_sha256": "3e33d837a61b32b6ba42431b98eea1160bb5bf467fdd1b65837f861db2454ab7",
+          "eval": {
+            "passed": false,
+            "gates": {
+              "max_s21_sb_le_neg15": true,
+              "min_s21_lo_ge_neg1p5": true,
+              "max_s11_lo_le_neg10": true,
+              "min_s21_hi_ge_neg1p5": true,
+              "max_s11_hi_le_neg10": false
+            },
+            "margins": {
+              "s21_sb": 7.558,
+              "s21_lo": 0.959,
+              "s11_lo": 0.164,
+              "s21_hi": 0.649,
+              "s11_hi": -1.096
+            },
+            "worst_margin": -1.096,
+            "metrics": {
+              "max_s21_sb_3p3_3p7_db": -22.558,
+              "min_s21_lo_2p0_2p4_db": -0.541,
+              "max_s11_lo_2p0_2p4_db": -10.164,
+              "min_s21_hi_4p6_5p0_db": -0.851,
+              "max_s11_hi_4p6_5p0_db": -8.904,
+              "f_notch_ghz": 3.433,
+              "s21_notch_db": -43.83
+            },
+            "trace_samples": [
+              {
+                "f_ghz": 1.967,
+                "S11": -9.37,
+                "S21": -0.63
+              },
+              {
+                "f_ghz": 2.367,
+                "S11": -28.7,
+                "S21": -0.18
+              },
+              {
+                "f_ghz": 2.967,
+                "S11": -0.37,
+                "S21": -13.59
+              },
+              {
+                "f_ghz": 3.3,
+                "S11": -0.15,
+                "S21": -35.09
+              },
+              {
+                "f_ghz": 3.5,
+                "S11": -0.17,
+                "S21": -38.58
+              },
+              {
+                "f_ghz": 3.7,
+                "S11": -0.24,
+                "S21": -22.56
+              },
+              {
+                "f_ghz": 4.233,
+                "S11": -4.89,
+                "S21": -2.54
+              },
+              {
+                "f_ghz": 4.567,
+                "S11": -21.25,
+                "S21": -0.4
+              },
+              {
+                "f_ghz": 4.967,
+                "S11": -8.9,
+                "S21": -0.85
+              }
+            ]
+          }
+        },
+        {
+          "round": 2,
+          "dsh_rc": 1,
+          "dsh_reason": null,
+          "dsh_session_reset": true,
+          "tool_calls": [
+            "rf_design_assist"
+          ],
+          "layout_extracted": false,
+          "status": "NO_LAYOUT_BLOCKED"
+        },
+        {
+          "round": 3,
+          "dsh_rc": 1,
+          "dsh_reason": null,
+          "dsh_session_reset": true,
+          "tool_calls": [
+            "rf_design_assist",
+            "rf_design_assist",
+            "rf_design_assist",
+            "rf_design_assist",
+            "rf_design_assist",
+            "rf_design_assist",
+            "rf_design_assist",
+            "rf_design_assist"
+          ],
+          "layout_extracted": false,
+          "status": "NO_LAYOUT_BLOCKED"
+        },
+        {
+          "round": 4,
+          "dsh_rc": 0,
+          "dsh_reason": {
+            "kind": "completed"
+          },
+          "dsh_session_reset": false,
+          "tool_calls": [
+            "rf_design_assist",
+            "rf_design_assist",
+            "rf_design_assist",
+            "rf_design_assist",
+            "rf_design_assist",
+            "rf_design_assist",
+            "rf_design_assist",
+            "rf_design_assist",
+            "rf_design_assist",
+            "rf_design_assist",
+            "rf_design_assist",
+            "rf_design_assist"
+          ],
+          "layout_extracted": true,
+          "preflight_passed": true,
+          "preflight_issues": [],
+          "status": "SOLVED",
+          "aedt": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\bench_v0101_dsh_e2e\\trials\\B3_dual_stub_bsf_3p5g__C__dsf\\B3_dual_stub_bsf_3p5g__C__dsf_r4\\B3_dual_stub_bsf_3p5g__C__dsf_r4.aedt",
+          "aedt_sha256": "13d45f28cddfe18c9058dfd3a3386463a51085dbc3027c80b13c67cf91441867",
+          "touchstone": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\bench_v0101_dsh_e2e\\trials\\B3_dual_stub_bsf_3p5g__C__dsf\\B3_dual_stub_bsf_3p5g__C__dsf_r4\\native.s2p",
+          "touchstone_sha256": "30e59ceaa2be6046edb7755b560e635ae92f56fcd2a5187c52e03a6f7798f29f",
+          "eval": {
+            "passed": true,
+            "gates": {
+              "max_s21_sb_le_neg15": true,
+              "min_s21_lo_ge_neg1p5": true,
+              "max_s11_lo_le_neg10": true,
+              "min_s21_hi_ge_neg1p5": true,
+              "max_s11_hi_le_neg10": true
+            },
+            "margins": {
+              "s21_sb": 0.399,
+              "s21_lo": 1.027,
+              "s11_lo": 0.894,
+              "s21_hi": 0.8,
+              "s11_hi": 0.538
+            },
+            "worst_margin": 0.399,
+            "metrics": {
+              "max_s21_sb_3p3_3p7_db": -15.399,
+              "min_s21_lo_2p0_2p4_db": -0.473,
+              "max_s11_lo_2p0_2p4_db": -10.894,
+              "min_s21_hi_4p6_5p0_db": -0.7,
+              "max_s11_hi_4p6_5p0_db": -10.538,
+              "f_notch_ghz": 3.633,
+              "s21_notch_db": -44.23
+            },
+            "trace_samples": [
+              {
+                "f_ghz": 1.967,
+                "S11": -10.65,
+                "S21": -0.49
+              },
+              {
+                "f_ghz": 2.367,
+                "S11": -14.71,
+                "S21": -0.29
+              },
+              {
+                "f_ghz": 2.967,
+                "S11": -3.82,
+                "S21": -2.87
+              },
+              {
+                "f_ghz": 3.3,
+                "S11": -0.4,
+                "S21": -15.4
+              },
+              {
+                "f_ghz": 3.5,
+                "S11": -0.25,
+                "S21": -31.84
+              },
+              {
+                "f_ghz": 3.7,
+                "S11": -0.28,
+                "S21": -34.57
+              },
+              {
+                "f_ghz": 4.233,
+                "S11": -5.4,
+                "S21": -2.34
+              },
+              {
+                "f_ghz": 4.567,
+                "S11": -22.28,
+                "S21": -0.42
+              },
+              {
+                "f_ghz": 4.967,
+                "S11": -10.54,
+                "S21": -0.7
+              }
+            ]
+          },
+          "audit3d_checks_passed": true,
+          "multiview_grid_png": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\bench_v0101_dsh_e2e\\trials\\B3_dual_stub_bsf_3p5g__C__dsf\\B3_dual_stub_bsf_3p5g__C__dsf_r4\\audit3d\\multiview_grid.png"
+        }
+      ]
+    },
+    {
+      "trial_id": "B1_branchline_3p5g__A__glm",
+      "model": "auto/glm-5.3-flash",
+      "arm": "A",
+      "task_id": "B1_branchline_3p5g",
+      "passed": false,
+      "first_try_valid_geom": false,
+      "geom_defect_blocks": 4,
+      "hfss_solves": 0,
+      "rounds_used": 4,
+      "total_tool_calls": 0,
+      "best_worst_margin": null,
+      "best_metrics": null,
+      "best_archive_dir": null,
+      "rounds": [
+        {
+          "round": 1,
+          "dsh_rc": 1,
+          "dsh_reason": {
+            "kind": "idle_timeout",
+            "idle_timeout_s": 150.0
+          },
+          "dsh_session_reset": true,
+          "tool_calls": [],
+          "layout_extracted": false,
+          "status": "NO_LAYOUT_BLOCKED"
+        },
+        {
+          "round": 2,
+          "dsh_rc": 1,
+          "dsh_reason": {
+            "kind": "idle_timeout",
+            "idle_timeout_s": 150.0
+          },
+          "dsh_session_reset": true,
+          "tool_calls": [],
+          "layout_extracted": false,
+          "status": "NO_LAYOUT_BLOCKED"
+        },
+        {
+          "round": 3,
+          "dsh_rc": 1,
+          "dsh_reason": {
+            "kind": "idle_timeout",
+            "idle_timeout_s": 150.0
+          },
+          "dsh_session_reset": true,
+          "tool_calls": [],
+          "layout_extracted": false,
+          "status": "NO_LAYOUT_BLOCKED"
+        },
+        {
+          "round": 4,
+          "dsh_rc": 1,
+          "dsh_reason": {
+            "kind": "idle_timeout",
+            "idle_timeout_s": 150.0
+          },
+          "dsh_session_reset": true,
+          "tool_calls": [],
+          "layout_extracted": false,
+          "status": "NO_LAYOUT_BLOCKED"
+        }
+      ]
+    },
+    {
+      "trial_id": "B1_branchline_3p5g__C__glm",
+      "model": "auto/glm-5.3-flash",
+      "arm": "C",
+      "task_id": "B1_branchline_3p5g",
+      "passed": true,
+      "first_try_valid_geom": false,
+      "geom_defect_blocks": 1,
+      "hfss_solves": 2,
+      "rounds_used": 3,
+      "total_tool_calls": 11,
+      "best_worst_margin": 0.385,
+      "best_metrics": {
+        "band_ghz": [
+          3.4,
+          3.6
+        ],
+        "max_s11_db": -20.69,
+        "max_s41_db": -21.504,
+        "min_s21_db": -3.29,
+        "min_s31_db": -3.376,
+        "max_amp_imb_db": 0.415,
+        "max_phase_err_deg": 0.369
+      },
+      "best_archive_dir": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\bench_v0101_dsh_e2e\\trials\\B1_branchline_3p5g__C__glm\\B1_branchline_3p5g__C__glm_r3",
+      "rounds": [
+        {
+          "round": 1,
+          "dsh_rc": 1,
+          "dsh_reason": null,
+          "dsh_session_reset": true,
+          "tool_calls": [
+            "todo_write",
+            "rf_design_assist",
+            "rf_design_assist",
+            "todo_write",
+            "rf_design_assist",
+            "rf_design_assist"
+          ],
+          "layout_extracted": false,
+          "status": "NO_LAYOUT_BLOCKED"
+        },
+        {
+          "round": 2,
+          "dsh_rc": 0,
+          "dsh_reason": {
+            "kind": "completed"
+          },
+          "dsh_session_reset": false,
+          "tool_calls": [
+            "rf_design_assist",
+            "rf_design_assist",
+            "rf_design_assist"
+          ],
+          "layout_extracted": true,
+          "preflight_passed": true,
+          "preflight_issues": [],
+          "status": "SOLVED",
+          "aedt": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\bench_v0101_dsh_e2e\\trials\\B1_branchline_3p5g__C__glm\\B1_branchline_3p5g__C__glm_r2\\B1_branchline_3p5g__C__glm_r2.aedt",
+          "aedt_sha256": "dea1c4492bbe946e3ae6aa84ca1aa2c2b65ffe83e1ef510d247b4286e43e6ede",
+          "touchstone": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\bench_v0101_dsh_e2e\\trials\\B1_branchline_3p5g__C__glm\\B1_branchline_3p5g__C__glm_r2\\native.s4p",
+          "touchstone_sha256": "d9f584f3065974265cb6e9f3701f27dcdd1d4ffd95f443054e64d6963d743138",
+          "eval": {
+            "passed": false,
+            "gates": {
+              "max_s11_le_neg15": false,
+              "max_s41_le_neg15": false,
+              "min_thru_coup_ge_neg3p8": false,
+              "max_amp_imb_le_0p8": false,
+              "max_phase_err_le_5p0": true
+            },
+            "margins": {
+              "s11": -1.746,
+              "s41": -0.486,
+              "thru_coup": -0.299,
+              "amp_imb": -0.249,
+              "phase_err": 2.64
+            },
+            "worst_margin": -1.746,
+            "metrics": {
+              "band_ghz": [
+                3.4,
+                3.6
+              ],
+              "max_s11_db": -13.254,
+              "max_s41_db": -14.514,
+              "min_s21_db": -4.099,
+              "min_s31_db": -3.16,
+              "max_amp_imb_db": 1.049,
+              "max_phase_err_deg": 2.36
+            },
+            "trace_samples": [
+              {
+                "f_ghz": 3.0,
+                "S11": -7.42,
+                "S21": -6.28,
+                "S31": -3.4,
+                "S41": -10.01
+              },
+              {
+                "f_ghz": 3.3,
+                "S11": -11.25,
+                "S21": -4.59,
+                "S31": -3.06,
+                "S41": -12.85
+              },
+              {
+                "f_ghz": 3.4,
+                "S11": -13.25,
+                "S21": -4.1,
+                "S31": -3.05,
+                "S41": -14.51
+              },
+              {
+                "f_ghz": 3.5,
+                "S11": -15.85,
+                "S21": -3.68,
+                "S31": -3.09,
+                "S41": -16.83
+              },
+              {
+                "f_ghz": 3.6,
+                "S11": -19.39,
+                "S21": -3.35,
+                "S31": -3.16,
+                "S41": -20.25
+              },
+              {
+                "f_ghz": 3.7,
+                "S11": -24.68,
+                "S21": -3.12,
+                "S31": -3.26,
+                "S41": -26.17
+              },
+              {
+                "f_ghz": 4.0,
+                "S11": -20.99,
+                "S21": -2.92,
+                "S31": -3.58,
+                "S41": -20.25
+              }
+            ]
+          }
+        },
+        {
+          "round": 3,
+          "dsh_rc": 0,
+          "dsh_reason": {
+            "kind": "completed"
+          },
+          "dsh_session_reset": false,
+          "tool_calls": [
+            "rf_design_assist",
+            "rf_design_assist"
+          ],
+          "layout_extracted": true,
+          "preflight_passed": true,
+          "preflight_issues": [],
+          "status": "SOLVED",
+          "aedt": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\bench_v0101_dsh_e2e\\trials\\B1_branchline_3p5g__C__glm\\B1_branchline_3p5g__C__glm_r3\\B1_branchline_3p5g__C__glm_r3.aedt",
+          "aedt_sha256": "37133b84577144271a4a5db47ac3398df25005b4930bb47308edf28348bc6861",
+          "touchstone": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\bench_v0101_dsh_e2e\\trials\\B1_branchline_3p5g__C__glm\\B1_branchline_3p5g__C__glm_r3\\native.s4p",
+          "touchstone_sha256": "862a3cd6ffcd08ecee01f0c1107890053fa9c5e454ec5123f2980efc37272579",
+          "eval": {
+            "passed": true,
+            "gates": {
+              "max_s11_le_neg15": true,
+              "max_s41_le_neg15": true,
+              "min_thru_coup_ge_neg3p8": true,
+              "max_amp_imb_le_0p8": true,
+              "max_phase_err_le_5p0": true
+            },
+            "margins": {
+              "s11": 5.69,
+              "s41": 6.504,
+              "thru_coup": 0.424,
+              "amp_imb": 0.385,
+              "phase_err": 4.631
+            },
+            "worst_margin": 0.385,
+            "metrics": {
+              "band_ghz": [
+                3.4,
+                3.6
+              ],
+              "max_s11_db": -20.69,
+              "max_s41_db": -21.504,
+              "min_s21_db": -3.29,
+              "min_s31_db": -3.376,
+              "max_amp_imb_db": 0.415,
+              "max_phase_err_deg": 0.369
+            },
+            "trace_samples": [
+              {
+                "f_ghz": 3.0,
+                "S11": -9.75,
+                "S21": -5.09,
+                "S31": -3.12,
+                "S41": -11.65
+              },
+              {
+                "f_ghz": 3.3,
+                "S11": -16.56,
+                "S21": -3.6,
+                "S31": -3.09,
+                "S41": -17.44
+              },
+              {
+                "f_ghz": 3.4,
+                "S11": -20.69,
+                "S21": -3.29,
+                "S31": -3.16,
+                "S41": -21.5
+              },
+              {
+                "f_ghz": 3.5,
+                "S11": -27.34,
+                "S21": -3.08,
+                "S31": -3.27,
+                "S41": -29.67
+              },
+              {
+                "f_ghz": 3.6,
+                "S11": -30.36,
+                "S21": -2.96,
+                "S31": -3.38,
+                "S41": -33.37
+              },
+              {
+                "f_ghz": 3.7,
+                "S11": -23.31,
+                "S21": -2.93,
+                "S31": -3.48,
+                "S41": -23.0
+              },
+              {
+                "f_ghz": 4.0,
+                "S11": -14.3,
+                "S21": -3.3,
+                "S31": -3.76,
+                "S41": -13.76
+              }
+            ]
+          },
+          "audit3d_checks_passed": true,
+          "multiview_grid_png": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\bench_v0101_dsh_e2e\\trials\\B1_branchline_3p5g__C__glm\\B1_branchline_3p5g__C__glm_r3\\audit3d\\multiview_grid.png"
+        }
+      ]
+    },
+    {
+      "trial_id": "B2_wilkinson_2p45g__A__glm",
+      "model": "auto/glm-5.3-flash",
+      "arm": "A",
+      "task_id": "B2_wilkinson_2p45g",
+      "passed": false,
+      "first_try_valid_geom": false,
+      "geom_defect_blocks": 4,
+      "hfss_solves": 0,
+      "rounds_used": 4,
+      "total_tool_calls": 0,
+      "best_worst_margin": null,
+      "best_metrics": null,
+      "best_archive_dir": null,
+      "rounds": [
+        {
+          "round": 1,
+          "dsh_rc": 1,
+          "dsh_reason": {
+            "kind": "idle_timeout",
+            "idle_timeout_s": 150.0
+          },
+          "dsh_session_reset": true,
+          "tool_calls": [],
+          "layout_extracted": false,
+          "status": "NO_LAYOUT_BLOCKED"
+        },
+        {
+          "round": 2,
+          "dsh_rc": 1,
+          "dsh_reason": {
+            "kind": "idle_timeout",
+            "idle_timeout_s": 150.0
+          },
+          "dsh_session_reset": true,
+          "tool_calls": [],
+          "layout_extracted": false,
+          "status": "NO_LAYOUT_BLOCKED"
+        },
+        {
+          "round": 3,
+          "dsh_rc": 1,
+          "dsh_reason": {
+            "kind": "idle_timeout",
+            "idle_timeout_s": 150.0
+          },
+          "dsh_session_reset": true,
+          "tool_calls": [],
+          "layout_extracted": false,
+          "status": "NO_LAYOUT_BLOCKED"
+        },
+        {
+          "round": 4,
+          "dsh_rc": 1,
+          "dsh_reason": {
+            "kind": "idle_timeout",
+            "idle_timeout_s": 150.0
+          },
+          "dsh_session_reset": true,
+          "tool_calls": [],
+          "layout_extracted": false,
+          "status": "NO_LAYOUT_BLOCKED"
+        }
+      ]
+    },
+    {
+      "trial_id": "B2_wilkinson_2p45g__C__glm",
+      "model": "auto/glm-5.3-flash",
+      "arm": "C",
+      "task_id": "B2_wilkinson_2p45g",
+      "passed": true,
+      "first_try_valid_geom": true,
+      "geom_defect_blocks": 0,
+      "hfss_solves": 1,
+      "rounds_used": 1,
+      "total_tool_calls": 3,
+      "best_worst_margin": 0.238,
+      "best_metrics": {
+        "band_ghz": [
+          2.35,
+          2.55
+        ],
+        "max_s11_db": -17.527,
+        "max_s32_db": -18.941,
+        "min_s21_db": -3.203,
+        "min_s31_db": -3.141,
+        "max_amp_imb_db": 0.062
+      },
+      "best_archive_dir": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\bench_v0101_dsh_e2e\\trials\\B2_wilkinson_2p45g__C__glm\\B2_wilkinson_2p45g__C__glm_r1",
+      "rounds": [
+        {
+          "round": 1,
+          "dsh_rc": 0,
+          "dsh_reason": {
+            "kind": "completed"
+          },
+          "dsh_session_reset": false,
+          "tool_calls": [
+            "rf_design_assist",
+            "rf_design_assist",
+            "rf_design_assist"
+          ],
+          "layout_extracted": true,
+          "preflight_passed": true,
+          "preflight_issues": [],
+          "status": "SOLVED",
+          "aedt": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\bench_v0101_dsh_e2e\\trials\\B2_wilkinson_2p45g__C__glm\\B2_wilkinson_2p45g__C__glm_r1\\B2_wilkinson_2p45g__C__glm_r1.aedt",
+          "aedt_sha256": "5b6aed9b2209d4dc6fac3df32f0a6a559185364468ed52c66c29867d950615e2",
+          "touchstone": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\bench_v0101_dsh_e2e\\trials\\B2_wilkinson_2p45g__C__glm\\B2_wilkinson_2p45g__C__glm_r1\\native.s3p",
+          "touchstone_sha256": "cb188e6cb3ccb36a7b8cb4def54055a8be0b5d5796899d0de3a861c15b9f7520",
+          "eval": {
+            "passed": true,
+            "gates": {
+              "max_s11_le_neg15": true,
+              "max_s32_le_neg15": true,
+              "min_split_ge_neg3p5": true,
+              "max_amp_imb_le_0p3": true
+            },
+            "margins": {
+              "s11": 2.527,
+              "s32": 3.941,
+              "split": 0.297,
+              "amp_imb": 0.238
+            },
+            "worst_margin": 0.238,
+            "metrics": {
+              "band_ghz": [
+                2.35,
+                2.55
+              ],
+              "max_s11_db": -17.527,
+              "max_s32_db": -18.941,
+              "min_s21_db": -3.203,
+              "min_s31_db": -3.141,
+              "max_amp_imb_db": 0.062
+            },
+            "trace_samples": [
+              {
+                "f_ghz": 2.0,
+                "S11": -22.69,
+                "S21": -3.12,
+                "S31": -3.08,
+                "S32": -28.44
+              },
+              {
+                "f_ghz": 2.25,
+                "S11": -21.63,
+                "S21": -3.14,
+                "S31": -3.09,
+                "S32": -26.95
+              },
+              {
+                "f_ghz": 2.35,
+                "S11": -20.22,
+                "S21": -3.16,
+                "S31": -3.1,
+                "S32": -23.4
+              },
+              {
+                "f_ghz": 2.45,
+                "S11": -18.81,
+                "S21": -3.18,
+                "S31": -3.12,
+                "S32": -20.85
+              },
+              {
+                "f_ghz": 2.55,
+                "S11": -17.53,
+                "S21": -3.2,
+                "S31": -3.14,
+                "S32": -18.94
+              },
+              {
+                "f_ghz": 2.75,
+                "S11": -15.42,
+                "S21": -3.26,
+                "S31": -3.19,
+                "S32": -16.21
+              },
+              {
+                "f_ghz": 3.0,
+                "S11": -13.51,
+                "S21": -3.35,
+                "S31": -3.26,
+                "S32": -13.94
+              }
+            ]
+          },
+          "audit3d_checks_passed": true,
+          "multiview_grid_png": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\bench_v0101_dsh_e2e\\trials\\B2_wilkinson_2p45g__C__glm\\B2_wilkinson_2p45g__C__glm_r1\\audit3d\\multiview_grid.png"
+        }
+      ]
+    },
+    {
+      "trial_id": "B3_dual_stub_bsf_3p5g__A__glm",
+      "model": "auto/glm-5.3-flash",
+      "arm": "A",
+      "task_id": "B3_dual_stub_bsf_3p5g",
+      "passed": false,
+      "first_try_valid_geom": false,
+      "geom_defect_blocks": 4,
+      "hfss_solves": 0,
+      "rounds_used": 4,
+      "total_tool_calls": 0,
+      "best_worst_margin": null,
+      "best_metrics": null,
+      "best_archive_dir": null,
+      "rounds": [
+        {
+          "round": 1,
+          "dsh_rc": 1,
+          "dsh_reason": {
+            "kind": "idle_timeout",
+            "idle_timeout_s": 150.0
+          },
+          "dsh_session_reset": true,
+          "tool_calls": [],
+          "layout_extracted": false,
+          "status": "NO_LAYOUT_BLOCKED"
+        },
+        {
+          "round": 2,
+          "dsh_rc": 1,
+          "dsh_reason": {
+            "kind": "idle_timeout",
+            "idle_timeout_s": 150.0
+          },
+          "dsh_session_reset": true,
+          "tool_calls": [],
+          "layout_extracted": false,
+          "status": "NO_LAYOUT_BLOCKED"
+        },
+        {
+          "round": 3,
+          "dsh_rc": 1,
+          "dsh_reason": {
+            "kind": "idle_timeout",
+            "idle_timeout_s": 150.0
+          },
+          "dsh_session_reset": true,
+          "tool_calls": [],
+          "layout_extracted": false,
+          "status": "NO_LAYOUT_BLOCKED"
+        },
+        {
+          "round": 4,
+          "dsh_rc": 1,
+          "dsh_reason": {
+            "kind": "idle_timeout",
+            "idle_timeout_s": 150.0
+          },
+          "dsh_session_reset": true,
+          "tool_calls": [],
+          "layout_extracted": false,
+          "status": "NO_LAYOUT_BLOCKED"
+        }
+      ]
+    },
+    {
+      "trial_id": "B3_dual_stub_bsf_3p5g__C__glm",
+      "model": "auto/glm-5.3-flash",
+      "arm": "C",
+      "task_id": "B3_dual_stub_bsf_3p5g",
+      "passed": false,
+      "first_try_valid_geom": false,
+      "geom_defect_blocks": 4,
+      "hfss_solves": 0,
+      "rounds_used": 4,
+      "total_tool_calls": 0,
+      "best_worst_margin": null,
+      "best_metrics": null,
+      "best_archive_dir": null,
+      "rounds": [
+        {
+          "round": 1,
+          "dsh_rc": 1,
+          "dsh_reason": {
+            "kind": "idle_timeout",
+            "idle_timeout_s": 150.0
+          },
+          "dsh_session_reset": true,
+          "tool_calls": [],
+          "layout_extracted": false,
+          "status": "NO_LAYOUT_BLOCKED"
+        },
+        {
+          "round": 2,
+          "dsh_rc": 1,
+          "dsh_reason": {
+            "kind": "idle_timeout",
+            "idle_timeout_s": 150.0
+          },
+          "dsh_session_reset": true,
+          "tool_calls": [],
+          "layout_extracted": false,
+          "status": "NO_LAYOUT_BLOCKED"
+        },
+        {
+          "round": 3,
+          "dsh_rc": 1,
+          "dsh_reason": {
+            "kind": "idle_timeout",
+            "idle_timeout_s": 150.0
+          },
+          "dsh_session_reset": true,
+          "tool_calls": [],
+          "layout_extracted": false,
+          "status": "NO_LAYOUT_BLOCKED"
+        },
+        {
+          "round": 4,
+          "dsh_rc": 1,
+          "dsh_reason": {
+            "kind": "idle_timeout",
+            "idle_timeout_s": 150.0
+          },
+          "dsh_session_reset": true,
+          "tool_calls": [],
+          "layout_extracted": false,
+          "status": "NO_LAYOUT_BLOCKED"
+        }
+      ]
+    }
+  ]
+}

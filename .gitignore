@@ -27,6 +27,7 @@ logs/
 # Bulky EDA/HFSS native binaries, field dumps, and local documents
 *.aedtresults/
 *.aedt
+*.aedb/
 *.ds
 *.npz
 *.evtrs_*
@@ -109,3 +110,18 @@ runs/rf_agent/staged/*
 !runs/rf_agent/staged/wk35_audit_e2e_01/
 runs/rf_agent/staged/wk35_audit_e2e_01/*
 !runs/rf_agent/staged/wk35_audit_e2e_01/DESIGN_CHANGELOG.md
+!runs/rf_agent/bench_v0101_dsh_e2e/
+runs/rf_agent/bench_v0101_dsh_e2e/*
+!runs/rf_agent/bench_v0101_dsh_e2e/summary.json
+!runs/rf_agent/bench_v0102_dfm_check/
+runs/rf_agent/bench_v0102_dfm_check/*
+!runs/rf_agent/bench_v0102_dfm_check/dfm_reaudit_v0101.json
+!runs/rf_agent/bench_v0110_fullstack_dsh/
+runs/rf_agent/bench_v0110_fullstack_dsh/*
+!runs/rf_agent/bench_v0110_fullstack_dsh/summary.json
+!runs/rf_agent/modeling_v010_complex_showcase/
+runs/rf_agent/modeling_v010_complex_showcase/*
+!runs/rf_agent/modeling_v010_complex_showcase/complex_showcase_summary.json
+!runs/rf_agent/modeling_v0111_phase_b_verify/
+runs/rf_agent/modeling_v0111_phase_b_verify/*
+!runs/rf_agent/modeling_v0111_phase_b_verify/phase_b_summary.json

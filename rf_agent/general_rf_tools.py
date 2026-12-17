@@ -8,7 +8,7 @@ from pathlib import Path
 from typing import Any
 
 import numpy as np
-from shapely.geometry import LineString, Point, box
+from shapely.geometry import LineString, Point, Polygon, box
 from shapely.ops import unary_union
 
 from .coupled_line import _coupled_ze_zo, _eeff_single, _z0_single
@@ -421,6 +421,12 @@ def _uf_union(parent: list[int], a: int, b: int) -> None:
 
 def layout_preflight(args: dict[str, Any]) -> dict[str, Any]:
     """Run deterministic Shapely preflight checks with machine-readable fix_hints (never mutates JSON)."""
+    if args.get("components") and not (args.get("traces") or args.get("polygons")):
+        from rf_agent.modeling.compiler_2d import compile_planar_graph
+
+        compiled = compile_planar_graph(args)
+        args = {**args, **compiled.legacy_layout}
+
     raw_board = [float(v) for v in args["board_mm"]]
     board = [0.0, 0.0, raw_board[0], raw_board[1]] if len(raw_board) == 2 else raw_board
     if len(board) != 4 or board[2] <= board[0] or board[3] <= board[1]:
@@ -460,17 +466,43 @@ def layout_preflight(args: dict[str, Any]) -> dict[str, Any]:
         trace_polys.append((name, poly))
         trace_endpoints.append((poly, [(pts[0][0], pts[0][1]), (pts[-1][0], pts[-1][1])]))
 
+    for idx, pcoords in enumerate(args.get("polygons") or []):
+        poly = Polygon(pcoords)
+        if poly.is_valid and poly.area > 1e-6:
+            polys.append(poly)
+            trace_polys.append((f"poly_{idx}", poly))
+
     vias_checked = 0
     via_records: list[tuple[str, float, float]] = []
+    via_meta: list[dict[str, Any]] = []
     for idx, v in enumerate(args.get("vias") or []):
         vname = str(v.get("name", f"via_{idx}"))
         vx, vy = float(v["x"]), float(v["y"])
-        pad_d = float(v.get("pad_diameter_mm", v.get("pad_mm", v.get("drill_mm", 0.3))))
+        role = str(v.get("role", "")).lower().strip()
+        drill_raw = v.get("drill_mm")
+        drill_d = float(drill_raw) if drill_raw is not None else 0.3
+        explicit_pad_raw = v.get("pad_diameter_mm", v.get("pad_mm"))
+        pad_d = float(explicit_pad_raw) if explicit_pad_raw is not None else drill_d
         if not (_on_grid(vx, grid_mm) and _on_grid(vy, grid_mm)):
             issues.append(f"via {vname} center ({vx}, {vy}) is off {grid_mm} mm grid")
             _add_hint(hints, "OFF_GRID_COORD", vname, [vx, vy], f"multiple of {grid_mm}", [_snap(vx, grid_mm), _snap(vy, grid_mm)], may_conflict=True)
-        polys.append(Point(vx, vy).buffer(pad_d / 2.0, quad_segs=16))
+        if explicit_pad_raw is not None and drill_raw is not None and pad_d < drill_d + 0.2 - 1e-6:
+            issues.append(
+                f"via {vname} pad diameter {pad_d:.2f} mm < drill {drill_d:.2f} + 0.20 mm (annular ring < 0.10 mm)"
+            )
+            _add_hint(
+                hints,
+                "VIA_ANNULAR_RING_VIOLATION",
+                vname,
+                {"pad_mm": round(pad_d, 3), "drill_mm": round(drill_d, 3)},
+                f"pad_mm >= {drill_d + 0.2:.2f} (annular ring >= 0.10 mm)",
+                round(_snap(drill_d + 0.2, grid_mm), 3),
+                may_conflict=True,
+            )
+        if role not in ("gnd_stitch", "shield", "fence"):
+            polys.append(Point(vx, vy).buffer(pad_d / 2.0, quad_segs=16))
         via_records.append((vname, vx, vy))
+        via_meta.append({"name": vname, "x": vx, "y": vy, "drill_mm": drill_d, "pad_mm": pad_d, "role": role})
         vias_checked += 1
 
     if not polys:
@@ -540,6 +572,44 @@ def layout_preflight(args: dict[str, Any]) -> dict[str, Any]:
         if not cu.buffer(1e-6).covers(span):
             issues.append(f"Port {pname} span width {pw} mm is not fully covered by top copper")
             _add_hint(hints, "PORT_UNCOVERED", pname, {"pos": [px, py], "width": pw}, "covered by top copper", "extend port trace to board edge at matching width")
+        sub_dict = args.get("substrate")
+        if (
+            isinstance(sub_dict, dict)
+            and p.get("impedance") is not None
+            and str(p.get("type", "lumped")).lower() in ("lumped", "sma")
+            and pw > 0.0
+        ):
+            sub_er = float(sub_dict.get("er", 3.66))
+            sub_tand = float(sub_dict.get("tand", 0.0037))
+            sub_h = float(sub_dict.get("height_mm", sub_dict.get("h_mm", 0.762)))
+            sub_t = float(sub_dict.get("copper_thickness_mm", sub_dict.get("t_mm", 0.035)))
+            z_port = float(p["impedance"])
+            if sub_er >= 1.0 and sub_h > 0.0 and z_port > 0.0:
+                z_est = float(
+                    _microstrip_metrics(pw, er=sub_er, tand=sub_tand, h_mm=sub_h, copper_mm=sub_t, freq_ghz=3.0)["z0_ohm"]
+                )
+                if abs(z_est - z_port) / max(z_port, 1.0) > 0.28:
+                    w_sugg = float(
+                        _solve_z0_to_w(
+                            z_port, er=sub_er, tand=sub_tand, h_mm=sub_h, copper_mm=sub_t, freq_ghz=3.0, grid_mm=grid_mm
+                        )["snapped"]["width_mm"]
+                    )
+                    issues.append(
+                        f"Port {pname} width {pw:.2f} mm implies Z0~{z_est:.1f} ohm "
+                        f"(>28% mismatch vs declared {z_port:.1f} ohm; add a {w_sugg:.1f} mm feedline)"
+                    )
+                    _add_hint(
+                        hints,
+                        "PORT_IMPEDANCE_WIDTH_MISMATCH",
+                        pname,
+                        {"width_mm": pw, "estimated_z0_ohm": round(z_est, 1), "declared_impedance_ohm": z_port},
+                        f"feedline width ~{w_sugg:.1f} mm for {z_port:g} ohm",
+                        {
+                            "suggested_width_mm": w_sugg,
+                            "suggested_action": f"add a {w_sugg:.1f} mm {z_port:g} ohm microstrip launch/feedline at {pname}",
+                        },
+                        may_conflict=True,
+                    )
 
     dc_parent = list(range(len(geoms)))
     raw_resistors = list(args.get("resistors") or [])
@@ -604,6 +674,50 @@ def layout_preflight(args: dict[str, Any]) -> dict[str, Any]:
                         f"scaling R_eff ~ {exposed_frac:.2f}x R_nom; shorten sheet to bridge the clear gap with ~0.1-0.2 mm pad overlap."
                     ),
                 })
+        # Physical EIA SMD footprint & board-edge clearance DFM checks
+        from rf_agent.modeling.ir import validate_smd_footprint
+
+        body_len = (x1 - x0) if axis == "X" else (y1 - y0)
+        body_w = (y1 - y0) if axis == "X" else (x1 - x0)
+        clear_gap = gap_area / max(body_w, 1e-6)
+        smd_ok, smd_reasons, smd_match = validate_smd_footprint(
+            body_len, body_w, clear_gap, smd_package=elem.get("smd_package")
+        )
+        if not smd_ok:
+            issues.append(
+                f"Lumped element {ename} ({body_len:.2f}x{body_w:.2f} mm, gap={clear_gap:.2f} mm) is not a realizable SMD footprint: {'; '.join(smd_reasons)}"
+            )
+            _add_hint(
+                hints,
+                "LUMPED_UNREALISTIC_FOOTPRINT",
+                ename,
+                {"body_mm": [round(body_len, 2), round(body_w, 2)], "clear_gap_mm": round(clear_gap, 2)},
+                "standard EIA SMD (0402: 1.0x0.5, 0603: 1.6x0.8, 0805: 2.0x1.25, 1206: 3.2x1.6 mm)",
+                {
+                    "standard_packages_mm": {"0402": [1.0, 0.5], "0603": [1.6, 0.8], "0805": [2.0, 1.25], "1206": [3.2, 1.6]},
+                    "suggested_action": "shrink arm spacing at resistor bridge or add shunt landing pads + output 50-ohm feeds so R bridges a 0.5-1.8 mm gap cleanly",
+                },
+            )
+        edge_clr = min(x0 - bx0, bx1 - x1, y0 - by0, by1 - y1)
+        if edge_clr < 0.3 - 1e-6:
+            issues.append(
+                f"Lumped element {ename} sits within {edge_clr:.2f} mm (<0.30 mm) of board perimeter edge"
+            )
+            _add_hint(
+                hints,
+                "LUMPED_EDGE_CLEARANCE",
+                ename,
+                round(edge_clr, 3),
+                ">=0.30 mm from board_mm perimeter",
+                "add >=1.0 mm output feedlines or move SMD bridge inboard from board edge",
+            )
+        elif edge_clr < 1.0 - 1e-6:
+            warnings.append({
+                "code": "LUMPED_NEAR_BOARD_EDGE",
+                "target": ename,
+                "edge_clearance_mm": round(edge_clr, 3),
+                "message": f"Lumped element {ename} is only {edge_clr:.2f} mm from board perimeter (<1.0 mm launch margin).",
+            })
         # Valid lumped bridge across a substrate gap connects its touched islands electrically.
         touched_islands = [idx for idx, g in enumerate(geoms) if not g.intersection(body).is_empty and g.intersection(body).area > 1e-7]
         for ti in touched_islands[1:]:
@@ -666,12 +780,73 @@ def layout_preflight(args: dict[str, Any]) -> dict[str, Any]:
                     f"Via {vname} at ({vx}, {vy}) sits mid-trace (min_end_dist={min_end_d:.2f} mm > 1.5 mm); verify it does not unintentionally short the signal path to ground"
                 )
 
+    # Ground-stitching / shield via clearance to signal traces (drill edge clearance >= 0.20 mm)
+    cu_traces = unary_union([tp for _, tp in trace_polys]) if trace_polys else None
+    if cu_traces is not None:
+        for vm in via_meta:
+            if vm["role"] not in ("gnd_stitch", "shield", "fence"):
+                continue
+            vpt = Point(vm["x"], vm["y"])
+            if not cu_traces.covers(vpt):
+                if cu_traces.intersects(vpt.buffer(vm["drill_mm"] / 2.0 + 0.19)):
+                    dist_to_cu = float(cu_traces.distance(vpt)) - vm["drill_mm"] / 2.0
+                    issues.append(
+                        f"GND via {vm['name']} at ({vm['x']}, {vm['y']}) violates 0.20 mm drill-to-signal clearance (clearance={dist_to_cu:.3f} mm)"
+                    )
+                    _add_hint(
+                        hints,
+                        "GND_VIA_SIGNAL_CLEARANCE",
+                        vm["name"],
+                        {"pos": [vm["x"], vm["y"]], "clearance_mm": round(dist_to_cu, 3)},
+                        "drill edge >= 0.20 mm away from SignalCopper traces",
+                        "shift shielding/stitching via outward from signal copper by >= 0.20 mm + drill_mm/2",
+                        may_conflict=True,
+                    )
+
+    # SIW via-fence pitch/leakage verification
+    if args.get("via_fences"):
+        from rf_agent.devices_v4.unified_planar_builder import expand_via_fences
+
+        try:
+            _, fence_audits = expand_via_fences(args.get("via_fences"), board, {"SignalCopper": cu})
+        except ValueError as exc:
+            issues.append(str(exc))
+            _add_hint(
+                hints,
+                "GND_VIA_SIGNAL_CLEARANCE",
+                "via_fences",
+                str(exc),
+                "maintain >= clearance_mm from signal traces and stay inside board_mm",
+                "move via fence away from signal copper or adjust clearance_mm",
+                may_conflict=True,
+            )
+            fence_audits = []
+        for fa in fence_audits:
+            if not bool(fa.get("siw_leakage_ok", True)):
+                fname = str(fa.get("name", "siw_fence"))
+                pitch_mm = fa.get("effective_pitch_mm")
+                drill_f = float(fa.get("drill_mm", 0.5))
+                p_to_d = fa.get("pitch_to_diameter")
+                p_to_lam = fa.get("pitch_to_lambda_g")
+                issues.append(
+                    f"SIW via fence {fname} leakage check failed (pitch={pitch_mm} mm, pitch/d={p_to_d}, pitch/lambda_g={p_to_lam})"
+                )
+                _add_hint(
+                    hints,
+                    "SIW_LEAKAGE_VIOLATION",
+                    fname,
+                    {"effective_pitch_mm": pitch_mm, "pitch_to_diameter": p_to_d, "pitch_to_lambda_g": p_to_lam},
+                    f"pitch_mm <= {2.0 * drill_f:.2f} mm (<=2.0*drill_mm) and <= 0.10*lambda_g",
+                    round(min(2.0 * drill_f, float(pitch_mm or 2.0 * drill_f) * 0.5), 2),
+                    may_conflict=True,
+                )
+
     hints_sorted = sorted(hints, key=lambda h: (h["code"], h["target"]))
     truncated = len(hints_sorted) > 20
     if truncated:
         hints_sorted = hints_sorted[:20]
 
-    return {
+    result: dict[str, Any] = {
         "passed": len(issues) == 0,
         "issues": issues,
         "warnings": warnings,
@@ -688,6 +863,59 @@ def layout_preflight(args: dict[str, Any]) -> dict[str, Any]:
             "em_connected_ports": em_connected_ports,
         },
     }
+    if args.get("render_3d"):
+        import hashlib as _hashlib
+        import tempfile as _tempfile
+        from .visual_self_check import render_preflight_multiview, run_vision_self_check
+
+        repo_root = Path(__file__).resolve().parents[1]
+        runs_root = (repo_root / "runs").resolve()
+        tmp_root = Path(_tempfile.gettempdir()).resolve()
+        raw_out = args.get("output_dir")
+        if raw_out:
+            cand = Path(str(raw_out))
+            out_dir = (cand if cand.is_absolute() else repo_root / cand).resolve()
+            if not (out_dir.is_relative_to(runs_root) or out_dir.is_relative_to(tmp_root)):
+                raise ValueError("preflight render output_dir must reside under runs/ or system temp")
+        else:
+            key = _hashlib.sha256(json.dumps(args, sort_keys=True, default=str).encode("utf-8")).hexdigest()[:12]
+            out_dir = (tmp_root / f"rf_pf_3d_{key}").resolve()
+        rendered = render_preflight_multiview(args, out_dir, title=str(args.get("title") or "Pre-Submit 3D Preflight"))
+        vsc = run_vision_self_check(
+            rendered["contact_sheet_png"],
+            deterministic_checks=rendered["integrity_checks"],
+            stage="pre_submit",
+            roi_zoom_png=rendered.get("roi_zoom_png"),
+            polygon_audit=rendered.get("polygon_audit"),
+        )
+        result["visual_self_check"] = {
+            "stage": vsc["stage"],
+            "contact_sheet_png": vsc["contact_sheet_png"],
+            "image_sha256": vsc["image_sha256"],
+            "roi_zoom_png": vsc.get("roi_zoom_png"),
+            "deterministic_passed": vsc["deterministic_passed"],
+            "overall_visual_passed": vsc["overall_visual_passed"],
+            "defects": vsc["defects"][:8],
+            "repair_hints": vsc.get("repair_hints") or [],
+            "marks": vsc.get("marks") or [],
+            "vision_mode": vsc["vision_mode"],
+            "multimodal_prompt": vsc["multimodal_prompt"],
+        }
+        if not vsc["overall_visual_passed"]:
+            result["passed"] = False
+            for d in list(vsc["defects"] or [])[:6]:
+                msg = f"visual_self_check:{d}"
+                if msg not in result["issues"]:
+                    result["issues"].append(msg)
+            for h in list(vsc.get("repair_hints") or [])[:4]:
+                if h not in result["fix_hints"]:
+                    result["fix_hints"].append(h)
+            result["fix_hints"] = result["fix_hints"][:20]
+        if len(json.dumps(result, ensure_ascii=False)) > 3950:
+            result["visual_self_check"].pop("multimodal_prompt", None)
+        if len(json.dumps(result, ensure_ascii=False)) > 3950:
+            result["visual_self_check"].pop("marks", None)
+    return result
 
 
 def _add_two_port(Y: np.ndarray, a: int, b: int, y_sub: np.ndarray) -> None:
@@ -1012,7 +1240,11 @@ def _run_prescreen_optimize(
 
 
 def circuit_prescreen(args: dict[str, Any]) -> dict[str, Any]:
-    """Run circuit-level nodal Y->S prescreening (1D elements or 2.5D layout geometry; never replaces HFSS)."""
+    """Run circuit-level nodal Y->S prescreening (1D elements, 2.5D layout geometry, or synthesis; never replaces HFSS)."""
+    if args.get("synthesize") or isinstance(args.get("synthesis"), dict):
+        from . import dual_band_divider_synthesis
+
+        return dual_band_divider_synthesis.synthesize_dual_band_divider(args)
     if isinstance(args.get("geometry"), dict) and "elements" not in args:
         return layout_circuit_25d.simulate_layout_25d(args)
     n_ports = int(args["n_ports"])
@@ -1450,6 +1682,39 @@ def touchstone_diagnose(args: dict[str, Any]) -> dict[str, Any]:
     if n_ports >= 4:
         measured_sec["observed_dips_s41"] = dips_s41
 
+    stagnation_trigger: dict[str, Any] | None = None
+    raw_margins = args.get("recent_margins")
+    if (not ev["all_passed"]) and isinstance(raw_margins, list):
+        margins_f: list[float] = []
+        for mv in raw_margins:
+            try:
+                fm = float(mv)
+                if math.isfinite(fm):
+                    margins_f.append(fm)
+            except (TypeError, ValueError):
+                continue
+        cur_margin = ev.get("worst_norm_margin")
+        if len(margins_f) == 2 and isinstance(cur_margin, (int, float)) and math.isfinite(float(cur_margin)):
+            margins_f.append(float(cur_margin))
+        if len(margins_f) >= 3:
+            d1 = margins_f[-2] - margins_f[-3]
+            d2 = margins_f[-1] - margins_f[-2]
+            if d1 <= 0.02 and d2 <= 0.02:
+                from .m3_coopt_and_routing import build_stagnation_field_linkage
+
+                base_arch = args.get("baseline_archive_dir") or args.get("compare_archive_dir")
+                curr_arch = args.get("archive_dir") or str(tpath.parent)
+                linkage = build_stagnation_field_linkage(base_arch, curr_arch)
+                stagnation_trigger = {
+                    "stagnation_detected": True,
+                    "rule": "AGENTS.md §6",
+                    "recent_deltas": [round(d1, 4), round(d2, 4)],
+                    "field_status": linkage["field_status"],
+                    "recommended_tool": linkage["recommended_field_tool"],
+                    "action": str(linkage["action"])[:140],
+                    "cost_solves": 0,
+                }
+
     out: dict[str, Any] = {
         "status": "HFSS_DIAGNOSTIC",
         "artifact": artifact_label,
@@ -1457,6 +1722,7 @@ def touchstone_diagnose(args: dict[str, Any]) -> dict[str, Any]:
         "z0_ohm": z0_ohm,
         "freq_range_ghz": [round(float(freqs[0]), 4), round(float(freqs[-1]), 4)],
         "hfss_measured": measured_sec,
+        **({"stagnation_field_trigger": stagnation_trigger} if stagnation_trigger is not None else {}),
         "extrapolated_candidate": {
             "status": "CANDIDATE",
             "disclaimer": _EXTRAP_DISCLAIMER,
@@ -1481,6 +1747,8 @@ def touchstone_diagnose(args: dict[str, Any]) -> dict[str, Any]:
         for b in out["hfss_measured"]["bands"]:
             b["failing_gates"] = b["failing_gates"][:1]
         out["hfss_measured"]["port_zin_ohm"] = zin_samples[:1]
+        if isinstance(out.get("stagnation_field_trigger"), dict):
+            out["stagnation_field_trigger"].pop("action", None)
     return out
 
 
@@ -1507,21 +1775,378 @@ def touchstone_calibrate(args: dict[str, Any]) -> dict[str, Any]:
     return out
 
 
+_COMPILE_TOPOLOGY_SCHEMA_HINT = (
+    "Templates: wilkinson(w50_mm,w_arm_mm,l_arm_mm,smd_package='0603',gap_mm,feed_l_mm=6.0,r_ohm=100.0,substrate) | "
+    "wilkinson_1to4(w50_mm=1.6,w70_mm=0.9,l_arm_mm=12.9,smd_package='0603',r_ohm=100.0,jog_v_mm=3.2,feed_l_mm=5.0,substrate) | "
+    "wilkinson_unequal(w50_mm=1.6,w_arm_hi_mm=0.6,w_arm_lo_mm=1.2,l_arm_mm=13.0,r_ohm=120.0,w_match_hi_mm?,w_match_lo_mm?,l_match_mm=0.0,smd_package='0603',substrate) | "
+    "branchline(w_series_mm,w_shunt_mm,l_series_mm,l_shunt_mm,feed_w_mm=1.6,feed_l_mm=6.0,substrate) | "
+    "siw_bpf(L_cav_mm,y_io_mm,y_mid_mm,w_taper_end_mm,n_cavities=3,L_mid_mm,siw_width_mm=12.6,wall_pitch_mm=0.95,substrate) | "
+    "coupled_line_bpf(section_widths_mm,section_gaps_mm,section_lengths_mm,w50_mm=1.6,feed_l_mm=5.0,substrate) | "
+    "hairpin_bpf(n_resonators=3,res_length_mm=11.6,res_width_mm=0.8,arm_gap_mm=1.0,coupling_gaps_mm?,tap_offset_mm=3.2,w50_mm=1.6,feed_l_mm=5.0,substrate) | "
+    "wr34_hplane_tee(d_sep_mm,x_iris_mm,p_iris_mm,w_sep_mm=1.2,t_iris_mm=1.2,fillet_mm=0.35) | "
+    "waveguide_iris_filter(cav_lengths_mm,iris_widths_mm,iris_thickness_mm=1.2,fillet_mm=0.25). "
+    "All planar templates & PlanarGraphIR accept attach_sma_connectors=true for 3D edge-launch SMA auto-assembly. "
+    "Also accepts PlanarGraphIR ({components,connections,ports,resistors?,vias?,via_fences?,attach_sma_connectors?,substrate}) OR Solid3DIR ({name,ops,ports,fillet_edges_mm}). "
+    "Call {'describe_schema':true} for full JSON schema."
+)
+
+
+def _compile_topology_schema_dict() -> dict[str, Any]:
+    """Return compact self-describing schema for 2D/2.5D templates, PlanarGraphIR, PCells, and 3D Solid3DIR."""
+    return {
+        "templates": {
+            "wilkinson": {
+                "required": ["w50_mm", "w_arm_mm", "l_arm_mm"],
+                "optional": {"smd_package": "0603 (0402|0603|0805|1206)", "gap_mm": "auto per smd_package", "feed_l_mm": 6.0, "r_ohm": 100.0, "attach_sma_connectors": False, "grid_mm": 0.1, "substrate": "dict"},
+            },
+            "wilkinson_1to4": {
+                "required": [],
+                "optional": {"w50_mm": 1.6, "w70_mm": 0.9, "l_arm_mm": 12.9, "smd_package": "0603", "r_ohm": 100.0, "jog_v_mm": 3.2, "feed_l_mm": 5.0, "attach_sma_connectors": False, "grid_mm": 0.1, "substrate": "dict"},
+            },
+            "wilkinson_unequal": {
+                "required": [],
+                "optional": {"w50_mm": 1.6, "w_arm_hi_mm": 0.6, "w_arm_lo_mm": 1.2, "l_arm_mm": 13.0, "r_ohm": 120.0, "w_match_hi_mm": None, "w_match_lo_mm": None, "l_match_mm": 0.0, "smd_package": "0603", "gap_mm": None, "feed_l_mm": 5.0, "attach_sma_connectors": False, "grid_mm": 0.1, "substrate": "dict"},
+            },
+            "branchline": {
+                "required": ["w_series_mm", "w_shunt_mm", "l_series_mm", "l_shunt_mm"],
+                "optional": {"feed_w_mm": 1.6, "feed_l_mm": 6.0, "attach_sma_connectors": False, "grid_mm": 0.1, "substrate": "dict"},
+            },
+            "siw_bpf": {
+                "required": ["L_cav_mm", "y_io_mm", "y_mid_mm", "w_taper_end_mm"],
+                "optional": {
+                    "n_cavities": 3,
+                    "L_mid_mm": "defaults to L_cav_mm",
+                    "siw_width_mm": 12.6,
+                    "w50_mm": 1.6,
+                    "wall_pitch_mm": 0.95,
+                    "wall_drill_mm": 0.5,
+                    "iris_drill_mm": 0.6,
+                    "siw_max_freq_ghz": 12.0,
+                    "attach_sma_connectors": False,
+                    "grid_mm": 0.1,
+                    "substrate": "dict",
+                },
+            },
+            "coupled_line_bpf": {
+                "required": ["section_widths_mm", "section_gaps_mm", "section_lengths_mm"],
+                "optional": {"w50_mm": 1.6, "feed_l_mm": 5.0, "attach_sma_connectors": False, "grid_mm": 0.1, "substrate": "dict"},
+            },
+            "hairpin_bpf": {
+                "required": [],
+                "optional": {"n_resonators": 3, "res_length_mm": 11.6, "res_width_mm": 0.8, "arm_gap_mm": 1.0, "coupling_gaps_mm": "list[float]", "tap_offset_mm": 3.2, "w50_mm": 1.6, "feed_l_mm": 5.0, "attach_sma_connectors": False, "grid_mm": 0.1, "substrate": "dict"},
+            },
+            "wr34_hplane_tee": {
+                "required": ["d_sep_mm", "x_iris_mm", "p_iris_mm"],
+                "optional": {"w_sep_mm": 1.2, "t_iris_mm": 1.2, "fillet_mm": 0.35, "a_mm": 8.636, "b_mm": 4.318},
+            },
+            "waveguide_iris_filter": {
+                "required": ["cav_lengths_mm", "iris_widths_mm"],
+                "optional": {"iris_thickness_mm": 1.2, "a_mm": 8.636, "b_mm": 4.318, "feed_l_mm": 6.0, "fillet_mm": 0.25},
+            },
+        },
+        "planar_graph_ir": {
+            "components": "[{id, pcell, params, anchor?: {x, y, angle_deg}}]",
+            "connections": "[{src: '<id>.<port>', dst: '<id>.<port>', offset_mm?: [dx, dy]}]",
+            "ports": "[{name, target: '<id>.<port>', port_type: 'lumped'|'wave'|'sma', extend_to_board_edge: true}]",
+            "resistors": "[{name, p1: '<id>.<port>', p2: '<id>.<port>', resistance_ohm, width_mm: 0.8, overlap_mm: 0.2, smd_package?: '0603'}]",
+            "vias": "[{name, x, y, drill_mm, solid: true}]",
+            "via_fences": "[{name, role:'siw_wall', points:[[x0,y0],[x1,y1]], pitch_mm, drill_mm, siw_max_freq_ghz, er}]",
+            "attach_sma_connectors": "bool (auto-assemble 3D edge-launch SMA connectors in HFSS)",
+            "substrate": "{name, er, tand, height_mm, copper_thickness_mm}",
+            "options": {"board_mm": "optional", "board_margin_mm": 6.0, "grid_mm": 0.1, "render_3d": False, "output_dir": "optional"},
+        },
+        "solid_3d_ir": {
+            "name": "str (ASCII, default RF_Solid3D)",
+            "material": "vacuum|air|...",
+            "er": 1.0,
+            "fillet_edges_mm": 0.0,
+            "ops": "[{name, op:'union'|'subtract', shape:'box'|'cylinder'|'loft_rect', origin_mm:[x,y,z], size_mm?:[dx,dy,dz], radius_mm?, height_mm?, axis?:'X'|'Y'|'Z'}]",
+            "ports": "[{name, axis:'X'|'Y'|'Z', coord_mm, center_mm:[x,y,z], a_mm, b_mm, e_field_axis?:'Z', modes?:1|2}]",
+            "options": {"output_dir": "optional"},
+        },
+        "pcells": {
+            "straight": {"params": ["length_mm", "width_mm"], "ports": ["o1", "o2"]},
+            "bend90": {"params": ["width_mm", "direction('left'|'right')", "miter_frac=0.0", "ext_mm=0.0"], "ports": ["o1", "o2"]},
+            "taper": {"params": ["length_mm", "w1_mm", "w2_mm"], "ports": ["o1", "o2"]},
+            "tee": {
+                "params": ["w_in_mm", "w_left_mm?", "w_right_mm?", "style('shunt'|'split')", "direction('left'|'right')", "stem_mm=0.0"],
+                "ports": ["o1", "o2", "o3"],
+                "note": "shunt: o1(-X)->o3(+X), o2(+Y/-Y); split: o1(-X)->o2(+Y),o3(-Y)",
+            },
+            "cross": {"params": ["w_h_mm", "w_v_mm", "arm_mm=0.0"], "ports": ["o1", "o2", "o3", "o4"]},
+            "open_stub": {"params": ["length_mm", "width_mm"], "ports": ["o1"]},
+            "coupled_line": {"params": ["length_mm", "width_mm", "gap_mm"], "ports": ["o1", "o2", "o3", "o4"]},
+            "patch": {"params": ["length_mm", "width_mm", "inset_depth_mm=0.0", "inset_gap_mm=0.0", "feed_width_mm=0.0"], "ports": ["o1"]},
+            "pad": {"params": ["length_mm", "width_mm"], "ports": ["o1", "o2"]},
+        },
+    }
+
+
 _ACTION_HINTS = {
     "microstrip": "payload needs freq_ghz and z0_ohm (number/list) or width_mm/widths_mm or (z0e_ohm, z0o_ohm) or (length_mm, freqs_ghz); optional er, h_mm, t_mm, tand",
-    "preflight": "payload needs board_mm ([xmin,ymin,xmax,ymax] or [w,h]), traces ([{name,width_mm,points}]), ports ([{name,axis,x,y,width}])",
-    "prescreen": "payload accepts either 1D elements (n_ports, elements, start_ghz, stop_ghz, points, optional bands/sweep/optimize) OR 2.5D layout geometry ({geometry:{board_mm,traces,ports,...}, start_ghz, stop_ghz, points, optional substrate, bands, optimize})",
+    "preflight": "payload needs board_mm ([xmin,ymin,xmax,ymax] or [w,h]), traces ([{name,width_mm,points}]), ports ([{name,axis,x,y,width}]) OR port-snapping PlanarGraphIR ({components,connections,ports})",
+    "compile_topology": _COMPILE_TOPOLOGY_SCHEMA_HINT,
+    "prescreen": "payload accepts 1D elements (n_ports, elements, start_ghz, stop_ghz, points), 2.5D geometry ({geometry:{board_mm,traces,ports,...}, ...}), OR synthesis ({synthesize:'dual_band_unequal_wilkinson'|'dual_band_stub_unequal', f1_ghz, f2_ghz, power_ratio_p3_over_p2})",
     "diagnose": "payload needs touchstone_path (or artifact_id) inside active trial directory, and bands ([{name, band_ghz:[lo,hi], ...gates}])",
     "calibrate": "payload needs touchstone_path (or artifact_id), geometry ({board_mm,traces,ports,...}), and bands ([{name, band_ghz:[lo,hi], ...gates}]); optional substrate",
 }
 
 
+def _resolve_compile_out_dir(args: dict[str, Any], key_obj: Any, prefix: str = "rf_compiled") -> Path:
+    import hashlib as _hashlib
+    import tempfile as _tempfile
+
+    repo_root = Path(__file__).resolve().parents[1]
+    runs_root = (repo_root / "runs").resolve()
+    tmp_root = Path(_tempfile.gettempdir()).resolve()
+    raw_out = args.get("output_dir")
+    if raw_out:
+        cand = Path(str(raw_out))
+        spill_dir = (cand if cand.is_absolute() else repo_root / cand).resolve()
+        if not (spill_dir.is_relative_to(runs_root) or spill_dir.is_relative_to(tmp_root)):
+            spill_dir = tmp_root / f"{prefix}_layouts"
+    else:
+        key = _hashlib.sha256(json.dumps(key_obj, sort_keys=True, default=str).encode("utf-8")).hexdigest()[:12]
+        spill_dir = tmp_root / f"{prefix}_{key}"
+    spill_dir.mkdir(parents=True, exist_ok=True)
+    return spill_dir
+
+
+def compile_topology_tool(args: dict[str, Any]) -> dict[str, Any]:
+    """Compile a declarative 2D/2.5D PlanarGraphIR or 3D Solid3DIR (or template) with preflight & B-Rep audit."""
+    from rf_agent.modeling.compiler_2d import compile_planar_graph
+    from rf_agent.modeling.compiler_3d import (
+        build_waveguide_iris_filter_ir,
+        build_wr34_hplane_tee_ir,
+        compile_solid_3d,
+    )
+    from rf_agent.modeling.ir import Solid3DIR
+    from rf_agent.modeling.pcells import (
+        build_branchline_graph,
+        build_coupled_line_bpf_graph,
+        build_hairpin_bpf_graph,
+        build_siw_bpf_graph,
+        build_unequal_wilkinson_graph,
+        build_wilkinson_1to4_graph,
+        build_wilkinson_graph,
+    )
+
+    if args.get("describe_schema"):
+        return {"status": "SCHEMA", "schema": _compile_topology_schema_dict()}
+
+    tmpl = str(args.get("template", "")).lower().strip()
+    is_solid_3d = tmpl in ("wr34_hplane_tee", "waveguide_iris_filter") or ("ops" in args and "components" not in args)
+    if is_solid_3d:
+        if tmpl == "wr34_hplane_tee":
+            ir3d = build_wr34_hplane_tee_ir(
+                d_sep_mm=float(args["d_sep_mm"]),
+                x_iris_mm=float(args["x_iris_mm"]),
+                p_iris_mm=float(args["p_iris_mm"]),
+                w_sep_mm=float(args.get("w_sep_mm", 1.2)),
+                t_iris_mm=float(args.get("t_iris_mm", 1.2)),
+                fillet_mm=float(args.get("fillet_mm", 0.35)),
+                a_mm=float(args.get("a_mm", 8.636)),
+                b_mm=float(args.get("b_mm", 4.318)),
+                name=str(args.get("name", "wr34_hplane_tee")),
+            )
+        elif tmpl == "waveguide_iris_filter":
+            ir3d = build_waveguide_iris_filter_ir(
+                cav_lengths_mm=[float(x) for x in args["cav_lengths_mm"]],
+                iris_widths_mm=[float(x) for x in args["iris_widths_mm"]],
+                iris_thickness_mm=float(args.get("iris_thickness_mm", 1.2)),
+                a_mm=float(args.get("a_mm", 8.636)),
+                b_mm=float(args.get("b_mm", 4.318)),
+                feed_l_mm=float(args.get("feed_l_mm", 6.0)),
+                fillet_mm=float(args.get("fillet_mm", 0.25)),
+                name=str(args.get("name", "wg_iris_filter")),
+            )
+        else:
+            ir3d = Solid3DIR.model_validate(args)
+
+        out_dir = _resolve_compile_out_dir(args, ir3d.model_dump(), prefix="rf_solid3d")
+        try:
+            compiled_3d = compile_solid_3d(ir3d, out_dir / f"{ir3d.name}.step")
+        except (ValueError, RuntimeError) as exc:
+            return {
+                "status": "FAILED",
+                "kind": "solid_3d",
+                "passed": False,
+                "error": str(exc),
+                "fix_hint": "Check port axis/coord_mm/center_mm align with an external planar face and Boolean ops produce 1 manifold solid.",
+            }
+        solid_payload = {
+            "kind": "solid_3d",
+            "step_path": compiled_3d.step_path,
+            "solid_3d_ir": ir3d.model_dump(),
+            "brep_audit": compiled_3d.brep_audit,
+            "expected_volumes_mm3": compiled_3d.expected_volumes_mm3,
+            "ports": compiled_3d.legacy_layout.get("ports") or [],
+        }
+        solid_json = out_dir / "compiled_solid_3d.json"
+        solid_json.write_text(json.dumps(solid_payload, indent=2), encoding="utf-8")
+        return {
+            "status": "COMPILED",
+            "kind": "solid_3d",
+            "passed": True,
+            "step_path": compiled_3d.step_path,
+            "compiled_layout_path": str(solid_json),
+            "brep_audit": {k: v for k, v in compiled_3d.brep_audit.items() if k != "grounded_ports"},
+            "expected_volumes_mm3": compiled_3d.expected_volumes_mm3,
+            "port_count": len(compiled_3d.port_anchors),
+        }
+
+    if tmpl == "branchline":
+        graph = build_branchline_graph(
+            w_series_mm=float(args["w_series_mm"]),
+            w_shunt_mm=float(args["w_shunt_mm"]),
+            l_series_mm=float(args["l_series_mm"]),
+            l_shunt_mm=float(args["l_shunt_mm"]),
+            feed_w_mm=float(args.get("feed_w_mm", 1.6)),
+            feed_l_mm=float(args.get("feed_l_mm", 6.0)),
+            substrate=args.get("substrate"),
+            grid_mm=float(args.get("grid_mm", 0.1)),
+        )
+    elif tmpl == "wilkinson":
+        graph = build_wilkinson_graph(
+            w50_mm=float(args["w50_mm"]),
+            w_arm_mm=float(args["w_arm_mm"]),
+            l_arm_mm=float(args["l_arm_mm"]),
+            gap_mm=float(args["gap_mm"]) if args.get("gap_mm") is not None else None,
+            smd_package=str(args["smd_package"]) if args.get("smd_package") is not None else None,
+            feed_l_mm=float(args.get("feed_l_mm", 6.0)),
+            r_ohm=float(args.get("r_ohm", 100.0)),
+            substrate=args.get("substrate"),
+            grid_mm=float(args.get("grid_mm", 0.1)),
+        )
+    elif tmpl == "siw_bpf":
+        graph = build_siw_bpf_graph(
+            L_cav_mm=float(args["L_cav_mm"]),
+            y_io_mm=float(args["y_io_mm"]),
+            y_mid_mm=float(args["y_mid_mm"]),
+            w_taper_end_mm=float(args["w_taper_end_mm"]),
+            n_cavities=int(args.get("n_cavities", 3)),
+            L_mid_mm=float(args["L_mid_mm"]) if args.get("L_mid_mm") is not None else None,
+            siw_width_mm=float(args.get("siw_width_mm", 12.6)),
+            w50_mm=float(args.get("w50_mm", 1.6)),
+            feed_l_mm=float(args.get("feed_l_mm", 4.0)),
+            taper_l_mm=float(args.get("taper_l_mm", 4.0)),
+            wall_pitch_mm=float(args.get("wall_pitch_mm", 0.95)),
+            wall_drill_mm=float(args.get("wall_drill_mm", 0.5)),
+            iris_drill_mm=float(args.get("iris_drill_mm", 0.6)),
+            siw_max_freq_ghz=float(args.get("siw_max_freq_ghz", 12.0)),
+            substrate=args.get("substrate"),
+            grid_mm=float(args.get("grid_mm", 0.1)),
+        )
+    elif tmpl == "wilkinson_1to4":
+        graph = build_wilkinson_1to4_graph(
+            w50_mm=float(args.get("w50_mm", 1.6)),
+            w70_mm=float(args.get("w70_mm", 0.9)),
+            l_arm_mm=float(args.get("l_arm_mm", 12.9)),
+            smd_package=str(args.get("smd_package", "0603")),
+            r_ohm=float(args.get("r_ohm", 100.0)),
+            jog_v_mm=float(args.get("jog_v_mm", 3.2)),
+            feed_l_mm=float(args.get("feed_l_mm", 5.0)),
+            attach_sma_connectors=bool(args.get("attach_sma_connectors", False)),
+            substrate=args.get("substrate"),
+            grid_mm=float(args.get("grid_mm", 0.1)),
+        )
+    elif tmpl == "coupled_line_bpf":
+        graph = build_coupled_line_bpf_graph(
+            section_widths_mm=[float(x) for x in args["section_widths_mm"]],
+            section_gaps_mm=[float(x) for x in args["section_gaps_mm"]],
+            section_lengths_mm=[float(x) for x in args["section_lengths_mm"]],
+            w50_mm=float(args.get("w50_mm", 1.6)),
+            feed_l_mm=float(args.get("feed_l_mm", 5.0)),
+            attach_sma_connectors=bool(args.get("attach_sma_connectors", False)),
+            substrate=args.get("substrate"),
+            grid_mm=float(args.get("grid_mm", 0.1)),
+        )
+    elif tmpl == "hairpin_bpf":
+        graph = build_hairpin_bpf_graph(
+            n_resonators=int(args.get("n_resonators", 3)),
+            res_length_mm=float(args.get("res_length_mm", 11.6)),
+            res_width_mm=float(args.get("res_width_mm", 0.8)),
+            arm_gap_mm=float(args.get("arm_gap_mm", 1.0)),
+            coupling_gaps_mm=[float(x) for x in args["coupling_gaps_mm"]] if args.get("coupling_gaps_mm") is not None else None,
+            tap_offset_mm=float(args.get("tap_offset_mm", 3.2)),
+            w50_mm=float(args.get("w50_mm", 1.6)),
+            feed_l_mm=float(args.get("feed_l_mm", 5.0)),
+            attach_sma_connectors=bool(args.get("attach_sma_connectors", False)),
+            substrate=args.get("substrate"),
+            grid_mm=float(args.get("grid_mm", 0.1)),
+        )
+    elif tmpl == "wilkinson_unequal":
+        graph = build_unequal_wilkinson_graph(
+            w50_mm=float(args.get("w50_mm", 1.6)),
+            w_arm_hi_mm=float(args.get("w_arm_hi_mm", 0.6)),
+            w_arm_lo_mm=float(args.get("w_arm_lo_mm", 1.2)),
+            l_arm_mm=float(args.get("l_arm_mm", 13.0)),
+            r_ohm=float(args.get("r_ohm", 120.0)),
+            w_match_hi_mm=float(args["w_match_hi_mm"]) if args.get("w_match_hi_mm") is not None else None,
+            w_match_lo_mm=float(args["w_match_lo_mm"]) if args.get("w_match_lo_mm") is not None else None,
+            l_match_mm=float(args.get("l_match_mm", 0.0)),
+            smd_package=str(args.get("smd_package", "0603")),
+            gap_mm=float(args["gap_mm"]) if args.get("gap_mm") is not None else None,
+            feed_l_mm=float(args.get("feed_l_mm", 5.0)),
+            attach_sma_connectors=bool(args.get("attach_sma_connectors", False)),
+            substrate=args.get("substrate"),
+            grid_mm=float(args.get("grid_mm", 0.1)),
+        )
+    else:
+        graph = args
+
+    if "attach_sma_connectors" in args:
+        if isinstance(graph, dict):
+            graph = {**graph, "attach_sma_connectors": bool(args["attach_sma_connectors"])}
+        else:
+            graph.attach_sma_connectors = bool(args["attach_sma_connectors"])
+
+    compiled = compile_planar_graph(graph)
+    pf = layout_preflight({
+        **compiled.legacy_layout,
+        "render_3d": bool(args.get("render_3d", False)),
+        **({"output_dir": args["output_dir"]} if args.get("output_dir") else {}),
+    })
+    siw_ok = all(
+        bool(a.get("siw_leakage_ok", True))
+        for a in (compiled.via_fence_audits or [])
+        if a.get("role") == "siw_wall"
+    )
+    out: dict[str, Any] = {
+        "status": "COMPILED",
+        "kind": compiled.kind,
+        "board_mm": compiled.board_mm,
+        "layer_areas_mm2": compiled.layer_areas_mm2,
+        "expected_volumes_mm3": compiled.expected_volumes_mm3,
+        "port_count": len(compiled.port_anchors),
+        "resistor_count": len(compiled.resistors),
+        "passed": bool(pf["passed"] and compiled.drc_summary.get("passed", True) and siw_ok),
+        "drc": compiled.drc_summary,
+        "legacy_layout": compiled.legacy_layout,
+    }
+    if compiled.via_fence_audits:
+        out["via_fence_audits"] = compiled.via_fence_audits
+        out["vias_total"] = len(compiled.vias) + sum(int(a.get("count", 0)) for a in compiled.via_fence_audits)
+    if "visual_self_check" in pf:
+        out["visual_self_check"] = pf["visual_self_check"]
+    if len(json.dumps(out, ensure_ascii=False)) > 3950:
+        spill_dir = _resolve_compile_out_dir(args, compiled.legacy_layout)
+        lay_file = spill_dir / "compiled_layout.json"
+        lay_file.write_text(json.dumps(compiled.legacy_layout, indent=2), encoding="utf-8")
+        out.pop("legacy_layout", None)
+        out["compiled_layout_path"] = str(lay_file)
+    if len(json.dumps(out, ensure_ascii=False)) > 3950 and isinstance(out.get("visual_self_check"), dict):
+        out["visual_self_check"].pop("multimodal_prompt", None)
+        out["visual_self_check"].pop("marks", None)
+    return out
+
+
 def design_assist(args: dict[str, Any]) -> dict[str, Any]:
-    """Single fused RF design assistant routing microstrip sizing, layout preflight, circuit prescreen, HFSS diagnose, and Space-Mapping calibrate."""
+    """Single fused RF design assistant routing microstrip sizing, layout preflight, compile_topology, prescreen, diagnose, and calibrate."""
     action = str(args.get("action", ""))
     if action not in _ACTION_HINTS:
         raise ValueError(
-            f"Unsupported rf_design_assist action={action!r}; choose 'microstrip', 'preflight', 'prescreen', 'diagnose', or 'calibrate'"
+            f"Unsupported rf_design_assist action={action!r}; choose 'microstrip', 'preflight', 'compile_topology', 'prescreen', 'diagnose', or 'calibrate'"
         )
     payload = args.get("payload")
     if not isinstance(payload, dict):
@@ -1532,6 +2157,8 @@ def design_assist(args: dict[str, Any]) -> dict[str, Any]:
         elif action == "preflight":
             out = layout_preflight(payload)
             out.setdefault("status", "PASSED" if out.get("passed") else "FAILED")
+        elif action == "compile_topology":
+            out = compile_topology_tool(payload)
         elif action == "prescreen":
             out = circuit_prescreen(payload)
         elif action == "diagnose":

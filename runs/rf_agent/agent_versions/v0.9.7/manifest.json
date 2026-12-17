@@ -1,0 +1,25 @@
+{
+  "schema": "rfdesignbench.agent_version.v1",
+  "version": "v0.9.7",
+  "timestamp": "2026-12-16T15:46:52.326617+00:00",
+  "title": "P3: 3D Waveguide Boolean Cavity/Screw Builder, Higher-Order Mode ID and WR34 FDC Multi-Round Closed-Loop",
+  "summary": "Added rf_agent/devices_v4/waveguide_3d_builder.py implementing analytical rectangular/circular waveguide cutoff mode spectrum computation (compute_waveguide_mode_cutoffs), empirical Gamma(f)-based mode identification and higher-order propagation detection (identify_waveguide_modes), general declarative 3D multi-cavity Boolean union and iris/post/screw subtraction builder with exact Z-slab air-volume conservation and multi-mode face wave ports (validate_waveguide_3d_spec, make_waveguide_3d_builder), WR34 TMTT 2025 5-pole 4-TZ filter adapter (build_wr34_fdc_filter_spec), and closed-loop dispersive TE10 / Marcuvitz end-cavity post-phase / FDC screw secant tuning (diagnose_and_propose_wr34_tuning with prominence-based TZ extraction). Wired waveguide mode identification into parametric_hfss_v4.py and added unit tests in tests/test_p3_waveguide_3d_builder.py.",
+  "evidence": "pytest 17-suite run: 182 passed, 10 subtests passed in 11.18s; node --test rf_agent/integrations/dsh/plugin.test.mjs: 6/6 passed (0 fail); HFSS 2026.1 Verification A (p3_wr34_cavity_3mode_v1, 3-mode WR34 cavity + 4 box irises + 2 screws, 22-28 GHz): aedt=runs/rf_agent/p3_waveguide_verify/p3_wr34_cavity_3mode_v1/p3_wr34_cavity_3mode_v1.aedt (sha256=f9c639a1f9fa4bfbd7d14f13ead17e1a77d20f28ee887634d917dde34ac88698), s6p=runs/rf_agent/p3_waveguide_verify/p3_wr34_cavity_3mode_v1/native.s6p (sha256=0fb1c078640b7799a6f45fda73377b4f3fc7198a792e6cb834b1b6c60c6a1fae), volume rel_err=1e-6 (passed=true), waveport_mode_audit passed=true (TE10=17.3571 GHz err=0.0%, TE01/TE20=34.7143 GHz min_alpha=430.08 Np/m), audit3d checks_passed=true; HFSS 2026.1 Verification B multi-round WR34 5-pole 4-TZ recovery from broken blind case_d (0/5, PVS=6.9e-13) -> p3_case_d_r1 (2/5, aedt=runs/rf_agent/p3_waveguide_verify/p3_case_d_r1/p3_case_d_r1.aedt, s4p=runs/rf_agent/p3_waveguide_verify/p3_case_d_r1/native.s4p) -> p3_case_d_r2 (3/5, PVS=0.0257, BW_3dB=315 MHz, 4/4 TZs, aedt=runs/rf_agent/p3_waveguide_verify/p3_case_d_r2/p3_case_d_r2.aedt, s4p=runs/rf_agent/p3_waveguide_verify/p3_case_d_r2/native.s4p) -> p3_case_d_r3 (4/5 passed matching v4_paper 4/5, PVS=0.6096, BW_3dB=335 MHz, passband_worst_s21_db=-0.834 dB, center_25g_s11_db=-25.24 dB, lower_tz=2 [24.55, 24.715 GHz], upper_tz=2 [25.325, 25.49 GHz], stopband_worst=-45.152 dB, converged 9 passes MaxDeltaS=0.00550, volume rel_err=2e-6, waveport_mode_audit passed=true, audit3d checks_passed=true, aedt=runs/rf_agent/p3_waveguide_verify/p3_case_d_r3/p3_case_d_r3.aedt [sha256=93160a8038f7f175b776286af391acbacefbc6434f9f2e13e52848f02f5b75a5], s4p=runs/rf_agent/p3_waveguide_verify/p3_case_d_r3/native.s4p [sha256=d7872eb475d0723436c9399888cff7b191814fad7d76300d6a15a9c37f442b5a]).",
+  "files": [
+    {
+      "path": "rf_agent/devices_v4/waveguide_3d_builder.py",
+      "sha256": "79f75a2327c87b7e2fa28d484a7b3a9c4e948e975f09f0a3030a42ce6849721b",
+      "bytes": 41638
+    },
+    {
+      "path": "rf_agent/devices_v4/parametric_hfss_v4.py",
+      "sha256": "3c8c87ba7f5dce274f0365af16d31c5f2a6aca542985c6d4e9d569483d3c37db",
+      "bytes": 52509
+    },
+    {
+      "path": "tests/test_p3_waveguide_3d_builder.py",
+      "sha256": "8126cf4c9858cfe836173ce4177a9d2f1c6653a4651c1898128e0b7266ba6b65",
+      "bytes": 11072
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "schema": "rfdesignbench.agent_version.v1",
+  "version": "v0.9.4",
+  "timestamp": "2026-12-16T14:08:27.495477+00:00",
+  "title": "P1-2: 3D Multi-View Rendering and Multimodal Visual Self-Check",
+  "summary": "Added rf_agent/visual_self_check.py (evaluate_3d_solid_integrity, stitch_multiview_contact_sheet with border cropping, render_preflight_multiview, build_multimodal_inspection_payload, run_vision_self_check). Upgraded audit_3d_aedt_v4.py (audit_and_render_aedt_3d capturing iso/top/side/front views + multiview_grid.png + deterministic & optional VLM check) and generalized m4_audit_3d_device / rf_m4_submit_audit_3d / m1_validity_gate to support arbitrary archive_dir (.aedt) audits without requiring M4 device_id. Wired pre-submit render_3d=true in rf_design_assist(preflight), ImageContent attachment in rf_agent/mcp_server.py, and opt-in image rendering in dsh/rf-agent.mjs (preserving tools.size=46).",
+  "evidence": "pytest 11-suite run: 110 passed in 8.62s; node --test rf_agent/integrations/dsh/plugin.test.mjs: 6/6 passed (tools.size=46); live HFSS 2026.1 4-view (iso/top/side/front) + stitched multiview_grid.png verified via visual inspection on t5_r4_audit3d (aedt_sha256=e0a8e03e323241fa0d5a96bd0f8b26fa06af408a3597860050a4238706bec778, img_sha256=daaae501abe65fead9fed452eec25696913a653930a84f69ee4ca6491c113e81, checks_passed=true) and case_g_audit3d (aedt_sha256=bb1f579ac9c8dbf8eaab5463a99a0200c8ac9408b40f94ced663fa8f5ee6a306, img_sha256=2148911af5f221b398df78df6bf36aa6a2bc69126d2c4524f13a552328916567, checks_passed=true); preflight_fault visual check caught floating stub, XY island, and disconnected/elevated port.",
+  "files": [
+    {
+      "path": "rf_agent/visual_self_check.py",
+      "sha256": "222a8560757d66728157f0b400c4078703321b6754f3414f6410ed10c46a8757",
+      "bytes": 27161
+    },
+    {
+      "path": "rf_agent/devices_v4/audit_3d_aedt_v4.py",
+      "sha256": "2d666d2092b0c356a08a48d33e5950b6a8d14e126f6e0c02569c3fbb5e65af06",
+      "bytes": 20026
+    },
+    {
+      "path": "rf_agent/m1_m4_tools.py",
+      "sha256": "03433571da46f77fd063a7ae71c0be0eb24fb440f8a43f842efea5256f3da503",
+      "bytes": 183802
+    },
+    {
+      "path": "rf_agent/capabilities.py",
+      "sha256": "e926c94ce9a1d69c7e0d5ed736a86595946d4d1427fc41771e9203de7ed598da",
+      "bytes": 176850
+    },
+    {
+      "path": "rf_agent/jobs.py",
+      "sha256": "d258a252067eb4ece33dcadb6899af920159a8e90ab41a9918752eef18cf5e4b",
+      "bytes": 46096
+    },
+    {
+      "path": "rf_agent/general_rf_tools.py",
+      "sha256": "bcf3fd562882f3457be3ea5a660a24296500c782d178ca0be5c439058c064689",
+      "bytes": 76955
+    },
+    {
+      "path": "rf_agent/mcp_server.py",
+      "sha256": "23a4b20cdfa983b77a6f7e7ebfd99313c1f77ab6aa203084ceb91df96f4ac260",
+      "bytes": 3095
+    },
+    {
+      "path": "rf_agent/integrations/dsh/rf-agent.mjs",
+      "sha256": "3e1e9cfbd28e522c3cbc6c09842b8d7fd4fe2ddae2d1d437d621229aede12c05",
+      "bytes": 14206
+    },
+    {
+      "path": "tests/test_p1_2_visual_self_check.py",
+      "sha256": "d8e79abd93d436c2415e09b36d986faddab6762f9556cc91ed54ba6dac361ba8",
+      "bytes": 8619
+    }
+  ]
+}

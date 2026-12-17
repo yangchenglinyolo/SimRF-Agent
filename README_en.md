@@ -154,11 +154,15 @@ Unsolved: `case_d`, a 25 GHz WR34 fifth-order, four-zero waveguide filter with o
 
 <a id="preprint"></a>
 
-## 📄 RFDesignBench Preprint, Benchmark & 4-Layer RAG (`v0.9.1` / `v0.9.2`)
+## 📄 RFDesignBench Preprint, Benchmark & 4-Layer RAG (`v0.9.1` – `v0.11.1`)
 
-- **Preprint & Facts Ledger**: Full technical report in [`paper/preprint_arxiv/main.pdf`](paper/preprint_arxiv/main.pdf) ([LaTeX source](paper/preprint_arxiv/main.tex) · [`preprint_facts_v091.json`](runs/rf_agent/bench_v080/preprint_facts_v091.json)).
+- **Preprint & Facts Ledger**: Full technical report in [`paper/preprint_arxiv/main.pdf`](paper/preprint_arxiv/main.pdf) ([LaTeX source](paper/preprint_arxiv/main.tex) · [`preprint_facts_v091.json`](runs/rf_agent/bench_v080/preprint_facts_v091.json) · [`phase_b_summary.json`](runs/rf_agent/modeling_v0111_phase_b_verify/phase_b_summary.json)).
 - **Tier-2 Full-Wave HFSS Closed-Loop Benchmark ($n=24$ paired / 74 trajectories / 237 HFSS 2026.1 solves)**: `Arm D v0.9.1` raises Pass@4 from `7/24 (29.2%)` to **`12/24 (50.0%)`**, cuts preflight-blocked rounds from `14` to **`0`**, and improves median worst normalized margin from `-0.3083` to **`+0.2013`** ([`tier2_n24_report.md`](runs/rf_agent/bench_v080/tier2_n24_report.md)).
-- **`RF-Agent v0.9.2` (`2026-12-15`)**: Adds bounded built-in 2.5D layout optimization and multi-branch/dual-band calibration inside `rf_design_assist` (outputs explicitly tagged as *circuit-level predictions, unverified by HFSS*). In an isolated real-HFSS 2026.1 probe ([`summary.json`](runs/rf_agent/bench_v080/tier2_v092_probe/summary.json), separate from the frozen `v0.9.1` $n=24$ main benchmark), `T3_opus_d092` passed `5/5` gates with worst normalized margin `+0.2478` in 3 `prescreen` calls (`runs/rf_agent/bench_v080/tier2_v092_probe/hfss_archives/t3_opus_d092_r4c/t3_opus_d092_r4c.aedt` and `native.s3p`).
+- **`RF-Agent v0.9.2–v0.9.7` (Visual Self-Check, T5 Closure & WR-34 Recovery)**: `v0.9.2` reached `5/5` on `T3_opus_d092` (`+0.2478`); `v0.9.3–v0.9.5` added compressed tool telemetry, Set-of-Mark multiview visual checks, and analytical dual-band synthesis closing T5 **`8/8 PASS`** on **`t5_synth_r1`** (`0.1 mm` grid, 12 passes, margin `+0.0806`); `v0.9.6` verified 3-layer 48-via stripline `p2_stripline_viafence_v1`; and `v0.9.7` recovered blind `case_d` from `0/5` (`PVS 6.9e-13`) to **`4/5 (PVS 0.6096)`** on `p3_case_d_r3`.
+- **`RF-Agent v0.10.0–v0.11.1` (Declarative 2D/2.5D/3D Modeling, DFM Guards & 3D SMA Launch)**:
+  - `compile_topology` unifies port-snapping `PlanarGraphIR`, Deslandes–Wu 2.5D SIW via fences, and `build123d` OCCT/STEP 3D solid modeling across **9 parametric templates** (`wilkinson`, `wilkinson_1to4`, `wilkinson_unequal`, `branchline`, `siw_bpf`, `coupled_line_bpf`, `hairpin_bpf`, `wr34_hplane_tee`, `waveguide_iris_filter`);
+  - On Stock DSH benchmarks ([`v0.10.1`](runs/rf_agent/bench_v0101_dsh_e2e/summary.json) · [`v0.10.2 DFM`](runs/rf_agent/bench_v0102_dfm_check/dfm_reaudit_v0101.json) · [`v0.11.0 2.5D/3D`](runs/rf_agent/bench_v0110_fullstack_dsh/summary.json)), `compile_topology` + EIA `0402–1206` SMD / $50\,\Omega$ launch-width / via / SIW DFM guards raised planar **DFM-realizable Pass@4 from `0/6 (0.0%)` to `5/6 (83.3%)`** (cutting geometry blocks `18→7`) and tripled full-stack 2.5D/3D first-try valid geometry from **`1/4 (25.0%)` to `3/4 (75.0%)`**;
+  - `v0.11.1` adds `attach_sma_connectors=True` automatic 3D coax edge-launch SMA hardware assembly (`Zo = 49.996 / 50.030 Ω`, `1–10 GHz S11 ≤ -28.43 dB` on `b1_thru_sma`), alongside HFSS-verified `b2a_wilkinson_1to4` (`0.117 dB` spread at `3.5 GHz`) and `b2b_hairpin_bpf` (peak `S21 = -1.214 dB @ 4.19 GHz`), all passing `audit3d` ([`phase_b_summary.json`](runs/rf_agent/modeling_v0111_phase_b_verify/phase_b_summary.json)).
 - **4-Layer Offline RAG ([`hub/rag/`](hub/rag/README.md))**: Ships 465 L1–L4 cards locked across 10,056 sources with a portable read-only SQLite FTS5 index ([`rf_knowledge.sqlite3`](hub/rag/rf_knowledge.sqlite3), ~5.4 MB), verifiable via `pytest tests/test_rag_portable.py -q` and searchable via `.\hub\rag\rag.ps1 search`.
 
 <a id="workflow"></a>
@@ -237,8 +241,8 @@ Note: Outputs from surrogates/extrapolations marked **G2 candidate** are strictl
 ## ⚠️ Limitations
 
 - Verified only on Windows + Ansys HFSS 2026.1
-- Small test (20 pairs), development-stage results
-- High-order multi-screw waveguide filter tuning on a small budget (`case_d`) is unsolved
+- Development-stage benchmark coverage continues to expand
+- Blind `case_d` (5-pole WR-34 filter) recovered from `0/5` to `4/5` (`PVS 0.6096`) in `v0.9.7` with `-7.58 dB` upper-band return loss still open; 4-round autonomous EM specification pass on 2.5D/3D full-stack tasks remains an open frontier
 - Numerical simulation only; no board-level measurements
 
 <a id="citation"></a>

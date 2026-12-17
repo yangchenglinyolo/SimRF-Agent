@@ -1,0 +1,60 @@
+{
+  "schema": "rfdesignbench.agent_version.v1",
+  "version": "v0.9.3",
+  "timestamp": "2026-12-16T13:58:45.618555+00:00",
+  "title": "P1-1: Tool 1-22 Symptom-to-Action Compression and Stagnation Field Auto-Linkage",
+  "summary": "Compressed Tools 1-22 (CMA/VF/CouplingMatrix/BodeFano/Rollett/TARC/KK/TDR/Impedance) into symptom_to_action + compressed_summary (include_raw_tools=False default on rf_m1_physics_reduce, saving 37.4-40.7% on blind cases). Added archive_dir mode, GetBodyNamesByPosition inward copper probe placement, and export_paired_archive_fields to field_job.py; added current_path_diagnosis summary to field_diagnostics.py; wired AGENTS.md Sec 6 two-round stagnation auto-trigger to rf_field_export/rf_field_compare in m3_coopt_and_routing.py and general_rf_tools.py.",
+  "evidence": "pytest 99+4=103 passed; DSH plugin.test.mjs 6/6 passed (tools.size=46); blind compression case_g 6571->3900B (40.65%), case_a 5969->3735B (37.43%), case_e 7525->4547B (39.57%); 2 real zero-solve HFSS 2026.1 Jsurf exports (P1:1 @ 3.8GHz, 25/25 finite non-zero) on t5_r3_jsurf (t5_opus_d092_r3.aedt, native.s3p, sha 7a7b1b24b4416d0fa4ae5758b754c972bee3d73cc2e71056fd00ab9ee25ab428) vs t5_r4_jsurf (t5_opus_d092_r4.aedt, native.s3p, sha d6fc05ed4c270dcee4c2a9420506b30628a19ad203a77ddf16c4679ac590b541), peak 121.70->142.04 A/m, max_delta 22.97 A/m at [17.95, 31.95, 0.0] mm.",
+  "files": [
+    {
+      "path": "rf_agent/physics_reduction.py",
+      "sha256": "64de2f8f5c98ba62d66044f97c6edd1fbbad03eb8c37f09fbf61029c41656e81",
+      "bytes": 100382
+    },
+    {
+      "path": "rf_agent/m1_m4_tools.py",
+      "sha256": "75631417b652901667cdfeb4e75853bb2613ff6630bca94e07027194da3d94e7",
+      "bytes": 190807
+    },
+    {
+      "path": "rf_agent/m1_m4_closed_loop.py",
+      "sha256": "bd91e226f817997682fece502a980b2d04778adaaa97811abb532c5748e9073e",
+      "bytes": 36883
+    },
+    {
+      "path": "rf_agent/m3_coopt_and_routing.py",
+      "sha256": "a61181c3e5b99a6d9a8759eaf6bd78d61f5d6bc1f558f156bfac4262e475d1f3",
+      "bytes": 87631
+    },
+    {
+      "path": "rf_agent/field_job.py",
+      "sha256": "42c305376c09d3aaefe4fadcb0702575703712078f90d8a5eae3d92702cbeb57",
+      "bytes": 33890
+    },
+    {
+      "path": "rf_agent/field_diagnostics.py",
+      "sha256": "626cd3585efe5af8b40ee295eb0d63ea04b22dccb2767fb4ce275d12bb2e6438",
+      "bytes": 9393
+    },
+    {
+      "path": "rf_agent/jobs.py",
+      "sha256": "7c8929f743959fde2c27ea4796a29f59b593bf65237e3a71f85239709fc37811",
+      "bytes": 46092
+    },
+    {
+      "path": "rf_agent/capabilities.py",
+      "sha256": "c88001b22c10bbf2e7928ac1cd127d7c34f65d0fa744fd9c9fff041e570a723f",
+      "bytes": 176321
+    },
+    {
+      "path": "rf_agent/general_rf_tools.py",
+      "sha256": "952f17bc2d9955142981c4daa4e86f6528afc6fa8e433ab6f31349633f7d7e19",
+      "bytes": 75081
+    },
+    {
+      "path": "tests/test_p1_compression_and_stagnation.py",
+      "sha256": "fa6ba58ac5e36f66b00e98070b8e7b91796fcc7561906dbe8f04e56182787775",
+      "bytes": 11243
+    }
+  ]
+}

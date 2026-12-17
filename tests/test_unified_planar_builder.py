@@ -270,3 +270,26 @@ def test_unified_builder_uses_substrate_spec_height_and_copper():
     assert created_boxes["Ground"] == pytest.approx(0.018)
     assert res["copper_volume_check"]["expected_substrate_mm3"] == pytest.approx(400.0 * 0.508)
     assert res["copper_volume_check"]["expected_signal_mm3"] == pytest.approx(24.0 * 0.018)
+
+
+def test_auto_fill_orthogonal_corners_eliminates_step_notches():
+    from shapely.geometry import Point, Polygon
+    from rf_agent.devices_v4.unified_planar_builder import _extract_polygons
+
+    layout = {
+        "board_mm": [60.0, 50.0],
+        "traces": [
+            {"name": "b3_o2", "width_mm": 2.4, "points": [[30.0, 20.4], [47.2, 20.4]]},
+            {"name": "b3_out", "width_mm": 1.6, "points": [[47.2, 20.4], [47.2, 40.0]]},
+        ],
+        "ports": [
+            {"name": "P1", "axis": "X", "x": 30.0, "y": 20.4, "width": 2.4},
+            {"name": "P2", "axis": "Y", "x": 47.2, "y": 40.0, "width": 1.6},
+        ],
+    }
+    corner_pt = Point(47.95, 19.25)
+    polys_fixed = _extract_polygons({**layout, "auto_fill_corners": True})
+    assert any(Polygon(p).covers(corner_pt) for p in polys_fixed)
+
+    polys_raw = _extract_polygons({**layout, "auto_fill_corners": False})
+    assert not any(Polygon(p).covers(corner_pt) for p in polys_raw)

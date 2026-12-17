@@ -59,6 +59,62 @@ def read_samples(root):
     return data, points
 
 
+def summarize_current_path_diagnosis(conditions, baseline_pts, current_pts, highlights, *, is_compare: bool):
+    """Build a crisp diagnostic-only summary of peak current/field locations and compare shifts."""
+    cur_items = sorted(current_pts.items(), key=lambda kv: float(kv[1][0]), reverse=True)
+    nonzero = sum(1 for _, (mag, _) in cur_items if float(mag) > 0.0)
+    peak_xyz, (peak_mag, _peak_phase) = cur_items[0]
+    out = {
+        "diagnostic_only": True,
+        "quantity": conditions["quantity"],
+        "component": conditions["component"],
+        "frequency_ghz": conditions["frequency_ghz"],
+        "nonzero_samples": int(nonzero),
+        "total_samples": int(len(cur_items)),
+        "peak_xyz_mm": list(peak_xyz),
+        "peak_magnitude": round(float(peak_mag), 6),
+    }
+    if not is_compare:
+        out["summary"] = (
+            f"{conditions['quantity']}_{conditions['component']} at {conditions['frequency_ghz']} GHz: "
+            f"{nonzero}/{len(cur_items)} non-zero probes; peak {out['peak_magnitude']} at {out['peak_xyz_mm']} mm."
+        )
+        return out
+
+    base_items = sorted(baseline_pts.items(), key=lambda kv: float(kv[1][0]), reverse=True)
+    base_peak_mag = float(base_items[0][1][0])
+    peak_ratio = round(float(peak_mag) / base_peak_mag, 4) if base_peak_mag > 1e-12 else None
+    top_hi = highlights[0] if highlights else {}
+    max_delta_mag = float(top_hi.get("delta_magnitude") or 0.0)
+    max_delta_xyz = list(top_hi.get("xyz_mm") or peak_xyz)
+    abs_dphases = [abs(float(h["delta_phase_deg"])) for h in highlights if h.get("delta_phase_deg") is not None]
+    max_abs_dphase = round(max(abs_dphases), 2) if abs_dphases else None
+    ref_scale = max(base_peak_mag, float(peak_mag), 1e-12)
+    rel_delta = abs(max_delta_mag) / ref_scale
+    if rel_delta >= 0.05:
+        shift_pattern = "current_redistribution_increased" if max_delta_mag > 0 else "current_redistribution_reduced"
+    elif max_abs_dphase is not None and max_abs_dphase >= 15.0:
+        shift_pattern = "phase_shift_dominant"
+    else:
+        shift_pattern = "minimal_change"
+
+    out.update(
+        baseline_peak_magnitude=round(base_peak_mag, 6),
+        current_peak_magnitude=round(float(peak_mag), 6),
+        peak_ratio=peak_ratio,
+        max_delta_magnitude=round(max_delta_mag, 6),
+        max_delta_xyz_mm=max_delta_xyz,
+        max_abs_delta_phase_deg=max_abs_dphase,
+        shift_pattern=shift_pattern,
+        summary=(
+            f"{conditions['quantity']}_{conditions['component']} comparison at {conditions['frequency_ghz']} GHz: "
+            f"pattern={shift_pattern}, max_delta={round(max_delta_mag, 6)} at {max_delta_xyz} mm, "
+            f"max|dphase|={max_abs_dphase} deg ({nonzero}/{len(cur_items)} non-zero)."
+        ),
+    )
+    return out
+
+
 def inspect_fields(policy, archive_dir, compare_dir=None, limit=5):
     roots = [archive(policy, path) for path in (archive_dir, compare_dir) if path is not None]
     missing = [str(p) for p in roots if not (p / 'field_samples.json').is_file()]
@@ -84,9 +140,12 @@ def inspect_fields(policy, archive_dir, compare_dir=None, limit=5):
                         delta_phase_deg=None if phase is None or prev is None else (phase-prev+180)%360-180)
         changes.append(item)
     changes.sort(key=lambda x: abs(x.get('delta_magnitude', x['magnitude'])), reverse=True)
-    return dict(status='DIAGNOSTIC_ONLY', conditions={k: meta[k] for k in CONDITIONS},
+    conditions = {k: meta[k] for k in CONDITIONS}
+    diagnosis = summarize_current_path_diagnosis(conditions, baseline, current, changes, is_compare=bool(compare_dir))
+    return dict(status='DIAGNOSTIC_ONLY', conditions=conditions,
                 count=len(current), magnitude_scale=[0, max(v[0] for _, pts in records for v in pts.values())],
-                highlights=changes[:limit], evidence=[dict(archive_dir=str(p), samples_sha256=sha256_file(p/'field_samples.json'),
+                highlights=changes[:limit], current_path_diagnosis=diagnosis,
+                evidence=[dict(archive_dir=str(p), samples_sha256=sha256_file(p/'field_samples.json'),
                     **{k: data[k] for k in ('model','touchstone','model_sha256','touchstone_sha256')})
                     for p, (data, _) in zip(roots, records)])
 

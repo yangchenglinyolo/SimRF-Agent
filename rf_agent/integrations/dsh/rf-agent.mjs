@@ -1,6 +1,6 @@
 import { execFile } from 'node:child_process'
 import { randomBytes } from 'node:crypto'
-import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { appendFileSync, existsSync, lstatSync, mkdirSync, readFileSync, realpathSync, writeFileSync } from 'node:fs'
 import { homedir } from 'node:os'
 import { dirname, isAbsolute, join, relative, resolve, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -222,6 +222,26 @@ function logToolCall(record) {
   }
 }
 
+function buildRenderBlocks(toolName, value) {
+  const blocks = [{ type: 'text', text: renderToolOutput(toolName, value).text }]
+  if (process.env.RF_DSH_INLINE_IMAGES !== '1') return blocks
+  const vsc = value?.visual_self_check || value?.audit_3d?.visual_self_check
+  if (!vsc || typeof vsc !== 'object') return blocks
+  const seen = new Set()
+  for (const pngPath of [vsc.contact_sheet_png, vsc.roi_zoom_png]) {
+    if (typeof pngPath !== 'string' || !pngPath.toLowerCase().endsWith('.png') || !existsSync(pngPath)) continue
+    try {
+      const lst = lstatSync(pngPath)
+      if (lst.isSymbolicLink() || !lst.isFile() || lst.size <= 0 || lst.size > 1500000) continue
+      const realPng = realpathSync(pngPath)
+      if (seen.has(realPng) || !inside(join(root, 'runs'), realPng)) continue
+      seen.add(realPng)
+      blocks.push({ type: 'image', mimeType: 'image/png', data: readFileSync(realPng).toString('base64') })
+    } catch {}
+  }
+  return blocks
+}
+
 export function apply(ctx) {
   const allowedRaw = String(process.env.RF_BLIND_ALLOWED_TOOLS || '').trim()
   const allowedTools = allowedRaw
@@ -238,7 +258,7 @@ export function apply(ctx) {
       parameters: dshSchema(spec.inputSchema),
       output: {
         schema: dshSchema(spec.outputSchema),
-        render: (_args, value) => [{ type: 'text', text: renderToolOutput(spec.name, value).text }],
+        render: (_args, value) => buildRenderBlocks(spec.name, value),
         presentationMeta: (_args, value) => value,
       },
       async execute(args, exec) {

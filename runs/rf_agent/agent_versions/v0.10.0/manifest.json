@@ -1,0 +1,95 @@
+{
+  "schema": "rfdesignbench.agent_version.v1",
+  "version": "v0.10.0",
+  "timestamp": "2026-12-17T03:27:00.699459+00:00",
+  "title": "Modeling architecture refactor: unified rf_agent/modeling/ IR, Port-Snapping PCells, PyEDB & build123d OCCT/STEP backends",
+  "summary": "Refactored modeling into clean 4-layer rf_agent/modeling/ architecture: (1) strongly-typed Pydantic v2 IR (ir.py: PlanarGraphIR, Solid3DIR, PortAnchor, CompiledModel); (2) Port-Snapping PCell library (pcells.py: 9 RF PCells + build_branchline_graph / build_wilkinson_graph); (3) Single-Source-of-Truth 2D compiler (compiler_2d.py with _split_holey_polygon hollow-ring splitter) delegating unified_planar_builder.py & visual_self_check.py and adding rf_design_assist(action='compile_topology'); (4) Headless PyEDB 0.85.0 multilayer exporter & Hfss3dLayout solver backend (backends/pyedb_backend.py); (5) build123d 0.14.0 OCCT watertight B-Rep 3D compiler + safe interior Plane-Plane CNC filleting + B-Rep face port grounding + STEP->HFSS backend (compiler_3d.py, backends/hfss_step_backend.py).",
+  "evidence": "pytest 23-suite regression: 164 passed, 26 subtests passed in 20.55s; node --test rf_agent/integrations/dsh/plugin.test.mjs: 6 passed, 0 failed; HFSS 2026.1 Verify 1 (p1_branchline_graph from zero-coordinate Port-Snapping PCells): 3.5 GHz S11=-15.516 dB, S21=-3.687 dB, S31=-3.106 dB, S41=-16.585 dB, phase=88.89 deg, audit3d_checks_passed=true, aedt=runs/rf_agent/modeling_v010_verify/p1_branchline_graph/p1_branchline_graph.aedt (sha256=3c11316cbd92397402b2896c39750229327b5ca33b878414f6520ba4be15e4fd), s4p=runs/rf_agent/modeling_v010_verify/p1_branchline_graph/native.s4p (sha256=09dfc1c8b35593b9b8728de013b48abdd819e3ded0453c608f3e6f1b9faa3303); AEDT 2026.1 Verify 2 (p2_stripline_edb headless pyedb->Hfss3dLayout, 42 fence vias, 2 wave ports, 2-12 GHz): s11_max_db=-41.98 dB, s21=[-0.259,-0.064] dB, aedt=runs/rf_agent/modeling_v010_verify/p2_stripline_edb/p2_stripline_edb.aedt (sha256=22bf222601b6f0e13e27d82f0206f5527aea55eef4e785857bcf0deadb1f4c66), s2p=runs/rf_agent/modeling_v010_verify/p2_stripline_edb/native.s2p (sha256=56a30020c2c5b295840dac6f9370b01563efc616a9b9978a6ad47ac0af4e4c59); HFSS 2026.1 Verify 3 (p3_wr34_step build123d OCCT 0.2mm CNC-filleted iris STEP->HFSS, 22-28 GHz): OCCT=1376.956897 mm3 vs HFSS=1376.956897 mm3 (rel_err=0.0), waveport_mode_audit passed=true (TE10=17.3572 GHz err=0.001%, TE01/TE20 evanescent min_alpha=430.08 Np/m), audit3d_checks_passed=true, aedt=runs/rf_agent/modeling_v010_verify/p3_wr34_step/p3_wr34_step.aedt (sha256=2d612a66468bb052f50436351c6949e58e3a6f0d19db8620b4ee8c1c2281a170), s6p=runs/rf_agent/modeling_v010_verify/p3_wr34_step/native.s6p (sha256=84b45bc57332288d2af148134692868c1ec3aa95f4df1c9734a629093bac6358).",
+  "files": [
+    {
+      "path": "rf_agent/VERSION",
+      "sha256": "79370f5fc166b688207f169f7f80fb31e0646a55ac956637a579688986aa0f91",
+      "bytes": 8
+    },
+    {
+      "path": "rf_agent/modeling/__init__.py",
+      "sha256": "8f74cafcdfa817805703985b7297f5ced515fbbf6188579d8080b4015d6dd6ff",
+      "bytes": 1517
+    },
+    {
+      "path": "rf_agent/modeling/ir.py",
+      "sha256": "c8590dfe87ca85815ff4d773f84bffe03d00a900421cf9fa43b1eade6a472c40",
+      "bytes": 7294
+    },
+    {
+      "path": "rf_agent/modeling/pcells.py",
+      "sha256": "2eee77bfe38914a85c86604bc3a9d872ab8b28b0fa7140e79009148a2c5410c3",
+      "bytes": 19466
+    },
+    {
+      "path": "rf_agent/modeling/compiler_2d.py",
+      "sha256": "f85e7c35a66fe91e20e953b66c6c594188766b10f24521e1b19cdecf46bf7738",
+      "bytes": 24599
+    },
+    {
+      "path": "rf_agent/modeling/compiler_3d.py",
+      "sha256": "1fb37b520ceac8311c22b9ce56abd3576d39f7d90edb73dc54866803c65887ee",
+      "bytes": 11235
+    },
+    {
+      "path": "rf_agent/modeling/backends/__init__.py",
+      "sha256": "6124c8503b250485cb796ebc01b7efe74daffae8995127049b9d45fef2e219d0",
+      "bytes": 320
+    },
+    {
+      "path": "rf_agent/modeling/backends/pyedb_backend.py",
+      "sha256": "34daff0fe0c5591bbd31e83a51ba6b2bc25b3b5edf118b275ff21353803e1910",
+      "bytes": 15556
+    },
+    {
+      "path": "rf_agent/modeling/backends/hfss_step_backend.py",
+      "sha256": "5191f044a874ad7004e3b51ee7911c04538a943fbdccf4cf7bdec3522594879a",
+      "bytes": 10441
+    },
+    {
+      "path": "rf_agent/devices_v4/unified_planar_builder.py",
+      "sha256": "eba5958b6b1eb2f8cebd1ed8997e14769a5d2166cd4f4e1564b0caeba7bcaad1",
+      "bytes": 63078
+    },
+    {
+      "path": "rf_agent/visual_self_check.py",
+      "sha256": "1a1e7ee8ef0951eb663feb5074d79f4d03dcf1fd23b298281511af233ade7766",
+      "bytes": 57779
+    },
+    {
+      "path": "rf_agent/general_rf_tools.py",
+      "sha256": "48a52457523ec9da36650c1e40383da76fac266247897334a1544ab5a522c6f6",
+      "bytes": 82506
+    },
+    {
+      "path": "rf_agent/capabilities.py",
+      "sha256": "5af5b6c860f0785a574bfefd2d47acb460633692219f3fc6be803592def3e1e4",
+      "bytes": 177353
+    },
+    {
+      "path": "scripts/verify_modeling_v010_hfss.py",
+      "sha256": "497ce17c87cb6229058f0e525c3177ff53cfd285e3e6add13616f70bf303963b",
+      "bytes": 8795
+    },
+    {
+      "path": "tests/test_modeling_refactor.py",
+      "sha256": "a9f4d4a77d48fc487c25cdeb48d9d20204b723316c8405da58b28245ab899d4a",
+      "bytes": 9436
+    },
+    {
+      "path": "tests/test_p1_3_dualband_synthesis.py",
+      "sha256": "911850866679541ae3adc2dc916bf311b137354d9fc2ac65c93344e14f05402b",
+      "bytes": 7303
+    },
+    {
+      "path": "rf_agent/integrations/dsh/plugin.test.mjs",
+      "sha256": "85da278f5dbd0271ef217e436cbbe134bc564a1207107eb8da8e92f357df2008",
+      "bytes": 11020
+    }
+  ]
+}

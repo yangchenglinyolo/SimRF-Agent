@@ -1,0 +1,80 @@
+{
+  "schema": "rfdesignbench.agent_version.v1",
+  "version": "v0.9.8",
+  "timestamp": "2026-12-17T02:48:59.822847+00:00",
+  "title": "Audit fixes (orthogonal corner fill, P3 repeat-compensation guard) & v0.9.8 SoM/ROI 2D+3D visual self-check",
+  "summary": "Fixed orthogonal flat-cap outer corner step notches in unified_planar_builder.py (_auto_fill_orthogonal_corners); fixed repeat end-cavity Marcuvitz over-compensation guard in waveguide_3d_builder.py; upgraded visual_self_check.py with 6-class 2D polygon topology audit (corner_notch, trace_disconnection, clearance_violation, port_contact_defect, resistor_disconnected, resistor_over_buried), dynamic Set-of-Mark (SoM) ROI high-zoom contact sheets (clip_on=True, blind_mode), and anti-sycophancy per-mark prompting; removed all external VLM API key/endpoint forwarding (host-native + Stock DSH read_image handoff only); synced rf_design_assist(preflight, render_3d=True) top-level pass/issues and wired roi_zoom_png through audit_3d_aedt_v4.py, mcp_server.py, and rf-agent.mjs.",
+  "evidence": "pytest 22-suite regression: 159 passed, 26 subtests passed in 15.93s; node --test rf_agent/integrations/dsh/plugin.test.mjs: 6 passed, 0 failed; HFSS 2026.1 t5_synth_r1_cornerfix: 8/8 gates PASS (worst_norm_margin=+0.2298 vs notched +0.0806), low(2.4-2.5GHz) RL=-20.842 dB S32=-24.813 dB ex=0.206 dB, high(5.15-5.35GHz) RL=-20.200 dB S32=-27.978 dB ex=0.436 dB, audit3d_checks_passed=true, aedt=runs/rf_agent/p1_3_t5_solve/t5_synth_r1_cornerfix/t5_synth_r1_cornerfix.aedt (sha256=c0e556a68f644646b6a1a1ac78af96e0afcaf12e50c3d6db7873967b676f9690), s3p=runs/rf_agent/p1_3_t5_solve/t5_synth_r1_cornerfix/native.s3p (sha256=01182652f6bdac68d189047cd4550036ffdd51d61aa3d5e5e1aaf8a87c2e3979); v0.9.8 benchmark (runs/rf_agent/v098_visual_eval/report.md): 12-case deterministic Legacy TPR=1/6 FPR=0/6 -> v0.9.8 TPR=6/6 FPR=0/6; Stock DSH dsf (auto/deepseek-v4.1-flash) blind pure-vision arm1 parsed=6/6 Acc=5/6 TPR=3/4 FPR=0/2, arm2 parsed=3/6 Acc=2/6 TPR=2/4 FPR=1/2 (3 idle timeouts); dsf closed-loop hybrid self-repair 3/3 PASS (D2, D4, D5 each fixed in 2 tool calls, remaining=[]).",
+  "files": [
+    {
+      "path": "rf_agent/VERSION",
+      "sha256": "a82b8f8e47c556fab0bed2a245fd1b023a61e754838dcf9cba504296a207c930",
+      "bytes": 7
+    },
+    {
+      "path": "rf_agent/devices_v4/unified_planar_builder.py",
+      "sha256": "624cc39a7aeac77aeb80ed8692f2f24906e0a9c496907696ed50c47266888fa5",
+      "bytes": 66691
+    },
+    {
+      "path": "rf_agent/devices_v4/waveguide_3d_builder.py",
+      "sha256": "2318fd27f0d75417dbd9a89354b6b22f28b440bb8a1ddb09d606d0a743285b0d",
+      "bytes": 42500
+    },
+    {
+      "path": "rf_agent/visual_self_check.py",
+      "sha256": "4dd2d03848a771e9a2789f1bec05c37efa7b52cb1bffe102a816de60bee9229a",
+      "bytes": 59687
+    },
+    {
+      "path": "rf_agent/general_rf_tools.py",
+      "sha256": "3a4fcc6888e6d3e10735a981dd6cb9fc021d8173813a2ae19d6ba11eee99cb31",
+      "bytes": 78076
+    },
+    {
+      "path": "rf_agent/devices_v4/audit_3d_aedt_v4.py",
+      "sha256": "2ce6edacb71a47fc36ab3f64edf0de0079cfdfdca2c9e579b38fa22460a1af23",
+      "bytes": 22681
+    },
+    {
+      "path": "rf_agent/m1_m4_tools.py",
+      "sha256": "79b40341cd08b42d757b861eceac698c8c14e08abf3ae689321041bd910132db",
+      "bytes": 183924
+    },
+    {
+      "path": "rf_agent/mcp_server.py",
+      "sha256": "f8a01fd1d41f7b6b937b4b86cfdb983895b87658a0e6d17772712ca15aeb17c6",
+      "bytes": 3348
+    },
+    {
+      "path": "rf_agent/integrations/dsh/rf-agent.mjs",
+      "sha256": "ad8bd738184f1faae560b028250e8d7b0f441610d5d79c42fc992cd482a95bbc",
+      "bytes": 14366
+    },
+    {
+      "path": "scripts/run_t5_cornerfix_hfss.py",
+      "sha256": "a8d502015d4a53c950de6c55b66e170b2d7eee8bcbcfb6da428c97aa67bb674b",
+      "bytes": 4823
+    },
+    {
+      "path": "scripts/eval_v098_visual_self_check.py",
+      "sha256": "7d47e802d0b558d10fa913c867a8a124cdffc5fc0cfbebbe395ea872fb05eb66",
+      "bytes": 24531
+    },
+    {
+      "path": "tests/test_p1_2_visual_self_check.py",
+      "sha256": "d951e848c5ff5363c14a6b6166c5339af5a9d69885c9aac2e288d2945a9d8a6d",
+      "bytes": 14713
+    },
+    {
+      "path": "tests/test_unified_planar_builder.py",
+      "sha256": "f4e9ebb282933beea32b1027dadf7aee8050afd00f67a2bd9525fdee663f1105",
+      "bytes": 11350
+    },
+    {
+      "path": "tests/test_p3_waveguide_3d_builder.py",
+      "sha256": "0aaf5d1e58a371633a333b549149d7ad34c347dc007d17a7ff3061610fb54f09",
+      "bytes": 12152
+    }
+  ]
+}

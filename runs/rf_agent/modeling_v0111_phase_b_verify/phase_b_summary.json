@@ -1,0 +1,286 @@
+{
+  "siw_preflight": {
+    "status": "COMPILED",
+    "passed": true,
+    "vias_total": 78,
+    "visual_self_check": {
+      "stage": "pre_submit",
+      "contact_sheet_png": "D:\\Users\\admin\\Desktop\\\u76f8\u63a7\u9635\u7cfb\u7edf\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\modeling_v0111_phase_b_verify\\siw_preflight\\preflight_multiview.png",
+      "image_sha256": "468bd8808b8a61619bb53457a2bfcb9210a82e14d6b85fff991b6c8523880580",
+      "roi_zoom_png": "D:\\Users\\admin\\Desktop\\\u76f8\u63a7\u9635\u7cfb\u7edf\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\modeling_v0111_phase_b_verify\\siw_preflight\\roi_zoom_sheet.png",
+      "deterministic_passed": true,
+      "overall_visual_passed": true,
+      "defects": [],
+      "repair_hints": [],
+      "marks": [
+        {
+          "mark_id": "M1",
+          "status": "PASS",
+          "category": "port_ok",
+          "center_mm": [
+            0.0,
+            12.3
+          ]
+        },
+        {
+          "mark_id": "M2",
+          "status": "PASS",
+          "category": "port_ok",
+          "center_mm": [
+            49.8,
+            12.3
+          ]
+        }
+      ],
+      "vision_mode": "som_roi_hybrid_handoff",
+      "multimodal_prompt": "Audit the global 4-view (pre_submit) render AND the high-zoom Set-of-Mark (SoM) ROI tiles [M1(port_ok@[0.0, 12.3]); M2(port_ok@[49.8, 12.3])]. Do NOT rubber-stamp PASS. Inspect EVERY mark ID individually for: (1) missing outer corners / step notches at 90deg trace bends, (2) trace disconnections or micro-gaps separating ports/islands, (3) copper clearance <0.2mm or unintended shorts, (4) port misalignment or edge-only contact, (5) resistor end disconnection or excessive copper burial. Reply JSON ONLY: {per_mark:[{mark_id:str,status:'PASS'|'FAIL',defect_type:str,evidence:str}], visual_verdict:'PASS'|'FAIL', floating_detected:bool, short_detected:bool, port_misaligned:bool, corner_or_gap_defect:bool, findings:[str]}."
+    }
+  },
+  "b1_thru_sma": {
+    "case_id": "b1_thru_sma",
+    "solved": true,
+    "aedt": "D:\\Users\\admin\\Desktop\\\u76f8\u63a7\u9635\u7cfb\u7edf\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\modeling_v0111_phase_b_verify\\b1_thru_sma\\b1_thru_sma.aedt",
+    "aedt_sha256": "5693cb5c5a482ec8d60c252cbe00a7651cb1b8dc5f6b7afc0f01ba2e49b3f308",
+    "touchstone": "D:\\Users\\admin\\Desktop\\\u76f8\u63a7\u9635\u7cfb\u7edf\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\modeling_v0111_phase_b_verify\\b1_thru_sma\\native.s2p",
+    "touchstone_sha256": "c8a6e215a4f2d29e1ca583afe30ccd931876a2065f3c4138427bf1c750baaa7d",
+    "convergence": {
+      "file": "D:\\Users\\admin\\Desktop\\\u76f8\u63a7\u9635\u7cfb\u7edf\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\modeling_v0111_phase_b_verify\\b1_thru_sma\\convergence.prop",
+      "converged": true,
+      "passes": 7,
+      "delta_s": 0.011142,
+      "target": 0.02,
+      "consecutive": 2,
+      "required_consecutive": 2,
+      "gate_passed": true
+    },
+    "physical_validity": {
+      "valid": true,
+      "passivity_passed": true,
+      "max_singular_value": 0.996612207521595,
+      "max_singular_value_ghz": 1.0,
+      "passivity_limit": 1.005,
+      "reciprocity_checked": true,
+      "reciprocity_passed": true,
+      "max_reciprocity_err": 1.7410336091849973e-14,
+      "max_reciprocity_err_ghz": 8.47,
+      "reciprocity_limit": 0.01
+    },
+    "waveport_mode_audit": {
+      "passed": true,
+      "port_type": "stripline",
+      "target_z0_ohm": 50.0,
+      "band_ghz": [
+        1.0,
+        10.0
+      ],
+      "ports": {
+        "P1": {
+          "mode_1": {
+            "propagating": true,
+            "re_zo_ohm_range": [
+              49.988,
+              50.019
+            ],
+            "re_zo_mean_ohm": 49.996,
+            "z0_err_max_pct": 0.04,
+            "reactance_ratio_max": 0.0007,
+            "passed": true
+          }
+        },
+        "P2": {
+          "mode_1": {
+            "propagating": true,
+            "re_zo_ohm_range": [
+              50.022,
+              50.053
+            ],
+            "re_zo_mean_ohm": 50.03,
+            "z0_err_max_pct": 0.11,
+            "reactance_ratio_max": 0.0007,
+            "passed": true
+          }
+        }
+      },
+      "findings": []
+    },
+    "audit3d_checks_passed": true,
+    "audit3d_integrity": {
+      "passed": true,
+      "floating_defects": [],
+      "short_circuit_defects": [],
+      "port_alignment_defects": [],
+      "total_defects": 0,
+      "checked_ports": [
+        "SMA_P1_PortSheet",
+        "SMA_P2_PortSheet"
+      ],
+      "checked_solids": [
+        "AirBox",
+        "Ground",
+        "SMA_P1_Body",
+        "SMA_P1_Cap",
+        "SMA_P1_PTFE",
+        "SMA_P1_Pin",
+        "SMA_P2_Body",
+        "SMA_P2_Cap",
+        "SMA_P2_PTFE",
+        "SMA_P2_Pin",
+        "SignalCopper",
+        "Substrate"
+      ]
+    },
+    "multiview_grid_png": "D:\\Users\\admin\\Desktop\\\u76f8\u63a7\u9635\u7cfb\u7edf\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\modeling_v0111_phase_b_verify\\b1_thru_sma\\audit3d\\multiview_grid.png",
+    "roi_zoom_png": "D:\\Users\\admin\\Desktop\\\u76f8\u63a7\u9635\u7cfb\u7edf\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\modeling_v0111_phase_b_verify\\b1_thru_sma\\audit3d\\roi_zoom_sheet.png",
+    "metrics": {
+      "f_eval_ghz": 5.5,
+      "s11_at_eval_db": -35.317,
+      "s11_min_db": -48.282,
+      "s11_min_ghz": 2.89,
+      "s11_max_db": -28.432,
+      "s21_at_eval_db": -0.206,
+      "s21_max_db": -0.032,
+      "s21_max_ghz": 1.0,
+      "s21_min_db": -0.571,
+      "s21_edge_lo_db": -0.032,
+      "s21_edge_hi_db": -0.571
+    }
+  },
+  "b2a_wilkinson_1to4": {
+    "case_id": "b2a_wilkinson_1to4",
+    "solved": true,
+    "aedt": "D:\\Users\\admin\\Desktop\\\u76f8\u63a7\u9635\u7cfb\u7edf\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\modeling_v0111_phase_b_verify\\b2a_wilkinson_1to4\\b2a_wilkinson_1to4.aedt",
+    "aedt_sha256": "d0c012ed586c6d54d2574ad6b1fa46c7a4675ead5ab983e3a48515b6f2edc610",
+    "touchstone": "D:\\Users\\admin\\Desktop\\\u76f8\u63a7\u9635\u7cfb\u7edf\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\modeling_v0111_phase_b_verify\\b2a_wilkinson_1to4\\native.s5p",
+    "touchstone_sha256": "ef72bc562a7871ef8c8b92f84d32a088809046536c09131ec1e032bd734f86c3",
+    "convergence": {
+      "file": "D:\\Users\\admin\\Desktop\\\u76f8\u63a7\u9635\u7cfb\u7edf\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\modeling_v0111_phase_b_verify\\b2a_wilkinson_1to4\\convergence.prop",
+      "converged": true,
+      "passes": 8,
+      "delta_s": 0.01481,
+      "target": 0.02,
+      "consecutive": 2,
+      "required_consecutive": 2,
+      "gate_passed": true
+    },
+    "physical_validity": {
+      "valid": true,
+      "passivity_passed": true,
+      "max_singular_value": 0.987350803966401,
+      "max_singular_value_ghz": 2.0,
+      "passivity_limit": 1.005,
+      "reciprocity_checked": true,
+      "reciprocity_passed": true,
+      "max_reciprocity_err": 2.0206364052201323e-15,
+      "max_reciprocity_err_ghz": 4.91,
+      "reciprocity_limit": 0.01
+    },
+    "waveport_mode_audit": null,
+    "audit3d_checks_passed": true,
+    "audit3d_integrity": {
+      "passed": true,
+      "floating_defects": [],
+      "short_circuit_defects": [],
+      "port_alignment_defects": [],
+      "total_defects": 0,
+      "checked_ports": [
+        "P1_sheet",
+        "P2_sheet",
+        "P3_sheet",
+        "P4_sheet",
+        "P5_sheet"
+      ],
+      "checked_solids": [
+        "AirBox",
+        "Ground",
+        "SignalCopper",
+        "Substrate"
+      ]
+    },
+    "multiview_grid_png": "D:\\Users\\admin\\Desktop\\\u76f8\u63a7\u9635\u7cfb\u7edf\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\modeling_v0111_phase_b_verify\\b2a_wilkinson_1to4\\audit3d\\multiview_grid.png",
+    "roi_zoom_png": "D:\\Users\\admin\\Desktop\\\u76f8\u63a7\u9635\u7cfb\u7edf\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\modeling_v0111_phase_b_verify\\b2a_wilkinson_1to4\\audit3d\\roi_zoom_sheet.png",
+    "metrics": {
+      "f_eval_ghz": 3.5,
+      "s11_at_eval_db": -11.435,
+      "s11_min_db": -33.606,
+      "s11_min_ghz": 2.75,
+      "s11_max_db": -7.419,
+      "s21_at_eval_db": -6.503,
+      "s21_max_db": -6.164,
+      "s21_max_ghz": 2.72,
+      "s21_min_db": -7.049,
+      "s21_edge_lo_db": -6.172,
+      "s21_edge_hi_db": -6.632,
+      "s31_at_eval_db": -6.608,
+      "s41_at_eval_db": -6.605,
+      "s51_at_eval_db": -6.491,
+      "out_spread_db": 0.117,
+      "s32_at_eval_db": -18.061,
+      "s54_at_eval_db": -17.965,
+      "s42_at_eval_db": -27.586
+    }
+  },
+  "b2b_hairpin_bpf": {
+    "case_id": "b2b_hairpin_bpf",
+    "solved": true,
+    "aedt": "D:\\Users\\admin\\Desktop\\\u76f8\u63a7\u9635\u7cfb\u7edf\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\modeling_v0111_phase_b_verify\\b2b_hairpin_bpf\\b2b_hairpin_bpf.aedt",
+    "aedt_sha256": "3bc2727bbe6928cb3c6d8ed3dd9689149d2e0227ffec3d16f1e8d30fbec69626",
+    "touchstone": "D:\\Users\\admin\\Desktop\\\u76f8\u63a7\u9635\u7cfb\u7edf\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\modeling_v0111_phase_b_verify\\b2b_hairpin_bpf\\native.s2p",
+    "touchstone_sha256": "103255473347ef8ffca9c73f73de87d9c2be075c78e9e06260b75ff9c4cf05d5",
+    "convergence": {
+      "file": "D:\\Users\\admin\\Desktop\\\u76f8\u63a7\u9635\u7cfb\u7edf\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\modeling_v0111_phase_b_verify\\b2b_hairpin_bpf\\convergence.prop",
+      "converged": true,
+      "passes": 20,
+      "delta_s": 0.016783,
+      "target": 0.02,
+      "consecutive": 2,
+      "required_consecutive": 2,
+      "gate_passed": true
+    },
+    "physical_validity": {
+      "valid": true,
+      "passivity_passed": true,
+      "max_singular_value": 0.991196007541626,
+      "max_singular_value_ghz": 2.0,
+      "passivity_limit": 1.005,
+      "reciprocity_checked": true,
+      "reciprocity_passed": true,
+      "max_reciprocity_err": 2.041120196288908e-15,
+      "max_reciprocity_err_ghz": 4.28,
+      "reciprocity_limit": 0.01
+    },
+    "waveport_mode_audit": null,
+    "audit3d_checks_passed": true,
+    "audit3d_integrity": {
+      "passed": true,
+      "floating_defects": [],
+      "short_circuit_defects": [],
+      "port_alignment_defects": [],
+      "total_defects": 0,
+      "checked_ports": [
+        "P1_sheet",
+        "P2_sheet"
+      ],
+      "checked_solids": [
+        "AirBox",
+        "Ground",
+        "SignalCopper",
+        "Substrate"
+      ]
+    },
+    "multiview_grid_png": "D:\\Users\\admin\\Desktop\\\u76f8\u63a7\u9635\u7cfb\u7edf\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\modeling_v0111_phase_b_verify\\b2b_hairpin_bpf\\audit3d\\multiview_grid.png",
+    "roi_zoom_png": "D:\\Users\\admin\\Desktop\\\u76f8\u63a7\u9635\u7cfb\u7edf\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\modeling_v0111_phase_b_verify\\b2b_hairpin_bpf\\audit3d\\roi_zoom_sheet.png",
+    "metrics": {
+      "f_eval_ghz": 3.5,
+      "s11_at_eval_db": -2.66,
+      "s11_min_db": -20.888,
+      "s11_min_ghz": 4.22,
+      "s11_max_db": -0.085,
+      "s21_at_eval_db": -4.499,
+      "s21_max_db": -1.214,
+      "s21_max_ghz": 4.19,
+      "s21_min_db": -47.622,
+      "s21_edge_lo_db": -28.465,
+      "s21_edge_hi_db": -46.711
+    }
+  }
+}

@@ -1,0 +1,494 @@
+{
+  "self_models": {
+    "complex_1to4_wilkinson_3p5g": {
+      "case_id": "complex_1to4_wilkinson_3p5g",
+      "solved": true,
+      "aedt": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\modeling_v010_complex_showcase\\complex_1to4_wilkinson_3p5g\\complex_1to4_wilkinson_3p5g.aedt",
+      "aedt_sha256": "311c04e6346eb8346d9e8f73a11c0f81c56a763b29708f1a50fe22c1a4672e60",
+      "touchstone": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\modeling_v010_complex_showcase\\complex_1to4_wilkinson_3p5g\\native.s5p",
+      "touchstone_sha256": "59eb2e28cea6f91d7b301b4f119dd804632efe9ddd553f9a17ca59fbb072ec1b",
+      "audit3d_checks_passed": true,
+      "multiview_grid_png": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\modeling_v010_complex_showcase\\complex_1to4_wilkinson_3p5g\\audit3d\\multiview_grid.png",
+      "roi_zoom_png": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\modeling_v010_complex_showcase\\complex_1to4_wilkinson_3p5g\\audit3d\\roi_zoom_sheet.png",
+      "aedb_export": {
+        "edb_path": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\modeling_v010_complex_showcase\\complex_1to4_wilkinson_3p5g.aedb"
+      },
+      "metrics": {
+        "f_eval_ghz": 3.5,
+        "s11_at_eval_db": -12.477,
+        "s11_min_db": -41.555,
+        "s11_min_ghz": 2.85,
+        "s21_at_eval_db": -6.38,
+        "s31_at_eval_db": -6.5,
+        "s41_at_eval_db": -6.502,
+        "s51_at_eval_db": -6.397,
+        "out_spread_db": 0.122,
+        "s32_at_eval_db": -19.617,
+        "s54_at_eval_db": -19.543,
+        "s42_at_eval_db": -30.001
+      }
+    },
+    "complex_2x2_patch_array_5p8g": {
+      "case_id": "complex_2x2_patch_array_5p8g",
+      "solved": true,
+      "aedt": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\modeling_v010_complex_showcase\\complex_2x2_patch_array_5p8g\\complex_2x2_patch_array_5p8g.aedt",
+      "aedt_sha256": "324f6ef31b22844ef212aab8021b6970e36686fed44edaf427f2653c02915e89",
+      "touchstone": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\modeling_v010_complex_showcase\\complex_2x2_patch_array_5p8g\\native.s1p",
+      "touchstone_sha256": "bc1d91e1199d3b5997b515724dd911cba6f83592aa418b668a3d11d3d7cbb56e",
+      "audit3d_checks_passed": true,
+      "multiview_grid_png": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\modeling_v010_complex_showcase\\complex_2x2_patch_array_5p8g\\audit3d\\multiview_grid.png",
+      "roi_zoom_png": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\modeling_v010_complex_showcase\\complex_2x2_patch_array_5p8g\\audit3d\\roi_zoom_sheet.png",
+      "metrics": {
+        "f_eval_ghz": 5.8,
+        "s11_at_eval_db": -3.901,
+        "s11_min_db": -11.774,
+        "s11_min_ghz": 6.2
+      }
+    },
+    "complex_siw_bpf_10g": {
+      "case_id": "complex_siw_bpf_10g",
+      "solved": true,
+      "aedt": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\modeling_v010_complex_showcase\\complex_siw_bpf_10g\\complex_siw_bpf_10g.aedt",
+      "aedt_sha256": "69ba2dba5144741863fc7a18fcbefe9a652e68448b51c226496e5409d92866be",
+      "touchstone": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\modeling_v010_complex_showcase\\complex_siw_bpf_10g\\native.s2p",
+      "touchstone_sha256": "7650c6af3329680be72b18cb5d7ba9408ef1aeefbe4298fd600cc595c322056c",
+      "audit3d_checks_passed": true,
+      "multiview_grid_png": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\modeling_v010_complex_showcase\\complex_siw_bpf_10g\\audit3d\\multiview_grid.png",
+      "roi_zoom_png": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\modeling_v010_complex_showcase\\complex_siw_bpf_10g\\audit3d\\roi_zoom_sheet.png",
+      "metrics": {
+        "f_eval_ghz": 10.0,
+        "s11_at_eval_db": -9.421,
+        "s11_min_db": -17.299,
+        "s11_min_ghz": 10.1,
+        "s21_at_eval_db": -1.81,
+        "s21_max_db": -1.48,
+        "s21_min_db": -45.549
+      },
+      "fence_audits": [
+        {
+          "name": "SIW_Wall_Bot",
+          "role": "siw_wall",
+          "count": 25,
+          "drill_mm": 0.5,
+          "requested_pitch_mm": 0.95,
+          "effective_pitch_mm": 0.9333,
+          "pitch_to_diameter": 1.867,
+          "siw_leakage_ok": true,
+          "pitch_to_lambda_g": 0.0715,
+          "min_signal_clearance_mm": -0.25
+        },
+        {
+          "name": "SIW_Wall_Top",
+          "role": "siw_wall",
+          "count": 25,
+          "drill_mm": 0.5,
+          "requested_pitch_mm": 0.95,
+          "effective_pitch_mm": 0.9333,
+          "pitch_to_diameter": 1.867,
+          "siw_leakage_ok": true,
+          "pitch_to_lambda_g": 0.0715,
+          "min_signal_clearance_mm": -0.25
+        }
+      ],
+      "aedb_export": {
+        "edb_path": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\modeling_v010_complex_showcase\\complex_siw_bpf_10g.aedb",
+        "edb_version": "2026.1",
+        "layers": [
+          "Ground",
+          "SignalCopper"
+        ],
+        "polygons_created": 2,
+        "voids_created": 0,
+        "vias_created": 56,
+        "via_fence_audits": [
+          {
+            "name": "SIW_Wall_Bot",
+            "role": "siw_wall",
+            "count": 25,
+            "drill_mm": 0.5,
+            "requested_pitch_mm": 0.95,
+            "effective_pitch_mm": 0.9333,
+            "pitch_to_diameter": 1.867,
+            "siw_leakage_ok": true,
+            "pitch_to_lambda_g": 0.0715,
+            "min_signal_clearance_mm": null
+          },
+          {
+            "name": "SIW_Wall_Top",
+            "role": "siw_wall",
+            "count": 25,
+            "drill_mm": 0.5,
+            "requested_pitch_mm": 0.95,
+            "effective_pitch_mm": 0.9333,
+            "pitch_to_diameter": 1.867,
+            "siw_leakage_ok": true,
+            "pitch_to_lambda_g": 0.0715,
+            "min_signal_clearance_mm": null
+          }
+        ],
+        "ports_created": [
+          "P1",
+          "P2"
+        ],
+        "elapsed_s": 3.097
+      }
+    },
+    "complex_wr34_hplane_tee_step": {
+      "case_id": "complex_wr34_hplane_tee_step",
+      "solved": true,
+      "brep_audit": {
+        "is_valid": true,
+        "is_manifold": true,
+        "solids_count": 1,
+        "faces_count": 21,
+        "volume_mm3": 1717.225518,
+        "outer_bb_mm": [
+          0.0,
+          -16.318,
+          0.0,
+          22.636,
+          16.318,
+          4.318
+        ],
+        "fillet_edges_mm": 0.4,
+        "grounded_ports": [
+          {
+            "name": "P1",
+            "axis": "X",
+            "coord_mm": 0.0,
+            "center_mm": [
+              0.0,
+              0.0,
+              2.159
+            ],
+            "a_mm": 8.636,
+            "b_mm": 4.318,
+            "e_field_axis": "Z",
+            "modes": 2,
+            "occt_face_center_mm": [
+              0.0,
+              0.0,
+              2.159
+            ],
+            "occt_face_normal": [
+              -1.0,
+              -0.0,
+              0.0
+            ],
+            "occt_face_area_mm2": 37.290248
+          },
+          {
+            "name": "P2",
+            "axis": "Y",
+            "coord_mm": 16.318,
+            "center_mm": [
+              18.318,
+              16.318,
+              2.159
+            ],
+            "a_mm": 8.636,
+            "b_mm": 4.318,
+            "e_field_axis": "Z",
+            "modes": 2,
+            "occt_face_center_mm": [
+              18.318,
+              16.318,
+              2.159
+            ],
+            "occt_face_normal": [
+              -0.0,
+              1.0,
+              0.0
+            ],
+            "occt_face_area_mm2": 37.290248
+          },
+          {
+            "name": "P3",
+            "axis": "Y",
+            "coord_mm": -16.318,
+            "center_mm": [
+              18.318,
+              -16.318,
+              2.159
+            ],
+            "a_mm": 8.636,
+            "b_mm": 4.318,
+            "e_field_axis": "Z",
+            "modes": 2,
+            "occt_face_center_mm": [
+              18.318,
+              -16.318,
+              2.159
+            ],
+            "occt_face_normal": [
+              0.0,
+              -1.0,
+              -0.0
+            ],
+            "occt_face_area_mm2": 37.290248
+          }
+        ]
+      },
+      "solve": {
+        "solved": true,
+        "case_name": "complex_wr34_hplane_tee_step",
+        "aedt": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\modeling_v010_complex_showcase\\complex_wr34_hplane_tee_step\\complex_wr34_hplane_tee_step.aedt",
+        "aedt_sha256": "bdec3135834c5ca5593cf58a53e22fb2168b34e7a3f2e2277284f26c61733324",
+        "touchstone": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\modeling_v010_complex_showcase\\complex_wr34_hplane_tee_step\\native.s6p",
+        "touchstone_sha256": "cb78214de3c2d5a11aa4947ced1de948283c01a682186704b7310068fc14c685",
+        "step": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\modeling_v010_complex_showcase\\complex_wr34_hplane_tee_step\\complex_wr34_hplane_tee_step.step",
+        "occt_volume_mm3": 1717.225518,
+        "hfss_volume_mm3": 1717.225518,
+        "volume_rel_err": 0.0,
+        "waveport_mode_audit": {
+          "passed": true,
+          "port_type": "waveguide",
+          "waveguide_dims_mm": {
+            "a_mm": 8.636,
+            "b_mm": 4.318,
+            "radius_mm": null,
+            "er": 1.0
+          },
+          "band_ghz": [
+            22.0,
+            28.0
+          ],
+          "analytical_cutoffs": [
+            {
+              "index": 1,
+              "mode_label": "TE10",
+              "family": "TE",
+              "m": 1,
+              "n": 0,
+              "fc_ghz": 17.3571
+            },
+            {
+              "index": 2,
+              "mode_label": "TE01",
+              "family": "TE",
+              "m": 0,
+              "n": 1,
+              "fc_ghz": 34.7143
+            },
+            {
+              "index": 3,
+              "mode_label": "TE20",
+              "family": "TE",
+              "m": 2,
+              "n": 0,
+              "fc_ghz": 34.7143
+            },
+            {
+              "index": 4,
+              "mode_label": "TE11",
+              "family": "TE",
+              "m": 1,
+              "n": 1,
+              "fc_ghz": 38.8117
+            },
+            {
+              "index": 5,
+              "mode_label": "TM11",
+              "family": "TM",
+              "m": 1,
+              "n": 1,
+              "fc_ghz": 38.8117
+            },
+            {
+              "index": 6,
+              "mode_label": "TE21",
+              "family": "TE",
+              "m": 2,
+              "n": 1,
+              "fc_ghz": 49.0934
+            },
+            {
+              "index": 7,
+              "mode_label": "TM21",
+              "family": "TM",
+              "m": 2,
+              "n": 1,
+              "fc_ghz": 49.0934
+            },
+            {
+              "index": 8,
+              "mode_label": "TE30",
+              "family": "TE",
+              "m": 3,
+              "n": 0,
+              "fc_ghz": 52.0714
+            }
+          ],
+          "ports": {
+            "P1": {
+              "mode_1": {
+                "identified_label": "TE10",
+                "analytical_fc_ghz": 17.3571,
+                "empirical_fc_ghz": 17.3571,
+                "fc_err_pct": 0.0,
+                "propagating": true,
+                "re_zo_ohm_range": [
+                  296.15,
+                  378.2
+                ],
+                "passed": true
+              },
+              "mode_2": {
+                "identified_label": "TE01",
+                "analytical_fc_ghz": 34.7143,
+                "empirical_fc_ghz": 34.7143,
+                "fc_err_pct": 0.0,
+                "evanescent": true,
+                "higher_order_propagating": false,
+                "onset_ghz": null,
+                "min_alpha_neper_per_m": 430.0734,
+                "passed": true
+              }
+            },
+            "P2": {
+              "mode_1": {
+                "identified_label": "TE10",
+                "analytical_fc_ghz": 17.3571,
+                "empirical_fc_ghz": 17.3571,
+                "fc_err_pct": 0.0,
+                "propagating": true,
+                "re_zo_ohm_range": [
+                  296.14,
+                  378.19
+                ],
+                "passed": true
+              },
+              "mode_2": {
+                "identified_label": "TE01",
+                "analytical_fc_ghz": 34.7143,
+                "empirical_fc_ghz": 34.7144,
+                "fc_err_pct": 0.0,
+                "evanescent": true,
+                "higher_order_propagating": false,
+                "onset_ghz": null,
+                "min_alpha_neper_per_m": 430.0756,
+                "passed": true
+              }
+            },
+            "P3": {
+              "mode_1": {
+                "identified_label": "TE10",
+                "analytical_fc_ghz": 17.3571,
+                "empirical_fc_ghz": 17.3571,
+                "fc_err_pct": 0.0,
+                "propagating": true,
+                "re_zo_ohm_range": [
+                  296.14,
+                  378.19
+                ],
+                "passed": true
+              },
+              "mode_2": {
+                "identified_label": "TE01",
+                "analytical_fc_ghz": 34.7143,
+                "empirical_fc_ghz": 34.714,
+                "fc_err_pct": 0.001,
+                "evanescent": true,
+                "higher_order_propagating": false,
+                "onset_ghz": null,
+                "min_alpha_neper_per_m": 430.0636,
+                "passed": true
+              }
+            }
+          },
+          "findings": []
+        },
+        "audit3d_checks_passed": true,
+        "multiview_grid_png": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\modeling_v010_complex_showcase\\complex_wr34_hplane_tee_step\\audit3d\\multiview_grid.png"
+      },
+      "metrics_te10_25ghz": {
+        "f_ghz": 25.0,
+        "s11_db": -1.398,
+        "s21_te10_db": -8.624,
+        "s31_te10_db": -8.603,
+        "split_imbalance_db": 0.021,
+        "s32_te10_db": -10.842
+      },
+      "multiview_grid_png": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\modeling_v010_complex_showcase\\complex_wr34_hplane_tee_step\\audit3d\\multiview_grid.png"
+    }
+  },
+  "dsf_models": {
+    "dsf_branchline_3p5g": {
+      "case_id": "dsf_branchline_3p5g",
+      "dsh_returncode": 0,
+      "dsh_reason": {
+        "kind": "completed"
+      },
+      "tool_calls_count": 4,
+      "tool_calls": [
+        "skill",
+        "rf_design_assist",
+        "rf_design_assist",
+        "rf_design_assist"
+      ],
+      "summary_from_dsf": "Compiled a single-section 3.5 GHz 4-port 90-degree branchline hybrid on RO4350B (er=3.66, tand=0.0037, h=0.762 mm, t=0.035 mm) at 0.1 mm grid; compile_topology returned status COMPILED with passed=true. Microstrip sizing (circuit-level prediction, not HFSS-verified): 50.532 ohm -> w=1.6 mm, lambda_g/4=12.628 mm; 35.03 ohm -> w=2.8 mm, lambda_g/4=12.326 mm; used w_series=2.8 mm, l_series=12.3 mm, w_shunt=1.6 mm, l_shunt=12.6 mm, feed 1.6 mm x 6.0 mm. Board 25.9 x 35.4 mm, 1 copper island, copper area 147.6 mm^2, 4/4 port marks PASS, DRC defects and warnings empty, deterministic and overall visual self-check passed (no read_image tool in this session, so the SoM multiview contact sheet and ROI zoom were not visually inspected by me; the PASS flags are the tool's own deterministic/automated verdicts). Model validity: UNKNOWN (no HFSS model yet). Physical consistency: geometry-level DRC only. Spec compliance: UNKNOWN - return loss, insertion loss, amplitude balance, isolation and 90 deg +/-phase quadrature have not been solved, so no electrical claim is made.",
+      "layout_extracted": true,
+      "independent_preflight_passed": true,
+      "independent_issues": [],
+      "preflight_multiview_png": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\modeling_v010_complex_showcase\\dsf_branchline_3p5g_indep_pf\\preflight_multiview.png",
+      "solved": true,
+      "aedt": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\modeling_v010_complex_showcase\\dsf_branchline_3p5g\\dsf_branchline_3p5g.aedt",
+      "aedt_sha256": "6694e9d92719e1f453be76292630b735effd6cb8f55396760e9fb3cd2589decc",
+      "touchstone": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\modeling_v010_complex_showcase\\dsf_branchline_3p5g\\native.s4p",
+      "touchstone_sha256": "e3748cdc31833cb7c4ab178412098fbf4c8c4f77c802234ca212cc8c75b9a8a8",
+      "audit3d_checks_passed": true,
+      "multiview_grid_png": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\modeling_v010_complex_showcase\\dsf_branchline_3p5g\\audit3d\\multiview_grid.png",
+      "roi_zoom_png": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\modeling_v010_complex_showcase\\dsf_branchline_3p5g\\audit3d\\roi_zoom_sheet.png",
+      "metrics": {
+        "f_eval_ghz": 3.5,
+        "s11_at_eval_db": -15.852,
+        "s11_min_db": -31.283,
+        "s11_min_ghz": 3.8,
+        "s21_at_eval_db": -3.683,
+        "s21_max_db": -2.905,
+        "s21_min_db": -8.166,
+        "s31_at_eval_db": -3.086,
+        "s32_at_eval_db": -16.771,
+        "s41_at_eval_db": -16.831
+      }
+    },
+    "dsf_stub_filter_3p5g_v2": {
+      "case_id": "dsf_stub_filter_3p5g_v2",
+      "dsh_returncode": 0,
+      "dsh_reason": {
+        "kind": "completed"
+      },
+      "tool_calls_count": 6,
+      "tool_calls": [
+        "rf_design_assist",
+        "rf_design_assist",
+        "rf_design_assist",
+        "rf_design_assist",
+        "rf_design_assist",
+        "rf_design_assist"
+      ],
+      "summary_from_dsf": "COMPILED, passed=true, DRC defects=[], warnings=[], islands=1, copper_area=125.2214 mm2, ports_checked=2 (M1/M2 port_ok PASS). Substrate RO4350B er=3.66, tand=0.0037, h=0.762 mm, t=0.035 mm, 0.1 mm grid. 50 ohm synthesis (quasi-static Hammerstad-Jensen + Kirschning-Jansen dispersion, circuit-level prediction only, NOT HFSS verified): W=1.6282 mm continuous -> snapped 1.6 mm = 50.53 ohm, eps_eff 2.876, lambda_g=50.51 mm. Topology: 50-ohm feeds (8 mm) + mitered bend90 (miter_frac=0.5, direction left/right, 5 mm risers) dropping to the series line, two shunt tees (style='shunt', direction 'left'/'right', stem_mm=0) separated by 14 mm >= 12 mm, with two open_stub branches length 6.4 mm (0.127 lambda_g; note: short of lambda_g/4 = 12.63 mm) on opposite sides, then mitered bend90 pair back to P2; both ports lumped 50 ohm extended to board edges. Attempted mid=20 mm first: polygonizer produced a self-overlapping ring (copper_area=0, islands=0, port_disconnected_from_trace:P1/P2) so it was reverted to 14 mm, which still meets the >=12 mm separation requirement. LIMITS: no HFSS solve was run, so spec_compliance for bandstop depth/center at 3.5 GHz is UNKNOWN - the 6.4 mm stub geometry is not a verified quarter-wave notch and must be re-solved/tuned before any performance claim; compiled_layout_path is null because compile_topology returned no artifact path field and filesystem inspection was excluded by the task rules (files were requested under .../dsf_stub_filter_3p5g_v2_dsf_preflight with render_3d=true).",
+      "layout_extracted": true,
+      "independent_preflight_passed": true,
+      "independent_issues": [],
+      "preflight_multiview_png": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\modeling_v010_complex_showcase\\dsf_stub_filter_3p5g_v2_indep_pf\\preflight_multiview.png",
+      "solved": true,
+      "aedt": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\modeling_v010_complex_showcase\\dsf_stub_filter_3p5g_v2\\dsf_stub_filter_3p5g_v2.aedt",
+      "aedt_sha256": "f79c85229ef88fc0c8137bfac1e991eab13f770e27074db0e7e07a2ce3ef5c7d",
+      "touchstone": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\modeling_v010_complex_showcase\\dsf_stub_filter_3p5g_v2\\native.s2p",
+      "touchstone_sha256": "84f9a603d052c28a101437a4a00e861b1e85ac1f167c09be2c5bae5d2845113d",
+      "audit3d_checks_passed": true,
+      "multiview_grid_png": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\modeling_v010_complex_showcase\\dsf_stub_filter_3p5g_v2\\audit3d\\multiview_grid.png",
+      "roi_zoom_png": "D:\\Users\\admin\\Desktop\\相控阵系统\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\modeling_v010_complex_showcase\\dsf_stub_filter_3p5g_v2\\audit3d\\roi_zoom_sheet.png",
+      "metrics": {
+        "f_eval_ghz": 3.5,
+        "s11_at_eval_db": -6.184,
+        "s11_min_db": -6.403,
+        "s11_min_ghz": 4.7,
+        "s21_at_eval_db": -1.474,
+        "s21_max_db": -1.474,
+        "s21_min_db": -43.877
+      }
+    }
+  }
+}

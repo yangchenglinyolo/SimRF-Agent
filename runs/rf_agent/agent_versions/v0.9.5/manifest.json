@@ -1,0 +1,30 @@
+{
+  "schema": "rfdesignbench.agent_version.v1",
+  "version": "v0.9.5",
+  "timestamp": "2026-12-16T14:33:42.189860+00:00",
+  "title": "P1-3: Dual-Band Unequal-Split Topology Synthesis and HFSS 2026.1 T5 Closure",
+  "summary": "Added rf_agent/dual_band_divider_synthesis.py implementing analytical Monzon (2003) two-section dual-band transformer synthesis, closed-form odd-mode two-resistor (R1, R2) isolation synthesis, and open-stub-loaded T-section synthesis with 0.1 mm grid snapping, exposed_frac resistor compensation, and clean preflight-ready planar layouts (no_out2_scaled, direct, scaled_junction). Wired synthesis dispatch into rf_design_assist(action='prescreen') inside general_rf_tools.py and documented it in capabilities.py (preserving tools.size=46 and action.enum) while enforcing <=3880-char compact output.",
+  "evidence": "pytest 14-suite run: 164 passed (10 subtests) in 11.68s; node --test rf_agent/integrations/dsh/plugin.test.mjs: 6/6 passed (tools.size=46); T5 R4 root-cause diagnosis archived in runs/rf_agent/p1_3_t5_solve/t5_r4_diagnosis.json; HFSS 2026.1 T5 closure PASSED 8/8 gates on 0.1 mm grid on first synthesized round t5_synth_r1 (aedt=runs/rf_agent/p1_3_t5_solve/t5_synth_r1/t5_synth_r1.aedt sha256=7983b753db662e95e0bf339bb0050f9e63b4312737f3fee90fb5d957e29aed64, s3p=runs/rf_agent/p1_3_t5_solve/t5_synth_r1/native.s3p sha256=f1a860af2da61d25176d1d59ebd54650c86fafc1eadbc664eefb30729309eb6e, worst_norm_margin=+0.0806, low RL=-22.42dB S32=-25.81dB ex=0.190dB ratio=[-2.918,-2.910]dB, high RL=-19.55dB S32=-26.63dB ex=0.422dB ratio=[-3.470,-3.374]dB, audit3d checks_passed=true grid=runs/rf_agent/p1_3_t5_solve/t5_synth_r1/audit3d/multiview_grid.png); ablation t5_synth_r2_sj (scaled_junction) also solved in HFSS 2026.1 (7/8 gates, worst_norm_margin=-0.3555, s3p sha256=6762e596fe9dce9a82d15c5922459750a8e0601e73969d97515f646f26ad2c5d, audit3d checks_passed=true).",
+  "files": [
+    {
+      "path": "rf_agent/dual_band_divider_synthesis.py",
+      "sha256": "a12b46b2e392b680df06ac18480d411bbb20a0b6362b5ee82070f8c898b3fbcc",
+      "bytes": 37969
+    },
+    {
+      "path": "rf_agent/general_rf_tools.py",
+      "sha256": "0f47b41d596797b62cc94dd898b832becf97e8964ca2c95e44d99ca5e410bdf7",
+      "bytes": 77186
+    },
+    {
+      "path": "rf_agent/capabilities.py",
+      "sha256": "c4a88bed5f199990756a5ae8a59fb4b6fd18e54cdbb815df964a341dad76c5c4",
+      "bytes": 177064
+    },
+    {
+      "path": "tests/test_p1_3_dualband_synthesis.py",
+      "sha256": "aebd10322dd30862355e519c38f30738d03c7b9f869625f58ac0df21b5e1aace",
+      "bytes": 7275
+    }
+  ]
+}

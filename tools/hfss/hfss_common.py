@@ -140,6 +140,7 @@ def create_airbox(
     extra_objects: list[str] | None = None,
     *,
     subtract_all_model_solids: bool = True,
+    flush_planes: set[tuple[int, float]] | None = None,
 ):
     """创建包住基板与导体的空气盒，并从空气盒中挖掉物理实体体积。
 
@@ -176,39 +177,60 @@ def create_airbox(
         raise RuntimeError("空气盒布尔减法失败")
     # 内部穿孔面的中心可能没有原生几何解。直接在六个外平面的中点按对象查询。
     cx, cy, cz = (x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2
-    points = [(x0, cy, cz), (x1, cy, cz), (cx, y0, cz), (cx, y1, cz), (cx, cy, z0), (cx, cy, z1)]
-    faces = [app.modeler.get_faceid_from_position(list(p), assignment=air.name, units="mm") for p in points]
-    if any(face is None or int(face) <= 0 for face in faces) or len(set(faces)) != 6:
-        # PyAEDT get_faceid_from_position occasionally misses an outer face near tolerances;
-        # fall back to direct face-object plane + area matching on AirBox.
-        dx, dy, dz = float(x1 - x0), float(y1 - y0), float(z1 - z0)
-        targets = [
-            (0, float(x0), dy * dz),
-            (0, float(x1), dy * dz),
-            (1, float(y0), dx * dz),
-            (1, float(y1), dx * dz),
-            (2, float(z0), dx * dy),
-            (2, float(z1), dx * dy),
-        ]
+    flush_set = {(int(a), round(float(c), 4)) for (a, c) in (flush_planes or set())}
+    dx, dy, dz = float(x1 - x0), float(y1 - y0), float(z1 - z0)
+    targets = [
+        (0, float(x0), (x0, cy, cz), dy * dz),
+        (0, float(x1), (x1, cy, cz), dy * dz),
+        (1, float(y0), (cx, y0, cz), dx * dz),
+        (1, float(y1), (cx, y1, cz), dx * dz),
+        (2, float(z0), (cx, cy, z0), dx * dy),
+        (2, float(z1), (cx, cy, z1), dx * dy),
+    ]
+    if flush_set:
         air_faces = list(getattr(app.modeler[air.name], "faces", []) or [])
-        fallback_ids: list[int] = []
-        diag: list[str] = []
-        for axis_idx, coord, exp_area in targets:
-            matched = [
-                f for f in air_faces
-                if abs(float(f.center[axis_idx]) - coord) <= 1e-3
-                and abs(float(f.area) - exp_area) <= 0.01 * max(exp_area, 1e-6)
-            ]
-            if matched:
-                fallback_ids.append(int(matched[0].id))
+        faces: list[int] = []
+        for axis_idx, coord, midpt, exp_area in targets:
+            is_flush = (axis_idx, round(coord, 4)) in flush_set
+            if not is_flush:
+                fid = app.modeler.get_faceid_from_position(list(midpt), assignment=air.name, units="mm")
+                if fid is not None and int(fid) > 0:
+                    faces.append(int(fid))
+                    continue
+            for f in air_faces:
+                verts = list(getattr(f, "vertices", []) or [])
+                if verts:
+                    on_plane = all(abs(float(v.position[axis_idx]) - coord) <= 1e-3 for v in verts)
+                else:
+                    on_plane = abs(float(f.center[axis_idx]) - coord) <= 1e-3
+                if on_plane and (is_flush or abs(float(f.area) - exp_area) <= 0.01 * max(exp_area, 1e-6)):
+                    faces.append(int(f.id))
+        faces = list(dict.fromkeys(fid for fid in faces if fid > 0))
+        if len(faces) < 4:
+            raise RuntimeError(f"空气盒外表面不足 (flush={sorted(flush_set)}, faces={faces})")
+    else:
+        points = [t[2] for t in targets]
+        faces = [app.modeler.get_faceid_from_position(list(p), assignment=air.name, units="mm") for p in points]
+        if any(face is None or int(face) <= 0 for face in faces) or len(set(faces)) != 6:
+            air_faces = list(getattr(app.modeler[air.name], "faces", []) or [])
+            fallback_ids: list[int] = []
+            diag: list[str] = []
+            for axis_idx, coord, _midpt, exp_area in targets:
+                matched = [
+                    f for f in air_faces
+                    if abs(float(f.center[axis_idx]) - coord) <= 1e-3
+                    and abs(float(f.area) - exp_area) <= 0.01 * max(exp_area, 1e-6)
+                ]
+                if matched:
+                    fallback_ids.append(int(matched[0].id))
+                else:
+                    diag.append(f"axis={axis_idx} coord={coord:.4f} exp_area={exp_area:.2f} unmatched")
+            if len(fallback_ids) == 6 and len(set(fallback_ids)) == 6 and all(fid > 0 for fid in fallback_ids):
+                faces = fallback_ids
             else:
-                diag.append(f"axis={axis_idx} coord={coord:.4f} exp_area={exp_area:.2f} unmatched")
-        if len(fallback_ids) == 6 and len(set(fallback_ids)) == 6 and all(fid > 0 for fid in fallback_ids):
-            faces = fallback_ids
-        else:
-            raise RuntimeError(
-                f"未识别到六个独立的空气盒外表面，无法赋辐射边界 (faces={faces}, fallback={fallback_ids}, diag={diag})"
-            )
+                raise RuntimeError(
+                    f"未识别到六个独立的空气盒外表面，无法赋辐射边界 (faces={faces}, fallback={fallback_ids}, diag={diag})"
+                )
     if not app.assign_radiation_boundary_to_faces([int(face) for face in faces], name="Radiation"):
         raise RuntimeError("HFSS 辐射边界赋值失败")
     return air

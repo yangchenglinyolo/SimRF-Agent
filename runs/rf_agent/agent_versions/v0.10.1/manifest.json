@@ -1,0 +1,50 @@
+{
+  "schema": "rfdesignbench.agent_version.v1",
+  "version": "v0.10.1",
+  "timestamp": "2026-12-17T05:24:57.707677+00:00",
+  "title": "Modeling v0.10.1: non-adjacent PCell short guard, compile_topology schema discovery, and complex closed-loop verification",
+  "summary": "Hardened v0.10 modeling & DSH usability: (1) added unintended_pcell_short and pcell_clearance_violation topological guards in compiler_2d.compile_planar_graph + unified pass verdict in compile_topology_tool; (2) added compile_topology({'describe_schema': true}) self-discovery and full PCell/template error hints in general_rf_tools.py; (3) added literal resistance_ohm fallback in unified_planar_builder._assign_lumped_boundaries; (4) verified 4 complex HFSS 2026.1 models (1-to-4 Wilkinson, 2x2 Patch Array, X-band SIW BPF, Ka-band CNC-filleted WR34 Tee) and closed-loop full-wave passes for WR34 H-plane divider (R4: maxS11=-21.313 dB, S21=-3.045 dB, S31=-3.041 dB, imb=0.0049 dB) and Cohn-compensated N=3 X-band SIW BPF (R11: maxS11=-17.426 dB, S21@10GHz=-1.632 dB, SB_lo=-45.148 dB, SB_hi=-25.297 dB).",
+  "evidence": "pytest 11-suite regression: 83 passed, 10 subtests passed in 12.08s; node --test rf_agent/integrations/dsh/plugin.test.mjs: 6 passed, 0 failed; complex showcase dry-run passed 4/4; WR34 closed-loop R4 (runs/rf_agent/modeling_v010_closed_loop/wr34_hplane_tee_closed_loop/r4/wr34_tee_r4.aedt sha256:948700849ede, native.s6p sha256:505f16876a3d); SIW N=3 closed-loop R11 (runs/rf_agent/modeling_v010_closed_loop/siw_bpf_10g_closed_loop/siw_bpf_r11/siw_bpf_r11.aedt sha256:e1abde106414, native.s2p sha256:c7ec54edaa00, siw_bpf_r11.aedb 78 vias).",
+  "files": [
+    {
+      "path": "rf_agent/VERSION",
+      "sha256": "f4d439e0b523208a09d13862c16820cc3028fd94417310ce1d53a31d14d6a2c4",
+      "bytes": 7
+    },
+    {
+      "path": "rf_agent/modeling/compiler_2d.py",
+      "sha256": "048ef8398b1311c77ecfba7cdd5747df5edf0b6985c88c216453abb490f9d3e9",
+      "bytes": 28667
+    },
+    {
+      "path": "rf_agent/general_rf_tools.py",
+      "sha256": "da2a67a3c964b276aee6610e1b1ff85a61ddb8929332b9aaad169229325aae42",
+      "bytes": 86171
+    },
+    {
+      "path": "rf_agent/devices_v4/unified_planar_builder.py",
+      "sha256": "63c7407d9fab50d20a4ac4e87425c7f12bb6277c8f541ba85e89b15794b700b9",
+      "bytes": 63253
+    },
+    {
+      "path": "tests/test_modeling_refactor.py",
+      "sha256": "8cbfbe7ddc65cedb460ed1d6fd83dadabb8d5a6d6d7eabed3e0b29ea66e4f153",
+      "bytes": 12518
+    },
+    {
+      "path": "scripts/run_modeling_showcase_self_and_dsf.py",
+      "sha256": "c329d07cd4e977c1d82ba830c2c8cd1e1c0c34f30285080d9c035cb101f5e891",
+      "bytes": 24469
+    },
+    {
+      "path": "scripts/run_complex_modeling_showcase.py",
+      "sha256": "4acbeed07fdcabafa2d66312dd279ac09c7dfd405fdb57fa0c2715a76b0d759a",
+      "bytes": 39922
+    },
+    {
+      "path": "scripts/run_complex_closed_loop.py",
+      "sha256": "fe4aba8d3239140bcdf92fb65bfcbbc436f6ffd703bff1da221f19d767078a25",
+      "bytes": 48125
+    }
+  ]
+}

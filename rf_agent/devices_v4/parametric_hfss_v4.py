@@ -578,7 +578,8 @@ def _build_and_solve_v4_once(
     else:
         n_ports = int(meta["n_ports"])
 
-    ts_name = f"native.s{n_ports}p"
+    n_modal_init = int(meta.get("n_modal_terminals", n_ports))
+    ts_name = f"native.s{n_modal_init}p"
     work = (work_root / case_id).resolve()
     final = (archive_root / case_id).resolve()
 
@@ -706,6 +707,14 @@ def _build_and_solve_v4_once(
     rlc_records: list[dict[str, Any]] = []
     via_records: list[dict[str, Any]] = []
     outer_box: list[float] = []
+    wp_names: list[str] = []
+    wp_max_modes = 1
+    n_modal = n_ports
+    wp_audit_pre: Any = None
+    via_fence_audit: Any = None
+    wp_audit_summary: dict[str, Any] | None = None
+    wg_cavity_flag = False
+    wg_port_dims: dict[str, Any] = {}
 
     try:
         for row in var_rows:
@@ -721,8 +730,17 @@ def _build_and_solve_v4_once(
             via_records = build_info.get("vias", [])
             outer_box = list(build_info.get("airbox_extents_mm", []))
             vol_check = build_info.get("copper_volume_check", {"custom_3d": True, "passed": True})
-            mesh_boxes_spec = build_info.get("mesh_boxes", [])
+            mesh_boxes_spec = list(build_info.get("mesh_boxes", []))
             board_span = list(build_info.get("board_mm", []))
+            wp_names = list(build_info.get("wave_ports") or [])
+            wp_max_modes = int(build_info.get("max_wave_modes", 1))
+            n_modal = int(build_info.get("n_modal_terminals", n_ports))
+            wp_audit_pre = build_info.get("wave_port_audit_pre")
+            via_fence_audit = build_info.get("via_fence_audit")
+            wg_cavity_flag = bool(build_info.get("waveguide_cavity", False))
+            wg_port_dims = dict(build_info.get("waveguide_port_dims") or {})
+            if n_modal != n_ports:
+                ts_name = f"native.s{n_modal}p"
         else:
             assert base_layout is not None and sym is not None
             expected_area_mm2 = _analytical_copper_area(base_layout)
@@ -1031,6 +1049,8 @@ def _build_and_solve_v4_once(
             "ports": port_records,
             "resistors": rlc_records,
             "vias": via_records,
+            "via_fence_audit": via_fence_audit,
+            "wave_port_audit_pre": wp_audit_pre,
             "airbox_extents_mm": outer_box,
             "adaptive": {
                 "frequency_ghz": center_ghz,
@@ -1066,6 +1086,36 @@ def _build_and_solve_v4_once(
         if not all(summary.get(k) for k in ("solved", "setup_solved_flag", "sweep_solved")):
             raise RuntimeError(f"HFSS solve incomplete for {case_id}: {summary}")
 
+        if wp_names:
+            from rf_agent.devices_v4.unified_planar_builder import audit_waveport_modes, export_waveport_modes
+
+            wp_payload = export_waveport_modes(
+                app,
+                "Setup1 : Sweep1",
+                wp_names,
+                n_modes=wp_max_modes,
+                out_path=work / "waveport_modes.json",
+            )
+            if wg_cavity_flag and wg_port_dims:
+                from rf_agent.devices_v4.waveguide_3d_builder import identify_waveguide_modes
+
+                wp_audit_summary = identify_waveguide_modes(
+                    wp_payload,
+                    a_mm=wg_port_dims.get("a_mm"),
+                    b_mm=wg_port_dims.get("b_mm"),
+                    radius_mm=wg_port_dims.get("radius_mm"),
+                    er=float(wg_port_dims.get("er", 1.0)),
+                    band_ghz=(start_ghz, stop_ghz),
+                )
+            else:
+                wp_env = str((wp_audit_pre[0] or {}).get("mode_env", "stripline")) if wp_audit_pre else "stripline"
+                wp_audit_summary = audit_waveport_modes(
+                    wp_payload,
+                    band_ghz=(start_ghz, stop_ghz),
+                    port_type=wp_env,
+                )
+            hf.write_json(work / "waveport_mode_audit.json", wp_audit_summary)
+
         if rad_sweep_name:
             rad_ok = app.analyze_setup(rad_sweep_name, blocking=True, use_auto_settings=False, cores=4, tasks=1)
             if not rad_ok:
@@ -1091,17 +1141,26 @@ def _build_and_solve_v4_once(
             pass
 
     conv = _verify_convergence_limit(work / "convergence.prop", max_delta_s)
-    ts = parse_touchstone(work / ts_name, n_ports=n_ports)
-    expected_ports = [f"P{i}" for i in range(1, n_ports + 1)]
-    if ts["port_names"] != expected_ports:
-        raise ValueError(f"Touchstone port map {ts['port_names']} != {expected_ports}")
-    phys = check_physical_validity(ts, reciprocal=(n_ports >= 2))
+    ts = parse_touchstone(work / ts_name, n_ports=n_modal)
+    if n_modal == n_ports:
+        expected_ports = [f"P{i}" for i in range(1, n_ports + 1)]
+        if ts["port_names"] != expected_ports:
+            raise ValueError(f"Touchstone port map {ts['port_names']} != {expected_ports}")
+    else:
+        if len(ts["port_names"]) != n_modal or not all(
+            any(str(pn).startswith(f"{base}:") or str(pn) == base for base in port_records)
+            for pn in ts["port_names"]
+        ):
+            raise ValueError(f"Multi-mode Touchstone port map {ts['port_names']} incompatible with {list(port_records)}")
+    phys = check_physical_validity(ts, reciprocal=(n_modal >= 2))
     if not phys["valid"]:
         raise RuntimeError(f"Physical validity failed for {case_id}: {phys}")
 
     if final.exists():
         shutil.rmtree(hf.long_path(final))
     extra = ["preflight.json", "spec.json", "geometry_ir.json"]
+    if wp_audit_summary is not None:
+        extra.extend(["waveport_modes.json", "waveport_mode_audit.json"])
     if ff_summary is not None:
         extra.extend([ff_summary["csv_path"], "far_field_summary.json"])
         if ff_summary.get("cp_freq_csv"):
@@ -1125,6 +1184,8 @@ def _build_and_solve_v4_once(
         "preflight": preflight,
         "convergence": conv,
         "physical_validity": phys,
+        "waveport_mode_audit": wp_audit_summary,
+        "via_fence_audit": via_fence_audit,
         "far_field": ff_summary,
         "solver": "HFSS 2026.1 DrivenModal",
         "pyaedt_version": pyaedt_version,
