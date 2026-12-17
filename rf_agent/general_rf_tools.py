@@ -2174,12 +2174,6 @@ def _resolve_compile_out_dir(args: dict[str, Any], key_obj: Any, prefix: str = "
 def compile_topology_tool(args: dict[str, Any]) -> dict[str, Any]:
     """Compile a declarative 2D/2.5D PlanarGraphIR or 3D Solid3DIR (or template) with preflight & B-Rep audit."""
     from rf_agent.modeling.compiler_2d import compile_planar_graph
-    from rf_agent.modeling.compiler_3d import (
-        build_waveguide_iris_filter_ir,
-        build_wr34_hplane_tee_ir,
-        compile_solid_3d,
-    )
-    from rf_agent.modeling.ir import Solid3DIR
     from rf_agent.modeling.pcells import (
         build_branchline_graph,
         build_coupled_line_bpf_graph,
@@ -2199,6 +2193,13 @@ def compile_topology_tool(args: dict[str, Any]) -> dict[str, Any]:
     tmpl = str(args.get("template", "")).lower().strip()
     is_solid_3d = tmpl in ("wr34_hplane_tee", "waveguide_iris_filter") or ("ops" in args and "components" not in args)
     if is_solid_3d:
+        from rf_agent.modeling.compiler_3d import (
+            build_waveguide_iris_filter_ir,
+            build_wr34_hplane_tee_ir,
+            compile_solid_3d,
+        )
+        from rf_agent.modeling.ir import Solid3DIR
+
         if tmpl == "wr34_hplane_tee":
             ir3d = build_wr34_hplane_tee_ir(
                 d_sep_mm=float(args["d_sep_mm"]),

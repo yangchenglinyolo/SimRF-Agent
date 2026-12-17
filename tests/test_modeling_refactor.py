@@ -1,6 +1,7 @@
 """Unit tests for rf_agent/modeling/ (Phase 1 PCells & 2D IR, Phase 2 PyEDB backend, Phase 3 OCCT/STEP 3D)."""
 from __future__ import annotations
 
+import importlib.util
 import math
 from pathlib import Path
 
@@ -147,6 +148,7 @@ def test_single_source_of_truth_parity_and_design_assist_compile_topology(tmp_pa
     assert "PlanarGraphIR" in str(exc_info.value)
 
 
+@pytest.mark.skipif(importlib.util.find_spec("pyedb") is None, reason="pyedb optional (Ansys EDB only)")
 def test_phase2_pyedb_headless_stripline_export(tmp_path):
     from tests.test_p2_multilayer_siw_builder import _stripline_layout
 
@@ -161,6 +163,7 @@ def test_phase2_pyedb_headless_stripline_export(tmp_path):
     assert res["polygons_created"] >= 3
 
 
+@pytest.mark.skipif(importlib.util.find_spec("build123d") is None, reason="build123d optional")
 def test_phase3_build123d_wr34_filleted_and_horn_loft_step(tmp_path):
     # 1a. WR34 box-iris cavity + cylinder screw with CNC-milled 0.2 mm iris corner fillets
     iris_wg_spec = {

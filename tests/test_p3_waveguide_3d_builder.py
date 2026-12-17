@@ -185,38 +185,41 @@ def test_wr34_case_d_adapter_and_diagnosis():
     assert len(info["obstacles"]) == 6
     assert info["ports"][0]["modes"] == 2
 
-    cd_spec = json.loads(Path("runs/rf_agent/blind_cases/case_d/spec.json").read_text(encoding="utf-8"))
-    ts = parse_touchstone("runs/rf_agent/blind_cases/case_d/native.s2p", n_ports=2)
-    diag = diagnose_and_propose_wr34_tuning(ts, cd_spec["params"])
-    assert diag["status"] == "CANDIDATE"
-    assert diag["circuit_level_prediction_unverified_by_hfss"] is True
-    assert "未经 HFSS 验证" in diag["disclaimer"]
-    assert diag["observed_eval"]["all_passed"] is False
-    assert diag["proposed_params"]["lc1_mm"] < cd_spec["params"]["lc1_mm"] - 0.1
-    assert diag["proposed_params"]["off_01_mm"] > cd_spec["params"]["off_01_mm"]
-
-    # Round-2 secant check: if an intermediate screw creates in-band TZs, secant moves screws out of deadzone without kicking lc
-    r1_s4p = Path("runs/rf_agent/p3_waveguide_verify/p3_case_d_r1/native.s4p")
-    if r1_s4p.exists():
-        r1_sum = json.loads(Path("runs/rf_agent/p3_waveguide_verify/p3_case_d_r1/p3_cased_summary.json").read_text(encoding="utf-8"))
-        ts1 = parse_touchstone(r1_s4p, n_ports=4)
-        diag2 = diagnose_and_propose_wr34_tuning(
-            ts1,
-            r1_sum["params"],
-            mode1_indices=(0, 2),
-            prev_ts=ts,
-            prev_params=cd_spec["params"],
-            prev_mode1_indices=(0, 1),
-        )
-        assert diag2["observed_eval"]["inband_tzs_ghz"]
-        assert abs(diag2["proposed_params"]["lc1_mm"] - r1_sum["params"]["lc1_mm"]) < 1e-6
-        assert diag2["proposed_params"]["h_12_mm"] > r1_sum["params"]["h_12_mm"] + 0.04
-        assert diag2["proposed_params"]["h_45_mm"] < r1_sum["params"]["h_45_mm"] - 0.05
-        assert diag2["proposed_params"]["off_01_mm"] == r1_sum["params"]["off_01_mm"]
-
-    # Round-3 Marcuvitz end-cavity phase compensation + crowded-TZ secant check
+    # Marcuvitz end-cavity phase compensation check
     dlc_est = _marcuvitz_end_cavity_dlc_mm(8.636, 0.985, 1.37, 1.45, 25.0)
     assert -0.045 < dlc_est < -0.038
+
+    cd_spec_path = Path("runs/rf_agent/blind_cases/case_d/spec.json")
+    cd_s2p_path = Path("runs/rf_agent/blind_cases/case_d/native.s2p")
+    if cd_spec_path.exists() and cd_s2p_path.exists():
+        cd_spec = json.loads(cd_spec_path.read_text(encoding="utf-8"))
+        ts = parse_touchstone(cd_s2p_path, n_ports=2)
+        diag = diagnose_and_propose_wr34_tuning(ts, cd_spec["params"])
+        assert diag["status"] == "CANDIDATE"
+        assert diag["circuit_level_prediction_unverified_by_hfss"] is True
+        assert "未经 HFSS 验证" in diag["disclaimer"]
+        assert diag["observed_eval"]["all_passed"] is False
+        assert diag["proposed_params"]["lc1_mm"] < cd_spec["params"]["lc1_mm"] - 0.1
+        assert diag["proposed_params"]["off_01_mm"] > cd_spec["params"]["off_01_mm"]
+
+        # Round-2 secant check: if an intermediate screw creates in-band TZs, secant moves screws out of deadzone without kicking lc
+        r1_s4p = Path("runs/rf_agent/p3_waveguide_verify/p3_case_d_r1/native.s4p")
+        if r1_s4p.exists():
+            r1_sum = json.loads(Path("runs/rf_agent/p3_waveguide_verify/p3_case_d_r1/p3_cased_summary.json").read_text(encoding="utf-8"))
+            ts1 = parse_touchstone(r1_s4p, n_ports=4)
+            diag2 = diagnose_and_propose_wr34_tuning(
+                ts1,
+                r1_sum["params"],
+                mode1_indices=(0, 2),
+                prev_ts=ts,
+                prev_params=cd_spec["params"],
+                prev_mode1_indices=(0, 1),
+            )
+            assert diag2["observed_eval"]["inband_tzs_ghz"]
+            assert abs(diag2["proposed_params"]["lc1_mm"] - r1_sum["params"]["lc1_mm"]) < 1e-6
+            assert diag2["proposed_params"]["h_12_mm"] > r1_sum["params"]["h_12_mm"] + 0.04
+            assert diag2["proposed_params"]["h_45_mm"] < r1_sum["params"]["h_45_mm"] - 0.05
+            assert diag2["proposed_params"]["off_01_mm"] == r1_sum["params"]["off_01_mm"]
 
     r2_s4p = Path("runs/rf_agent/p3_waveguide_verify/p3_case_d_r2/native.s4p")
     if r1_s4p.exists() and r2_s4p.exists():
