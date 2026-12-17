@@ -1,0 +1,615 @@
+{
+  "m1_siw_bpf_10g": {
+    "passed": true,
+    "rounds_used": 2,
+    "rounds": [
+      {
+        "round": 1,
+        "params": {
+          "L_cav_mm": 9.2,
+          "L_mid_mm": 10.0,
+          "y_io_mm": 3.2,
+          "y_mid_mm": 1.9,
+          "w_taper_end_mm": 4.6,
+          "siw_width_mm": 13.2
+        },
+        "aedt": "D:\\Users\\admin\\Desktop\\\u76f8\u63a7\u9635\u7cfb\u7edf\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\verify_v0120_phase_a\\m1_siw_bpf_10g\\m1_r1\\m1_r1.aedt",
+        "touchstone": "D:\\Users\\admin\\Desktop\\\u76f8\u63a7\u9635\u7cfb\u7edf\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\verify_v0120_phase_a\\m1_siw_bpf_10g\\m1_r1\\native.s2p",
+        "eval": {
+          "passed": false,
+          "gates": {
+            "max_s11_pb_le_neg14": false,
+            "min_s21_pb_ge_neg2p5": true,
+            "max_s21_lo_le_neg20": true,
+            "max_s21_hi_le_neg20": true
+          },
+          "margins": {
+            "s11_pb": -3.348,
+            "s21_pb": 0.164,
+            "sb_lo": 21.386,
+            "sb_hi": 4.231
+          },
+          "worst_margin": -3.348,
+          "metrics": {
+            "passband_ghz": [
+              9.8,
+              10.2
+            ],
+            "max_s11_pb_db": -10.652,
+            "min_s21_pb_db": -2.336,
+            "s21_10ghz_db": -1.793,
+            "max_s21_lo_7p0_8p8_db": -41.386,
+            "max_s21_hi_11p2_13p0_db": -24.231
+          },
+          "trace_samples": [
+            {
+              "f_ghz": 7.0,
+              "S11": -0.31,
+              "S21": -44.09
+            },
+            {
+              "f_ghz": 8.8,
+              "S11": -0.45,
+              "S21": -41.39
+            },
+            {
+              "f_ghz": 9.5,
+              "S11": -1.4,
+              "S21": -12.3
+            },
+            {
+              "f_ghz": 9.8,
+              "S11": -22.22,
+              "S21": -1.84
+            },
+            {
+              "f_ghz": 10.0,
+              "S11": -14.2,
+              "S21": -1.79
+            },
+            {
+              "f_ghz": 10.2,
+              "S11": -10.65,
+              "S21": -2.34
+            },
+            {
+              "f_ghz": 10.6,
+              "S11": -1.28,
+              "S21": -11.88
+            },
+            {
+              "f_ghz": 11.2,
+              "S11": -0.52,
+              "S21": -24.23
+            },
+            {
+              "f_ghz": 13.0,
+              "S11": -0.6,
+              "S21": -32.75
+            }
+          ]
+        },
+        "diag": {
+          "status": "HFSS_DIAGNOSTIC",
+          "topology_kind": "siw_bpf",
+          "hfss_measured": {
+            "passband_peak_s21_db": -1.778,
+            "passband_peak_ghz": 9.9,
+            "measured_3db_center_ghz": 10.0044,
+            "measured_3db_band_ghz": [
+              9.6558,
+              10.353
+            ],
+            "measured_3db_bw_ghz": 0.6973,
+            "passband_max_s11_db": -10.652,
+            "passband_min_s21_db": -2.336,
+            "stopband_lo_max_s21_db": -41.386,
+            "stopband_hi_max_s21_db": -24.231
+          },
+          "extrapolated_candidate": {
+            "status": "CANDIDATE",
+            "verification_status": "circuit-level / analytical prediction, unverified by HFSS",
+            "disclaimer": "circuit-level / analytical prediction, unverified by HFSS",
+            "dispersion_slope_ghz_per_mm": -0.5853,
+            "slope_source": "analytic_dispersion",
+            "coupling_matrix_extracted": {
+              "f_outer_ghz": 10.0521,
+              "f_mid_ghz": 9.9647,
+              "k12": 0.05037,
+              "Qe": 13.92,
+              "Qu": 167.6,
+              "fit_rmse_db": 0.764,
+              "k12_target": 0.046,
+              "Qe_target": 15.67
+            },
+            "action_summary": [
+              "CM f_outer=10.052 vs 10.000 GHz -> step L_cav 9.2->9.3 mm",
+              "CM f_mid=9.965 vs 10.000 GHz -> step L_mid 10.0->9.9 mm"
+            ],
+            "recommended_next_params": {
+              "L_cav_mm": 9.3,
+              "L_mid_mm": 9.9,
+              "y_io_mm": 3.2,
+              "y_mid_mm": 1.9,
+              "w_taper_end_mm": 4.6
+            },
+            "next_compile_topology_payload": {
+              "template": "siw_bpf",
+              "L_cav_mm": 9.3,
+              "L_mid_mm": 9.9,
+              "y_io_mm": 3.2,
+              "y_mid_mm": 1.9,
+              "w_taper_end_mm": 4.6,
+              "n_cavities": 3,
+              "siw_width_mm": 13.2,
+              "w50_mm": 1.6,
+              "feed_l_mm": 4.0,
+              "taper_l_mm": 4.0,
+              "wall_pitch_mm": 0.95,
+              "wall_drill_mm": 0.5,
+              "iris_drill_mm": 0.6,
+              "siw_max_freq_ghz": 12.0,
+              "substrate": {
+                "name": "RO4350B",
+                "er": 3.66,
+                "tand": 0.0037,
+                "height_mm": 0.762,
+                "copper_thickness_mm": 0.035
+              }
+            }
+          },
+          "artifact": "native.s2p",
+          "action": "diagnose"
+        }
+      },
+      {
+        "round": 2,
+        "params": {
+          "L_cav_mm": 9.3,
+          "L_mid_mm": 9.9,
+          "y_io_mm": 3.2,
+          "y_mid_mm": 1.9,
+          "w_taper_end_mm": 4.6,
+          "siw_width_mm": 13.2
+        },
+        "aedt": "D:\\Users\\admin\\Desktop\\\u76f8\u63a7\u9635\u7cfb\u7edf\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\verify_v0120_phase_a\\m1_siw_bpf_10g\\m1_r2\\m1_r2.aedt",
+        "touchstone": "D:\\Users\\admin\\Desktop\\\u76f8\u63a7\u9635\u7cfb\u7edf\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\verify_v0120_phase_a\\m1_siw_bpf_10g\\m1_r2\\native.s2p",
+        "eval": {
+          "passed": true,
+          "gates": {
+            "max_s11_pb_le_neg14": true,
+            "min_s21_pb_ge_neg2p5": true,
+            "max_s21_lo_le_neg20": true,
+            "max_s21_hi_le_neg20": true
+          },
+          "margins": {
+            "s11_pb": 2.21,
+            "s21_pb": 0.482,
+            "sb_lo": 21.219,
+            "sb_hi": 4.552
+          },
+          "worst_margin": 0.482,
+          "metrics": {
+            "passband_ghz": [
+              9.8,
+              10.2
+            ],
+            "max_s11_pb_db": -16.21,
+            "min_s21_pb_db": -2.018,
+            "s21_10ghz_db": -1.583,
+            "max_s21_lo_7p0_8p8_db": -41.219,
+            "max_s21_hi_11p2_13p0_db": -24.552
+          },
+          "trace_samples": [
+            {
+              "f_ghz": 7.0,
+              "S11": -0.31,
+              "S21": -44.06
+            },
+            {
+              "f_ghz": 8.8,
+              "S11": -0.46,
+              "S21": -41.22
+            },
+            {
+              "f_ghz": 9.5,
+              "S11": -1.44,
+              "S21": -12.32
+            },
+            {
+              "f_ghz": 9.8,
+              "S11": -16.21,
+              "S21": -2.02
+            },
+            {
+              "f_ghz": 10.0,
+              "S11": -29.26,
+              "S21": -1.58
+            },
+            {
+              "f_ghz": 10.2,
+              "S11": -17.17,
+              "S21": -1.89
+            },
+            {
+              "f_ghz": 10.6,
+              "S11": -1.22,
+              "S21": -12.03
+            },
+            {
+              "f_ghz": 11.2,
+              "S11": -0.51,
+              "S21": -24.55
+            },
+            {
+              "f_ghz": 13.0,
+              "S11": -0.62,
+              "S21": -32.84
+            }
+          ]
+        },
+        "diag": {
+          "status": "HFSS_DIAGNOSTIC",
+          "topology_kind": "siw_bpf",
+          "hfss_measured": {
+            "passband_peak_s21_db": -1.583,
+            "passband_peak_ghz": 10.0,
+            "measured_3db_center_ghz": 10.0185,
+            "measured_3db_band_ghz": [
+              9.6733,
+              10.3638
+            ],
+            "measured_3db_bw_ghz": 0.6905,
+            "passband_max_s11_db": -16.21,
+            "passband_min_s21_db": -2.018,
+            "stopband_lo_max_s21_db": -41.219,
+            "stopband_hi_max_s21_db": -24.552
+          },
+          "extrapolated_candidate": {
+            "status": "CANDIDATE",
+            "verification_status": "circuit-level / analytical prediction, unverified by HFSS",
+            "disclaimer": "circuit-level / analytical prediction, unverified by HFSS",
+            "dispersion_slope_ghz_per_mm": -0.5812,
+            "slope_source": "analytic_dispersion",
+            "coupling_matrix_extracted": {
+              "f_outer_ghz": 10.0167,
+              "f_mid_ghz": 10.0061,
+              "k12": 0.04777,
+              "Qe": 15.88,
+              "Qu": 180.7,
+              "fit_rmse_db": 1.36,
+              "k12_target": 0.046,
+              "Qe_target": 15.67
+            },
+            "action_summary": [
+              "Frequency and coupling near target band; make single 0.1 mm trim on y_io/L_cav if residual gate remains tight."
+            ],
+            "recommended_next_params": {
+              "L_cav_mm": 9.3,
+              "L_mid_mm": 9.9,
+              "y_io_mm": 3.2,
+              "y_mid_mm": 1.9,
+              "w_taper_end_mm": 4.6
+            },
+            "next_compile_topology_payload": {
+              "template": "siw_bpf",
+              "L_cav_mm": 9.3,
+              "L_mid_mm": 9.9,
+              "y_io_mm": 3.2,
+              "y_mid_mm": 1.9,
+              "w_taper_end_mm": 4.6,
+              "n_cavities": 3,
+              "siw_width_mm": 13.2,
+              "w50_mm": 1.6,
+              "feed_l_mm": 4.0,
+              "taper_l_mm": 4.0,
+              "wall_pitch_mm": 0.95,
+              "wall_drill_mm": 0.5,
+              "iris_drill_mm": 0.6,
+              "siw_max_freq_ghz": 12.0,
+              "substrate": {
+                "name": "RO4350B",
+                "er": 3.66,
+                "tand": 0.0037,
+                "height_mm": 0.762,
+                "copper_thickness_mm": 0.035
+              }
+            }
+          },
+          "artifact": "native.s2p",
+          "action": "diagnose"
+        },
+        "audit3d_checks_passed": true,
+        "multiview_grid_png": "D:\\Users\\admin\\Desktop\\\u76f8\u63a7\u9635\u7cfb\u7edf\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\verify_v0120_phase_a\\m1_siw_bpf_10g\\m1_r2\\audit3d\\multiview_grid.png"
+      }
+    ]
+  },
+  "m2_wr34_tee_25g": {
+    "passed": true,
+    "rounds_used": 2,
+    "rounds": [
+      {
+        "round": 1,
+        "params": {
+          "d_sep_mm": 5.0,
+          "x_iris_mm": 9.8,
+          "p_iris_mm": 1.2,
+          "w_sep_mm": 1.2,
+          "t_iris_mm": 1.2,
+          "fillet_mm": 0.35
+        },
+        "aedt": "D:\\Users\\admin\\Desktop\\\u76f8\u63a7\u9635\u7cfb\u7edf\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\verify_v0120_phase_a\\m2_wr34_tee_25g\\m2_r1\\m2_r1.aedt",
+        "touchstone": "D:\\Users\\admin\\Desktop\\\u76f8\u63a7\u9635\u7cfb\u7edf\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\verify_v0120_phase_a\\m2_wr34_tee_25g\\m2_r1\\native.s6p",
+        "waveport_mode_audit_passed": true,
+        "volume_rel_err": 0.0,
+        "eval": {
+          "passed": false,
+          "gates": {
+            "max_s11_le_neg20": false,
+            "min_s21_ge_neg3p15": false,
+            "min_s31_ge_neg3p15": false,
+            "max_imb_le_0p05": true
+          },
+          "margins": {
+            "s11": -12.992,
+            "s21": -0.821,
+            "s31": -0.829,
+            "imb": 0.041
+          },
+          "worst_margin": -12.992,
+          "metrics": {
+            "band_ghz": [
+              24.5,
+              25.5
+            ],
+            "max_s11_db": -7.008,
+            "s11_25ghz_db": -7.726,
+            "min_s21_db": -3.971,
+            "min_s31_db": -3.979,
+            "max_imbalance_db": 0.009,
+            "f_notch_ghz": 22.4,
+            "s11_notch_db": -14.802
+          },
+          "trace_samples": [
+            {
+              "f_ghz": 22.0,
+              "S11": -13.78,
+              "S21": -3.19,
+              "S31": -3.2
+            },
+            {
+              "f_ghz": 24.0,
+              "S11": -9.89,
+              "S21": -3.48,
+              "S31": -3.48
+            },
+            {
+              "f_ghz": 24.5,
+              "S11": -8.66,
+              "S21": -3.64,
+              "S31": -3.65
+            },
+            {
+              "f_ghz": 25.0,
+              "S11": -7.73,
+              "S21": -3.81,
+              "S31": -3.82
+            },
+            {
+              "f_ghz": 25.5,
+              "S11": -7.01,
+              "S21": -3.97,
+              "S31": -3.98
+            },
+            {
+              "f_ghz": 26.5,
+              "S11": -6.02,
+              "S21": -4.26,
+              "S31": -4.26
+            },
+            {
+              "f_ghz": 28.0,
+              "S11": -5.24,
+              "S21": -4.55,
+              "S31": -4.56
+            }
+          ]
+        },
+        "diag": {
+          "status": "HFSS_DIAGNOSTIC",
+          "topology_kind": "wr34_hplane_tee",
+          "hfss_measured": {
+            "band_ghz": [
+              24.5,
+              25.5
+            ],
+            "max_s11_db": -7.008,
+            "s11_f0_db": -7.726,
+            "s11_f0_complex": [
+              0.16628,
+              0.37572
+            ],
+            "f_notch_ghz": 22.4,
+            "s11_notch_db": -14.802,
+            "min_s21_db": -3.971,
+            "min_s31_db": -3.979,
+            "max_imbalance_db": 0.009
+          },
+          "extrapolated_candidate": {
+            "status": "CANDIDATE",
+            "verification_status": "circuit-level / analytical prediction, unverified by HFSS",
+            "disclaimer": "circuit-level / analytical prediction, unverified by HFSS",
+            "thick_iris_model": "marcuvitz_waveguide_section_abcd",
+            "lambda_g_f0_mm": 16.662,
+            "bare_junction_gamma_mag": 0.3181,
+            "predicted_minimax_s11_db": -22.884,
+            "action_summary": [
+              "Hold septum d_sep=5.0 mm (|Gamma_junc|=0.318); broadband minimax predicts -22.9 dB at x_iris=11.4, p_iris=1.1 mm",
+              "Thick-iris ABCD target: d_sep=5.0 mm, x_iris=11.4 mm, p_iris=1.1 mm"
+            ],
+            "recommended_next_params": {
+              "d_sep_mm": 5.0,
+              "x_iris_mm": 11.4,
+              "p_iris_mm": 1.1
+            },
+            "next_compile_topology_payload": {
+              "template": "wr34_hplane_tee",
+              "d_sep_mm": 5.0,
+              "x_iris_mm": 11.4,
+              "p_iris_mm": 1.1,
+              "w_sep_mm": 1.2,
+              "t_iris_mm": 1.2,
+              "fillet_mm": 0.35,
+              "a_mm": 8.636,
+              "b_mm": 4.318
+            }
+          },
+          "artifact": "native.s6p",
+          "action": "diagnose"
+        }
+      },
+      {
+        "round": 2,
+        "params": {
+          "d_sep_mm": 5.0,
+          "x_iris_mm": 11.4,
+          "p_iris_mm": 1.1,
+          "w_sep_mm": 1.2,
+          "t_iris_mm": 1.2,
+          "fillet_mm": 0.35
+        },
+        "aedt": "D:\\Users\\admin\\Desktop\\\u76f8\u63a7\u9635\u7cfb\u7edf\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\verify_v0120_phase_a\\m2_wr34_tee_25g\\m2_r2\\m2_r2.aedt",
+        "touchstone": "D:\\Users\\admin\\Desktop\\\u76f8\u63a7\u9635\u7cfb\u7edf\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\verify_v0120_phase_a\\m2_wr34_tee_25g\\m2_r2\\native.s6p",
+        "waveport_mode_audit_passed": true,
+        "volume_rel_err": 0.0,
+        "eval": {
+          "passed": true,
+          "gates": {
+            "max_s11_le_neg20": true,
+            "min_s21_ge_neg3p15": true,
+            "min_s31_ge_neg3p15": true,
+            "max_imb_le_0p05": true
+          },
+          "margins": {
+            "s11": 1.473,
+            "s21": 0.099,
+            "s31": 0.119,
+            "imb": 0.0298
+          },
+          "worst_margin": 0.03,
+          "metrics": {
+            "band_ghz": [
+              24.5,
+              25.5
+            ],
+            "max_s11_db": -21.473,
+            "s11_25ghz_db": -30.513,
+            "min_s21_db": -3.051,
+            "min_s31_db": -3.031,
+            "max_imbalance_db": 0.0202,
+            "f_notch_ghz": 24.8,
+            "s11_notch_db": -36.272
+          },
+          "trace_samples": [
+            {
+              "f_ghz": 22.0,
+              "S11": -8.04,
+              "S21": -3.76,
+              "S31": -3.74
+            },
+            {
+              "f_ghz": 24.0,
+              "S11": -19.74,
+              "S21": -3.07,
+              "S31": -3.05
+            },
+            {
+              "f_ghz": 24.5,
+              "S11": -28.13,
+              "S21": -3.03,
+              "S31": -3.01
+            },
+            {
+              "f_ghz": 25.0,
+              "S11": -30.51,
+              "S21": -3.02,
+              "S31": -3.0
+            },
+            {
+              "f_ghz": 25.5,
+              "S11": -21.47,
+              "S21": -3.05,
+              "S31": -3.03
+            },
+            {
+              "f_ghz": 26.5,
+              "S11": -14.62,
+              "S21": -3.17,
+              "S31": -3.15
+            },
+            {
+              "f_ghz": 28.0,
+              "S11": -10.19,
+              "S21": -3.46,
+              "S31": -3.43
+            }
+          ]
+        },
+        "diag": {
+          "status": "HFSS_DIAGNOSTIC",
+          "topology_kind": "wr34_hplane_tee",
+          "hfss_measured": {
+            "band_ghz": [
+              24.5,
+              25.5
+            ],
+            "max_s11_db": -21.473,
+            "s11_f0_db": -30.513,
+            "s11_f0_complex": [
+              0.00134,
+              0.02978
+            ],
+            "f_notch_ghz": 24.8,
+            "s11_notch_db": -36.272,
+            "min_s21_db": -3.051,
+            "min_s31_db": -3.031,
+            "max_imbalance_db": 0.0202
+          },
+          "extrapolated_candidate": {
+            "status": "CANDIDATE",
+            "verification_status": "circuit-level / analytical prediction, unverified by HFSS",
+            "disclaimer": "circuit-level / analytical prediction, unverified by HFSS",
+            "thick_iris_model": "marcuvitz_waveguide_section_abcd",
+            "lambda_g_f0_mm": 16.662,
+            "bare_junction_gamma_mag": 0.3431,
+            "predicted_minimax_s11_db": -21.473,
+            "action_summary": [
+              "Thick-iris broadband minimax (-21.5 dB > -21.5 dB; |Gamma_junc|=0.343) -> step d_sep 5.0->4.6 mm",
+              "Thick-iris ABCD target: d_sep=4.6 mm, x_iris=11.4 mm, p_iris=1.1 mm"
+            ],
+            "recommended_next_params": {
+              "d_sep_mm": 4.6,
+              "x_iris_mm": 11.4,
+              "p_iris_mm": 1.1
+            },
+            "next_compile_topology_payload": {
+              "template": "wr34_hplane_tee",
+              "d_sep_mm": 4.6,
+              "x_iris_mm": 11.4,
+              "p_iris_mm": 1.1,
+              "w_sep_mm": 1.2,
+              "t_iris_mm": 1.2,
+              "fillet_mm": 0.35,
+              "a_mm": 8.636,
+              "b_mm": 4.318
+            }
+          },
+          "artifact": "native.s6p",
+          "action": "diagnose"
+        },
+        "audit3d_checks_passed": true,
+        "multiview_grid_png": "D:\\Users\\admin\\Desktop\\\u76f8\u63a7\u9635\u7cfb\u7edf\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\verify_v0120_phase_a\\m2_wr34_tee_25g\\m2_r2\\audit3d\\multiview_grid.png"
+      }
+    ]
+  }
+}

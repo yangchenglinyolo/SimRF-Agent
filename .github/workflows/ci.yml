@@ -32,7 +32,7 @@ jobs:
       - name: Run core solver-free pytest suite
         shell: pwsh
         run: |
-          python -m pytest tests/test_general_rf_tools.py tests/test_unified_planar_builder.py tests/test_p0_optional.py tests/test_agent_version_and_staged_audit.py tests/test_evidence_reliability.py tests/test_rf_capabilities.py tests/test_rf_mcp.py tests/test_rf_cli.py tests/test_rf_jobs.py tests/test_rf_synthesis.py tests/test_staged_build.py tests/test_metrics.py tests/test_v050_agent_ergonomics.py tests/test_audit_regressions.py tests/test_rf_open_dialogue.py tests/test_field_diagnostics.py tests/test_rag_portable.py -q
+          python -m pytest tests/test_general_rf_tools.py tests/test_unified_planar_builder.py tests/test_p0_optional.py tests/test_agent_version_and_staged_audit.py tests/test_evidence_reliability.py tests/test_rf_capabilities.py tests/test_rf_mcp.py tests/test_rf_cli.py tests/test_rf_jobs.py tests/test_rf_synthesis.py tests/test_staged_build.py tests/test_metrics.py tests/test_v050_agent_ergonomics.py tests/test_audit_regressions.py tests/test_rf_open_dialogue.py tests/test_field_diagnostics.py tests/test_rag_portable.py tests/test_waveguide_siw_physics.py tests/test_modeling_refactor.py tests/test_p3_waveguide_3d_builder.py tests/test_v0121_sma_fab_deembed.py tests/test_v0122_templates_f0_autosynth.py -q
 
       - name: Run DSH plugin tests
         shell: pwsh

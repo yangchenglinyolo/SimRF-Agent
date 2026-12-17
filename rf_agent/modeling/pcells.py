@@ -5,7 +5,7 @@ import math
 from typing import Any, Callable
 
 from shapely.affinity import rotate, translate
-from shapely.geometry import Polygon, box
+from shapely.geometry import Point, Polygon, box
 from shapely.ops import unary_union
 
 from .ir import (
@@ -19,6 +19,48 @@ from .ir import (
     SubstrateSpecIR,
     snap_grid,
 )
+
+
+_C_MM_GHZ = 299.792458
+
+
+def _ms_line_dims(
+    z0_ohm: float,
+    freq_ghz: float,
+    sub: SubstrateSpecIR,
+    grid_mm: float = 0.1,
+) -> tuple[float, float, float]:
+    """Closed-form Hammerstad-Jensen microstrip width (mm), guided wavelength (mm), and eps_eff."""
+    er = max(1.0, float(sub.er))
+    h = max(0.05, float(sub.height_mm))
+    t_cu = max(0.0, float(sub.copper_thickness_mm))
+    z0 = max(10.0, float(z0_ohm))
+    f0 = max(0.1, float(freq_ghz))
+
+    a_val = (z0 / 60.0) * math.sqrt((er + 1.0) / 2.0) + ((er - 1.0) / (er + 1.0)) * (0.23 + 0.11 / er)
+    b_val = (376.73 * math.pi) / (2.0 * z0 * math.sqrt(er))
+    if a_val > 1.52:
+        wh = 8.0 * math.exp(a_val) / max(math.exp(2.0 * a_val) - 2.0, 1e-6)
+    else:
+        wh = (2.0 / math.pi) * (
+            b_val
+            - 1.0
+            - math.log(max(2.0 * b_val - 1.0, 1.001))
+            + ((er - 1.0) / (2.0 * er)) * (math.log(max(b_val - 1.0, 1.001)) + 0.39 - 0.61 / er)
+        )
+    w = max(0.2, snap_grid(wh * h - 0.5 * t_cu, grid_mm))
+    u = max(w / h, 0.05)
+    a_u = 1.0 + (1.0 / 49.0) * math.log((u**4 + (u / 52.0) ** 2) / (u**4 + 0.432)) + (1.0 / 18.7) * math.log(1.0 + (u / 18.1) ** 3)
+    b_er = 0.564 * ((er - 0.9) / max(er + 3.0, 1.0)) ** 0.053
+    er_eff = (er + 1.0) / 2.0 + ((er - 1.0) / 2.0) * (1.0 + 10.0 / u) ** (-a_u * b_er)
+    lg = _C_MM_GHZ / (f0 * math.sqrt(max(er_eff, 1.0)))
+    return w, round(lg, 4), round(er_eff, 4)
+
+
+def _ms_open_end_dl(w_mm: float, sub: SubstrateSpecIR, er_eff: float) -> float:
+    h = max(0.05, float(sub.height_mm))
+    u = max(float(w_mm) / h, 0.05)
+    return 0.412 * h * ((er_eff + 0.3) / max(er_eff - 0.258, 0.1)) * ((u + 0.264) / (u + 0.8))
 
 
 def _poly_union_list(geoms: list[Polygon]) -> list[Polygon]:
@@ -277,6 +319,69 @@ def pcell_pad(
     return pcell_straight(length_mm, width_mm, layer=layer)
 
 
+def pcell_rat_race_ring(
+    radius_mm: float,
+    ring_width_mm: float,
+    stub_width_mm: float = 1.6,
+    stub_len_mm: float = 1.5,
+    layer: str = "SignalCopper",
+) -> tuple[list[Polygon], dict[str, PortAnchor]]:
+    """Circular 1.5-lambda rat-race ring centered at (0,0) with flush 60/60/60/180-deg ports."""
+    r = float(radius_mm)
+    wr = float(ring_width_mm)
+    ws = float(stub_width_mm)
+    sl = max(0.6, float(stub_len_mm))
+    if r <= wr + 0.5 or wr <= 0.1 or ws <= 0.1:
+        raise ValueError(f"Invalid rat_race_ring dimensions R={r}, wr={wr}, ws={ws}")
+
+    outer = Point(0.0, 0.0).buffer(r + wr / 2.0, quad_segs=24)
+    inner = Point(0.0, 0.0).buffer(max(0.2, r - wr / 2.0), quad_segs=24)
+    annulus = outer.difference(inner)
+
+    ov = 0.2 * wr
+    arm_1 = box(-(r + sl), -ws / 2.0, -(r - ov), ws / 2.0)
+    arm_4 = box(r - ov, -ws / 2.0, r + sl, ws / 2.0)
+
+    x60 = snap_grid(0.5 * r, 0.1)
+    y60 = math.sqrt(3.0) * 0.5 * r
+    y_top = snap_grid(r + wr / 2.0 + sl, 0.1)
+    arm_2 = box(-x60 - ws / 2.0, 0.88 * y60, -x60 + ws / 2.0, y_top)
+    arm_3 = box(x60 - ws / 2.0, 0.88 * y60, x60 + ws / 2.0, y_top)
+
+    polys = _poly_union_list([annulus, arm_1, arm_2, arm_3, arm_4])
+    ports = {
+        "o1": PortAnchor(name="o1", x=round(-(r + sl), 6), y=0.0, angle_deg=180.0, width_mm=ws, layer=layer),
+        "o2": PortAnchor(name="o2", x=round(-x60, 6), y=round(y_top, 6), angle_deg=90.0, width_mm=ws, layer=layer),
+        "o3": PortAnchor(name="o3", x=round(x60, 6), y=round(y_top, 6), angle_deg=90.0, width_mm=ws, layer=layer),
+        "o4": PortAnchor(name="o4", x=round(r + sl, 6), y=0.0, angle_deg=0.0, width_mm=ws, layer=layer),
+    }
+    return polys, ports
+
+
+def pcell_siw_coupler_body(
+    length_mm: float,
+    width_mm: float,
+    y_ch_mm: float,
+    port_width_mm: float,
+    layer: str = "SignalCopper",
+) -> tuple[list[Polygon], dict[str, PortAnchor]]:
+    """Rectangular dual-SIW coupling body with 4 channel-aligned ports (o1_t, o1_b, o2_t, o2_b)."""
+    l = float(length_mm)
+    w = float(width_mm)
+    yc = float(y_ch_mm)
+    pw = float(port_width_mm)
+    if l <= 0.0 or w <= 0.0 or yc <= 0.0 or yc + 0.5 * pw > 0.5 * w + 1e-6:
+        raise ValueError("Invalid siw_coupler_body dimensions")
+    poly = box(0.0, -w / 2.0, l, w / 2.0)
+    ports = {
+        "o1_t": PortAnchor(name="o1_t", x=0.0, y=yc, angle_deg=180.0, width_mm=pw, layer=layer),
+        "o1_b": PortAnchor(name="o1_b", x=0.0, y=-yc, angle_deg=180.0, width_mm=pw, layer=layer),
+        "o2_t": PortAnchor(name="o2_t", x=l, y=yc, angle_deg=0.0, width_mm=pw, layer=layer),
+        "o2_b": PortAnchor(name="o2_b", x=l, y=-yc, angle_deg=0.0, width_mm=pw, layer=layer),
+    }
+    return [poly], ports
+
+
 PCELL_REGISTRY: dict[str, Callable[..., tuple[list[Polygon], dict[str, PortAnchor]]]] = {
     "straight": pcell_straight,
     "bend90": pcell_bend90,
@@ -287,6 +392,8 @@ PCELL_REGISTRY: dict[str, Callable[..., tuple[list[Polygon], dict[str, PortAncho
     "coupled_line": pcell_coupled_line,
     "patch": pcell_patch,
     "pad": pcell_pad,
+    "rat_race_ring": pcell_rat_race_ring,
+    "siw_coupler_body": pcell_siw_coupler_body,
 }
 
 
@@ -475,6 +582,7 @@ def build_siw_bpf_graph(
     wall_drill_mm: float = 0.5,
     iris_drill_mm: float = 0.6,
     siw_max_freq_ghz: float = 12.0,
+    attach_sma_connectors: bool = False,
     substrate: dict[str, Any] | SubstrateSpecIR | None = None,
     grid_mm: float = 0.1,
 ) -> PlanarGraphIR:
@@ -536,6 +644,7 @@ def build_siw_bpf_graph(
         board_margin_mm=6.0,
         grid_mm=grid_mm,
         auto_fill_corners=True,
+        attach_sma_connectors=bool(attach_sma_connectors),
         substrate=sub,
         components=[
             ComponentInstanceIR(id="f1", pcell="straight", params={"length_mm": feed_l, "width_mm": w50}, anchor={"x": 0.0, "y": 0.0, "angle_deg": 0.0}),
@@ -561,9 +670,10 @@ def build_siw_bpf_graph(
 
 def build_wilkinson_1to4_graph(
     *,
-    w50_mm: float = 1.6,
-    w70_mm: float = 0.9,
-    l_arm_mm: float = 12.9,
+    f0_ghz: float | None = None,
+    w50_mm: float | None = None,
+    w70_mm: float | None = None,
+    l_arm_mm: float | None = None,
     smd_package: str | None = "0603",
     r_ohm: float = 100.0,
     jog_v_mm: float = 3.2,
@@ -573,23 +683,34 @@ def build_wilkinson_1to4_graph(
     grid_mm: float = 0.1,
 ) -> PlanarGraphIR:
     """Build a 5-port 2-stage corporate 1-to-4 Wilkinson power divider with 3 EIA SMD resistors."""
+    sub = substrate if isinstance(substrate, SubstrateSpecIR) else SubstrateSpecIR(**(substrate or {}))
+    if f0_ghz is not None:
+        w50_a, _, _ = _ms_line_dims(50.0, float(f0_ghz), sub, grid_mm=grid_mm)
+        w70_a, lg70, _ = _ms_line_dims(70.71, float(f0_ghz), sub, grid_mm=grid_mm)
+        w50_use = w50_a if w50_mm is None else float(w50_mm)
+        w70_use = w70_a if w70_mm is None else float(w70_mm)
+        la_use = max(2.0, snap_grid(0.25 * lg70 - 0.5 * w70_use, grid_mm)) if l_arm_mm is None else float(l_arm_mm)
+    else:
+        w50_use = 1.6 if w50_mm is None else float(w50_mm)
+        w70_use = 0.9 if w70_mm is None else float(w70_mm)
+        la_use = 12.9 if l_arm_mm is None else float(l_arm_mm)
+
     pkg_key = str(smd_package or "0603").strip().upper()
     if pkg_key not in SMD_PACKAGES:
         raise ValueError(f"Unsupported smd_package {smd_package!r}; expected one of {list(SMD_PACKAGES)}")
     pkg = SMD_PACKAGES[pkg_key]
-    w50 = snap_grid(w50_mm, grid_mm)
-    w70 = snap_grid(w70_mm, grid_mm)
-    la = snap_grid(l_arm_mm, grid_mm)
+    w50 = snap_grid(w50_use, grid_mm)
+    w70 = snap_grid(w70_use, grid_mm)
+    la = snap_grid(la_use, grid_mm)
     pad_w = max(0.3, snap_grid(pkg["width_mm"], grid_mm))
     gap = snap_grid(pkg["default_gap_mm"], grid_mm)
     fl = max(1.0, snap_grid(feed_l_mm, grid_mm))
-    jv = max(2.2, snap_grid(jog_v_mm, grid_mm))
+    jv = max(6.0 if attach_sma_connectors else 2.2, snap_grid(jog_v_mm, grid_mm))
 
     stem_split = snap_grid(max(0.2, 0.5 * gap + max(w50, w70) / 2.0 - w50 / 2.0 - w70 / 2.0 + 0.2), grid_mm)
     raw_gap = 2.0 * (w50 / 2.0 + stem_split + w70 / 2.0 - max(w70, w50) / 2.0 - 0.2)
     pad_stem = snap_grid(max(0.2, 0.2 + 0.5 * max(0.0, raw_gap - gap)), grid_mm)
 
-    sub = substrate if isinstance(substrate, SubstrateSpecIR) else SubstrateSpecIR(**(substrate or {}))
     comps = [
         ComponentInstanceIR(id="feed1", pcell="straight", params={"length_mm": fl, "width_mm": w50}, anchor={"x": 0.0, "y": 0.0, "angle_deg": 0.0}),
         ComponentInstanceIR(id="s1_split", pcell="tee", params={"w_in_mm": w50, "w_left_mm": w70, "w_right_mm": w70, "style": "split", "stem_mm": stem_split}),
@@ -643,8 +764,6 @@ def build_wilkinson_1to4_graph(
             ComponentInstanceIR(id=f"{tag}_ab", pcell="straight", params={"length_mm": la, "width_mm": w70}),
             ComponentInstanceIR(id=f"{tag}_pt", pcell="tee", params={"w_in_mm": w70, "w_left_mm": pad_w, "w_right_mm": w50, "style": "shunt", "direction": "right", "stem_mm": pad_stem}),
             ComponentInstanceIR(id=f"{tag}_pb", pcell="tee", params={"w_in_mm": w70, "w_left_mm": pad_w, "w_right_mm": w50, "style": "shunt", "direction": "left", "stem_mm": pad_stem}),
-            ComponentInstanceIR(id=f"{tag}_ft", pcell="straight", params={"length_mm": fl, "width_mm": w50}),
-            ComponentInstanceIR(id=f"{tag}_fb", pcell="straight", params={"length_mm": fl, "width_mm": w50}),
         ])
         conns.extend([
             ConnectionIR(src=jog_out, dst=f"{tag}_in.o1"),
@@ -655,12 +774,45 @@ def build_wilkinson_1to4_graph(
             ConnectionIR(src=f"{tag}_bb.o2", dst=f"{tag}_ab.o1"),
             ConnectionIR(src=f"{tag}_at.o2", dst=f"{tag}_pt.o1"),
             ConnectionIR(src=f"{tag}_ab.o2", dst=f"{tag}_pb.o1"),
-            ConnectionIR(src=f"{tag}_pt.o3", dst=f"{tag}_ft.o1"),
-            ConnectionIR(src=f"{tag}_pb.o3", dst=f"{tag}_fb.o1"),
         ])
         resistors.append(
             ResistorBindIR(name=rname, p1=f"{tag}_pt.o2", p2=f"{tag}_pb.o2", resistance_ohm=float(r_ohm), width_mm=pad_w, overlap_mm=0.2, smd_package=pkg_key)
         )
+        if attach_sma_connectors:
+            # Equal-length symmetric 50-ohm output fanouts for >=5.8 mm SMA barrel clearance
+            comps.extend([
+                ComponentInstanceIR(id=f"{tag}_ft0", pcell="straight", params={"length_mm": 1.0, "width_mm": w50}),
+                ComponentInstanceIR(id=f"{tag}_ftb1", pcell="bend90", params={"width_mm": w50, "direction": "left"}),
+                ComponentInstanceIR(id=f"{tag}_ftv", pcell="straight", params={"length_mm": 2.0, "width_mm": w50}),
+                ComponentInstanceIR(id=f"{tag}_ftb2", pcell="bend90", params={"width_mm": w50, "direction": "right"}),
+                ComponentInstanceIR(id=f"{tag}_ft", pcell="straight", params={"length_mm": fl, "width_mm": w50}),
+                ComponentInstanceIR(id=f"{tag}_fb0", pcell="straight", params={"length_mm": 1.0, "width_mm": w50}),
+                ComponentInstanceIR(id=f"{tag}_fbb1", pcell="bend90", params={"width_mm": w50, "direction": "right"}),
+                ComponentInstanceIR(id=f"{tag}_fbv", pcell="straight", params={"length_mm": 2.0, "width_mm": w50}),
+                ComponentInstanceIR(id=f"{tag}_fbb2", pcell="bend90", params={"width_mm": w50, "direction": "left"}),
+                ComponentInstanceIR(id=f"{tag}_fb", pcell="straight", params={"length_mm": fl, "width_mm": w50}),
+            ])
+            conns.extend([
+                ConnectionIR(src=f"{tag}_pt.o3", dst=f"{tag}_ft0.o1"),
+                ConnectionIR(src=f"{tag}_ft0.o2", dst=f"{tag}_ftb1.o1"),
+                ConnectionIR(src=f"{tag}_ftb1.o2", dst=f"{tag}_ftv.o1"),
+                ConnectionIR(src=f"{tag}_ftv.o2", dst=f"{tag}_ftb2.o1"),
+                ConnectionIR(src=f"{tag}_ftb2.o2", dst=f"{tag}_ft.o1"),
+                ConnectionIR(src=f"{tag}_pb.o3", dst=f"{tag}_fb0.o1"),
+                ConnectionIR(src=f"{tag}_fb0.o2", dst=f"{tag}_fbb1.o1"),
+                ConnectionIR(src=f"{tag}_fbb1.o2", dst=f"{tag}_fbv.o1"),
+                ConnectionIR(src=f"{tag}_fbv.o2", dst=f"{tag}_fbb2.o1"),
+                ConnectionIR(src=f"{tag}_fbb2.o2", dst=f"{tag}_fb.o1"),
+            ])
+        else:
+            comps.extend([
+                ComponentInstanceIR(id=f"{tag}_ft", pcell="straight", params={"length_mm": fl, "width_mm": w50}),
+                ComponentInstanceIR(id=f"{tag}_fb", pcell="straight", params={"length_mm": fl, "width_mm": w50}),
+            ])
+            conns.extend([
+                ConnectionIR(src=f"{tag}_pt.o3", dst=f"{tag}_ft.o1"),
+                ConnectionIR(src=f"{tag}_pb.o3", dst=f"{tag}_fb.o1"),
+            ])
         ports.extend([
             ExternalPortBindIR(name=p_a, target=f"{tag}_ft.o2", port_type="lumped", extend_to_board_edge=True),
             ExternalPortBindIR(name=p_b, target=f"{tag}_fb.o2", port_type="lumped", extend_to_board_edge=True),
@@ -681,22 +833,46 @@ def build_wilkinson_1to4_graph(
 
 def build_coupled_line_bpf_graph(
     *,
-    section_widths_mm: list[float],
-    section_gaps_mm: list[float],
-    section_lengths_mm: list[float],
-    w50_mm: float = 1.6,
+    section_widths_mm: list[float] | None = None,
+    section_gaps_mm: list[float] | None = None,
+    section_lengths_mm: list[float] | None = None,
+    f0_ghz: float | None = None,
+    n_sections: int = 3,
+    fbw: float = 0.10,
+    w50_mm: float | None = None,
     feed_l_mm: float = 5.0,
     attach_sma_connectors: bool = False,
     substrate: dict[str, Any] | SubstrateSpecIR | None = None,
     grid_mm: float = 0.1,
 ) -> PlanarGraphIR:
     """Build a staggered parallel edge-coupled quarter-wave microstrip bandpass filter."""
+    sub = substrate if isinstance(substrate, SubstrateSpecIR) else SubstrateSpecIR(**(substrate or {}))
+    if f0_ghz is not None:
+        w50_a, lg50, er_eff = _ms_line_dims(50.0, float(f0_ghz), sub, grid_mm=grid_mm)
+        w50_use = w50_a if w50_mm is None else float(w50_mm)
+        nsec = max(2, int(n_sections))
+        if section_widths_mm is None:
+            w_edge = max(0.3, snap_grid(0.55 * w50_use, grid_mm))
+            w_mid = max(0.3, snap_grid(0.85 * w50_use, grid_mm))
+            section_widths_mm = [w_edge if (k == 0 or k == nsec - 1) else w_mid for k in range(nsec)]
+        if section_gaps_mm is None:
+            g_edge = max(0.2, snap_grid(0.30 * float(sub.height_mm), grid_mm))
+            g_mid = max(0.2, snap_grid(0.80 * float(sub.height_mm) * max(0.05, 0.10 / max(fbw, 0.03)), grid_mm))
+            section_gaps_mm = [g_edge if (k == 0 or k == nsec - 1) else g_mid for k in range(nsec)]
+        if section_lengths_mm is None:
+            dl = _ms_open_end_dl(w50_use, sub, er_eff)
+            l_q = max(1.5, snap_grid(0.25 * lg50 - dl, grid_mm))
+            section_lengths_mm = [l_q] * nsec
+    else:
+        w50_use = 1.6 if w50_mm is None else float(w50_mm)
+    if section_widths_mm is None or section_gaps_mm is None or section_lengths_mm is None:
+        raise ValueError("Provide section_widths_mm/gaps/lengths OR specify f0_ghz for auto-synthesis")
+
     n_sec = len(section_widths_mm)
     if n_sec < 2 or len(section_gaps_mm) != n_sec or len(section_lengths_mm) != n_sec:
         raise ValueError("Require matching lists with >= 2 coupled sections for section_widths_mm/gaps/lengths")
-    w50 = snap_grid(w50_mm, grid_mm)
+    w50 = snap_grid(w50_use, grid_mm)
     fl = max(1.0, snap_grid(feed_l_mm, grid_mm))
-    sub = substrate if isinstance(substrate, SubstrateSpecIR) else SubstrateSpecIR(**(substrate or {}))
 
     comps = [
         ComponentInstanceIR(id="feed1", pcell="straight", params={"length_mm": fl, "width_mm": w50}, anchor={"x": 0.0, "y": 0.0, "angle_deg": 0.0}),
@@ -732,26 +908,41 @@ def build_coupled_line_bpf_graph(
 
 def build_hairpin_bpf_graph(
     *,
+    f0_ghz: float | None = None,
     n_resonators: int = 3,
-    res_length_mm: float = 11.6,
-    res_width_mm: float = 0.8,
+    res_length_mm: float | None = None,
+    res_width_mm: float | None = None,
     arm_gap_mm: float = 1.0,
     coupling_gaps_mm: list[float] | None = None,
-    tap_offset_mm: float = 3.2,
-    w50_mm: float = 1.6,
+    tap_offset_mm: float | None = None,
+    w50_mm: float | None = None,
     feed_l_mm: float = 5.0,
     attach_sma_connectors: bool = False,
     substrate: dict[str, Any] | SubstrateSpecIR | None = None,
     grid_mm: float = 0.1,
 ) -> PlanarGraphIR:
     """Build an N-resonator alternating U-shaped microstrip hairpin BPF with tapped 50-ohm feeds."""
+    sub = substrate if isinstance(substrate, SubstrateSpecIR) else SubstrateSpecIR(**(substrate or {}))
     n_res = max(2, int(n_resonators))
-    rw = max(0.2, snap_grid(res_width_mm, grid_mm))
     ag = max(0.3, snap_grid(arm_gap_mm, grid_mm))
-    leg_l = max(4.0, snap_grid(res_length_mm, grid_mm))
-    w50 = snap_grid(w50_mm, grid_mm)
+    if f0_ghz is not None:
+        w50_a, _, _ = _ms_line_dims(50.0, float(f0_ghz), sub, grid_mm=grid_mm)
+        rw_a, lg_r, _ = _ms_line_dims(75.0, float(f0_ghz), sub, grid_mm=grid_mm)
+        w50_use = w50_a if w50_mm is None else float(w50_mm)
+        rw_use = min(w50_use, max(0.3, rw_a)) if res_width_mm is None else float(res_width_mm)
+        leg_use = max(4.0, snap_grid(0.5 * (0.5 * lg_r - ag - 0.8 * rw_use), grid_mm)) if res_length_mm is None else float(res_length_mm)
+        tap_use = max(w50_use / 2.0 + rw_use / 2.0 + 0.3, snap_grid(0.28 * leg_use, grid_mm)) if tap_offset_mm is None else float(tap_offset_mm)
+    else:
+        w50_use = 1.6 if w50_mm is None else float(w50_mm)
+        rw_use = 0.8 if res_width_mm is None else float(res_width_mm)
+        leg_use = 11.6 if res_length_mm is None else float(res_length_mm)
+        tap_use = 3.2 if tap_offset_mm is None else float(tap_offset_mm)
+
+    rw = max(0.2, snap_grid(rw_use, grid_mm))
+    leg_l = max(4.0, snap_grid(leg_use, grid_mm))
+    w50 = snap_grid(w50_use, grid_mm)
     fl = max(1.0, snap_grid(feed_l_mm, grid_mm))
-    tap_off = snap_grid(tap_offset_mm, grid_mm)
+    tap_off = snap_grid(tap_use, grid_mm)
     if tap_off < w50 / 2.0 + rw / 2.0 + 0.2 or tap_off > leg_l - w50 / 2.0 - 0.2:
         raise ValueError(f"tap_offset_mm={tap_off} outside usable hairpin leg span [{w50 / 2.0 + rw / 2.0 + 0.2:.2f}, {leg_l - w50 / 2.0 - 0.2:.2f}]")
 
@@ -759,7 +950,6 @@ def build_hairpin_bpf_graph(
     if len(gaps) != n_res - 1:
         raise ValueError(f"coupling_gaps_mm must have {n_res - 1} entries for n_resonators={n_res}")
 
-    sub = substrate if isinstance(substrate, SubstrateSpecIR) else SubstrateSpecIR(**(substrate or {}))
     comps: list[ComponentInstanceIR] = [
         ComponentInstanceIR(id="feed1", pcell="straight", params={"length_mm": fl, "width_mm": w50}, anchor={"x": 0.0, "y": tap_off, "angle_deg": 0.0}),
     ]
@@ -974,4 +1164,310 @@ def build_unequal_wilkinson_graph(
         resistors=[
             ResistorBindIR(name="R1", p1="pad_p2.o2", p2="pad_p3.o2", resistance_ohm=float(r_ohm), width_mm=pad_w, overlap_mm=0.2, smd_package=pkg_key),
         ],
+    )
+
+
+def build_rat_race_graph(
+    *,
+    f0_ghz: float = 3.5,
+    w50_mm: float | None = None,
+    w_ring_mm: float | None = None,
+    radius_mm: float | None = None,
+    feed_l_mm: float = 5.0,
+    attach_sma_connectors: bool = False,
+    substrate: dict[str, Any] | SubstrateSpecIR | None = None,
+    grid_mm: float = 0.1,
+) -> PlanarGraphIR:
+    """Build a 4-port 180-deg rat-race ring hybrid with 60/60/60/180-deg orthogonal port feeds."""
+    sub = substrate if isinstance(substrate, SubstrateSpecIR) else SubstrateSpecIR(**(substrate or {}))
+    w50_a, _, _ = _ms_line_dims(50.0, float(f0_ghz), sub, grid_mm=grid_mm)
+    wr_a, lg_r, _ = _ms_line_dims(70.71, float(f0_ghz), sub, grid_mm=grid_mm)
+    w50 = snap_grid(w50_a if w50_mm is None else float(w50_mm), grid_mm)
+    wr = snap_grid(wr_a if w_ring_mm is None else float(w_ring_mm), grid_mm)
+    r_ring = snap_grid((1.5 * lg_r) / (2.0 * math.pi) if radius_mm is None else float(radius_mm), grid_mm)
+    fl = max(1.0, snap_grid(feed_l_mm, grid_mm))
+
+    comps = [
+        ComponentInstanceIR(
+            id="ring",
+            pcell="rat_race_ring",
+            params={"radius_mm": r_ring, "ring_width_mm": wr, "stub_width_mm": w50, "stub_len_mm": 1.6},
+            anchor={"x": 0.0, "y": 0.0, "angle_deg": 0.0},
+        ),
+        ComponentInstanceIR(id="feed1", pcell="straight", params={"length_mm": fl, "width_mm": w50}),
+        ComponentInstanceIR(id="feed2", pcell="straight", params={"length_mm": fl, "width_mm": w50}),
+        ComponentInstanceIR(id="feed3", pcell="straight", params={"length_mm": fl, "width_mm": w50}),
+        ComponentInstanceIR(id="feed4", pcell="straight", params={"length_mm": fl, "width_mm": w50}),
+    ]
+    conns = [
+        ConnectionIR(src="ring.o1", dst="feed1.o1"),
+        ConnectionIR(src="ring.o2", dst="feed2.o1"),
+        ConnectionIR(src="ring.o3", dst="feed3.o1"),
+        ConnectionIR(src="ring.o4", dst="feed4.o1"),
+    ]
+    return PlanarGraphIR(
+        board_margin_mm=6.0,
+        grid_mm=grid_mm,
+        auto_fill_corners=True,
+        attach_sma_connectors=bool(attach_sma_connectors),
+        substrate=sub,
+        components=comps,
+        connections=conns,
+        ports=[
+            ExternalPortBindIR(name="P1", target="feed1.o2", port_type="lumped", extend_to_board_edge=True),
+            ExternalPortBindIR(name="P2", target="feed2.o2", port_type="lumped", extend_to_board_edge=True),
+            ExternalPortBindIR(name="P3", target="feed3.o2", port_type="lumped", extend_to_board_edge=True),
+            ExternalPortBindIR(name="P4", target="feed4.o2", port_type="lumped", extend_to_board_edge=True),
+        ],
+    )
+
+
+def build_patch_array_2x2_graph(
+    *,
+    f0_ghz: float = 5.8,
+    patch_l_mm: float | None = None,
+    patch_w_mm: float | None = None,
+    elem_spacing_mm: float | None = None,
+    inset_depth_mm: float | None = None,
+    inset_gap_mm: float | None = None,
+    w50_mm: float | None = None,
+    w70_mm: float | None = None,
+    feed_l_mm: float = 5.0,
+    attach_sma_connectors: bool = False,
+    substrate: dict[str, Any] | SubstrateSpecIR | None = None,
+    grid_mm: float = 0.1,
+) -> PlanarGraphIR:
+    """Build a 1-port 2x2 broadside microstrip patch array with symmetric in-phase H-tree corporate feed."""
+    sub = substrate if isinstance(substrate, SubstrateSpecIR) else SubstrateSpecIR(**(substrate or {}))
+    f0 = max(0.5, float(f0_ghz))
+    er = max(1.0, float(sub.er))
+    h = max(0.05, float(sub.height_mm))
+
+    w50_a, _, _ = _ms_line_dims(50.0, f0, sub, grid_mm=grid_mm)
+    w70_a, lg70, _ = _ms_line_dims(70.71, f0, sub, grid_mm=grid_mm)
+    w50 = snap_grid(w50_a if w50_mm is None else float(w50_mm), grid_mm)
+    w70 = snap_grid(w70_a if w70_mm is None else float(w70_mm), grid_mm)
+    fl = max(1.0, snap_grid(feed_l_mm, grid_mm))
+
+    lam0 = _C_MM_GHZ / f0
+    pw_auto = (_C_MM_GHZ / (2.0 * f0)) * math.sqrt(2.0 / (er + 1.0))
+    pw = snap_grid(pw_auto if patch_w_mm is None else float(patch_w_mm), grid_mm)
+    er_eff_p = (er + 1.0) / 2.0 + ((er - 1.0) / 2.0) / math.sqrt(1.0 + 12.0 * h / max(pw, 0.2))
+    dl_p = _ms_open_end_dl(pw, sub, er_eff_p)
+    pl_auto = _C_MM_GHZ / (2.0 * f0 * math.sqrt(er_eff_p)) - 2.0 * dl_p
+    pl = max(2.0, snap_grid(pl_auto if patch_l_mm is None else float(patch_l_mm), grid_mm))
+
+    ins_d = max(0.0, snap_grid(0.30 * pl if inset_depth_mm is None else float(inset_depth_mm), grid_mm))
+    ins_g = max(0.2, snap_grid(max(0.3, 0.4 * w50) if inset_gap_mm is None else float(inset_gap_mm), grid_mm))
+
+    l70 = max(1.5, snap_grid(0.25 * lg70 - 0.5 * w50, grid_mm))
+    stub_p = 3.0
+    stem_split = max(0.4, snap_grid(0.5 * w50 + 0.4, grid_mm))
+    # Guarantee bottom patch top edge stays >= 2.5 mm below y=0 feed1 trunk, and left/right columns clear center trunk
+    half_v_min = pl + stub_p + 0.5 * w50 + 2.5
+    half_h_min = 0.5 * pw + 0.5 * w50 + 2.5
+    d_min = snap_grid(2.0 * max(half_v_min, half_h_min, 0.5 * max(pl, pw) + 6.0), grid_mm)
+    d_elem = snap_grid(max(0.65 * lam0, d_min) if elem_spacing_mm is None else max(d_min, float(elem_spacing_mm)), grid_mm)
+
+    half_v = snap_grid(0.5 * d_elem, grid_mm)
+    half_h = snap_grid(0.5 * d_elem, grid_mm)
+    lv_arm = max(0.5, snap_grid(half_v - (0.5 * w50 + stem_split + l70 + 0.5 * w50), grid_mm))
+    lh_arm = max(0.5, snap_grid(half_h - (0.5 * w50 + stem_split + l70 + 0.5 * w50), grid_mm))
+    feed_tot = max(fl, snap_grid(half_h + fl, grid_mm))
+
+    comps = [
+        ComponentInstanceIR(id="feed1", pcell="straight", params={"length_mm": feed_tot, "width_mm": w50}, anchor={"x": -feed_tot, "y": 0.0, "angle_deg": 0.0}),
+        ComponentInstanceIR(id="row_split", pcell="tee", params={"w_in_mm": w50, "w_left_mm": w70, "w_right_mm": w70, "style": "split", "stem_mm": stem_split}),
+    ]
+    conns = [ConnectionIR(src="feed1.o2", dst="row_split.o1")]
+
+    # row_split.o2 points +Y (top row); row_split.o3 points -Y (bottom row)
+    for tag, split_port, left_out, right_out, turn_left, turn_right in (
+        ("top", "row_split.o2", "o2", "o3", "right", "left"),   # facing +Y: o2=-X (turn right -> +Y), o3=+X (turn left -> +Y)
+        ("bot", "row_split.o3", "o3", "o2", "right", "left"),   # facing -Y: o3=-X (turn right -> +Y), o2=+X (turn left -> +Y)
+    ):
+        comps.extend([
+            ComponentInstanceIR(id=f"{tag}_q", pcell="straight", params={"length_mm": l70, "width_mm": w70}),
+            ComponentInstanceIR(id=f"{tag}_v", pcell="straight", params={"length_mm": lv_arm, "width_mm": w50}),
+            ComponentInstanceIR(id=f"{tag}_split", pcell="tee", params={"w_in_mm": w50, "w_left_mm": w70, "w_right_mm": w70, "style": "split", "stem_mm": stem_split}),
+            ComponentInstanceIR(id=f"{tag}_Lq", pcell="straight", params={"length_mm": l70, "width_mm": w70}),
+            ComponentInstanceIR(id=f"{tag}_Lh", pcell="straight", params={"length_mm": lh_arm, "width_mm": w50}),
+            ComponentInstanceIR(id=f"{tag}_Lb", pcell="bend90", params={"width_mm": w50, "direction": turn_left}),
+            ComponentInstanceIR(id=f"{tag}_Ls", pcell="straight", params={"length_mm": stub_p, "width_mm": w50}),
+            ComponentInstanceIR(id=f"{tag}_Lp", pcell="patch", params={"length_mm": pl, "width_mm": pw, "inset_depth_mm": ins_d, "inset_gap_mm": ins_g, "feed_width_mm": w50}),
+            ComponentInstanceIR(id=f"{tag}_Rq", pcell="straight", params={"length_mm": l70, "width_mm": w70}),
+            ComponentInstanceIR(id=f"{tag}_Rh", pcell="straight", params={"length_mm": lh_arm, "width_mm": w50}),
+            ComponentInstanceIR(id=f"{tag}_Rb", pcell="bend90", params={"width_mm": w50, "direction": turn_right}),
+            ComponentInstanceIR(id=f"{tag}_Rs", pcell="straight", params={"length_mm": stub_p, "width_mm": w50}),
+            ComponentInstanceIR(id=f"{tag}_Rp", pcell="patch", params={"length_mm": pl, "width_mm": pw, "inset_depth_mm": ins_d, "inset_gap_mm": ins_g, "feed_width_mm": w50}),
+        ])
+        conns.extend([
+            ConnectionIR(src=split_port, dst=f"{tag}_q.o1"),
+            ConnectionIR(src=f"{tag}_q.o2", dst=f"{tag}_v.o1"),
+            ConnectionIR(src=f"{tag}_v.o2", dst=f"{tag}_split.o1"),
+            ConnectionIR(src=f"{tag}_split.{left_out}", dst=f"{tag}_Lq.o1"),
+            ConnectionIR(src=f"{tag}_Lq.o2", dst=f"{tag}_Lh.o1"),
+            ConnectionIR(src=f"{tag}_Lh.o2", dst=f"{tag}_Lb.o1"),
+            ConnectionIR(src=f"{tag}_Lb.o2", dst=f"{tag}_Ls.o1"),
+            ConnectionIR(src=f"{tag}_Ls.o2", dst=f"{tag}_Lp.o1"),
+            ConnectionIR(src=f"{tag}_split.{right_out}", dst=f"{tag}_Rq.o1"),
+            ConnectionIR(src=f"{tag}_Rq.o2", dst=f"{tag}_Rh.o1"),
+            ConnectionIR(src=f"{tag}_Rh.o2", dst=f"{tag}_Rb.o1"),
+            ConnectionIR(src=f"{tag}_Rb.o2", dst=f"{tag}_Rs.o1"),
+            ConnectionIR(src=f"{tag}_Rs.o2", dst=f"{tag}_Rp.o1"),
+        ])
+
+    return PlanarGraphIR(
+        board_margin_mm=8.0,
+        grid_mm=grid_mm,
+        auto_fill_corners=True,
+        attach_sma_connectors=bool(attach_sma_connectors),
+        substrate=sub,
+        components=comps,
+        connections=conns,
+        ports=[ExternalPortBindIR(name="P1", target="feed1.o1", port_type="lumped", extend_to_board_edge=True)],
+    )
+
+
+def build_siw_coupler_graph(
+    *,
+    f0_ghz: float = 10.0,
+    L_slot_mm: float | None = None,
+    siw_ch_width_mm: float | None = None,
+    w_taper_end_mm: float | None = None,
+    w50_mm: float | None = None,
+    feed_l_mm: float = 4.0,
+    taper_l_mm: float = 4.0,
+    wall_pitch_mm: float = 0.95,
+    wall_drill_mm: float = 0.5,
+    siw_max_freq_ghz: float | None = None,
+    attach_sma_connectors: bool = False,
+    substrate: dict[str, Any] | SubstrateSpecIR | None = None,
+    grid_mm: float = 0.1,
+) -> PlanarGraphIR:
+    """Build a 4-port Riblet short-slot SIW directional quadrature (3 dB) coupler."""
+    sub = substrate if isinstance(substrate, SubstrateSpecIR) else SubstrateSpecIR(**(substrate or {}))
+    f0 = max(1.0, float(f0_ghz))
+    er = max(1.0, float(sub.er))
+    w50_a, _, _ = _ms_line_dims(50.0, f0, sub, grid_mm=grid_mm)
+    w50 = snap_grid(w50_a if w50_mm is None else float(w50_mm), grid_mm)
+    fl = max(1.0, snap_grid(feed_l_mm, grid_mm))
+    tl = max(1.0, snap_grid(taper_l_mm, grid_mm))
+
+    siw_fmax = float(siw_max_freq_ghz) if siw_max_freq_ghz is not None else round(1.2 * f0, 2)
+    lg_top = _C_MM_GHZ / (siw_fmax * math.sqrt(er))
+    max_p_lg = 0.095 * lg_top
+    w_drill = float(wall_drill_mm) if max_p_lg >= 0.75 else max(0.25, round(max_p_lg * 0.65, 2))
+    eff_pitch = max(round(w_drill + 0.15, 2), min(float(wall_pitch_mm), round(min(max_p_lg, 1.9 * w_drill), 2)))
+
+    a_eff_target = _C_MM_GHZ / (2.0 * 0.68 * f0 * math.sqrt(er))
+    via_comp = (w_drill**2) / (0.95 * max(eff_pitch, 0.2))
+    ch_w = snap_grid((a_eff_target + via_comp + 0.7) if siw_ch_width_mm is None else float(siw_ch_width_mm), grid_mm)
+    a_eff_1 = max(2.0, ch_w - 0.7 - via_comp)
+    a_eff_2 = 2.0 * a_eff_1
+
+    k_diel = (2.0 * math.pi * f0 * math.sqrt(er)) / _C_MM_GHZ
+    beta10 = math.sqrt(max(k_diel**2 - (math.pi / a_eff_2) ** 2, 1e-6))
+    beta20 = math.sqrt(max(k_diel**2 - (2.0 * math.pi / a_eff_2) ** 2, 1e-6))
+    l_slot_auto = math.pi / (2.0 * max(beta10 - beta20, 1e-4))
+    l_slot = max(3.0, snap_grid(l_slot_auto if L_slot_mm is None else float(L_slot_mm), grid_mm))
+
+    w_tap = max(w50 + 0.4, min(ch_w - 1.6, snap_grid((0.40 * a_eff_1) if w_taper_end_mm is None else float(w_taper_end_mm), grid_mm)))
+    l_end = 4.4
+    siw_l = snap_grid(l_slot + 2.0 * l_end, grid_mm)
+    w_tot = snap_grid(2.0 * ch_w, grid_mm)
+
+    x_siw0 = snap_grid(fl + tl, grid_mm)
+    x_siw1 = snap_grid(x_siw0 + siw_l, grid_mm)
+    x_slot0 = snap_grid(x_siw0 + l_end, grid_mm)
+    x_slot1 = snap_grid(x_slot0 + l_slot, grid_mm)
+    y_outer = snap_grid(ch_w - 0.7, grid_mm)
+    y_ch = snap_grid(0.5 * y_outer, grid_mm)
+    sep_pitch = max(round(w_drill + 0.10, 2), min(eff_pitch, round(min(0.085 * lg_top, 1.80 * w_drill), 2)))
+
+    via_fences = [
+        {
+            "name": "SIW_Coupler_Bot",
+            "role": "siw_wall",
+            "points": [[snap_grid(x_siw0 + 0.8, grid_mm), -y_outer], [snap_grid(x_siw1 - 0.8, grid_mm), -y_outer]],
+            "pitch_mm": eff_pitch,
+            "drill_mm": w_drill,
+            "solid": True,
+            "siw_max_freq_ghz": siw_fmax,
+            "er": float(sub.er),
+        },
+        {
+            "name": "SIW_Coupler_Top",
+            "role": "siw_wall",
+            "points": [[snap_grid(x_siw0 + 0.8, grid_mm), y_outer], [snap_grid(x_siw1 - 0.8, grid_mm), y_outer]],
+            "pitch_mm": eff_pitch,
+            "drill_mm": w_drill,
+            "solid": True,
+            "siw_max_freq_ghz": siw_fmax,
+            "er": float(sub.er),
+        },
+        {
+            "name": "SIW_Sep_Left",
+            "role": "siw_wall",
+            "points": [[snap_grid(x_siw0 + 0.8, grid_mm), 0.0], [snap_grid(x_slot0, grid_mm), 0.0]],
+            "pitch_mm": sep_pitch,
+            "drill_mm": w_drill,
+            "solid": True,
+            "siw_max_freq_ghz": siw_fmax,
+            "er": float(sub.er),
+        },
+        {
+            "name": "SIW_Sep_Right",
+            "role": "siw_wall",
+            "points": [[snap_grid(x_slot1, grid_mm), 0.0], [snap_grid(x_siw1 - 0.8, grid_mm), 0.0]],
+            "pitch_mm": sep_pitch,
+            "drill_mm": w_drill,
+            "solid": True,
+            "siw_max_freq_ghz": siw_fmax,
+            "er": float(sub.er),
+        },
+    ]
+
+    comps = [
+        ComponentInstanceIR(
+            id="body",
+            pcell="siw_coupler_body",
+            params={"length_mm": siw_l, "width_mm": w_tot, "y_ch_mm": y_ch, "port_width_mm": w_tap},
+            anchor={"x": x_siw0, "y": 0.0, "angle_deg": 0.0},
+        ),
+        ComponentInstanceIR(id="t1", pcell="taper", params={"length_mm": tl, "w1_mm": w50, "w2_mm": w_tap}),
+        ComponentInstanceIR(id="f1", pcell="straight", params={"length_mm": fl, "width_mm": w50}),
+        ComponentInstanceIR(id="t4", pcell="taper", params={"length_mm": tl, "w1_mm": w50, "w2_mm": w_tap}),
+        ComponentInstanceIR(id="f4", pcell="straight", params={"length_mm": fl, "width_mm": w50}),
+        ComponentInstanceIR(id="t2", pcell="taper", params={"length_mm": tl, "w1_mm": w_tap, "w2_mm": w50}),
+        ComponentInstanceIR(id="f2", pcell="straight", params={"length_mm": fl, "width_mm": w50}),
+        ComponentInstanceIR(id="t3", pcell="taper", params={"length_mm": tl, "w1_mm": w_tap, "w2_mm": w50}),
+        ComponentInstanceIR(id="f3", pcell="straight", params={"length_mm": fl, "width_mm": w50}),
+    ]
+    conns = [
+        ConnectionIR(src="body.o1_t", dst="t1.o2"),
+        ConnectionIR(src="t1.o1", dst="f1.o2"),
+        ConnectionIR(src="body.o1_b", dst="t4.o2"),
+        ConnectionIR(src="t4.o1", dst="f4.o2"),
+        ConnectionIR(src="body.o2_t", dst="t2.o1"),
+        ConnectionIR(src="t2.o2", dst="f2.o1"),
+        ConnectionIR(src="body.o2_b", dst="t3.o1"),
+        ConnectionIR(src="t3.o2", dst="f3.o1"),
+    ]
+    return PlanarGraphIR(
+        board_margin_mm=6.0,
+        grid_mm=grid_mm,
+        auto_fill_corners=True,
+        allow_em_coupling=True,
+        attach_sma_connectors=bool(attach_sma_connectors),
+        substrate=sub,
+        components=comps,
+        connections=conns,
+        ports=[
+            ExternalPortBindIR(name="P1", target="f1.o1", port_type="lumped", extend_to_board_edge=True),
+            ExternalPortBindIR(name="P2", target="f2.o2", port_type="lumped", extend_to_board_edge=True),
+            ExternalPortBindIR(name="P3", target="f3.o2", port_type="lumped", extend_to_board_edge=True),
+            ExternalPortBindIR(name="P4", target="f4.o1", port_type="lumped", extend_to_board_edge=True),
+        ],
+        via_fences=via_fences,
     )

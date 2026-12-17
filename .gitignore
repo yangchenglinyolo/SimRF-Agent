@@ -125,3 +125,15 @@ runs/rf_agent/modeling_v010_complex_showcase/*
 !runs/rf_agent/modeling_v0111_phase_b_verify/
 runs/rf_agent/modeling_v0111_phase_b_verify/*
 !runs/rf_agent/modeling_v0111_phase_b_verify/phase_b_summary.json
+!runs/rf_agent/verify_v0120_phase_a/
+runs/rf_agent/verify_v0120_phase_a/*
+!runs/rf_agent/verify_v0120_phase_a/verify_v0120_summary.json
+!runs/rf_agent/bench_v0120_fullstack_dsh/
+runs/rf_agent/bench_v0120_fullstack_dsh/*
+!runs/rf_agent/bench_v0120_fullstack_dsh/summary.json
+!runs/rf_agent/verify_v0121_phase_b/
+runs/rf_agent/verify_v0121_phase_b/*
+!runs/rf_agent/verify_v0121_phase_b/verify_v0121_summary.json
+!runs/rf_agent/verify_v0122_phase_c/
+runs/rf_agent/verify_v0122_phase_c/*
+!runs/rf_agent/verify_v0122_phase_c/verify_v0122_summary.json

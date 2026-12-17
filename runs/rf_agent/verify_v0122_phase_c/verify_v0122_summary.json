@@ -1,0 +1,130 @@
+{
+  "rat_race_3p5g": {
+    "aedt": "D:\\Users\\admin\\Desktop\\\u76f8\u63a7\u9635\u7cfb\u7edf\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\verify_v0122_phase_c\\rat_race_3p5g\\rat_race_3p5g.aedt",
+    "touchstone": "D:\\Users\\admin\\Desktop\\\u76f8\u63a7\u9635\u7cfb\u7edf\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\verify_v0122_phase_c\\rat_race_3p5g\\native.s4p",
+    "audit3d_checks_passed": true,
+    "multiview_grid_png": "D:\\Users\\admin\\Desktop\\\u76f8\u63a7\u9635\u7cfb\u7edf\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\verify_v0122_phase_c\\rat_race_3p5g\\audit3d\\multiview_grid.png",
+    "fab_package": {
+      "status": "EXPORTED",
+      "device_name": "rat_race_3p5g",
+      "kind": "planar_25d",
+      "out_dir": "D:\\Users\\admin\\Desktop\\\u76f8\u63a7\u9635\u7cfb\u7edf\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\verify_v0122_phase_c\\rat_race_3p5g_compile\\fab",
+      "dxf_path": "D:\\Users\\admin\\Desktop\\\u76f8\u63a7\u9635\u7cfb\u7edf\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\verify_v0122_phase_c\\rat_race_3p5g_compile\\fab\\rat_race_3p5g.dxf",
+      "copper_polygons": 1,
+      "via_drills": 0,
+      "layers": [
+        "BOARD_OUTLINE",
+        "TOP_COPPER",
+        "BOTTOM_GND",
+        "DRILL_VIAS",
+        "SMD_PADS",
+        "PORTS_SILKSCREEN"
+      ],
+      "step_status": "exported",
+      "step_path": "D:\\Users\\admin\\Desktop\\\u76f8\u63a7\u9635\u7cfb\u7edf\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\verify_v0122_phase_c\\rat_race_3p5g_compile\\fab\\rat_race_3p5g.step",
+      "bom_csv_path": "D:\\Users\\admin\\Desktop\\\u76f8\u63a7\u9635\u7cfb\u7edf\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\verify_v0122_phase_c\\rat_race_3p5g_compile\\fab\\bom.csv",
+      "bom_json_path": "D:\\Users\\admin\\Desktop\\\u76f8\u63a7\u9635\u7cfb\u7edf\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\verify_v0122_phase_c\\rat_race_3p5g_compile\\fab\\bom.json",
+      "bom_items": 1
+    },
+    "reused_existing": true,
+    "metrics": {
+      "at_3p5ghz": {
+        "freq_ghz": 3.5,
+        "S11_db": -21.687,
+        "S21_db": -3.108,
+        "S41_db": -3.234,
+        "S31_iso_db": -40.546,
+        "diff_p1_phase_deg": -167.84,
+        "diff_p3_phase_deg": 12.14
+      },
+      "at_min_s11": {
+        "freq_ghz": 3.65,
+        "S11_db": -21.925,
+        "S21_db": -3.105,
+        "S41_db": -3.256,
+        "S31_iso_db": -29.147,
+        "diff_p1_phase_deg": -169.93,
+        "diff_p3_phase_deg": 10.24
+      }
+    }
+  },
+  "patch_array_2x2_5p8g": {
+    "aedt": "D:\\Users\\admin\\Desktop\\\u76f8\u63a7\u9635\u7cfb\u7edf\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\verify_v0122_phase_c\\patch_array_2x2_5p8g\\patch_array_2x2_5p8g.aedt",
+    "touchstone": "D:\\Users\\admin\\Desktop\\\u76f8\u63a7\u9635\u7cfb\u7edf\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\verify_v0122_phase_c\\patch_array_2x2_5p8g\\native.s1p",
+    "audit3d_checks_passed": true,
+    "multiview_grid_png": "D:\\Users\\admin\\Desktop\\\u76f8\u63a7\u9635\u7cfb\u7edf\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\verify_v0122_phase_c\\patch_array_2x2_5p8g\\audit3d\\multiview_grid.png",
+    "fab_package": {
+      "status": "EXPORTED",
+      "device_name": "patch_array_2x2_5p8g",
+      "kind": "planar_25d",
+      "out_dir": "D:\\Users\\admin\\Desktop\\\u76f8\u63a7\u9635\u7cfb\u7edf\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\verify_v0122_phase_c\\patch_array_2x2_5p8g_compile\\fab",
+      "dxf_path": "D:\\Users\\admin\\Desktop\\\u76f8\u63a7\u9635\u7cfb\u7edf\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\verify_v0122_phase_c\\patch_array_2x2_5p8g_compile\\fab\\patch_array_2x2_5p8g.dxf",
+      "copper_polygons": 1,
+      "via_drills": 0,
+      "layers": [
+        "BOARD_OUTLINE",
+        "TOP_COPPER",
+        "BOTTOM_GND",
+        "DRILL_VIAS",
+        "SMD_PADS",
+        "PORTS_SILKSCREEN"
+      ],
+      "step_status": "exported",
+      "step_path": "D:\\Users\\admin\\Desktop\\\u76f8\u63a7\u9635\u7cfb\u7edf\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\verify_v0122_phase_c\\patch_array_2x2_5p8g_compile\\fab\\patch_array_2x2_5p8g.step",
+      "bom_csv_path": "D:\\Users\\admin\\Desktop\\\u76f8\u63a7\u9635\u7cfb\u7edf\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\verify_v0122_phase_c\\patch_array_2x2_5p8g_compile\\fab\\bom.csv",
+      "bom_json_path": "D:\\Users\\admin\\Desktop\\\u76f8\u63a7\u9635\u7cfb\u7edf\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\verify_v0122_phase_c\\patch_array_2x2_5p8g_compile\\fab\\bom.json",
+      "bom_items": 1
+    },
+    "metrics": {
+      "f_res_ghz": 5.75,
+      "min_s11_db": -23.471,
+      "s11_5p8ghz_db": -12.817
+    }
+  },
+  "siw_coupler_10g": {
+    "aedt": "D:\\Users\\admin\\Desktop\\\u76f8\u63a7\u9635\u7cfb\u7edf\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\verify_v0122_phase_c\\siw_coupler_10g\\siw_coupler_10g.aedt",
+    "touchstone": "D:\\Users\\admin\\Desktop\\\u76f8\u63a7\u9635\u7cfb\u7edf\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\verify_v0122_phase_c\\siw_coupler_10g\\native.s4p",
+    "audit3d_checks_passed": true,
+    "multiview_grid_png": "D:\\Users\\admin\\Desktop\\\u76f8\u63a7\u9635\u7cfb\u7edf\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\verify_v0122_phase_c\\siw_coupler_10g\\audit3d\\multiview_grid.png",
+    "fab_package": {
+      "status": "EXPORTED",
+      "device_name": "siw_coupler_10g",
+      "kind": "planar_25d",
+      "out_dir": "D:\\Users\\admin\\Desktop\\\u76f8\u63a7\u9635\u7cfb\u7edf\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\verify_v0122_phase_c\\siw_coupler_10g_compile\\fab",
+      "dxf_path": "D:\\Users\\admin\\Desktop\\\u76f8\u63a7\u9635\u7cfb\u7edf\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\verify_v0122_phase_c\\siw_coupler_10g_compile\\fab\\siw_coupler_10g.dxf",
+      "copper_polygons": 1,
+      "via_drills": 66,
+      "layers": [
+        "BOARD_OUTLINE",
+        "TOP_COPPER",
+        "BOTTOM_GND",
+        "DRILL_VIAS",
+        "SMD_PADS",
+        "PORTS_SILKSCREEN"
+      ],
+      "step_status": "exported",
+      "step_path": "D:\\Users\\admin\\Desktop\\\u76f8\u63a7\u9635\u7cfb\u7edf\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\verify_v0122_phase_c\\siw_coupler_10g_compile\\fab\\siw_coupler_10g.step",
+      "bom_csv_path": "D:\\Users\\admin\\Desktop\\\u76f8\u63a7\u9635\u7cfb\u7edf\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\verify_v0122_phase_c\\siw_coupler_10g_compile\\fab\\bom.csv",
+      "bom_json_path": "D:\\Users\\admin\\Desktop\\\u76f8\u63a7\u9635\u7cfb\u7edf\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\verify_v0122_phase_c\\siw_coupler_10g_compile\\fab\\bom.json",
+      "bom_items": 2
+    },
+    "metrics": {
+      "at_10ghz": {
+        "freq_ghz": 10.0,
+        "S11_db": -12.239,
+        "S21_thru_db": -3.648,
+        "S31_cpl_db": -4.697,
+        "S41_iso_db": -13.051,
+        "quad_phase_deg": -94.62
+      },
+      "at_best_balance": {
+        "freq_ghz": 11.5,
+        "S11_db": -23.857,
+        "S21_thru_db": -3.592,
+        "S31_cpl_db": -3.934,
+        "S41_iso_db": -25.721,
+        "quad_phase_deg": -90.14
+      }
+    }
+  }
+}

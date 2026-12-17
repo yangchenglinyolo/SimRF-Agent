@@ -157,15 +157,24 @@ python -m rf_agent.integrations.dsh.pack_desktop
 
 <a id="preprint"></a>
 
-## 📄 RFDesignBench 预印本、基准与四层 RAG（`v0.9.1` – `v0.11.1`）
+## 📄 RFDesignBench 预印本、基准与四层 RAG（`v0.9.1` – `v0.12.2`）
 
-- **预印本与事实底座**：完整技术报告见 [`paper/preprint_arxiv/main.pdf`](paper/preprint_arxiv/main.pdf)（[LaTeX 源码](paper/preprint_arxiv/main.tex) · Tier-2 事实清单 [`preprint_facts_v091.json`](runs/rf_agent/bench_v080/preprint_facts_v091.json) · Phase-III 建模实证 [`phase_b_summary.json`](runs/rf_agent/modeling_v0111_phase_b_verify/phase_b_summary.json)）。
+- **预印本与事实底座**：完整技术报告见 [`paper/preprint_arxiv/main.pdf`](paper/preprint_arxiv/main.pdf)（[LaTeX 源码](paper/preprint_arxiv/main.tex) · Tier-2 事实清单 [`preprint_facts_v091.json`](runs/rf_agent/bench_v080/preprint_facts_v091.json) · Phase-III 建模实证 [`phase_b_summary.json`](runs/rf_agent/modeling_v0111_phase_b_verify/phase_b_summary.json) · `v0.12.0–v0.12.2` 验证摘要 [`verify_v0120`](runs/rf_agent/verify_v0120_phase_a/verify_v0120_summary.json) / [`DSH v0.12.0`](runs/rf_agent/bench_v0120_fullstack_dsh/summary.json) / [`verify_v0121`](runs/rf_agent/verify_v0121_phase_b/verify_v0121_summary.json) / [`verify_v0122`](runs/rf_agent/verify_v0122_phase_c/verify_v0122_summary.json)）。
 - **Tier-2 全波 HFSS 闭环基准（$n=24$ 配对 / 74 条轨迹 / 237 次 HFSS 2026.1 求解）**：`Arm D v0.9.1` 将 Pass@4 由 `7/24 (29.2%)` 提升至 **`12/24 (50.0%)`**，预检阻塞轮次由 `14` 降至 **`0`**，中位最差归一化裕量由 `-0.3083` 改善为 **`+0.2013`**（[`tier2_n24_report.md`](runs/rf_agent/bench_v080/tier2_n24_report.md)）。
 - **`RF-Agent v0.9.2–v0.9.7`（多模态 3D 自检、双频综合与 WR-34 波导恢复）**：`v0.9.2` 探针 `T3_opus_d092` 过 `5/5`（裕量 `+0.2478`）；`v0.9.3–v0.9.5` 压缩 1–22 工具输出并引入 SoM 多视角 3D 自检与解析双频综合，**`t5_synth_r1` 首轮即在 0.1 mm 栅格下以 `8/8` 全过 T5 双频功分器**（`12` 步收敛 `ΔS=0.01113`，裕量 `+0.0806`）；`v0.9.6` 验证三层 48 过孔带状线 `p2_stripline_viafence_v1`；`v0.9.7` 引入任意 3D 波导布尔建模与高阶模 $\Gamma(f)$ 识别，将盲测故障 `case_d` 由 `0/5 (PVS 6.9e-13)` 恢复至 **`4/5 (PVS 0.6096)`**（`p3_case_d_r3`）。
 - **`RF-Agent v0.10.0–v0.11.1`（声明式 2D/2.5D/3D 建模、DFM 护栏与 3D SMA 自动装配）**：
   - `compile_topology` 统一提供端口贴合 PCell 图编译（`PlanarGraphIR`）、Deslandes–Wu 2.5D SIW 过孔围栏与 `build123d` OCCT/STEP 3D 实体建模（含 **`wilkinson_1to4`、`wilkinson_unequal`、`coupled_line_bpf`、`hairpin_bpf`、`siw_bpf`、`wr34_hplane_tee`、`waveguide_iris_filter`** 等 9 类参数化模板）；
   - 在 Stock DSH 盲测基准（[`v0.10.1 summary`](runs/rf_agent/bench_v0101_dsh_e2e/summary.json) · [`v0.10.2 DFM re-audit`](runs/rf_agent/bench_v0102_dfm_check/dfm_reaudit_v0101.json) · [`v0.11.0 full-stack`](runs/rf_agent/bench_v0110_fullstack_dsh/summary.json)）中，开放 `compile_topology`（Arm C）结合 EIA `0402–1206` 封装、$50\,\Omega$ 端口线宽及过孔/SIW DFM 护栏，将平面电路**可制造 Pass@4 由 `0/6 (0.0%)` 提升至 `5/6 (83.3%)`**（几何阻塞 `18→7`），并将 2.5D SIW + 3D WR-34 全栈首轮合法几何率由 **`1/4 (25.0%)` 提升至 `3/4 (75.0%)`**；
   - `v0.11.1` 新增 `attach_sma_connectors=True` 自动装配 PTFE 介质、中心发射片、法兰及接地爪的真实 3D 同轴边沿 SMA 接头：HFSS 2026.1 实测 `b1_thru_sma` 同轴波端口 `Zo = 49.996 / 50.030 Ω`、1–10 GHz 全带 `S11 ≤ -28.43 dB`（`7` 步收敛）；同步完成 `b2a_wilkinson_1to4`（3.5 GHz 四路输出差 `0.117 dB`）与 `b2b_hairpin_bpf`（峰值 `S21 = -1.214 dB @ 4.19 GHz`）全波收敛及四视图 3D 审计（[`phase_b_summary.json`](runs/rf_agent/modeling_v0111_phase_b_verify/phase_b_summary.json)）。
+- **`RF-Agent v0.12.0`（2.5D SIW 与 3D 波导物理闭环 + DSH 100% Pass@4）**：
+  - 新增三极点异步耦合矩阵综合与 Marcuvitz 厚膜片波导 ABCD 去嵌/宽带极小极大综合，在 HFSS 2026.1 驱动下两轮即令 `M1_siw_bpf_10g`（`9.8–10.2 GHz` 裕量 `+0.482`、`max_s11 = -16.21 dB`、`min_s21 = -2.018 dB`，[`verify_v0120_summary.json`](runs/rf_agent/verify_v0120_phase_a/verify_v0120_summary.json)）与 `M2_wr34_tee_25g`（`24.5–25.5 GHz` 裕量 `+0.03`、`max_s11 = -21.473 dB`、不平衡度 `0.0202 dB`）双双达标；
+  - Stock DSH 全栈基准 `Arm C`（`auto/deepseek-v4.1-flash` 与 `auto/glm-5.3-flash`）达到 **`4/4 (100.0%) Pass@4`**，全部首轮几何合法且 `0` 预检阻塞（[`bench_v0120_fullstack_dsh/summary.json`](runs/rf_agent/bench_v0120_fullstack_dsh/summary.json)）。
+- **`RF-Agent v0.12.1`（SMA 间距 DRC、一键 DXF/STEP/BOM 制造包与 21 号两端口去嵌）**：
+  - 新增 3D 同轴 SMA 边沿端口碰撞/最小间距 DRC（`check_sma_port_clearance`），`export_fab=True` 一键输出六层 DXF（含过孔钻孔圆）、`build123d` OCCT STEP 实体与 BOM CSV/JSON，并实现 `Tool #21`（`deembed_two_port_fixtures`）；
+  - HFSS 2026.1 实测：`sma_2x_thru` 去嵌后 `9.8–10.2 GHz` `s21_center = -0.15 dB`（`max_s11 = -22.996 dB`），带双 SMA 接头的 `siw_bpf_10g_sma`（76 过孔 DXF/STEP/BOM）去嵌与参考本体 `S21 RMS 误差 = 0.37057 dB`，5 端口同轴 SMA 扇出 `wilkinson_1to4_sma` 在 `2.8–3.2 GHz` 实测 `max_s11 = -14.906 dB`（3 GHz `-18.612 dB`）、四路最大不平衡仅 `0.091 dB`（[`verify_v0121_summary.json`](runs/rf_agent/verify_v0121_phase_b/verify_v0121_summary.json)）。
+- **`RF-Agent v0.12.2`（`rat_race`、`patch_array_2x2`、`siw_coupler` 新模板与 `f0_ghz` 自动综合）**：
+  - 新增 `rat_race`（180° 环形电桥）、`patch_array_2x2`（单口 H 型等长馈电 2×2 嵌入式贴片阵）与 `siw_coupler`（Riblet 短缝隙 SIW 耦合器）三类参数化模板，并为 `wilkinson_1to4`、`coupled_line_bpf` 与 `hairpin_bpf` 增加 `f0_ghz` 自动尺寸综合；
+  - HFSS 2026.1 实测全部首次编译即收敛并附全套制造导出：`rat_race_3p5g` 在 `3.5 GHz` 测得 `S11 = -21.687 dB`、`S21 = -3.108 dB`、`S41 = -3.234 dB`、隔离 `S31 = -40.546 dB`、差相 `-167.84°`；`patch_array_2x2_5p8g` 谐振 `5.75 GHz`（`min_s11 = -23.471 dB`、`5.8 GHz -12.817 dB`）；`siw_coupler_10g`（66 过孔 DXF/STEP/BOM）在 `11.5 GHz` 最佳平衡点测得 `S11 = -23.857 dB`、`S21 = -3.592 dB`、`S31 = -3.934 dB`、`S41 = -25.721 dB`、正交相位 `-90.14°`（`10 GHz`: `-94.62°`），三者均通过四视图 3D 审计（[`verify_v0122_summary.json`](runs/rf_agent/verify_v0122_phase_c/verify_v0122_summary.json)）。
 - **四层离线 RAG 知识库（[`hub/rag/`](hub/rag/README.md)）**：随附 L1–L4 共 `465` 张卡片、锁定 `10,056` 条项目来源条目与便携只读 SQLite FTS5 索引（[`rf_knowledge.sqlite3`](hub/rag/rf_knowledge.sqlite3)，约 `5.4 MB`），可通过 `pytest tests/test_rag_portable.py -q` 与 `.\hub\rag\rag.ps1 search` 离线验证和检索。
 
 <a id="workflow"></a>
@@ -231,8 +240,8 @@ python -m rf_agent.integrations.dsh.pack_desktop
 
 ## 🧩 支持的器件
 
-- **平面微带**：分支线电桥、Wilkinson 功分器、180° 环形电桥、四分之一波长阻抗变换器、单枝节匹配
-- **参数化模板**：多端口网络、SIW、波导与天线
+- **平面与阵列微带**：分支线电桥、Wilkinson（含一分四/不等分）功分器、180° 环形电桥（`rat_race`）、2×2 嵌入式贴片阵（`patch_array_2x2`）、发夹/耦合线滤波器、四分之一波长变换器、单枝节匹配
+- **2.5D / 3D / 制造包**：2.5D SIW 带通滤波器与 Riblet 短缝隙耦合器（`siw_coupler`）、WR-34 波导 H 面 T 结与膜片滤波器、3D 边沿 SMA 自动装配与 DXF/STEP/BOM 一键导出
 
 ```powershell
 .\RF-Agent.cmd devices                          # 基础微带器件族

@@ -1,0 +1,55 @@
+{
+  "schema": "rfdesignbench.agent_version.v1",
+  "version": "v0.12.2",
+  "timestamp": "2026-12-17T18:42:49.933368+00:00",
+  "title": "New templates rat_race/patch_array_2x2/siw_coupler + f0_ghz auto-synthesis",
+  "summary": "Added rat_race (180-deg hybrid), patch_array_2x2 (1-port H-tree corporate-fed inset patch array), and siw_coupler (Riblet short-slot SIW coupler with separator fence DRC) to compile_topology; added f0_ghz auto-synthesis to wilkinson_1to4, coupled_line_bpf, and hairpin_bpf; updated CI and packaging (pyproject.toml ezdxf/version 0.12.2, ci.yml, .gitignore).",
+  "evidence": "Full CI pytest 22 suites: 189 passed, 26 subtests passed, 0 failed; DSH plugin node --test: 6 passed, 0 failed; HFSS 2026.1 Phase C verify_v0122_summary.json: rat_race_3p5g (3.5 GHz S11=-21.687 dB, S21=-3.108 dB, S41=-3.234 dB, S31_iso=-40.546 dB, diff_p1=-167.84 deg, audit3d=True, DXF/STEP/BOM exported), patch_array_2x2_5p8g (f_res=5.75 GHz, min_s11=-23.471 dB, s11_5p8ghz=-12.817 dB, audit3d=True, DXF/STEP/BOM exported), siw_coupler_10g (10 GHz S11=-12.239 dB, S21=-3.648 dB, S31=-4.697 dB, S41=-13.051 dB, quad=-94.62 deg; 11.5 GHz S11=-23.857 dB, S21=-3.592 dB, S31=-3.934 dB, S41=-25.721 dB, quad=-90.14 deg, 66 vias, audit3d=True, DXF/STEP/BOM exported).",
+  "files": [
+    {
+      "path": "rf_agent/modeling/pcells.py",
+      "sha256": "0286472846c8a21c76bb2f864184dff0f38155123d2c67f9ce7e6ffbb742014b",
+      "bytes": 74313
+    },
+    {
+      "path": "rf_agent/modeling/__init__.py",
+      "sha256": "05f80aa237b22492ebf38dd7eddcba2af8d7bae59188d9725e425f7c07777eeb",
+      "bytes": 3026
+    },
+    {
+      "path": "rf_agent/general_rf_tools.py",
+      "sha256": "177ec1268892598f2b53691dab458ce4e5f0f0fdaa79d167e75dc186e2220ef7",
+      "bytes": 122898
+    },
+    {
+      "path": "rf_agent/capabilities.py",
+      "sha256": "3184534dfbe3fba38accca109da53aa85e6b58c3170c9d3bce32dfd6f70359fc",
+      "bytes": 177459
+    },
+    {
+      "path": "tests/test_v0122_templates_f0_autosynth.py",
+      "sha256": "6065ae69bef0b97b4fc101fef359abeb9df37a2f63b947e614d29b985a411ec6",
+      "bytes": 6028
+    },
+    {
+      "path": "scripts/verify_v0122_phase_c_hfss.py",
+      "sha256": "7e88330652a6ed4998cb24a471e4f7adc1526db24b8bdfe1116215e27dbe3827",
+      "bytes": 9050
+    },
+    {
+      "path": "pyproject.toml",
+      "sha256": "cfc81656453b9004d69c6b43d7bb60b85f61753749e4c01f79b1a92f55c91637",
+      "bytes": 939
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "sha256": "6d2790a854e2a9e69839080dc625f2405939660e38b89cbd25653e480f1f4c3b",
+      "bytes": 1557
+    },
+    {
+      "path": ".gitignore",
+      "sha256": "018725947af8f033b81a46bdfc255bb76608776e69a977ecf576ac2946da2483",
+      "bytes": 3811
+    }
+  ]
+}

@@ -533,8 +533,24 @@ def compile_planar_graph(graph: PlanarGraphIR | dict[str, Any]) -> CompiledModel
     }
 
     from rf_agent.visual_self_check import audit_planar_polygon_defects
+    from .sma_launch import check_sma_port_clearance
 
     drc = audit_planar_polygon_defects(legacy_layout, grid_mm=ir.grid_mm)
+    has_sma_port = bool(ir.attach_sma_connectors) or any(
+        str(p.get("type", "lumped")).lower() == "sma" for p in (legacy_layout.get("ports") or [])
+    )
+    if has_sma_port:
+        sma_issues = check_sma_port_clearance(
+            legacy_layout.get("ports") or [],
+            board,
+            attach_all=bool(ir.attach_sma_connectors),
+        )
+        if sma_issues:
+            drc.setdefault("defects", []).extend(sma_issues)
+            drc.setdefault("repair_hints", []).append(
+                "Increase port pitch (>= 5.8 mm) or board margin for physical 3D SMA edge-launch barrels."
+            )
+            drc["passed"] = False
 
     # Topological guard: non-connected PCells on the same layer must not accidentally short or breach 0.2 mm clearance
     from shapely.affinity import translate as _shp_translate

@@ -1,0 +1,50 @@
+{
+  "schema": "rfdesignbench.agent_version.v1",
+  "version": "v0.12.1",
+  "timestamp": "2026-12-17T18:14:54.132494+00:00",
+  "title": "3D SMA Launch Co-Simulation, Tool #21 Fixture De-Embedding & One-Click DXF/STEP/BOM Fab Export",
+  "summary": "Added check_sma_port_clearance DRC + corner checks, equal-length 5-port 1-to-4 Wilkinson SMA fanout, attach_sma_connectors wiring for siw_bpf, one-click export_manufacturing_package (DXF + OCCT STEP + BOM CSV/JSON via export_fab=true), and Tool #21 2-port fixture de-embedding inside rf_design_assist(diagnose).",
+  "evidence": "pytest core 6 suites: 50 passed, 10 subtests passed; DSH plugin test: 6 passed; HFSS 2026.1 verify_v0121_phase_b: sma_2x_thru de-embedded max_s11=-22.996 dB, min_s21=-0.156 dB; siw_bpf_10g_sma passed loaded (max_s11=-14.55 dB, min_s21=-2.246 dB) and Tool #21 de-embedded s21_rms_err=0.371 dB vs m1_r2; wilkinson_1to4_sma (5x 3D SMA waveports, 3x 0603 SMD) s11@3GHz=-18.612 dB, 2.8-3.2 GHz imbalance=0.091 dB; all audit3d + DXF/STEP/BOM verified.",
+  "files": [
+    {
+      "path": "rf_agent/modeling/sma_launch.py",
+      "sha256": "e8ca6d466c5eee83bda02c4b4c0969f13946d778d08699613eef65eb2808b659",
+      "bytes": 13826
+    },
+    {
+      "path": "rf_agent/modeling/fab_export.py",
+      "sha256": "2fa818c8a614f8007ee34c04f21bf13a911eeff809c9ab028e560a44c47708e9",
+      "bytes": 19517
+    },
+    {
+      "path": "rf_agent/modeling/__init__.py",
+      "sha256": "b6008aaacef66f7035af9201fe52108284a418edbfebb35ee83e8d2c6f80b51c",
+      "bytes": 2844
+    },
+    {
+      "path": "rf_agent/modeling/compiler_2d.py",
+      "sha256": "155493cfcdb96a4fb518ae68fabf28d9c551c88205121197e87732e73f647bb1",
+      "bytes": 32473
+    },
+    {
+      "path": "rf_agent/modeling/pcells.py",
+      "sha256": "ca7a51d25186b53aa145a292218f42f9031ea0cbd0f434788a0dfc1f694ba7c3",
+      "bytes": 51046
+    },
+    {
+      "path": "rf_agent/general_rf_tools.py",
+      "sha256": "0c4ab1243d5de9eef42b508ded105d0c530cda4ab3441b4d77a2a2229d666875",
+      "bytes": 118717
+    },
+    {
+      "path": "tests/test_v0121_sma_fab_deembed.py",
+      "sha256": "f0b3c76341bcdc6545e0b71119e353016adb0285712738ef738600986e6e1238",
+      "bytes": 7683
+    },
+    {
+      "path": "scripts/verify_v0121_phase_b_hfss.py",
+      "sha256": "d78c25f7c826f67aae13776ab91be6050697d1875d43aca0be7aa7bf92a85b2d",
+      "bytes": 10724
+    }
+  ]
+}

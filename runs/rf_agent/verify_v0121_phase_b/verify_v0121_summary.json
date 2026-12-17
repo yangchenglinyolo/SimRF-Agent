@@ -1,0 +1,146 @@
+{
+  "sma_1x_fixture": {
+    "case_dir": "D:\\Users\\admin\\Desktop\\\u76f8\u63a7\u9635\u7cfb\u7edf\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\verify_v0121_phase_b\\sma_1x_fixture",
+    "aedt": "D:\\Users\\admin\\Desktop\\\u76f8\u63a7\u9635\u7cfb\u7edf\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\verify_v0121_phase_b\\sma_1x_fixture\\sma_1x_fixture.aedt",
+    "touchstone": "D:\\Users\\admin\\Desktop\\\u76f8\u63a7\u9635\u7cfb\u7edf\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\verify_v0121_phase_b\\sma_1x_fixture\\native.s2p",
+    "audit3d_checks_passed": true,
+    "multiview_grid_png": "D:\\Users\\admin\\Desktop\\\u76f8\u63a7\u9635\u7cfb\u7edf\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\verify_v0121_phase_b\\sma_1x_fixture\\audit3d\\multiview_grid.png"
+  },
+  "sma_2x_thru": {
+    "case_dir": "D:\\Users\\admin\\Desktop\\\u76f8\u63a7\u9635\u7cfb\u7edf\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\verify_v0121_phase_b\\sma_2x_thru",
+    "aedt": "D:\\Users\\admin\\Desktop\\\u76f8\u63a7\u9635\u7cfb\u7edf\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\verify_v0121_phase_b\\sma_2x_thru\\sma_2x_thru.aedt",
+    "touchstone": "D:\\Users\\admin\\Desktop\\\u76f8\u63a7\u9635\u7cfb\u7edf\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\verify_v0121_phase_b\\sma_2x_thru\\native.s2p"
+  },
+  "deembedded_2x_thru": {
+    "status": "HFSS_DEEMBEDDED",
+    "tool": "tool_21_deembed_2port",
+    "artifact": "native.s2p",
+    "fixture_left": "native.s2p",
+    "fixture_right": "mirrored(native.s2p)",
+    "band_ghz": [
+      9.8,
+      10.2
+    ],
+    "degenerate": false,
+    "measured_with_fixture": {
+      "max_s11_db": -25.696,
+      "min_s21_db": -0.63,
+      "s21_center_db": -0.595
+    },
+    "deembedded_dut": {
+      "max_s11_db": -22.996,
+      "min_s21_db": -0.156,
+      "s21_center_db": -0.15
+    },
+    "deembedded_s2p_path": "D:\\Users\\admin\\Desktop\\\u76f8\u63a7\u9635\u7cfb\u7edf\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\verify_v0121_phase_b\\sma_2x_thru\\deembedded.s2p",
+    "action": "diagnose"
+  },
+  "siw_bpf_10g_sma": {
+    "case_dir": "D:\\Users\\admin\\Desktop\\\u76f8\u63a7\u9635\u7cfb\u7edf\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\verify_v0121_phase_b\\siw_bpf_10g_sma",
+    "aedt": "D:\\Users\\admin\\Desktop\\\u76f8\u63a7\u9635\u7cfb\u7edf\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\verify_v0121_phase_b\\siw_bpf_10g_sma\\siw_bpf_10g_sma.aedt",
+    "touchstone": "D:\\Users\\admin\\Desktop\\\u76f8\u63a7\u9635\u7cfb\u7edf\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\verify_v0121_phase_b\\siw_bpf_10g_sma\\native.s2p",
+    "audit3d_checks_passed": false,
+    "multiview_grid_png": "D:\\Users\\admin\\Desktop\\\u76f8\u63a7\u9635\u7cfb\u7edf\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\verify_v0121_phase_b\\siw_bpf_10g_sma\\audit3d\\multiview_grid.png",
+    "fab_package": {
+      "status": "EXPORTED",
+      "device_name": "siw_bpf_10g_sma",
+      "kind": "planar_25d",
+      "out_dir": "D:\\Users\\admin\\Desktop\\\u76f8\u63a7\u9635\u7cfb\u7edf\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\verify_v0121_phase_b\\siw_bpf_10g_sma_compile\\fab",
+      "dxf_path": "D:\\Users\\admin\\Desktop\\\u76f8\u63a7\u9635\u7cfb\u7edf\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\verify_v0121_phase_b\\siw_bpf_10g_sma_compile\\fab\\siw_bpf_10g_sma.dxf",
+      "copper_polygons": 1,
+      "via_drills": 76,
+      "layers": [
+        "BOARD_OUTLINE",
+        "TOP_COPPER",
+        "BOTTOM_GND",
+        "DRILL_VIAS",
+        "SMD_PADS",
+        "PORTS_SILKSCREEN"
+      ],
+      "step_status": "exported",
+      "step_path": "D:\\Users\\admin\\Desktop\\\u76f8\u63a7\u9635\u7cfb\u7edf\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\verify_v0121_phase_b\\siw_bpf_10g_sma_compile\\fab\\siw_bpf_10g_sma.step",
+      "bom_csv_path": "D:\\Users\\admin\\Desktop\\\u76f8\u63a7\u9635\u7cfb\u7edf\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\verify_v0121_phase_b\\siw_bpf_10g_sma_compile\\fab\\bom.csv",
+      "bom_json_path": "D:\\Users\\admin\\Desktop\\\u76f8\u63a7\u9635\u7cfb\u7edf\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\verify_v0121_phase_b\\siw_bpf_10g_sma_compile\\fab\\bom.json",
+      "bom_items": 4
+    }
+  },
+  "deembedded_siw_bpf_10g": {
+    "status": "HFSS_DEEMBEDDED",
+    "tool": "tool_21_deembed_2port",
+    "artifact": "native.s2p",
+    "fixture_left": "native.s2p",
+    "fixture_right": "mirrored(native.s2p)",
+    "band_ghz": [
+      9.8,
+      10.2
+    ],
+    "degenerate": false,
+    "measured_with_fixture": {
+      "max_s11_db": -14.55,
+      "min_s21_db": -2.246,
+      "s21_center_db": -1.633
+    },
+    "deembedded_dut": {
+      "max_s11_db": -13.122,
+      "min_s21_db": -1.805,
+      "s21_center_db": -1.188
+    },
+    "reference_dut": {
+      "artifact": "native.s2p",
+      "max_s11_db": -16.21,
+      "min_s21_db": -2.018,
+      "s21_center_db": -1.583,
+      "s21_rms_err_db": 0.37057,
+      "s21_max_err_db": 0.43115,
+      "s11_rms_err_db": 9.67599
+    },
+    "deembedded_s2p_path": "D:\\Users\\admin\\Desktop\\\u76f8\u63a7\u9635\u7cfb\u7edf\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\verify_v0121_phase_b\\siw_bpf_10g_sma\\deembedded.s2p",
+    "action": "diagnose"
+  },
+  "wilkinson_1to4_sma": {
+    "case_dir": "D:\\Users\\admin\\Desktop\\\u76f8\u63a7\u9635\u7cfb\u7edf\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\verify_v0121_phase_b\\wilkinson_1to4_sma",
+    "aedt": "D:\\Users\\admin\\Desktop\\\u76f8\u63a7\u9635\u7cfb\u7edf\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\verify_v0121_phase_b\\wilkinson_1to4_sma\\wilkinson_1to4_sma.aedt",
+    "touchstone": "D:\\Users\\admin\\Desktop\\\u76f8\u63a7\u9635\u7cfb\u7edf\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\verify_v0121_phase_b\\wilkinson_1to4_sma\\native.s5p",
+    "audit3d_checks_passed": true,
+    "multiview_grid_png": "D:\\Users\\admin\\Desktop\\\u76f8\u63a7\u9635\u7cfb\u7edf\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\verify_v0121_phase_b\\wilkinson_1to4_sma\\audit3d\\multiview_grid.png",
+    "fab_package": {
+      "status": "EXPORTED",
+      "device_name": "wilkinson_1to4_sma",
+      "kind": "planar_25d",
+      "out_dir": "D:\\Users\\admin\\Desktop\\\u76f8\u63a7\u9635\u7cfb\u7edf\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\verify_v0121_phase_b\\wilkinson_1to4_sma_compile\\fab",
+      "dxf_path": "D:\\Users\\admin\\Desktop\\\u76f8\u63a7\u9635\u7cfb\u7edf\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\verify_v0121_phase_b\\wilkinson_1to4_sma_compile\\fab\\wilkinson_1to4_sma.dxf",
+      "copper_polygons": 1,
+      "via_drills": 0,
+      "layers": [
+        "BOARD_OUTLINE",
+        "TOP_COPPER",
+        "BOTTOM_GND",
+        "DRILL_VIAS",
+        "SMD_PADS",
+        "PORTS_SILKSCREEN"
+      ],
+      "step_status": "exported",
+      "step_path": "D:\\Users\\admin\\Desktop\\\u76f8\u63a7\u9635\u7cfb\u7edf\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\verify_v0121_phase_b\\wilkinson_1to4_sma_compile\\fab\\wilkinson_1to4_sma.step",
+      "bom_csv_path": "D:\\Users\\admin\\Desktop\\\u76f8\u63a7\u9635\u7cfb\u7edf\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\verify_v0121_phase_b\\wilkinson_1to4_sma_compile\\fab\\bom.csv",
+      "bom_json_path": "D:\\Users\\admin\\Desktop\\\u76f8\u63a7\u9635\u7cfb\u7edf\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\verify_v0121_phase_b\\wilkinson_1to4_sma_compile\\fab\\bom.json",
+      "bom_items": 3
+    },
+    "eval": {
+      "band_ghz": [
+        2.8,
+        3.2
+      ],
+      "max_s11_db": -14.906,
+      "min_out_s_k1_db": -6.415,
+      "max_out_s_k1_db": -6.227,
+      "max_split_imbalance_db": 0.091,
+      "s11_3ghz_db": -18.612,
+      "split_3ghz_db": [
+        -6.237,
+        -6.303,
+        -6.3,
+        -6.237
+      ]
+    }
+  }
+}

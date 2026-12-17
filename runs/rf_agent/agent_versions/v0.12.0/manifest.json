@@ -1,0 +1,40 @@
+{
+  "schema": "rfdesignbench.agent_version.v1",
+  "version": "v0.12.0",
+  "timestamp": "2026-12-17T17:56:30.831227+00:00",
+  "title": "2.5D SIW Coupling-Matrix & 3D Thick-Iris Waveguide Physics Synthesis/Diagnostics (4/4 DSH Pass@4)",
+  "summary": "Implemented first-principles SIW Chebyshev BPF & WR-34 H-plane Tee initial synthesis (\rf_design_assist prescreen(synthesize=...)) plus HFSS Touchstone diagnostics (diagnose(...) with 3-pole coupling-matrix extraction + thick-iris Marcuvitz waveguide section ABCD de-embedding & broadband minimax solver). Lifted full-stack M1+M2 Stock DSH Arm C Pass@4 from 0/4 (v0.11.0) to 4/4 (100%, 2 HFSS rounds per trial, 0 geom blocks).",
+  "evidence": "pytest core 5 suites: 47 passed, 10 subtests passed; DSH plugin test: 6 passed; verify_v0120_phase_a M1 passed R2 (margin +0.482, m1_r2.aedt/native.s2p) & M2 passed R2 (margin +1.473, max_s11=-21.473 dB, m2_r2.aedt/native.s6p); Stock DSH bench_v0120_fullstack_dsh Arm C: 4/4 Pass@4 (deepseek-v4.1-flash & glm-5.3-flash both pass M1 in 2 rounds [margin +0.482] and M2 in 2 rounds [max_s11=-21.473 dB, imb=0.0202 dB], 0 geom blocks, all audit3d passed).",
+  "files": [
+    {
+      "path": "rf_agent/waveguide_siw_physics.py",
+      "sha256": "1a4573f4ce1dc5a87e4043e3da5974ef7f1b933cd13600b6fda8c484f79f0884",
+      "bytes": 45132
+    },
+    {
+      "path": "rf_agent/general_rf_tools.py",
+      "sha256": "66070039304349711fcf2b89e8a821611c612c19498b585b96146affae2eb127",
+      "bytes": 111176
+    },
+    {
+      "path": "rf_agent/capabilities.py",
+      "sha256": "b2212ad45d93d640640ba5caef94deed2ff42efb1b6c38e2c6787a934f0831c7",
+      "bytes": 177568
+    },
+    {
+      "path": "tests/test_waveguide_siw_physics.py",
+      "sha256": "a8da781ab4d30ebc55774bab5395c2159986a8dd5c22d047a1c1df922921469c",
+      "bytes": 9849
+    },
+    {
+      "path": "scripts/verify_v0120_phase_a_hfss.py",
+      "sha256": "78448d99b99936223d0cd333585c561941c939b4c215ac52942b6c318ae7aa41",
+      "bytes": 9719
+    },
+    {
+      "path": "scripts/run_v0120_fullstack_dsh_bench.py",
+      "sha256": "119e0c519baec66f07274e90b0ac7bcf85917c1ef414d6d3a77d265fe988fb8b",
+      "bytes": 22079
+    }
+  ]
+}

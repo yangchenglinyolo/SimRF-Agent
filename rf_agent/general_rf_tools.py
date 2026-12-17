@@ -1241,6 +1241,32 @@ def _run_prescreen_optimize(
 
 def circuit_prescreen(args: dict[str, Any]) -> dict[str, Any]:
     """Run circuit-level nodal Y->S prescreening (1D elements, 2.5D layout geometry, or synthesis; never replaces HFSS)."""
+    synth_kind = str(args.get("synthesize", "")).lower().strip()
+    if synth_kind == "siw_bpf":
+        from .waveguide_siw_physics import synthesize_siw_bpf_initial
+
+        f0 = float(args["f0_ghz"])
+        return synthesize_siw_bpf_initial(
+            f0_ghz=f0,
+            bw_ghz=float(args.get("bw_ghz", 0.04 * f0)),
+            n_cavities=int(args.get("n_cavities", 3)),
+            substrate=args.get("substrate") if isinstance(args.get("substrate"), dict) else None,
+            siw_width_mm=float(args["siw_width_mm"]) if args.get("siw_width_mm") is not None else None,
+            wall_pitch_mm=float(args["wall_pitch_mm"]) if args.get("wall_pitch_mm") is not None else None,
+            wall_drill_mm=float(args["wall_drill_mm"]) if args.get("wall_drill_mm") is not None else None,
+            iris_drill_mm=float(args["iris_drill_mm"]) if args.get("iris_drill_mm") is not None else None,
+        )
+    if synth_kind in ("wr34_hplane_tee", "waveguide_hplane_tee"):
+        from .waveguide_siw_physics import synthesize_waveguide_hplane_tee_initial
+
+        return synthesize_waveguide_hplane_tee_initial(
+            f0_ghz=float(args["f0_ghz"]),
+            a_mm=float(args.get("a_mm", 8.636)),
+            b_mm=float(args.get("b_mm", 4.318)),
+            w_sep_mm=float(args.get("w_sep_mm", 1.2)),
+            t_iris_mm=float(args.get("t_iris_mm", 1.2)),
+            fillet_mm=float(args.get("fillet_mm", 0.35)),
+        )
     if args.get("synthesize") or isinstance(args.get("synthesis"), dict):
         from . import dual_band_divider_synthesis
 
@@ -1515,9 +1541,233 @@ def _band_bounds_safe(band: dict[str, Any]) -> tuple[float, float]:
     return float(band["f_min_ghz"]), float(band["f_max_ghz"])
 
 
+def _try_waveguide_siw_diagnose(args: dict[str, Any], tpath: Path, artifact_label: str) -> dict[str, Any] | None:
+    topo = str(args.get("topology_kind", "")).lower().strip()
+    cur_p = dict(args.get("current_params") or (args.get("geometry") if isinstance(args.get("geometry"), dict) else {}))
+    if not topo:
+        if "L_cav_mm" in cur_p:
+            topo = "siw_bpf"
+        elif "d_sep_mm" in cur_p and "x_iris_mm" in cur_p:
+            topo = "wr34_hplane_tee"
+    if topo not in ("siw_bpf", "wr34_hplane_tee", "waveguide_hplane_tee"):
+        return None
+
+    prev_tpath = None
+    if args.get("prev_touchstone_path"):
+        prev_tpath, _ = _resolve_isolated_touchstone({"touchstone_path": args["prev_touchstone_path"]})
+    bands = list(args.get("bands") or [])
+
+    if topo == "siw_bpf":
+        from .waveguide_siw_physics import diagnose_siw_bpf_touchstone
+
+        pb = args.get("passband_ghz")
+        sb_lo = args.get("stopband_lo_ghz")
+        sb_hi = args.get("stopband_hi_ghz")
+        if pb is None and bands:
+            pb_b = next((b for b in bands if "pass" in str(b.get("name", "")).lower() or "pb" in str(b.get("name", "")).lower()), bands[0])
+            pb = list(_band_bounds_safe(pb_b))
+            for b in bands:
+                bn = str(b.get("name", "")).lower()
+                if "lo" in bn and sb_lo is None:
+                    sb_lo = list(_band_bounds_safe(b))
+                elif "hi" in bn and sb_hi is None:
+                    sb_hi = list(_band_bounds_safe(b))
+        if not pb or len(pb) != 2:
+            raise ValueError("siw_bpf diagnose requires passband_ghz=[lo,hi] or bands")
+        out = diagnose_siw_bpf_touchstone(
+            tpath,
+            pb,
+            cur_p,
+            stopband_lo_ghz=sb_lo,
+            stopband_hi_ghz=sb_hi,
+            substrate=args.get("substrate") if isinstance(args.get("substrate"), dict) else None,
+            prev_params=args.get("prev_params") if isinstance(args.get("prev_params"), dict) else None,
+            prev_touchstone_path=prev_tpath,
+        )
+        out["artifact"] = artifact_label
+        return out
+
+    from .waveguide_siw_physics import diagnose_waveguide_hplane_tee_touchstone
+
+    bg = args.get("band_ghz")
+    if bg is None and bands:
+        bg = list(_band_bounds_safe(bands[0]))
+    if not bg or len(bg) != 2:
+        raise ValueError("wr34_hplane_tee diagnose requires band_ghz=[lo,hi] or bands")
+    out = diagnose_waveguide_hplane_tee_touchstone(
+        tpath,
+        bg,
+        cur_p,
+        prev_params=args.get("prev_params") if isinstance(args.get("prev_params"), dict) else None,
+        prev_touchstone_path=prev_tpath,
+    )
+    out["artifact"] = artifact_label
+    return out
+
+
+def _interp_2port_s_matrix(
+    freqs_src: np.ndarray,
+    s_src: np.ndarray,
+    freqs_dst: np.ndarray,
+) -> np.ndarray:
+    if len(freqs_src) == len(freqs_dst) and np.max(np.abs(freqs_src - freqs_dst)) <= 1e-6:
+        return s_src
+    out = np.empty((len(freqs_dst), 2, 2), dtype=np.complex128)
+    for r in range(2):
+        for c in range(2):
+            re = np.interp(freqs_dst, freqs_src, s_src[:, r, c].real)
+            im = np.interp(freqs_dst, freqs_src, s_src[:, r, c].imag)
+            out[:, r, c] = re + 1j * im
+    return out
+
+
+def _write_2port_s2p(path: Path, freqs_ghz: np.ndarray, s_mat: np.ndarray, comment: str) -> None:
+    lines = [f"! {comment}", "# GHz S RI R 50"]
+    for f, sm in zip(freqs_ghz, s_mat):
+        lines.append(
+            f"{float(f):.6f} "
+            f"{sm[0, 0].real:.8e} {sm[0, 0].imag:.8e} "
+            f"{sm[1, 0].real:.8e} {sm[1, 0].imag:.8e} "
+            f"{sm[0, 1].real:.8e} {sm[0, 1].imag:.8e} "
+            f"{sm[1, 1].real:.8e} {sm[1, 1].imag:.8e}"
+        )
+    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+def _try_deembed_2port_diagnose(args: dict[str, Any], tpath: Path, artifact_label: str) -> dict[str, Any] | None:
+    raw_fix_l = args.get("fixture_left_touchstone_path")
+    if not raw_fix_l:
+        return None
+    from rf_agent.physics_reduction import deembed_two_port_fixtures
+
+    fix_l_path, fix_l_label = _resolve_isolated_touchstone({"touchstone_path": str(raw_fix_l)})
+    ts_m = parse_touchstone(tpath, n_ports=2)
+    s_m, _ = _canonicalize_ports(ts_m)
+    f_m = np.asarray(ts_m["freqs_ghz"], dtype=float)
+    if len(f_m) >= 2 and np.any(np.diff(f_m) <= 0):
+        order = np.argsort(f_m)
+        f_m = f_m[order]
+        s_m = s_m[order]
+
+    ts_l = parse_touchstone(fix_l_path, n_ports=2)
+    s_l_raw, _ = _canonicalize_ports(ts_l)
+    f_l = np.asarray(ts_l["freqs_ghz"], dtype=float)
+    if len(f_l) >= 2 and np.any(np.diff(f_l) <= 0):
+        order = np.argsort(f_l)
+        f_l = f_l[order]
+        s_l_raw = s_l_raw[order]
+    s_l = _interp_2port_s_matrix(f_l, s_l_raw, f_m)
+
+    raw_fix_r = args.get("fixture_right_touchstone_path")
+    if raw_fix_r:
+        fix_r_path, fix_r_label = _resolve_isolated_touchstone({"touchstone_path": str(raw_fix_r)})
+        ts_r = parse_touchstone(fix_r_path, n_ports=2)
+        s_r_raw, _ = _canonicalize_ports(ts_r)
+        f_r = np.asarray(ts_r["freqs_ghz"], dtype=float)
+        if len(f_r) >= 2 and np.any(np.diff(f_r) <= 0):
+            order = np.argsort(f_r)
+            f_r = f_r[order]
+            s_r_raw = s_r_raw[order]
+        s_r = _interp_2port_s_matrix(f_r, s_r_raw, f_m)
+    else:
+        fix_r_label = f"mirrored({fix_l_label})"
+        s_r = np.empty_like(s_l)
+        s_r[:, 0, 0] = s_l[:, 1, 1]
+        s_r[:, 1, 1] = s_l[:, 0, 0]
+        s_r[:, 0, 1] = s_l[:, 1, 0]
+        s_r[:, 1, 0] = s_l[:, 0, 1]
+
+    de = deembed_two_port_fixtures(s_m, s_l, s_r)
+    s_dut = np.asarray(de["s_dut"], dtype=np.complex128)
+
+    pb = args.get("passband_ghz")
+    if not pb and isinstance(args.get("bands"), list) and args["bands"]:
+        lo, hi = _band_bounds_safe(args["bands"][0])
+        pb = [lo, hi]
+    if pb and len(pb) == 2:
+        f_lo, f_hi = float(pb[0]), float(pb[1])
+        mask = (f_m >= f_lo - 1e-6) & (f_m <= f_hi + 1e-6)
+    else:
+        mask = np.ones(len(f_m), dtype=bool)
+        f_lo, f_hi = float(f_m[0]), float(f_m[-1])
+    if not np.any(mask):
+        mask = np.ones(len(f_m), dtype=bool)
+    f0 = 0.5 * (f_lo + f_hi)
+    ic = int(np.argmin(np.abs(f_m - f0)))
+
+    def _s_summary(mat: np.ndarray) -> dict[str, float]:
+        s11 = 20.0 * np.log10(np.maximum(np.abs(mat[mask, 0, 0]), 1e-12))
+        s21 = 20.0 * np.log10(np.maximum(np.abs(mat[mask, 1, 0]), 1e-12))
+        return {
+            "max_s11_db": round(float(np.nanmax(s11)), 3),
+            "min_s21_db": round(float(np.nanmin(s21)), 3),
+            "s21_center_db": round(float(20.0 * np.log10(max(abs(mat[ic, 1, 0]), 1e-12))), 3),
+        }
+
+    out: dict[str, Any] = {
+        "status": "HFSS_DEEMBEDDED",
+        "tool": "tool_21_deembed_2port",
+        "artifact": artifact_label,
+        "fixture_left": fix_l_label,
+        "fixture_right": fix_r_label,
+        "band_ghz": [f_lo, f_hi],
+        "degenerate": bool(de["degenerate"]),
+        "measured_with_fixture": _s_summary(s_m),
+        "deembedded_dut": _s_summary(s_dut),
+    }
+
+    raw_ref = args.get("reference_dut_touchstone_path")
+    if raw_ref:
+        ref_path, ref_label = _resolve_isolated_touchstone({"touchstone_path": str(raw_ref)})
+        ts_ref = parse_touchstone(ref_path, n_ports=2)
+        s_ref_raw, _ = _canonicalize_ports(ts_ref)
+        f_ref = np.asarray(ts_ref["freqs_ghz"], dtype=float)
+        if len(f_ref) >= 2 and np.any(np.diff(f_ref) <= 0):
+            order = np.argsort(f_ref)
+            f_ref = f_ref[order]
+            s_ref_raw = s_ref_raw[order]
+        s_ref = _interp_2port_s_matrix(f_ref, s_ref_raw, f_m)
+        s21_de = 20.0 * np.log10(np.maximum(np.abs(s_dut[mask, 1, 0]), 1e-12))
+        s21_rf = 20.0 * np.log10(np.maximum(np.abs(s_ref[mask, 1, 0]), 1e-12))
+        s11_de = 20.0 * np.log10(np.maximum(np.abs(s_dut[mask, 0, 0]), 1e-12))
+        s11_rf = 20.0 * np.log10(np.maximum(np.abs(s_ref[mask, 0, 0]), 1e-12))
+        out["reference_dut"] = {
+            "artifact": ref_label,
+            **_s_summary(s_ref),
+            "s21_rms_err_db": round(float(np.sqrt(np.mean((s21_de - s21_rf) ** 2))), 5),
+            "s21_max_err_db": round(float(np.max(np.abs(s21_de - s21_rf))), 5),
+            "s11_rms_err_db": round(float(np.sqrt(np.mean((s11_de - s11_rf) ** 2))), 5),
+        }
+
+    raw_out_s2p = args.get("output_s2p_path")
+    if raw_out_s2p:
+        _reject_unsafe_raw_path(str(raw_out_s2p))
+        allowed_dir_raw = os.environ.get("RF_DIAGNOSE_ALLOWED_DIR")
+        cand = Path(str(raw_out_s2p))
+        if not cand.is_absolute():
+            cand = (Path(allowed_dir_raw) if allowed_dir_raw else tpath.parent) / cand
+        out_real = Path(os.path.realpath(cand))
+        if allowed_dir_raw:
+            allowed_real = Path(os.path.realpath(allowed_dir_raw))
+            common = os.path.commonpath([os.path.normcase(str(allowed_real)), os.path.normcase(str(out_real))])
+            if common != os.path.normcase(str(allowed_real)):
+                raise ValueError("output_s2p_path is outside active trial directory")
+        out_real.parent.mkdir(parents=True, exist_ok=True)
+        _write_2port_s2p(out_real, f_m, s_dut, f"Tool 21 de-embedded DUT from {artifact_label}")
+        out["deembedded_s2p_path"] = str(out_real)
+
+    return out
+
+
 def touchstone_diagnose(args: dict[str, Any]) -> dict[str, Any]:
     """Read an active-trial HFSS Touchstone file and return separated HFSS-measured vs extrapolated readout."""
     tpath, artifact_label = _resolve_isolated_touchstone(args)
+    de_out = _try_deembed_2port_diagnose(args, tpath, artifact_label)
+    if de_out is not None:
+        return de_out
+    wg_siw_out = _try_waveguide_siw_diagnose(args, tpath, artifact_label)
+    if wg_siw_out is not None:
+        return wg_siw_out
     ts = parse_touchstone(tpath)
     z0_ohm = float(ts["z0_ohm"])
     if abs(z0_ohm - 50.0) > 1e-6:
@@ -1755,6 +2005,9 @@ def touchstone_diagnose(args: dict[str, Any]) -> dict[str, Any]:
 def touchstone_calibrate(args: dict[str, Any]) -> dict[str, Any]:
     """Fit HFSS-calibrated 2.5D Space-Mapping surrogate and return physics-grounded candidate tuning advice."""
     tpath, artifact_label = _resolve_isolated_touchstone(args)
+    wg_siw_out = _try_waveguide_siw_diagnose(args, tpath, artifact_label)
+    if wg_siw_out is not None:
+        return wg_siw_out
     geom = args.get("geometry")
     if not isinstance(geom, dict):
         raise ValueError("calibrate requires geometry dict matching the solved layout")
@@ -1776,18 +2029,11 @@ def touchstone_calibrate(args: dict[str, Any]) -> dict[str, Any]:
 
 
 _COMPILE_TOPOLOGY_SCHEMA_HINT = (
-    "Templates: wilkinson(w50_mm,w_arm_mm,l_arm_mm,smd_package='0603',gap_mm,feed_l_mm=6.0,r_ohm=100.0,substrate) | "
-    "wilkinson_1to4(w50_mm=1.6,w70_mm=0.9,l_arm_mm=12.9,smd_package='0603',r_ohm=100.0,jog_v_mm=3.2,feed_l_mm=5.0,substrate) | "
-    "wilkinson_unequal(w50_mm=1.6,w_arm_hi_mm=0.6,w_arm_lo_mm=1.2,l_arm_mm=13.0,r_ohm=120.0,w_match_hi_mm?,w_match_lo_mm?,l_match_mm=0.0,smd_package='0603',substrate) | "
-    "branchline(w_series_mm,w_shunt_mm,l_series_mm,l_shunt_mm,feed_w_mm=1.6,feed_l_mm=6.0,substrate) | "
-    "siw_bpf(L_cav_mm,y_io_mm,y_mid_mm,w_taper_end_mm,n_cavities=3,L_mid_mm,siw_width_mm=12.6,wall_pitch_mm=0.95,substrate) | "
-    "coupled_line_bpf(section_widths_mm,section_gaps_mm,section_lengths_mm,w50_mm=1.6,feed_l_mm=5.0,substrate) | "
-    "hairpin_bpf(n_resonators=3,res_length_mm=11.6,res_width_mm=0.8,arm_gap_mm=1.0,coupling_gaps_mm?,tap_offset_mm=3.2,w50_mm=1.6,feed_l_mm=5.0,substrate) | "
-    "wr34_hplane_tee(d_sep_mm,x_iris_mm,p_iris_mm,w_sep_mm=1.2,t_iris_mm=1.2,fillet_mm=0.35) | "
-    "waveguide_iris_filter(cav_lengths_mm,iris_widths_mm,iris_thickness_mm=1.2,fillet_mm=0.25). "
-    "All planar templates & PlanarGraphIR accept attach_sma_connectors=true for 3D edge-launch SMA auto-assembly. "
-    "Also accepts PlanarGraphIR ({components,connections,ports,resistors?,vias?,via_fences?,attach_sma_connectors?,substrate}) OR Solid3DIR ({name,ops,ports,fillet_edges_mm}). "
-    "Call {'describe_schema':true} for full JSON schema."
+    "Templates: wilkinson(...) | wilkinson_1to4(f0_ghz?,...) | wilkinson_unequal(...) | branchline(...) | rat_race(f0_ghz=3.5,...) | "
+    "siw_bpf(...) | siw_coupler(f0_ghz=10.0,...) | coupled_line_bpf(f0_ghz?|section_*,...) | hairpin_bpf(f0_ghz?,...) | "
+    "patch_array_2x2(f0_ghz=5.8,...) | wr34_hplane_tee(...) | waveguide_iris_filter(...). "
+    "All planar templates & PlanarGraphIR accept attach_sma_connectors=true and export_fab=true (DXF/STEP/BOM). "
+    "Also accepts PlanarGraphIR OR Solid3DIR. Call {'describe_schema':true} for full JSON schema."
 )
 
 
@@ -1801,15 +2047,27 @@ def _compile_topology_schema_dict() -> dict[str, Any]:
             },
             "wilkinson_1to4": {
                 "required": [],
-                "optional": {"w50_mm": 1.6, "w70_mm": 0.9, "l_arm_mm": 12.9, "smd_package": "0603", "r_ohm": 100.0, "jog_v_mm": 3.2, "feed_l_mm": 5.0, "attach_sma_connectors": False, "grid_mm": 0.1, "substrate": "dict"},
+                "optional": {"f0_ghz": "auto-sizes w50/w70/l_arm", "w50_mm": 1.6, "w70_mm": 0.9, "l_arm_mm": 12.9, "smd_package": "0603", "r_ohm": 100.0, "jog_v_mm": 3.2, "feed_l_mm": 5.0, "attach_sma_connectors": False, "export_fab": False, "grid_mm": 0.1, "substrate": "dict"},
             },
             "wilkinson_unequal": {
                 "required": [],
-                "optional": {"w50_mm": 1.6, "w_arm_hi_mm": 0.6, "w_arm_lo_mm": 1.2, "l_arm_mm": 13.0, "r_ohm": 120.0, "w_match_hi_mm": None, "w_match_lo_mm": None, "l_match_mm": 0.0, "smd_package": "0603", "gap_mm": None, "feed_l_mm": 5.0, "attach_sma_connectors": False, "grid_mm": 0.1, "substrate": "dict"},
+                "optional": {"w50_mm": 1.6, "w_arm_hi_mm": 0.6, "w_arm_lo_mm": 1.2, "l_arm_mm": 13.0, "r_ohm": 120.0, "w_match_hi_mm": None, "w_match_lo_mm": None, "l_match_mm": 0.0, "smd_package": "0603", "gap_mm": None, "feed_l_mm": 5.0, "attach_sma_connectors": False, "export_fab": False, "grid_mm": 0.1, "substrate": "dict"},
             },
             "branchline": {
                 "required": ["w_series_mm", "w_shunt_mm", "l_series_mm", "l_shunt_mm"],
-                "optional": {"feed_w_mm": 1.6, "feed_l_mm": 6.0, "attach_sma_connectors": False, "grid_mm": 0.1, "substrate": "dict"},
+                "optional": {"feed_w_mm": 1.6, "feed_l_mm": 6.0, "attach_sma_connectors": False, "export_fab": False, "grid_mm": 0.1, "substrate": "dict"},
+            },
+            "rat_race": {
+                "required": [],
+                "optional": {"f0_ghz": 3.5, "w50_mm": None, "w_ring_mm": None, "radius_mm": None, "feed_l_mm": 5.0, "attach_sma_connectors": False, "export_fab": False, "grid_mm": 0.1, "substrate": "dict"},
+            },
+            "patch_array_2x2": {
+                "required": [],
+                "optional": {"f0_ghz": 5.8, "patch_l_mm": None, "patch_w_mm": None, "elem_spacing_mm": None, "inset_depth_mm": None, "inset_gap_mm": None, "w50_mm": None, "w70_mm": None, "feed_l_mm": 5.0, "attach_sma_connectors": False, "export_fab": False, "grid_mm": 0.1, "substrate": "dict"},
+            },
+            "siw_coupler": {
+                "required": [],
+                "optional": {"f0_ghz": 10.0, "L_slot_mm": None, "siw_ch_width_mm": None, "w_taper_end_mm": None, "w50_mm": None, "feed_l_mm": 4.0, "taper_l_mm": 4.0, "wall_pitch_mm": 0.95, "wall_drill_mm": 0.5, "siw_max_freq_ghz": None, "attach_sma_connectors": False, "export_fab": False, "grid_mm": 0.1, "substrate": "dict"},
             },
             "siw_bpf": {
                 "required": ["L_cav_mm", "y_io_mm", "y_mid_mm", "w_taper_end_mm"],
@@ -1823,17 +2081,18 @@ def _compile_topology_schema_dict() -> dict[str, Any]:
                     "iris_drill_mm": 0.6,
                     "siw_max_freq_ghz": 12.0,
                     "attach_sma_connectors": False,
+                    "export_fab": False,
                     "grid_mm": 0.1,
                     "substrate": "dict",
                 },
             },
             "coupled_line_bpf": {
-                "required": ["section_widths_mm", "section_gaps_mm", "section_lengths_mm"],
-                "optional": {"w50_mm": 1.6, "feed_l_mm": 5.0, "attach_sma_connectors": False, "grid_mm": 0.1, "substrate": "dict"},
+                "required": [],
+                "optional": {"f0_ghz": "auto-sizes 3 sections", "section_widths_mm": None, "section_gaps_mm": None, "section_lengths_mm": None, "n_sections": 3, "fbw": 0.10, "w50_mm": None, "feed_l_mm": 5.0, "attach_sma_connectors": False, "export_fab": False, "grid_mm": 0.1, "substrate": "dict"},
             },
             "hairpin_bpf": {
                 "required": [],
-                "optional": {"n_resonators": 3, "res_length_mm": 11.6, "res_width_mm": 0.8, "arm_gap_mm": 1.0, "coupling_gaps_mm": "list[float]", "tap_offset_mm": 3.2, "w50_mm": 1.6, "feed_l_mm": 5.0, "attach_sma_connectors": False, "grid_mm": 0.1, "substrate": "dict"},
+                "optional": {"f0_ghz": "auto-sizes resonator/tap", "n_resonators": 3, "res_length_mm": None, "res_width_mm": None, "arm_gap_mm": 1.0, "coupling_gaps_mm": "list[float]", "tap_offset_mm": None, "w50_mm": None, "feed_l_mm": 5.0, "attach_sma_connectors": False, "export_fab": False, "grid_mm": 0.1, "substrate": "dict"},
             },
             "wr34_hplane_tee": {
                 "required": ["d_sep_mm", "x_iris_mm", "p_iris_mm"],
@@ -1886,8 +2145,8 @@ _ACTION_HINTS = {
     "microstrip": "payload needs freq_ghz and z0_ohm (number/list) or width_mm/widths_mm or (z0e_ohm, z0o_ohm) or (length_mm, freqs_ghz); optional er, h_mm, t_mm, tand",
     "preflight": "payload needs board_mm ([xmin,ymin,xmax,ymax] or [w,h]), traces ([{name,width_mm,points}]), ports ([{name,axis,x,y,width}]) OR port-snapping PlanarGraphIR ({components,connections,ports})",
     "compile_topology": _COMPILE_TOPOLOGY_SCHEMA_HINT,
-    "prescreen": "payload accepts 1D elements (n_ports, elements, start_ghz, stop_ghz, points), 2.5D geometry ({geometry:{board_mm,traces,ports,...}, ...}), OR synthesis ({synthesize:'dual_band_unequal_wilkinson'|'dual_band_stub_unequal', f1_ghz, f2_ghz, power_ratio_p3_over_p2})",
-    "diagnose": "payload needs touchstone_path (or artifact_id) inside active trial directory, and bands ([{name, band_ghz:[lo,hi], ...gates}])",
+    "prescreen": "payload accepts 1D elements (n_ports, elements, start_ghz, stop_ghz, points), 2.5D geometry ({geometry:{board_mm,traces,ports,...}, ...}), OR synthesis ({synthesize:'dual_band_unequal_wilkinson'|'dual_band_stub_unequal'|'siw_bpf'|'wr34_hplane_tee', ...})",
+    "diagnose": "payload needs touchstone_path (or artifact_id) inside active trial directory, and bands ([{name, band_ghz:[lo,hi], ...gates}]) or topology_kind='siw_bpf'|'wr34_hplane_tee' with current_params",
     "calibrate": "payload needs touchstone_path (or artifact_id), geometry ({board_mm,traces,ports,...}), and bands ([{name, band_ghz:[lo,hi], ...gates}]); optional substrate",
 }
 
@@ -1925,7 +2184,10 @@ def compile_topology_tool(args: dict[str, Any]) -> dict[str, Any]:
         build_branchline_graph,
         build_coupled_line_bpf_graph,
         build_hairpin_bpf_graph,
+        build_patch_array_2x2_graph,
+        build_rat_race_graph,
         build_siw_bpf_graph,
+        build_siw_coupler_graph,
         build_unequal_wilkinson_graph,
         build_wilkinson_1to4_graph,
         build_wilkinson_graph,
@@ -1984,7 +2246,7 @@ def compile_topology_tool(args: dict[str, Any]) -> dict[str, Any]:
         }
         solid_json = out_dir / "compiled_solid_3d.json"
         solid_json.write_text(json.dumps(solid_payload, indent=2), encoding="utf-8")
-        return {
+        out_s3d = {
             "status": "COMPILED",
             "kind": "solid_3d",
             "passed": True,
@@ -1994,6 +2256,15 @@ def compile_topology_tool(args: dict[str, Any]) -> dict[str, Any]:
             "expected_volumes_mm3": compiled_3d.expected_volumes_mm3,
             "port_count": len(compiled_3d.port_anchors),
         }
+        if args.get("export_fab"):
+            from rf_agent.modeling.fab_export import export_manufacturing_package
+
+            out_s3d["fab_package"] = export_manufacturing_package(
+                compiled_3d,
+                out_dir / "fab",
+                device_name=str(args.get("name") or tmpl or "rf_solid3d"),
+            )
+        return out_s3d
 
     if tmpl == "branchline":
         graph = build_branchline_graph(
@@ -2034,14 +2305,16 @@ def compile_topology_tool(args: dict[str, Any]) -> dict[str, Any]:
             wall_drill_mm=float(args.get("wall_drill_mm", 0.5)),
             iris_drill_mm=float(args.get("iris_drill_mm", 0.6)),
             siw_max_freq_ghz=float(args.get("siw_max_freq_ghz", 12.0)),
+            attach_sma_connectors=bool(args.get("attach_sma_connectors", False)),
             substrate=args.get("substrate"),
             grid_mm=float(args.get("grid_mm", 0.1)),
         )
     elif tmpl == "wilkinson_1to4":
         graph = build_wilkinson_1to4_graph(
-            w50_mm=float(args.get("w50_mm", 1.6)),
-            w70_mm=float(args.get("w70_mm", 0.9)),
-            l_arm_mm=float(args.get("l_arm_mm", 12.9)),
+            f0_ghz=float(args["f0_ghz"]) if args.get("f0_ghz") is not None else None,
+            w50_mm=float(args["w50_mm"]) if args.get("w50_mm") is not None else None,
+            w70_mm=float(args["w70_mm"]) if args.get("w70_mm") is not None else None,
+            l_arm_mm=float(args["l_arm_mm"]) if args.get("l_arm_mm") is not None else None,
             smd_package=str(args.get("smd_package", "0603")),
             r_ohm=float(args.get("r_ohm", 100.0)),
             jog_v_mm=float(args.get("jog_v_mm", 3.2)),
@@ -2052,10 +2325,13 @@ def compile_topology_tool(args: dict[str, Any]) -> dict[str, Any]:
         )
     elif tmpl == "coupled_line_bpf":
         graph = build_coupled_line_bpf_graph(
-            section_widths_mm=[float(x) for x in args["section_widths_mm"]],
-            section_gaps_mm=[float(x) for x in args["section_gaps_mm"]],
-            section_lengths_mm=[float(x) for x in args["section_lengths_mm"]],
-            w50_mm=float(args.get("w50_mm", 1.6)),
+            section_widths_mm=[float(x) for x in args["section_widths_mm"]] if args.get("section_widths_mm") is not None else None,
+            section_gaps_mm=[float(x) for x in args["section_gaps_mm"]] if args.get("section_gaps_mm") is not None else None,
+            section_lengths_mm=[float(x) for x in args["section_lengths_mm"]] if args.get("section_lengths_mm") is not None else None,
+            f0_ghz=float(args["f0_ghz"]) if args.get("f0_ghz") is not None else None,
+            n_sections=int(args.get("n_sections", 3)),
+            fbw=float(args.get("fbw", 0.10)),
+            w50_mm=float(args["w50_mm"]) if args.get("w50_mm") is not None else None,
             feed_l_mm=float(args.get("feed_l_mm", 5.0)),
             attach_sma_connectors=bool(args.get("attach_sma_connectors", False)),
             substrate=args.get("substrate"),
@@ -2063,14 +2339,57 @@ def compile_topology_tool(args: dict[str, Any]) -> dict[str, Any]:
         )
     elif tmpl == "hairpin_bpf":
         graph = build_hairpin_bpf_graph(
+            f0_ghz=float(args["f0_ghz"]) if args.get("f0_ghz") is not None else None,
             n_resonators=int(args.get("n_resonators", 3)),
-            res_length_mm=float(args.get("res_length_mm", 11.6)),
-            res_width_mm=float(args.get("res_width_mm", 0.8)),
+            res_length_mm=float(args["res_length_mm"]) if args.get("res_length_mm") is not None else None,
+            res_width_mm=float(args["res_width_mm"]) if args.get("res_width_mm") is not None else None,
             arm_gap_mm=float(args.get("arm_gap_mm", 1.0)),
             coupling_gaps_mm=[float(x) for x in args["coupling_gaps_mm"]] if args.get("coupling_gaps_mm") is not None else None,
-            tap_offset_mm=float(args.get("tap_offset_mm", 3.2)),
-            w50_mm=float(args.get("w50_mm", 1.6)),
+            tap_offset_mm=float(args["tap_offset_mm"]) if args.get("tap_offset_mm") is not None else None,
+            w50_mm=float(args["w50_mm"]) if args.get("w50_mm") is not None else None,
             feed_l_mm=float(args.get("feed_l_mm", 5.0)),
+            attach_sma_connectors=bool(args.get("attach_sma_connectors", False)),
+            substrate=args.get("substrate"),
+            grid_mm=float(args.get("grid_mm", 0.1)),
+        )
+    elif tmpl == "rat_race":
+        graph = build_rat_race_graph(
+            f0_ghz=float(args.get("f0_ghz", 3.5)),
+            w50_mm=float(args["w50_mm"]) if args.get("w50_mm") is not None else None,
+            w_ring_mm=float(args["w_ring_mm"]) if args.get("w_ring_mm") is not None else None,
+            radius_mm=float(args["radius_mm"]) if args.get("radius_mm") is not None else None,
+            feed_l_mm=float(args.get("feed_l_mm", 5.0)),
+            attach_sma_connectors=bool(args.get("attach_sma_connectors", False)),
+            substrate=args.get("substrate"),
+            grid_mm=float(args.get("grid_mm", 0.1)),
+        )
+    elif tmpl == "patch_array_2x2":
+        graph = build_patch_array_2x2_graph(
+            f0_ghz=float(args.get("f0_ghz", 5.8)),
+            patch_l_mm=float(args["patch_l_mm"]) if args.get("patch_l_mm") is not None else None,
+            patch_w_mm=float(args["patch_w_mm"]) if args.get("patch_w_mm") is not None else None,
+            elem_spacing_mm=float(args["elem_spacing_mm"]) if args.get("elem_spacing_mm") is not None else None,
+            inset_depth_mm=float(args["inset_depth_mm"]) if args.get("inset_depth_mm") is not None else None,
+            inset_gap_mm=float(args["inset_gap_mm"]) if args.get("inset_gap_mm") is not None else None,
+            w50_mm=float(args["w50_mm"]) if args.get("w50_mm") is not None else None,
+            w70_mm=float(args["w70_mm"]) if args.get("w70_mm") is not None else None,
+            feed_l_mm=float(args.get("feed_l_mm", 5.0)),
+            attach_sma_connectors=bool(args.get("attach_sma_connectors", False)),
+            substrate=args.get("substrate"),
+            grid_mm=float(args.get("grid_mm", 0.1)),
+        )
+    elif tmpl == "siw_coupler":
+        graph = build_siw_coupler_graph(
+            f0_ghz=float(args.get("f0_ghz", 10.0)),
+            L_slot_mm=float(args["L_slot_mm"]) if args.get("L_slot_mm") is not None else None,
+            siw_ch_width_mm=float(args["siw_ch_width_mm"]) if args.get("siw_ch_width_mm") is not None else None,
+            w_taper_end_mm=float(args["w_taper_end_mm"]) if args.get("w_taper_end_mm") is not None else None,
+            w50_mm=float(args["w50_mm"]) if args.get("w50_mm") is not None else None,
+            feed_l_mm=float(args.get("feed_l_mm", 4.0)),
+            taper_l_mm=float(args.get("taper_l_mm", 4.0)),
+            wall_pitch_mm=float(args.get("wall_pitch_mm", 0.95)),
+            wall_drill_mm=float(args.get("wall_drill_mm", 0.5)),
+            siw_max_freq_ghz=float(args["siw_max_freq_ghz"]) if args.get("siw_max_freq_ghz") is not None else None,
             attach_sma_connectors=bool(args.get("attach_sma_connectors", False)),
             substrate=args.get("substrate"),
             grid_mm=float(args.get("grid_mm", 0.1)),
@@ -2127,6 +2446,15 @@ def compile_topology_tool(args: dict[str, Any]) -> dict[str, Any]:
     if compiled.via_fence_audits:
         out["via_fence_audits"] = compiled.via_fence_audits
         out["vias_total"] = len(compiled.vias) + sum(int(a.get("count", 0)) for a in compiled.via_fence_audits)
+    if args.get("export_fab"):
+        from rf_agent.modeling.fab_export import export_manufacturing_package
+
+        fab_dir = _resolve_compile_out_dir(args, compiled.legacy_layout) / "fab"
+        out["fab_package"] = export_manufacturing_package(
+            compiled,
+            fab_dir,
+            device_name=str(args.get("name") or tmpl or "rf_device"),
+        )
     if "visual_self_check" in pf:
         out["visual_self_check"] = pf["visual_self_check"]
     if len(json.dumps(out, ensure_ascii=False)) > 3950:

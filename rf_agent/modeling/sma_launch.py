@@ -85,6 +85,55 @@ def sma_airbox_expansion(
     return (bx0, by0, zmin, bx1, by1, zmax)
 
 
+def check_sma_port_clearance(
+    ports: list[dict[str, Any]],
+    board: list[float],
+    *,
+    attach_all: bool = False,
+    min_clearance_mm: float = 0.5,
+    spec: dict[str, float] | None = None,
+) -> list[str]:
+    """Check 3D SMA barrel body spacing along same board edge and corner clearance."""
+    sp = {**SMA_EDGE_LAUNCH_SPEC, **(spec or {})}
+    rb = float(sp["r_body_mm"])
+    min_center_sep = 2.0 * rb + float(min_clearance_mm)
+    bx0, by0, bx1, by1 = [float(v) for v in board]
+
+    sma_ports: list[tuple[dict[str, Any], tuple[float, float]]] = []
+    for p in ports:
+        ptype = str(p.get("type", "lumped")).lower()
+        if attach_all or ptype == "sma":
+            sma_ports.append((p, sma_port_outward_dir(p, board)))
+
+    issues: list[str] = []
+    for p, (sx, _sy) in sma_ports:
+        pname = str(p.get("name", "?"))
+        px, py = float(p["x"]), float(p["y"])
+        if abs(sx) > 0.5:
+            if py - rb < by0 - 1e-6 or py + rb > by1 + 1e-6:
+                issues.append(
+                    f"sma_corner_clearance:{pname} at y={py:.2f} mm extends beyond board Y=[{by0:.2f}, {by1:.2f}] (r_body={rb:.2f} mm)"
+                )
+        else:
+            if px - rb < bx0 - 1e-6 or px + rb > bx1 + 1e-6:
+                issues.append(
+                    f"sma_corner_clearance:{pname} at x={px:.2f} mm extends beyond board X=[{bx0:.2f}, {bx1:.2f}] (r_body={rb:.2f} mm)"
+                )
+
+    for i in range(len(sma_ports)):
+        p1, dir1 = sma_ports[i]
+        for j in range(i + 1, len(sma_ports)):
+            p2, dir2 = sma_ports[j]
+            if abs(dir1[0] - dir2[0]) > 0.1 or abs(dir1[1] - dir2[1]) > 0.1:
+                continue
+            sep = abs(float(p1["y"]) - float(p2["y"])) if abs(dir1[0]) > 0.5 else abs(float(p1["x"]) - float(p2["x"]))
+            if sep < min_center_sep - 1e-6:
+                issues.append(
+                    f"sma_port_collision:{p1.get('name')}<->{p2.get('name')} spacing={sep:.2f} mm < min {min_center_sep:.2f} mm (2*r_body+clearance)"
+                )
+    return issues
+
+
 def _mm(v: float) -> str:
     return f"{float(v):.6f}mm"
 

@@ -2,6 +2,51 @@
 
 > Auto-managed by `scripts/agent_version.py`. Every version stores verified SHA-256 snapshots under `runs/rf_agent/agent_versions/<version>/` for deterministic rollback.
 
+## v0.12.2 - New templates rat_race/patch_array_2x2/siw_coupler + f0_ghz auto-synthesis (2026-12-17T18:42:49.933368+00:00)
+
+- **Summary**: Added rat_race (180-deg hybrid), patch_array_2x2 (1-port H-tree corporate-fed inset patch array), and siw_coupler (Riblet short-slot SIW coupler with separator fence DRC) to compile_topology; added f0_ghz auto-synthesis to wilkinson_1to4, coupled_line_bpf, and hairpin_bpf; updated CI and packaging (pyproject.toml ezdxf/version 0.12.2, ci.yml, .gitignore).
+- **Verification**: Full CI pytest 22 suites: 189 passed, 26 subtests passed, 0 failed; DSH plugin node --test: 6 passed, 0 failed; HFSS 2026.1 Phase C verify_v0122_summary.json: rat_race_3p5g (3.5 GHz S11=-21.687 dB, S21=-3.108 dB, S41=-3.234 dB, S31_iso=-40.546 dB, diff_p1=-167.84 deg, audit3d=True, DXF/STEP/BOM exported), patch_array_2x2_5p8g (f_res=5.75 GHz, min_s11=-23.471 dB, s11_5p8ghz=-12.817 dB, audit3d=True, DXF/STEP/BOM exported), siw_coupler_10g (10 GHz S11=-12.239 dB, S21=-3.648 dB, S31=-4.697 dB, S41=-13.051 dB, quad=-94.62 deg; 11.5 GHz S11=-23.857 dB, S21=-3.592 dB, S31=-3.934 dB, S41=-25.721 dB, quad=-90.14 deg, 66 vias, audit3d=True, DXF/STEP/BOM exported).
+- **Rollback**: `python scripts/agent_version.py rollback v0.12.2`
+- **Files**:
+  - `rf_agent/modeling/pcells.py` (`sha256:0286472846c8`, 74313 bytes)
+  - `rf_agent/modeling/__init__.py` (`sha256:05f80aa237b2`, 3026 bytes)
+  - `rf_agent/general_rf_tools.py` (`sha256:177ec1268892`, 122898 bytes)
+  - `rf_agent/capabilities.py` (`sha256:3184534dfbe3`, 177459 bytes)
+  - `tests/test_v0122_templates_f0_autosynth.py` (`sha256:6065ae69bef0`, 6028 bytes)
+  - `scripts/verify_v0122_phase_c_hfss.py` (`sha256:7e88330652a6`, 9050 bytes)
+  - `pyproject.toml` (`sha256:cfc81656453b`, 939 bytes)
+  - `.github/workflows/ci.yml` (`sha256:6d2790a854e2`, 1557 bytes)
+  - `.gitignore` (`sha256:018725947af8`, 3811 bytes)
+
+## v0.12.1 - 3D SMA Launch Co-Simulation, Tool #21 Fixture De-Embedding & One-Click DXF/STEP/BOM Fab Export (2026-12-17T18:14:54.132494+00:00)
+
+- **Summary**: Added check_sma_port_clearance DRC + corner checks, equal-length 5-port 1-to-4 Wilkinson SMA fanout, attach_sma_connectors wiring for siw_bpf, one-click export_manufacturing_package (DXF + OCCT STEP + BOM CSV/JSON via export_fab=true), and Tool #21 2-port fixture de-embedding inside rf_design_assist(diagnose).
+- **Verification**: pytest core 6 suites: 50 passed, 10 subtests passed; DSH plugin test: 6 passed; HFSS 2026.1 verify_v0121_phase_b: sma_2x_thru de-embedded max_s11=-22.996 dB, min_s21=-0.156 dB; siw_bpf_10g_sma passed loaded (max_s11=-14.55 dB, min_s21=-2.246 dB) and Tool #21 de-embedded s21_rms_err=0.371 dB vs m1_r2; wilkinson_1to4_sma (5x 3D SMA waveports, 3x 0603 SMD) s11@3GHz=-18.612 dB, 2.8-3.2 GHz imbalance=0.091 dB; all audit3d + DXF/STEP/BOM verified.
+- **Rollback**: `python scripts/agent_version.py rollback v0.12.1`
+- **Files**:
+  - `rf_agent/modeling/sma_launch.py` (`sha256:e8ca6d466c5e`, 13826 bytes)
+  - `rf_agent/modeling/fab_export.py` (`sha256:2fa818c8a614`, 19517 bytes)
+  - `rf_agent/modeling/__init__.py` (`sha256:b6008aaacef6`, 2844 bytes)
+  - `rf_agent/modeling/compiler_2d.py` (`sha256:155493cfcdb9`, 32473 bytes)
+  - `rf_agent/modeling/pcells.py` (`sha256:ca7a51d25186`, 51046 bytes)
+  - `rf_agent/general_rf_tools.py` (`sha256:0c4ab1243d5d`, 118717 bytes)
+  - `tests/test_v0121_sma_fab_deembed.py` (`sha256:f0b3c76341bc`, 7683 bytes)
+  - `scripts/verify_v0121_phase_b_hfss.py` (`sha256:d78c25f7c826`, 10724 bytes)
+
+## v0.12.0 - 2.5D SIW Coupling-Matrix & 3D Thick-Iris Waveguide Physics Synthesis/Diagnostics (4/4 DSH Pass@4) (2026-12-17T17:56:30.831227+00:00)
+
+- **Summary**: Implemented first-principles SIW Chebyshev BPF & WR-34 H-plane Tee initial synthesis (
+f_design_assist prescreen(synthesize=...)) plus HFSS Touchstone diagnostics (diagnose(...) with 3-pole coupling-matrix extraction + thick-iris Marcuvitz waveguide section ABCD de-embedding & broadband minimax solver). Lifted full-stack M1+M2 Stock DSH Arm C Pass@4 from 0/4 (v0.11.0) to 4/4 (100%, 2 HFSS rounds per trial, 0 geom blocks).
+- **Verification**: pytest core 5 suites: 47 passed, 10 subtests passed; DSH plugin test: 6 passed; verify_v0120_phase_a M1 passed R2 (margin +0.482, m1_r2.aedt/native.s2p) & M2 passed R2 (margin +1.473, max_s11=-21.473 dB, m2_r2.aedt/native.s6p); Stock DSH bench_v0120_fullstack_dsh Arm C: 4/4 Pass@4 (deepseek-v4.1-flash & glm-5.3-flash both pass M1 in 2 rounds [margin +0.482] and M2 in 2 rounds [max_s11=-21.473 dB, imb=0.0202 dB], 0 geom blocks, all audit3d passed).
+- **Rollback**: `python scripts/agent_version.py rollback v0.12.0`
+- **Files**:
+  - `rf_agent/waveguide_siw_physics.py` (`sha256:1a4573f4ce1d`, 45132 bytes)
+  - `rf_agent/general_rf_tools.py` (`sha256:660700393043`, 111176 bytes)
+  - `rf_agent/capabilities.py` (`sha256:b2212ad45d93`, 177568 bytes)
+  - `tests/test_waveguide_siw_physics.py` (`sha256:a8da781ab4d3`, 9849 bytes)
+  - `scripts/verify_v0120_phase_a_hfss.py` (`sha256:78448d99b999`, 9719 bytes)
+  - `scripts/run_v0120_fullstack_dsh_bench.py` (`sha256:119e0c519bae`, 22079 bytes)
+
 ## v0.11.1 - Phase B: 3D SMA Edge-Launch Auto-Assembly, 4 Expanded PCell Templates & Via/SIW Visual DFM Audit (2026-12-17T15:16:45.027066+00:00)
 
 - **Summary**: Implemented 3D coax edge-launch SMA builder (sma_launch.py), added allow_em_coupling & 4 PCell templates (wilkinson_1to4, wilkinson_unequal, coupled_line_bpf, hairpin_bpf), fixed Shapely precision polygon union, added via annular-ring/clearance/SIW leakage guards in layout_preflight, and added via/stackup/SMA visual overlays in visual_self_check.py.
