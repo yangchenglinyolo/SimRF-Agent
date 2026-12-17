@@ -221,6 +221,7 @@ def test_wr34_case_d_adapter_and_diagnosis():
             assert diag2["proposed_params"]["h_45_mm"] < r1_sum["params"]["h_45_mm"] - 0.05
             assert diag2["proposed_params"]["off_01_mm"] == r1_sum["params"]["off_01_mm"]
 
+    r1_s4p = Path("runs/rf_agent/p3_waveguide_verify/p3_case_d_r1/native.s4p")
     r2_s4p = Path("runs/rf_agent/p3_waveguide_verify/p3_case_d_r2/native.s4p")
     if r1_s4p.exists() and r2_s4p.exists():
         r1_sum = json.loads(Path("runs/rf_agent/p3_waveguide_verify/p3_case_d_r1/p3_cased_summary.json").read_text(encoding="utf-8"))
