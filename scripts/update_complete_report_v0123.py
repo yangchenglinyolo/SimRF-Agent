@@ -219,7 +219,65 @@ def generate_report_figures() -> tuple[Path, Path]:
     fig.subplots_adjust(left=0.06, right=0.985, top=0.90, bottom=0.14)
     fig.savefig(bench_fig_p, dpi=240, bbox_inches="tight")
     plt.close(fig)
-    return audit_fig_p, bench_fig_p
+
+    # 3. Chapter 2: Prior-Art Literature & GitHub Open-Source Gallery (2x3)
+    prior_fig_p = FIG_DIR / "v0123_prior_art_gallery.png"
+    bdir = Path(r"C:\Users\admin\.gemini\antigravity\brain\5e7533b2-fe44-48da-ba29-a5f6c28fa063\browser_evidence")
+    prior_specs = [
+        (bdir / "9b198f3d-40a9-4a2b-b3df-a7c115e73761" / "final_step_2.png", "(a) LADS / LEAM (EuCAP 2026 · arXiv:2504.18271)"),
+        (bdir / "10b82305-f296-43a2-9307-bf2827bc8bd3" / "final_step_2.png", "(b) RFAmpDesigner (ACM TODAES 2026 · arXiv:2605.10093)"),
+        (bdir / "d672bde7-1cf7-4940-aa78-76ae642bd358" / "final_step_2.png", "(c) RF-Agent: RFIC (ICLAD 2026 · arXiv:2607.18772)"),
+        (bdir / "1dd12a90-3ae3-4fa3-a761-b8443d668963" / "final_step_4.png", "(d) TACS-RF (IEEE RWW/SiRF 2027 · arXiv:2610.31882)"),
+        (bdir / "ac571c58-1137-42db-a7cc-45f8897feb68" / "final_step_8.png", "(e) GitHub: ansys/pyaedt-mcp (官方 PyAEDT MCP)"),
+        (bdir / "ab127208-4a27-4f50-93eb-d61285ddb557" / "final_step_4.png", "(f) GitHub: NedaEmami123/hfss-mcp (社区天线 MCP)"),
+    ]
+    fig, axes = plt.subplots(2, 3, figsize=(13.2, 6.2), dpi=220, facecolor="white")
+    for ax, (img_p, cap) in zip(axes.flat, prior_specs):
+        with Image.open(img_p) as im:
+            rgb = im.convert("RGB")
+            target_h = int(rgb.width * 640 / 1024)
+            if rgb.height > target_h:
+                rgb = rgb.crop((0, 0, rgb.width, target_h))
+        ax.imshow(rgb)
+        ax.set_xticks([])
+        ax.set_yticks([])
+        for sp in ax.spines.values():
+            sp.set_edgecolor("#94a3b8")
+            sp.set_linewidth(0.9)
+        ax.set_title(cap, fontsize=8.3, fontweight="bold", color="#0f172a", pad=5)
+    fig.subplots_adjust(left=0.015, right=0.985, top=0.93, bottom=0.02, wspace=0.06, hspace=0.18)
+    fig.savefig(prior_fig_p, dpi=220, bbox_inches="tight")
+    plt.close(fig)
+
+    # 4. Chapter 3: Existing Failure Cases Side-by-Side
+    prob_fig_p = FIG_DIR / "v0123_existing_problems_cases.png"
+    frac_p = Path(r"C:\Users\admin\.gemini\antigravity\brain\5e7533b2-fe44-48da-ba29-a5f6c28fa063\.user_uploaded\media_1797393165560_12cc0a6a.jpg")
+    bad_smd_p = ROOT / "runs/rf_agent/bench_v0101_dsh_e2e/trials/B2_wilkinson_2p45g__A__dsf/B2_wilkinson_2p45g__A__dsf_r1/audit3d/top.png"
+    fig, (ax_l, ax_r) = plt.subplots(1, 2, figsize=(11.8, 3.4), dpi=240, facecolor="white")
+    with Image.open(frac_p) as im_f:
+        ax_l.imshow(im_f.convert("RGB"))
+    ax_l.set_xticks([])
+    ax_l.set_yticks([])
+    for sp in ax_l.spines.values():
+        sp.set_edgecolor("#dc2626")
+        sp.set_linewidth(1.1)
+    ax_l.set_title("(a) 无约束建模实拍反例：折线错位、缺角与实体断裂", fontsize=9.0, fontweight="bold", color="#991b1b", pad=6)
+
+    im_b = _tight_crop(bad_smd_p, pad=0, strip_left_frac=0.25)
+    bw, bh = im_b.size
+    im_b = im_b.crop((0, int(bh * 0.14), int(bw * 0.985), int(bh * 0.84)))
+    ax_r.imshow(im_b)
+    ax_r.set_xticks([])
+    ax_r.set_yticks([])
+    for sp in ax_r.spines.values():
+        sp.set_edgecolor("#d97706")
+        sp.set_linewidth(1.1)
+    ax_r.set_title("(b) 脱离加工尺寸反例：5.0×0.6 mm 畸形电阻条（v0.10.2 拦截）", fontsize=9.0, fontweight="bold", color="#92400e", pad=6)
+    fig.subplots_adjust(left=0.02, right=0.98, top=0.88, bottom=0.03, wspace=0.06)
+    fig.savefig(prob_fig_p, dpi=240, bbox_inches="tight")
+    plt.close(fig)
+
+    return audit_fig_p, bench_fig_p, prior_fig_p, prob_fig_p
 
 
 # ---------------------------------------------------------------------------
@@ -385,7 +443,18 @@ def _make_image_para(template_img_para: ET.Element, rid: str, doc_pr_id: int, pi
     return p
 
 
-def update_docx_and_pdf(audit_fig_p: Path, bench_fig_p: Path, src_docx: Path) -> None:
+def update_docx_and_pdf(
+    audit_fig_p: Path,
+    bench_fig_p: Path,
+    prior_fig_p: Path,
+    prob_fig_p: Path,
+    src_docx: Path,
+) -> None:
+    dual_loop_p = Path(r"C:\Users\admin\.gemini\antigravity\brain\5e7533b2-fe44-48da-ba29-a5f6c28fa063\scratch\ppt_assets\slide7_dual_loop.png")
+    rag_layers_p = Path(r"C:\Users\admin\.gemini\antigravity\brain\5e7533b2-fe44-48da-ba29-a5f6c28fa063\scratch\ppt_assets\slide11_rag_layers.png")
+    ref9_gallery_p = ROOT / "paper" / "preprint_arxiv" / "figures" / "fig_ref9_gallery.png"
+    tier2_evo_p = ROOT / "paper" / "preprint_arxiv" / "figures" / "fig_tier2_evolution.png"
+
     with zipfile.ZipFile(src_docx, "r") as zin:
         doc_bytes = zin.read("word/document.xml")
         rels_txt = zin.read("word/_rels/document.xml.rels").decode("utf-8")
@@ -394,30 +463,50 @@ def update_docx_and_pdf(audit_fig_p: Path, bench_fig_p: Path, src_docx: Path) ->
     max_rid = max(int(x) for x in re.findall(r'Id="rId(\d+)"', rels_txt))
     max_docpr = max(int(x) for x in re.findall(r'docPr[^>]*id="(\d+)"', doc_bytes.decode("utf-8")))
 
-    rid_audit = f"rId{max_rid + 1}"
-    rid_bench = f"rId{max_rid + 2}"
+    extra_media = [
+        ("v0123_audit3d_showcase.png", audit_fig_p),
+        ("v0123_fullstack_benchmark_sparam.png", bench_fig_p),
+        ("v0123_prior_art_gallery.png", prior_fig_p),
+        ("v0123_existing_problems_cases.png", prob_fig_p),
+        ("v0123_dual_loop.png", dual_loop_p),
+        ("v0123_rag_layers.png", rag_layers_p),
+        ("v0123_ref9_gallery.png", ref9_gallery_p),
+        ("v0123_tier2_evolution.png", tier2_evo_p),
+    ]
+    rid_map: dict[str, str] = {}
     rel_type = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image"
-    new_rels = (
-        f'<Relationship Id="{rid_audit}" Type="{rel_type}" Target="media/v0123_audit3d_showcase.png"/>'
-        f'<Relationship Id="{rid_bench}" Type="{rel_type}" Target="media/v0123_fullstack_benchmark_sparam.png"/>'
-    )
+    new_rels = ""
+    for offset, (mname, _) in enumerate(extra_media, start=1):
+        rid = f"rId{max_rid + offset}"
+        rid_map[mname] = rid
+        new_rels += f'<Relationship Id="{rid}" Type="{rel_type}" Target="media/{mname}"/>'
     rels_txt = rels_txt.replace("</Relationships>", new_rels + "</Relationships>")
 
     body = root.find(_w("body"))
     assert body is not None
     children = list(body)
+    tmpl_img_para = copy.deepcopy(children[14])
 
     # Locate key anchors safely by heading text rather than fragile indices alone
     def _txt(el: ET.Element) -> str:
         return "".join(t.text or "" for t in el.findall(f".//{_w('t')}")).strip()
 
-    # 1. Title & Section 1 (整体架构)
+    def _next_docpr() -> int:
+        nonlocal max_docpr
+        max_docpr += 1
+        return max_docpr
+
+    def _img_para(mname: str, mpath: Path, width_emu: int = 6250000) -> ET.Element:
+        cx, cy = _image_emu_dims(mpath, width_emu)
+        return _make_image_para(tmpl_img_para, rid_map[mname], _next_docpr(), f"Pic_{mname}", cx, cy)
+
+    # 1. Title & Method Sections (originally Chapters 1-4 -> now Chapters 5-8)
     assert "RFDesignBench" in _txt(children[0])
-    _set_para_runs(children[0], [("RFDesignBench：系统架构、工具体系与全栈实例完整报告 (v0.12.3)", False)])
+    _set_para_runs(children[0], [("SimRF-Agent / RFDesignBench：双闭环射频全波仿真智能体完整技术报告 (v0.12.3)", False)])
     _set_para_runs(
         children[2],
         [(
-            "RFDesignBench 是面向射频无源器件、三维波导与天线阵列的仿真锚定智能体框架，以 Ansys HFSS 2026.1（PyAEDT 1.9.0）作为唯一电性能物理判据。"
+            "承接第 1–4 章确立的应用需求、竞品缺口与五大创新机制，本章阐述 SimRF-Agent / RFDesignBench 的双层闭环软件系统实现（以 Ansys HFSS 2026.1 + PyAEDT 1.9.0 作为唯一电性能物理判据）。"
             "至 v0.12.3 版本，系统已形成左侧“智能体自主决策 + 物理综合/声明式建模（12 模板）+ DXF/STEP/BOM 交付”与右侧"
             "“HFSS 全波求解 + 22 项物理降维/夹具去嵌 + 多视图 3D 视觉审计”构成的双层闭环，全面覆盖 01–06 六大核心模块与 G1–G5 五条刚性治理门禁：",
             False,
@@ -440,7 +529,11 @@ def update_docx_and_pdf(audit_fig_p: Path, bench_fig_p: Path, src_docx: Path) ->
         ],
     )
 
-    # 2. Section 2 (3D 建模审核三道防线)
+    # 2. Section 2 (originally 3D 建模审核 -> now Chapter 6)
+    _set_para_runs(
+        children[10],
+        [("系统在建模前、建模中与求解后设置三道硬性 3D 审核防线，确保送入 Ansys HFSS 2026.1（PyAEDT 1.9.0 驱动）的模型物理真实、可加工性（按加工要求来，模型自主联网核查板材与器件规范）且无边界失效：", False)],
+    )
     _set_para_runs(
         children[11],
         [
@@ -463,8 +556,7 @@ def update_docx_and_pdf(audit_fig_p: Path, bench_fig_p: Path, src_docx: Path) ->
         ],
     )
     # Replace 图 2 ([014] + [015])
-    cx_a, cy_a = _image_emu_dims(audit_fig_p, 6250000)
-    new_fig2_p = _make_image_para(children[14], rid_audit, max_docpr + 1, "PictureAudit0123", cx_a, cy_a)
+    new_fig2_p = _img_para("v0123_audit3d_showcase.png", audit_fig_p, 6250000)
     body.remove(children[14])
     body.insert(14, new_fig2_p)
     _set_para_runs(children[15], [("图 2：HFSS 2026.1 全栈 2D/2.5D/3D 与同轴 SMA 离屏 3D 审核渲染示例（v0.12.0–v0.12.3，均通过 audit3d）", False)])
@@ -478,6 +570,7 @@ def update_docx_and_pdf(audit_fig_p: Path, bench_fig_p: Path, src_docx: Path) ->
     _set_cell_lines(t2_rows[5].findall(_w("tc"))[1], [("在已保存 HFSS 工程上按同激励（1 W, 0°）导出并定量对比基线与候选的 E / H / Jsurf 表面电流幅相分布，支持连续 2 轮停滞自动触发，精准定位寄生耦合与回流路径", False)], "16")
     _set_cell_lines(t2_rows[6].findall(_w("tc"))[1], [("⑮CMA 特征模 ⑯矢量拟合（VF） ⑰耦合矩阵（v0.12.3 向量化） ⑱Co-Kriging 代理 ⑲扫描有源反射/TARC ⑳KK 因果性检验 ㉑两端口夹具去嵌（已在 diagnose 闭环实测） ㉒Rollett 稳定因子 K", False)], "16")
     _set_cell_lines(t2_rows[6].findall(_w("tc"))[2], [("rf_m1_physics_reduce / rf_m3_coopt_propose / rf_design_assist(diagnose) / physics_reduction.py（全部已落地并实测验证）", False)], "16")
+    _set_para_runs(children[19], [("表 2：M1–M4 物理反馈工具箱与代码注册工具对照清单（常用工具详解见第 8 章，全量来源与说明见第 15 章附录）", False)])
 
     # 4. Section 4 (高频常用核心工具详解, [022]–[031])
     _set_para_runs(
@@ -528,25 +621,363 @@ def update_docx_and_pdf(audit_fig_p: Path, bench_fig_p: Path, src_docx: Path) ->
     _set_cell_lines(app_rows[21].findall(_w("tc"))[0], [("㉑ 两端口夹具去嵌", False), ("da: diagnose / physics_reduction.py", False)], "24")
     _set_cell_lines(app_rows[21].findall(_w("tc"))[4], [("还原被测件（DUT）本征 S 参数，已在 10 GHz SIW+双SMA 实测中验证（RMS 误差 0.371 dB）", False)], "24")
 
-    # 6. Insert NEW Case 4 chapter right before Appendix ([209])!
-    insert_idx = None
-    for idx, ch in enumerate(list(body)):
-        if "附录：物理反馈工具" in _txt(ch):
-            insert_idx = idx
-            break
-    assert insert_idx is not None, "Could not locate Appendix heading"
+    # =========================================================================
+    # Build Insertion Block A: Chapters 1-4 (应用场景、现有方法、核心问题、差异与创新)
+    # =========================================================================
+    front_nodes: list[ET.Element] = []
 
-    new_nodes: list[ET.Element] = []
-    new_nodes.append(_make_para("2", [("实例 4：v0.9.3–v0.12.3 全栈建模闭环、3D 同轴 SMA 去嵌与双作者工程加固", False)]))
-    new_nodes.append(_make_para(None, [(
+    # Chapter 1: 应用场景
+    front_nodes.append(_make_para("2", [("研究背景与应用场景（科研探索 × 工业工程落地）", False)]))
+    front_nodes.append(_make_para(None, [
+        ("射频无源器件、三维波导与相控阵天线系统的设计本质，是一条多约束、强耦合的物理闭环链路：", False),
+        ("给定频段与多端口电性能指标 → 寻找可行电磁拓扑/结构 → 物理初值综合 → 规范 3D 全波建模 → 求解收敛与实测级审计 → 定位失配/寄生/互耦根因 → 局部改参或换拓扑 → 接头/封装/DFM 工艺落地。", True),
+        ("在传统开发与现有 AI 辅助流程中，科研探索与工业落地长期面临以下两类典型需求与瓶颈：", False),
+    ]))
+    front_nodes.append(_make_para("3", [("科研探索场景：从「高成本拓扑试错」转向「可证伪物理实验」", False)]))
+    front_nodes.append(_make_para(None, [
+        ("核心痛点：", True),
+        ("学术与前沿探索典型流程为“找新结构 → 建全波模型 → 扫参调谐 → 失利换结构”。然而 3D 全波 HFSS 单次自适应求解动辄耗时数分钟至数小时；在缺乏域物理诊断工具与可证伪因果链时，研究员与 LLM 智能体极易陷入盲目多维扫参，耗时消耗算力却始终找不到带宽受限或阻带塌陷的真实物理病因。", False),
+    ]))
+    front_nodes.append(_make_para(None, [
+        ("系统作用：", True),
+        ("SimRF-Agent / RFDesignBench 通过 22 项物理降维与反演工具（耗散 SVD、奇偶模/C4、Bode–Fano、TDR、耦合矩阵、CMA 等）配 M2 期望信息增益（EIG）诊断，在每一轮 HFSS 求解后迅速定位“是辐射损耗、介质损耗、某级耦合偏弱还是已逼近带宽物理上限”，从而真正辅助科研人员", False),
+        ("“找新思路（Idea）、改物理结构”", True),
+        ("，将高维盲试转化为有物理方向的可证伪迭代。", False),
+    ]))
+    front_nodes.append(_make_para("3", [("工业研发场景：华为式复杂馈网与制程约束并行交付", False)]))
+    front_nodes.append(_make_para(None, [
+        ("核心痛点：", True),
+        ("基站滤波双工器、高集成 5.8 GHz 一分四馈网、毫米波 WR-34 波导及相控阵子阵研发，不仅关注带内多端口幅相平衡与隔离，更受制于多端口互耦、0805/0603 贴片焊盘寄生、边沿 3D SMA 接头参考面偏移、0.1 mm 蚀刻精度以及生产良率约束，容不得脱离工艺的“理想传输线幻觉”。", False),
+    ]))
+    front_nodes.append(_make_para(None, [
+        ("系统作用：", True),
+        ("在严格遵守 0.1 mm 制造栅格、≥0.2 mm 最小线距、EIA 0201–1206 封装、SMA 间距 DRC 与自底向上分阶段门控（line → unit → device/array）的前提下，高效", False),
+        ("“找可行方法”", True),
+        ("；并在验证达标后通过 fab_export.py 一键输出 6 层 DXF、OCCT STEP 实体与 BOM 清单，确保“模型建得对、性能真达标、设计可打样”。", False),
+    ]))
+    front_nodes.append(_build_styled_table(
+        [1700, 2600, 2750, 2650],
+        ["应用场景", "核心诉求与工作流重心", "传统/纯文本 LLM 主要痛点", "SimRF-Agent 闭环核心价值与交付物"],
+        [
+            [
+                [("前沿科研探索", True), ("（高校 / 实验室）", False)],
+                [("探索双频/超宽带/吸收式/多模新拓扑，快速定位新结构物理机制并形成可复现论文数据", False)],
+                [("全波耗时高、只能盲扫；1D 公式与 3D 寄生脱节，难以分辨失败源于网格错误还是物理上限", False)],
+                [("22 项物理工具精确定位病因；M2 证伪淘汰错误假说；提供零缓存可审计 .aedt/.sNp 与对比图谱", False)],
+            ],
+            [
+                [("工业射频研发", True), ("（基站 / 相控阵）", False)],
+                [("高集成馈网、滤波、毫米波波导与贴片阵列工程交付，需严格满足公差、封装与良率", False)],
+                [("忽略铜搭接短路、SMA 参考面与 EIA 封装限制；单级看似完美但整机互耦严重超标", False)],
+                [("三道 3D 审核防线 + 工具 ㉑ 夹具去嵌 + 自底向上分阶段过门；一键输出 6 层 DXF / OCCT STEP / BOM", False)],
+            ],
+        ],
+        sz_val="16",
+    ))
+    front_nodes.append(_make_para("8", [("表 1-1：科研探索场景与工业工程研发场景需求、痛点及本系统核心价值对照", False)], jc="center"))
+
+    # Chapter 2: 现有方法调研
+    front_nodes.append(_make_para("2", [("现有方法调研（学术论文与开源工程仓库）", False)]))
+    front_nodes.append(_make_para(None, [(
+        "为准确界定本工作在 RF/EM 智能体领域的技术定位，系统调研了 2025–2027 年代表性射频大模型论文与 GitHub 开源仿真 MCP 仓库：",
+        False,
+    )]))
+    front_nodes.append(_make_para("3", [("代表性学术论文与系统路线梳理", False)]))
+    front_nodes.append(_make_para(None, [
+        ("（1）LADS / LEAM（EuCAP 2026 · arXiv:2504.18271）：", True),
+        ("面向天线设计提出基于图文多模态大模型的自动化天线系统，从学术文献提取几何描述并驱动 HFSS 建模，再接常规数值优化器搜参。其强项在于天线构型文献启发与开环生成，但缺乏多物理域因果诊断工具箱与自底向上分阶段门控。", False),
+    ]))
+    front_nodes.append(_make_para(None, [
+        ("（2）RFAmpDesigner（ACM TODAES 2026 · arXiv:2605.10093）：", True),
+        ("针对 CMOS 射频功放提出“外层 LLM 分配设计空间资源 + 内层数值优化器求解器件尺寸”的双层框架，在 LNA/PA/DA 原理图设计中提升样本效率。然而其主要作用于晶体管级电路原理图，不涉及 3D 全波铜片拓扑、面接触与多模电磁边界审核。", False),
+    ]))
+    front_nodes.append(_make_para(None, [
+        ("（3）RF-Agent: RFIC（ICLAD 2026 · arXiv:2607.18772）：", True),
+        ("从 7 本经典射频教材蒸馏 11,000+ QTSA 问答对并构建知识检索与监督微调评测基准，系统证明了语义 RAG 对射频理论推理的增益；但其重心在理论问答微调，尚未打通 PyAEDT 3D 全波建模闭环与 Touchstone 物理审计。", False),
+    ]))
+    front_nodes.append(_make_para(None, [
+        ("（4）TACS-RF（IEEE RWW/SiRF 2027 · arXiv:2610.31882）：", True),
+        ("以编码智能体（如 Claude Opus 4.5）直接编写脚本调度 Virtuoso / EMX / HFSS 完成 240–251 GHz 发射机半自动设计，展现了强代理编码潜力；但该路线重度依赖大模型现场手写复杂 EDA 脚本，缺乏通用 3D 预检防线与结构化物理工具归因。", False),
+    ]))
+    front_nodes.append(_make_para("3", [("代表性 GitHub 开源仿真 MCP 仓库实况", False)]))
+    front_nodes.append(_make_para(None, [
+        ("（1）ansys/pyaedt-mcp（Ansys 官方 PyAEDT MCP Server）：", True),
+        ("将 PyAEDT 桌面建模、求解与结果读取 API 封装为标准 MCP 工具，解决了协议接入问题；但定位为纯底层操作透传，不含射频物理诊断工具、不含 0.1 mm 制造栅格/面接触强制预检，也不具备分阶段门控。", False),
+    ]))
+    front_nodes.append(_make_para(None, [
+        ("（2）NedaEmami123/hfss-mcp（社区天线 MCP Server）：", True),
+        ("以轻量 gRPC/PyAEDT MCP 将 Claude 对接至 HFSS 实现自然语言触发贴片天线模板建模；但缺少跨器件统一声明式几何 IR、缺少失败后物理降维反馈及全流程可审计基准。", False),
+    ]))
+    front_nodes.append(_img_para("v0123_prior_art_gallery.png", prior_fig_p, 6250000))
+    front_nodes.append(_make_para("8", [("图 2-1：代表性 RF/EM 智能体学术论文与 GitHub 开源仓库实景调研汇总（a–d 为 arXiv 实拍首页，e–f 为 GitHub 仓库实况）", False)], jc="center"))
+
+    front_nodes.append(_build_styled_table(
+        [1850, 1850, 1850, 1950, 2200],
+        ["能力维度", "LADS / LEAM\n(天线建模)", "PyAEDT-MCP /\nhfss-mcp", "TACS-RF /\nRFAmpDesigner", "SimRF-Agent\n(本工作 v0.12.3)"],
+        [
+            [
+                [("3D 几何与加工预检\n(0.1 mm / 封装 / 接触)", False)],
+                [("仅模板级校核", False)],
+                [("无强制预检门控", False)],
+                [("LLM 自写脚本（易漏面接触/断裂）", False)],
+                [("compile_topology 12 模板 + 三道 3D 审核（阻断 14→0）", True)],
+            ],
+            [
+                [("HFSS 唯一真值防越权\n(G1 / G2 隔离)", False)],
+                [("隐式耦合仿真结果", False)],
+                [("仅底层 API 透传", False)],
+                [("依赖人工划分电路与 EM 阶段", False)],
+                [("硬性禁止 1D/2.5D 预测冒充 HFSS；每数字必附 .aedt/.sNp", True)],
+            ],
+            [
+                [("自底向上分阶段推进\n(Line → Unit → Device)", False)],
+                [("单阶段直接生成", False)],
+                [("无阶段状态机", False)],
+                [("人工划分模块化流程", False)],
+                [("Stage Gate 强制过门，严禁跳级求解并全程记账", True)],
+            ],
+            [
+                [("RF 物理因果诊断工具与反演链路", False)],
+                [("通用黑盒数值优化", False)],
+                [("无 RF 物理分析工具", False)],
+                [("依赖文本经验推理或回路优化", False)],
+                [("1–22 项 M1–M4 物理工具 + 工具 ㉑ 去嵌 + SIW/WR34 闭环", True)],
+            ],
+            [
+                [("3D SMA 封装、视觉自检与制造导出", False)],
+                [("未覆盖", False)],
+                [("未覆盖", False)],
+                [("限于芯片版图/局部无源", False)],
+                [("自动 3D 同轴 SMA + SoM ROI 视觉审计 + 一键 DXF/STEP/BOM", True)],
+            ],
+            [
+                [("领域 RAG 记忆与标准零缓存基准", False)],
+                [("文献图文抽取", False)],
+                [("无知识库与评测基准", False)],
+                [("单芯片专案（非公开基准）", False)],
+                [("4 层 RAG（465 卡 / 10,056 条）+ RFDesignBench 零缓存考场", True)],
+            ],
+        ],
+        sz_val="15",
+    ))
+    front_nodes.append(_make_para("8", [("表 2-1：现有代表性 RF/EM 智能体方案与 SimRF-Agent (v0.12.3) 全维度能力对比矩阵", False)], jc="center"))
+
+    # Chapter 3: 已有方法的问题
+    front_nodes.append(_make_para("2", [("已有方法的核心问题剖析", False)]))
+    front_nodes.append(_make_para(None, [(
+        "无论是单闭环纯编码智能体还是仅封装 API 的传统 MCP 工具，在真实射频/微波全波设计中高频失效的根源可归结为“建模失范（缺 Loop A）”与“物理审计失真（缺 Loop B）”两大系统性缺陷：",
+        False,
+    )]))
+    front_nodes.append(_make_para("3", [("痛点一：建模不按规范、脱离实际加工精度且难以修改（缺 Loop A）", False)]))
+    front_nodes.append(_make_para(None, [
+        ("1. 边界与接触假故障：", True),
+        ("大模型直接生成的几何脚本常以棱线接触替代体-面接触，导致集总端口或 lumped RLC 边界失效；同时极易遗漏端口积分线、参考阻抗、空气盒与辐射边界范围，或在 Windows 260 字符/中文路径下因无法落盘网格文件而呈现“求解 8 秒后失败”的假故障。", False),
+    ]))
+    front_nodes.append(_make_para(None, [
+        ("2. 脱离建模与加工规范、实体断裂缺角与非参数化：", True),
+        ("（1）建模时往往忽略实际 PCB/机加工可制造精度（0.1 mm 栅格、≥0.2 mm 最小线距、EIA 0201–1206 标准贴片封装与 CNC 圆角），极易出现如图 3-1(a) 所示折线错位、缺角、铜皮断裂，或图 3-1(b) 所示 5.0×0.6 mm 畸形悬浮电阻条，模型本身失真直接导致全波结果恶化或失去打样价值；（2）大量手写坐标属于“写死”的非参数化建模，后续调频段或微调尺寸时极不方便，极易改一处断一片。", False),
+    ]))
+    front_nodes.append(_img_para("v0123_existing_problems_cases.png", prob_fig_p, 6250000))
+    front_nodes.append(_make_para("8", [("图 3-1：已有无约束建模方式的两类典型实拍/仿真反例（均被本系统后期 DFM 与视觉审核防线精准拦截）", False)], jc="center"))
+
+    front_nodes.append(_make_para("3", [("痛点二：物理审计不合理、跨保真度越权与无因果盲扫（缺 Loop B）", False)]))
+    front_nodes.append(_make_para(None, [
+        ("1. 跨保真度越权幻觉：", True),
+        ("普通 AI 辅助流程常将 1D ABCD 级联、准静态微带公式或理想传输线预筛结果直接当成最终性能宣称达标，严重低估 T 结阶跃、表面波、高阶模与贴片电阻铜覆盖短路等 3D 寄生效应。", False),
+    ]))
+    front_nodes.append(_make_para(None, [
+        ("2. 「SOLVE_VERIFIED ≠ PERFORMANCE_PASS」状态混淆：", True),
+        ("部分方法把“HFSS 报错数为 0 并跑出结果”视作成功，忽略带内边缘频点恶化、带外杂散谐波或非因果插值抖动。", False),
+    ]))
+    front_nodes.append(_make_para(None, [
+        ("3. 缺乏物理降维工具与低摩擦交互导致的盲扫或拒用：", True),
+        ("在 Tier-1/Hard1212 实测中发现两重困境：若缺少耗散 SVD、奇偶模、TDR、耦合矩阵等诊断工具，模型看不懂多端口 S 参数失配根因，只能同时乱调多个尺寸；而若工具目录接口僵硬（如 Hard1212 旧版目录），模型在自由提示词下几乎拒绝调用（仅 1/24 轨迹初轮调用工具；Ablation v2 旧工具组调用率为 0/4）。", False),
+    ]))
+    front_nodes.append(_make_para(None, [
+        ("4. 辅助工具隐蔽量纲风险：", True),
+        ("若缺乏原生 HFSS 基准交叉核验，理论工具本身隐藏的错误也会误导全盘优化——本工作在 v0.9.1 审计中即揪出 Kirschning–Jansen 色散公式 10× 基板厚度单位误用（把 h[mm] 当作 h[cm] 导致色散虚高 37.7 倍），修复后 2.5D 预测相对 HFSS 的 RMS 误差立降 31.0%–70.4%。", False),
+    ]))
+    front_nodes.append(_make_para("3", [("工程后果实证：高算力浪费与陷入无效死循环", False)]))
+    front_nodes.append(_make_para(None, [(
+        "上述两类缺陷叠加造成了严峻的工程后果：在 Tier-2 n=24 配对实验中，无预检与无工具的对照组 A 共发生 14 次建模阻断，通过率仅 29.2% (7/24)；"
+        "在更高难的 Hard1212 四任务上，累计消耗 122 次真实 HFSS 求解仍 0/24 过门；"
+        "在 v0.10.1 Stock DSH 小模型测试中，无架构约束组不仅触发 18 次几何阻断，其唯一“看似通过”的案例也因使用脱离加工尺寸的 5.0×0.6 mm 电阻条而在 DFM 重审中被判定不可制造（实际可用率为 0/6）。",
+        False,
+    )]))
+
+    # Chapter 4: 差异与五大创新点
+    front_nodes.append(_make_para("2", [("本工作与已有方法的差异及五大核心创新点", False)]))
+    front_nodes.append(_make_para(None, [(
+        "相比现有“生成几何脚本 → 直接扔进 HFSS 盲跑优化”或“纯公式/纯 API 封装”的方案，SimRF-Agent 的本质差异在于：",
+        False,
+    )]))
+    front_nodes.append(_make_para(None, [(
+        "「以 3D 全项审核与参数化 IR 保障每一步先建对不报错，再以 22 项领域物理工具看懂实测 S/场分布数据后对症下药，并通过严格分层门控与真实 HFSS 零缓存基准守住工程科学底线。」以下分五项核心创新点展开（其中创新点 2、3 为本系统最核心的技术攻坚方向）：",
+        False,
+    )]))
+
+    front_nodes.append(_make_para("3", [("创新点 1：双闭环协作架构（先保不错，再看数据对症下药）", False)]))
+    front_nodes.append(_make_para(None, [(
+        "通俗来说，把设计过程拆成两个互锁的闭环：外环/前环（Loop A：建模与仿真审核环）只干一件事——先把参数化模型建对、查缺角断裂、检查网格收敛并导出可靠数据（没过体检绝不计入达标）；"
+        "内环/后环（Loop B：物理诊断改进环）拿到真数据后，用物理工具拆解耗散、模式和反射位置，每次有依据地只改 1 个关键尺寸或拓扑变量再送回验证，彻底避免“一边模型漏风、一边盲目乱改尺寸”的死循环。",
+        False,
+    )]))
+    front_nodes.append(_img_para("v0123_dual_loop.png", dual_loop_p, 6250000))
+    front_nodes.append(_make_para("8", [("图 4-1：SimRF-Agent 双闭环协作架构（Loop A 建模仿真审核环 × Loop B 物理因果改进环）", False)], jc="center"))
+
+    front_nodes.append(_make_para("3", [("核心重点 · 创新点 2：22 项领域物理反馈工具箱与第一性原理闭环", False)]))
+    front_nodes.append(_make_para(None, [(
+        "针对大模型“看大表数字不理解背后物理机理”的难点，系统深度整合了 22 项基于经典微波电磁理论的降维与反演工具（M1–M4），不让智能体凭直觉猜参数，而是用物理计算直接指明病因：",
+        False,
+    )]))
+    front_nodes.append(_make_para(None, [
+        ("（1）无源性、能量损耗去向与模式解耦（工具 ①②⑧⑮⑯⑲㉒）：", True),
+        ("通过耗散矩阵 D=I−SHS 特征分解（v0.12.3 已向量化）与奇偶模/C4 本征分解、CMA、矢量拟合与 TARC，快速回答“能量究竟耗散在电阻、介质还是辐射泄漏，是网格未收敛还是奇偶模失衡”。", False),
+    ]))
+    front_nodes.append(_make_para(None, [
+        ("（2）理论极限、不连续位置、耦合矩阵与工具 ㉑ 夹具去嵌（工具 ⑤⑥⑦⑰㉑）：", True),
+        ("用 Bode–Fano 极限判断是否已逼近物理带宽下限（v0.12.3 补齐带外越界护栏）；用归一化阻抗与 TDR 时域冲激定位具体反射距（端口/T 结/焊盘）；针对滤波器自动提取 3 极耦合矩阵并联动 WR-34 厚膜片 Marcuvitz ABCD 去嵌，直接扭转了 v0.11.0 DSH 2.5D/3D 基准 0/4 困局至 v0.12.0 的 4/4 (100%) 2 轮通关；工具 ㉑ 通过 T 矩阵求逆在线剥离 3D SMA 夹具，实现含接头协同验证的 0.371 dB 高精度本征还原。", False),
+    ]))
+    front_nodes.append(_make_para(None, [
+        ("（3）因果决策压缩、L3 表面电流对比与 G2 严格隔离（工具 ③④⑨⑩⑪⑫⑬⑭⑱⑳）：", True),
+        ("v0.9.3 新增 symptom_to_action 压缩将诊断报文精简 37.4%–40.7%，显著降低上下文负担；连续两轮指标停滞自动触发同激励 L3 表面电流 Jsurf 定量对比；而一切代理外推工具（端口级联、空间映射、SRFT、Co-Kriging）一律标注「电路级预测，未经 HFSS 验证」（G2），严禁越权。", False),
+    ]))
+
+    front_nodes.append(_make_para("3", [("核心重点 · 创新点 3：声明式参数化建模 × 3D 全项审核与一键制造交付", False)]))
+    front_nodes.append(_make_para(None, [(
+        "围绕用户明确的工程痛点——“非参数化难改、脱离加工精度、出现断裂缺角与端口接触假故障”，本工作重构了 4 层声明式建模与审核架构（rf_agent/modeling/）：",
+        False,
+    )]))
+    front_nodes.append(_make_para(None, [
+        ("（1）零手写坐标漂移的参数化 PCell 图编译（compile_topology）：", True),
+        ("以 PlanarGraphIR 与 Solid3DIR 统一 12 类常见微波/毫米波模板，端口按拓扑自动吸附，支持 f0_ghz 一键尺寸综合与参数联动调整，彻底告别“硬编码坐标改一处断一片”。", False),
+    ]))
+    front_nodes.append(_make_para(None, [
+        ("（2）五重可制造性、边界完整度与多视图视觉自检防线：", True),
+        ("强制落 0.1 mm 栅格与 ≥0.2 mm 线距；硬核 EIA 0201–1206 贴片封装、边缘距、50 Ω 端口线宽、Deslandes–Wu SIW 过孔防泄漏与 3D SMA 间距 DRC；PyEDB 多层过孔围栏与 build123d OCCT 水密 STEP 全程检验三维实体体积守恒；求解前后渲染四视图 contact sheet 并叠加 6 类拓扑缺陷 Set-of-Mark 高倍 ROI 视觉自检（12 用例基准实现 TPR=6/6、FPR=0/6，v0.12.3 同步根治空心环 STEP 丢空与 SIW+SMA 底地 AABB 误报）。", False),
+    ]))
+    front_nodes.append(_make_para(None, [
+        ("（3）硬件级 3D SMA 同轴仿真与一键 DXF/STEP/BOM 输出：", True),
+        ("内置 PTFE 绝缘介质、中心发射片、法兰及接地爪的真实 3D 边沿 SMA 自动装配，达标后通过 export_fab=True 直接输出含钻孔的 6 层 DXF、水密 OCCT STEP 与 BOM 物料表，无缝衔接 PCB 打样制程。", False),
+    ]))
+
+    front_nodes.append(_make_para("3", [("创新点 4：像盖楼一样自底向上分阶段推进与全链路留痕回退", False)]))
+    front_nodes.append(_make_para(None, [(
+        "复杂电路和阵列最怕“地基没稳就整机瞎算”。系统对无源电路强制按「单根 50 Ω 线过门 → 核心功能单元过门 → 整机联合级联 → 装上贴片电阻与 3D SMA 接头复测」四阶递进，对天线强制按「单体天线 → 单元局部改型 → 多元阵列互耦」推进，严禁跳过前置阶段。"
+        "每次几何改动必须登记结构变更与物理依据（DESIGN_CHANGELOG.md），且每次工具代码演进均有 SHA-256 快照与一键回退脚本（agent_version.py，当前已记录至 v0.12.3）。",
+        False,
+    )]))
+
+    front_nodes.append(_make_para("3", [("创新点 5：4 层离线 RAG 避坑笔记库与 RFDesignBench 零缓存考场", False)]))
+    front_nodes.append(_make_para(None, [(
+        "通俗讲就是给 AI 配一本“随身带走的老师傅避坑笔记”，再配一套“全真上机考场”。笔记库把电磁基础公式（L1）、成熟综合套路（L2）、465 份真实仿真踩坑/成功经验卡及 10,056 条锁定来源条目（L3）和元器件实测包络（L4）封装进仅约 5.4 MB 的单文件本地 SQLite FTS5 库中（hub/rag/rf_knowledge.sqlite3），毫秒级离线检索且严守“只启迪思路、不代仿真结论”。考场方面（RFDesignBench）涵盖 9 类参考器件（7/9 PVS=1.0000 满分复现）与全流程零缓存实测机制，同行可在开源仓库公平比拼不同大模型与工具链真实实力。",
+        False,
+    )]))
+    front_nodes.append(_img_para("v0123_rag_layers.png", rag_layers_p, 6250000))
+    front_nodes.append(_make_para("8", [("图 4-2：四层离线 RAG 实战经验记忆库（465 份经验卡 / 10,056 条项目来源，5.4 MB SQLite FTS5 便携索引）", False)], jc="center"))
+
+    # =========================================================================
+    # Build Insertion Block B: Chapter 9 (全量基准实验结果汇总与统计实证)
+    # =========================================================================
+    results_nodes: list[ET.Element] = []
+    results_nodes.append(_make_para("2", [("全量基准实验结果汇总与统计实证（v0.5.0–v0.12.3）", False)]))
+    results_nodes.append(_make_para(None, [(
+        "遵守规则 G1/G5，本报告汇报的每一项通过率与电性能数值均严格取自 Ansys HFSS 2026.1 零缓存实际求解及导出原生 Touchstone 文件（模型路径与 SHA-256 哈希见各对应章节及开源预印本附录），基础设施阻断、超时与模型自主 HOLD 均单独列账、绝不混淆：",
+        False,
+    )]))
+    results_nodes.append(_make_para("3", [("全阶段真实 HFSS 2026.1 评测体系与核心结论总览", False)]))
+
+    results_nodes.append(_build_styled_table(
+        [2050, 1450, 2600, 3600],
+        ["评测阶段 / 套件名称", "规模与真值预算", "实验分组 / 对比口径", "HFSS 2026.1 关键定量结果"],
+        [
+            [
+                [("v4 九器件基准参考库\n(dsh_m4_repro)", False)],
+                [("9 类器件\n0.92–28.7 GHz", False)],
+                [("论文复现与参考门限校验", False)],
+                [("7/9 器件满分通过（PVS = 1.0000, 7–13 步收敛）；2 例压力基线部分通过（PVS 0.9144 / 0.7786）", False)],
+            ],
+            [
+                [("20 对盲修基准对照\n(4 模型 × 5 器件)", False)],
+                [("4 模型 × 5 器件\n每任务 ≤ 3 轮", False)],
+                [("无工具基线 vs. M1–M4 物理工具", True)],
+                [("通过率 2/20 → 14/20；平均 PVS 0.410 → 0.949（平均 2.30 次求解），详见表 9-2", True)],
+            ],
+            [
+                [("Hard1212 四大高难被动\n(H01–H04)", False)],
+                [("24 轨迹 / 77 模型对\n122 次真实求解", False)],
+                [("无自主调用激励（仅 1/24 初轮用工具）", False)],
+                [("0/24 过核心单元门；4 次 Opus HOLD、1 次求解器能力缺口（严格按 G5 独立分列，揭示工具摩擦痛点）", False)],
+            ],
+            [
+                [("Tier-1 跨模型零强迫评测\n(v0.8.1)", False)],
+                [("N=162（3 模型 ×\n6 任务 × 3 复测）", False)],
+                [("旧 9 工具目录 (Arm B) vs.\n融合低摩擦助手 (Arm C)", True)],
+                [("自主调用率由 30/54 (55.6%) 跃升至 47/54 (87.0%)（CMH p=0.000242, OR=8.286；稳定模型 97.2%）", True)],
+            ],
+            [
+                [("Tier-2 闭环五臂基准\n(v0.8.1–v0.9.1)", False)],
+                [("N=74 轨迹 / 237 次\nHFSS 零缓存求解", False)],
+                [("配对 n=24：Arm A (无工具) vs.\nArm D v0.9.1 (2.5D+SM+2 重试)", True)],
+                [("Pass@4 由 7/24 (29.2%) 升至 12/24 (50.0%)（配对 6:1, DeepSeek 4:0）；建模阻断 14→0；中位裕度 -0.3083→+0.2013", True)],
+            ],
+            [
+                [("视觉自检 / 双频 T5 / 3D 腔\n(v0.9.3–v0.9.8)", False)],
+                [("12 用例视觉 + T5 +\nWR-34 盲测修复", False)],
+                [("SoM ROI + 双频综合 + 布尔腔割线", False)],
+                [("视觉自检 TPR 6/6, FPR 0/6；T5 首轮 8/8 过门 (t5_synth_r1_cornerfix +0.2298)；case_d 0/5→4/5", False)],
+            ],
+            [
+                [("Stock DSH 声明式与物理闭环\n(v0.10.1–v0.12.0)", False)],
+                [("N=24 端到端轨迹\n(dsf + glm)", False)],
+                [("Arm A (手写 JSON) vs.\nArm C (compile_topology + 物理闭环)", True)],
+                [("平面可制造 Pass@4 0/6→5/6 (83.3%)；2.5D/3D 首轮几何 1/4→3/4；v0.12.0 物理闭环 EM Pass@4 0/4→4/4 (100%)", True)],
+            ],
+            [
+                [("SMA 去嵌、12 模板与加固\n(v0.12.1–v0.12.3)", False)],
+                [("7+ 硬件实测算例\n210 项 CI 回归", False)],
+                [("v0.12.1–v0.12.2 验证 +\nv0.12.3 双作者深度优化", True)],
+                [("工具 ㉑ SIW+SMA 去嵌 S21 RMS 误差 0.371 dB；12 模板 DXF/STEP/BOM 全通；冷启动 -71.5%、Schema -35.3%、CI 全绿", True)],
+            ],
+        ],
+        sz_val="15",
+    ))
+    results_nodes.append(_make_para("8", [("表 9-1：SimRF-Agent / RFDesignBench 全阶段真实 HFSS 2026.1 基准评测汇总", False)], jc="center"))
+
+    results_nodes.append(_make_para("3", [("四模型 20 对盲修基准对照细目（M1–M4 物理工具 vs. 无工具基线）", False)]))
+    results_nodes.append(_build_styled_table(
+        [2100, 1600, 1500, 1600, 1500, 1400],
+        ["测试模型", "启用 M1–M4 · 通过", "启用工具 · 平均 PVS", "启用工具 · 平均求解", "无工具基线 · 通过", "无工具 · 平均 PVS"],
+        [
+            [[("claude-opus-5.5", False)], [("5 / 5", True)], [("1.000", True)], [("2.00 轮", False)], [("1 / 5", False)], [("0.596", False)]],
+            [[("gpt-6.2-sol", False)], [("4 / 5", True)], [("0.894", False)], [("2.20 轮", False)], [("1 / 5", False)], [("0.391", False)]],
+            [[("glm-5.3-flash", False)], [("3 / 5", False)], [("0.988", True)], [("2.40 轮", False)], [("0 / 5", False)], [("0.173", False)]],
+            [[("deepseek-v4.1-flash", False)], [("2 / 5", False)], [("0.915", False)], [("2.60 轮", False)], [("0 / 5", False)], [("0.479", False)]],
+            [[("合计（20 对盲修）", True)], [("14 / 20 (70.0%)", True)], [("0.949", True)], [("2.30 轮", True)], [("2 / 20 (10.0%)", False)], [("0.410", False)]],
+        ],
+        sz_val="16",
+    ))
+    results_nodes.append(_make_para("8", [("表 9-2：四模型五器件 20 对盲修全波对比明细（预算 ≤ 3 次求解，M1–M4 物理工具组大幅胜出）", False)], jc="center"))
+
+    results_nodes.append(_make_para("3", [("核心基准真解 3D 模型图集与 Tier-2 闭环演化图", False)]))
+    results_nodes.append(_img_para("v0123_ref9_gallery.png", ref9_gallery_p, 6250000))
+    results_nodes.append(_make_para("8", [("图 9-1：RFDesignBench 9 类参考器件 HFSS 2026.1 三维模型与验证得分图集（7/9 满分复现）", False)], jc="center"))
+    results_nodes.append(_img_para("v0123_tier2_evolution.png", tier2_evo_p, 6250000))
+    results_nodes.append(_make_para("8", [("图 9-2：Tier-2 74 条真实 HFSS 闭环轨迹（237 次收敛求解）与 n=24 配对演化趋势（Pass@4 29.2%→50.0%、阻断 14→0）", False)], jc="center"))
+
+    # =========================================================================
+    # Build Insertion Block C: Chapter 13 (实例 4) & Chapter 14 (总结与演进路线)
+    # =========================================================================
+    tail_nodes: list[ET.Element] = []
+    tail_nodes.append(_make_para("2", [("实例 4：v0.9.3–v0.12.3 全栈建模闭环、3D 同轴 SMA 去嵌与双作者工程加固", False)]))
+    tail_nodes.append(_make_para(None, [(
         "在完成前述 5.8 GHz 馈网、3.5 GHz 双通带滤波器及极坐标双桥整机的工程闭环验证后，研发重点推进至“从零生成可制造 2.5D/3D 器件 + 同轴 SMA 协同封装 + 一键加工制造包输出 + 代码深度健壮性加固”。"
         "至 v0.12.3，系统累计通过 22 套 CI Pytest（191 passed + 26 subtests）、13 项物理降维核心测试与 6 项 DSH Node 插件测试全绿验收，并在 Ansys HFSS 2026.1 上完成 13 组实测全波验证。",
         False,
     )]))
 
-    # 4.1
-    new_nodes.append(_make_para("3", [("全栈版本演进与 Stock DSH 端到端基准跃升（v0.9.3–v0.12.0）", False)]))
-    new_nodes.append(_make_para(None, [(
+    tail_nodes.append(_make_para("3", [("全栈版本演进与 Stock DSH 端到端基准跃升（v0.9.3–v0.12.0）", False)]))
+    tail_nodes.append(_make_para(None, [(
         "围绕小模型（如 deepseek-v4.1-flash / glm-5.3-flash）在自由手写 JSON 下易出现断线、畸形电阻条与高阶结构调参停滞两大痛点，"
         "系统历经三轮关键演进：v0.9.5–v0.9.8 以双频解析综合与外角补齐一次打通 T5 双频 1:2 功分器（t5_synth_r1_cornerfix 8/8 门限全过，最差裕度 +0.2298）；"
         "v0.10.0–v0.10.2 建立 4 层声明式 IR 与 EIA 0201–1206 DFM 守卫，使 Stock DSH 平面任务可制造 Pass@4 从 0/6 (0.0%) 跃升至 5/6 (83.3%)；"
@@ -554,8 +985,7 @@ def update_docx_and_pdf(audit_fig_p: Path, bench_fig_p: Path, src_docx: Path) ->
         "将 M1（X 频段 76 过孔 SIW 滤波器）与 M2（Ka 频段 WR-34 H 面波导功分器）的 Stock DSH 4 轮闭环通过率由 v0.11.0 的 0/4 (0.0%) 一举提升至 4/4 (100.0%)——两模型均在第 2 轮零阻塞一次过门。",
         False,
     )]))
-
-    tbl_dsh = _build_styled_table(
+    tail_nodes.append(_build_styled_table(
         [2400, 1700, 1150, 1050, 1100, 1150, 1150],
         ["基准测试阶段 / 套件", "实验分组（模型）", "R1 首轮有效几何", "几何阻塞数", "HFSS 总求解", "原始 Pass@4", "可制造 DFM Pass@4"],
         [
@@ -566,25 +996,20 @@ def update_docx_and_pdf(audit_fig_p: Path, bench_fig_p: Path, src_docx: Path) ->
             [[("v0.12.0 2.5D SIW+3D WR34（N=4）", True)], [("Arm C（+ 物理闭环）", True)], [("4/4 (100.0%)", True)], [("0", True)], [("8 (每项2轮)", True)], [("4/4 (100.0%)", True)], [("4/4 (100.0%)", True)]],
         ],
         sz_val="16",
-    )
-    new_nodes.append(tbl_dsh)
-    new_nodes.append(_make_para("8", [("表 22：Stock DSH（dsf + glm）端到端跨版本基准演进统计（†注：v0.10.2 审计剔除 Arm A 5.0×0.6 mm 畸形电阻伪通过）", False)], jc="center"))
+    ))
+    tail_nodes.append(_make_para("8", [("表 13-1：Stock DSH（dsf + glm）端到端跨版本基准演进统计（†注：v0.10.2 审计剔除 Arm A 5.0×0.6 mm 畸形电阻伪通过）", False)], jc="center"))
+    tail_nodes.append(_img_para("v0123_fullstack_benchmark_sparam.png", bench_fig_p, 6250000))
+    tail_nodes.append(_make_para("8", [("图 13-1：Stock DSH 2.5D/3D 闭环达标率跃升（v0.10.2–v0.12.0）及 10 GHz SIW+SMA 去嵌 / 25 GHz WR-34 HFSS 原生 S 参数", False)], jc="center"))
 
-    cx_b, cy_b = _image_emu_dims(bench_fig_p, 6250000)
-    new_nodes.append(_make_image_para(children[14], rid_bench, max_docpr + 2, "PictureBench0123", cx_b, cy_b))
-    new_nodes.append(_make_para("8", [("图 39：Stock DSH 2.5D/3D 闭环达标率跃升（v0.10.2–v0.12.0）及 10 GHz SIW+SMA 去嵌 / 25 GHz WR-34 HFSS 原生 S 参数", False)], jc="center"))
-
-    # 4.2
-    new_nodes.append(_make_para("3", [("3D 同轴 SMA 协同仿真、工具 ㉑ 夹具去嵌与 12 模板全波验证（v0.12.1–v0.12.2）", False)]))
-    new_nodes.append(_make_para(None, [(
+    tail_nodes.append(_make_para("3", [("3D 同轴 SMA 协同仿真、工具 ㉑ 夹具去嵌与 12 模板全波验证（v0.12.1–v0.12.2）", False)]))
+    tail_nodes.append(_make_para(None, [(
         "v0.12.1–v0.12.2 面向“仿真即打样”补齐了三维同轴边沿 SMA 协同仿真与制造交付能力：（1）在 siw_bpf 与微带功分模板中支持 attach_sma_connectors 联动 SMA 端口间距 DRC（check_sma_port_clearance）"
         "与 5 端口等长扇出；（2）将工具 ㉑（两端口 T 矩阵夹具去嵌）正式接入 diagnose 主流程，先求解 sma_2x_thru 标定单端 SMA 夹具，再对含双侧 3D SMA 的 siw_bpf_10g_sma 原生 .s2p 执行在线去嵌，"
         "在 9.8–10.2 GHz 通带内将 |S21| 还原至距裸片 m1_r2 仅 0.371 dB RMS 误差；（3）compile_topology 扩充至 12 类标准微波模板（新增 rat_race 180° 环形电桥、patch_array_2x2 H 树贴片阵与 siw_coupler Riblet 短缝电桥）并支持 f0_ghz 自动综合，"
         "全部算例同步通过 audit3d 并通过 fab_export.py 输出 6 层 DXF、OCCT STEP 与 BOM 物料表（所有电性能数字均取自 HFSS 2026.1 收敛工程及原生 Touchstone，详路径见下表）。",
         False,
     )]))
-
-    tbl_hfss = _build_styled_table(
+    tail_nodes.append(_build_styled_table(
         [1850, 1200, 1150, 3200, 2300],
         ["工程案例 / 版本", "网格与 ΔS", "3D 审计 / 制造包", "HFSS 2026.1 实测 Touchstone 关键指标", "模型与 Touchstone 路径"],
         [
@@ -597,19 +1022,16 @@ def update_docx_and_pdf(audit_fig_p: Path, bench_fig_p: Path, src_docx: Path) ->
             [[("siw_coupler_10g", True), ("(v0.12.3 调谐重算)", False)], [("6 步 / 25,523", False), ("ΔS=0.00748", False)], [("audit3d PASS", False), ("64 过孔+Fab", False)], [("最佳功率平衡由 11.5 GHz 回拉至 10.5 GHz：S11 = −16.22 dB, S21/S31 = −3.805/−3.989 dB, S41 = −17.15 dB, 正交 −89.39°", False)], [("verify_v0122_phase_c/siw_coupler_10g/siw_coupler_10g.aedt + native.s4p", False)]],
         ],
         sz_val="15",
-    )
-    new_nodes.append(tbl_hfss)
-    new_nodes.append(_make_para("8", [("表 23：v0.12.0–v0.12.3 全栈建模、同轴 SMA 去嵌与 12 模板代表算例 HFSS 2026.1 实测结果与文件索引", False)], jc="center"))
+    ))
+    tail_nodes.append(_make_para("8", [("表 13-2：v0.12.0–v0.12.3 全栈建模、同轴 SMA 去嵌与 12 模板代表算例 HFSS 2026.1 实测结果与文件索引", False)], jc="center"))
 
-    # 4.3
-    new_nodes.append(_make_para("3", [("v0.12.3 双作者深度审查与工程优化加固", False)]))
-    new_nodes.append(_make_para(None, [(
+    tail_nodes.append(_make_para("3", [("v0.12.3 双作者深度审查与工程优化加固", False)]))
+    tail_nodes.append(_make_para(None, [(
         "在冻结新增功能的前提下，系统由独立 Claude Opus 5.5 审计与交叉作者联合复核建模几何、物理计算与 MCP/DSH 工具链三层代码，"
         "逐项消除了隐性边界缺陷与序列化瓶颈（详见 AGENT_CHANGELOG.md v0.12.3 台账），并经 GitHub Actions（Run 50216158572, windows-latest）与本地 HFSS 复算全量验证：",
         False,
     )]))
-
-    tbl_opt = _build_styled_table(
+    tail_nodes.append(_build_styled_table(
         [2350, 3250, 4100],
         ["审查模块与问题定位", "v0.12.2 遗留隐患", "v0.12.3 优化修复与实测验证收益"],
         [
@@ -619,12 +1041,48 @@ def update_docx_and_pdf(audit_fig_p: Path, bench_fig_p: Path, src_docx: Path) ->
             [[("capabilities.py / jobs.py / DSH 插件 / 打包", False)], [("全量导入耗时 1.088 s；MCP Schema 冗余达 73,474 字符；jobs.py 轮询耗 CPU 且含桌面硬编码路径", False)], [("全面懒加载与 Schema 校验缓存使冷启动降至 0.310 s（-71.5%）、Schema 缩至 47,547 字符（-35.3%）；事件驱动队列与打包修复；全套 210 项测试 0 失败", False)]],
         ],
         sz_val="16",
-    )
-    new_nodes.append(tbl_opt)
-    new_nodes.append(_make_para("8", [("表 24：v0.12.3 双作者协同优化加固前后实测对比清单", False)], jc="center"))
+    ))
+    tail_nodes.append(_make_para("8", [("表 13-3：v0.12.3 双作者协同优化加固前后实测对比清单", False)], jc="center"))
 
-    for offset, node in enumerate(new_nodes):
-        body.insert(insert_idx + offset, node)
+    # Chapter 14: 总结、客观边界与工程演进路线
+    tail_nodes.append(_make_para("2", [("总结、客观边界与工程演进路线", False)]))
+    tail_nodes.append(_make_para("3", [("核心技术底座与工程闭环总结", False)]))
+    tail_nodes.append(_make_para(None, [
+        ("一、参数化声明式建模 × 3D 全项审核（解决“模型建不对、易断裂、难修改”）：", True),
+        ("通过 PlanarGraphIR / Solid3DIR 12 模板端口吸附编译、0.1 mm 栅格与 EIA SMD/SIW/SMA DFM 门控、体积守恒与 Set-of-Mark 高倍 ROI 四视图视觉自检，彻底消除了无约束脚本常见假故障，将 Tier-2 建模阻断由 14 次清零，并实现一键 6 层 DXF / OCCT STEP / BOM 制造包交付。", False),
+    ]))
+    tail_nodes.append(_make_para(None, [
+        ("二、22 项领域物理工具 × 第一性原理因果闭环（解决“看不懂数据、找不到调参方向”）：", True),
+        ("借助耗散 SVD、奇偶模/C4、Bode–Fano、TDR、3 极 SIW 耦合矩阵、WR-34 厚膜片 ABCD、M2 EIG 与工具 ㉑ 夹具去嵌，AI 实现了从“盲猜乱调”向“物理定因再单变量精调”的跨越（20 对盲修 2/20→14/20；Tier-2 n=24 29.2%→50.0%；v0.12.0 2.5D/3D Stock DSH 0/4→4/4），并严守规则 G1/G2 绝不以估算替代全波实测。", False),
+    ]))
+    tail_nodes.append(_make_para("3", [("客观边界声明与下一步演进规划", False)]))
+    tail_nodes.append(_make_para(None, [
+        ("客观边界：", True),
+        ("（1）当前全波自动化主要在 Windows + Ansys HFSS 2026.1（PyAEDT 1.9.0）环境下实测通过；（2）所有电性能结论均源自自适应收敛的全波仿真（ΔS ≤ 0.02 / 0.01），导出 DXF/STEP 样板的实物加工与 VNA 实测标定尚待下一阶段联调；（3）盲测高难 WR-34 多螺钉案例 case_d 已恢复至 4/5 过门（上边带 -7.58 dB 回损待继续压低），同时 2×2 贴片阵（patch_array_2x2_5p8g）已完成单次全波验证，基于远场方向图/副瓣增益指标的自主多轮闭环优化列为后续重点扩展。", False),
+    ]))
+    tail_nodes.append(_make_para(None, [
+        ("演进路线：", True),
+        ("持续深化与物理器件库（L4 VNA 实测 S1P/包络、高阶非线性与有源链路稳定性工具链）结合，借助有源反射 S/TARC 与 CMA 特征模分析将全波闭环智能体由无源馈网与小型子阵进一步扩展至大规模相控阵与毫米波前端系统。", False),
+    ]))
+
+    # Insert in reverse document order using exact heading anchors
+    def _find_idx(substr: str) -> int:
+        for i, el in enumerate(list(body)):
+            if substr in _txt(el):
+                return i
+        raise RuntimeError(f"Anchor not found: {substr}")
+
+    idx_app = _find_idx("附录：物理反馈工具")
+    for off, node in enumerate(tail_nodes):
+        body.insert(idx_app + off, node)
+
+    idx_case1 = _find_idx("实例1：5.8 GHz 微带线与 Wilkinson 功分馈网")
+    for off, node in enumerate(results_nodes):
+        body.insert(idx_case1 + off, node)
+
+    idx_arch = _find_idx("系统整体架构（双层闭环框架）")
+    for off, node in enumerate(front_nodes):
+        body.insert(idx_arch + off, node)
 
     mc_attr = f"{{{MC_NS}}}Ignorable"
     if mc_attr in root.attrib:
@@ -641,8 +1099,8 @@ def update_docx_and_pdf(audit_fig_p: Path, bench_fig_p: Path, src_docx: Path) ->
                 zout.writestr(item.filename, new_rels_bytes)
             else:
                 zout.writestr(item, zin.read(item.filename))
-        zout.write(audit_fig_p, arcname="word/media/v0123_audit3d_showcase.png")
-        zout.write(bench_fig_p, arcname="word/media/v0123_fullstack_benchmark_sparam.png")
+        for mname, mpath in extra_media:
+            zout.write(mpath, arcname=f"word/media/{mname}")
 
     print(f"WROTE DOCX: {DOCX_PATH} ({DOCX_PATH.stat().st_size} bytes)")
 
@@ -673,12 +1131,12 @@ def export_pdf_via_word() -> None:
 
 
 def main() -> None:
-    src = Path(sys.argv[1]) if len(sys.argv) > 1 else DOCX_PATH
-    audit_fig_p, bench_fig_p = generate_report_figures()
-    print("Generated figures:", audit_fig_p, bench_fig_p)
+    src = Path(sys.argv[1]) if len(sys.argv) > 1 and not sys.argv[1].startswith("--") else DOCX_PATH
+    audit_fig_p, bench_fig_p, prior_fig_p, prob_fig_p = generate_report_figures()
+    print("Generated figures:", audit_fig_p, bench_fig_p, prior_fig_p, prob_fig_p)
     if "--figures-only" in sys.argv:
         return
-    update_docx_and_pdf(audit_fig_p, bench_fig_p, src_docx=src)
+    update_docx_and_pdf(audit_fig_p, bench_fig_p, prior_fig_p, prob_fig_p, src_docx=src)
     export_pdf_via_word()
 
 
