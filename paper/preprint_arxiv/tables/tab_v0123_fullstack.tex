@@ -1,0 +1,45 @@
+\begin{table*}[t]
+\centering\scriptsize\setlength{\tabcolsep}{3.3pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\multicolumn{7}{@{}l}{\textbf{Part I: Stock DSH End-to-End Benchmarks (\texttt{v0.10.1--v0.12.0}, \texttt{dsf} + \texttt{glm}, Max 4 Rounds)}} \\
+\midrule
+\textbf{Study / Suite} & \textbf{Arm} & \textbf{R1 Valid Geom.} & \textbf{Geom.\ Blocks} & \textbf{HFSS Solves} & \textbf{Raw Pass@4} & \textbf{DFM-Realizable Pass@4} \\
+\midrule
+\texttt{v0.10.1} Planar ($N{=}12$, B1--B3) & Arm~A (Raw JSON) & 1/6 (16.7\%) & 18 & 3 & 1/6 (16.7\%) & 0/6 (0.0\%)$^\dagger$ \\
+\texttt{v0.10.1} Planar ($N{=}12$, B1--B3) & \textbf{Arm~C (\texttt{compile\_topology})} & \textbf{4/6 (66.7\%)} & \textbf{7} & 8 & \textbf{5/6 (83.3\%)} & \textbf{5/6 (83.3\%)} \\
+\texttt{v0.11.0} 2.5D SIW + 3D WR-34 ($N{=}8$) & Arm~A (Raw JSON) & 1/4 (25.0\%) & 8 & 8 & 0/4 (0.0\%) & 0/4 (0.0\%) \\
+\texttt{v0.11.0} 2.5D SIW + 3D WR-34 ($N{=}8$) & Arm~C (\texttt{compile\_topology} only) & 3/4 (75.0\%) & 5 & 11 & 0/4 (0.0\%) & 0/4 (0.0\%) \\
+\texttt{v0.12.0} 2.5D SIW + 3D WR-34 ($N{=}4$) & \textbf{Arm~C (+ Physics Closure)} & \textbf{4/4 (100.0\%)} & \textbf{0} & \textbf{8 (2/trial)} & \textbf{4/4 (100.0\%)} & \textbf{4/4 (100.0\%)} \\
+\midrule
+\multicolumn{7}{@{}l}{\textbf{Part II: Verified HFSS 2026.1 Hardware, Coax SMA, De-Embedding \& Template Milestones (\texttt{v0.9.6--v0.12.3})}} \\
+\midrule
+\textbf{Artifact Case (\texttt{vX.Y.Z})} & \textbf{Topology / Capability} & \textbf{Passes / $\Delta S$} & \multicolumn{3}{c}{\textbf{Measured Native Touchstone / Modal Telemetry}} & \textbf{3D / Fab} \\
+\midrule
+\texttt{t5\_synth\_r1\_cornerfix} (\texttt{v0.9.8}) & Dual-band 1:2 divider (T5, $0.1$\,mm) & 11 / 0.01298 & \multicolumn{3}{l}{\textbf{8/8 PASS} ($\tilde{m}_g{=}{+}0.2298$; Lo RL $-20.84$, Hi RL $-20.20$\,dB)} & PASS / --- \\
+\texttt{p2\_stripline\_viafence\_v1} (\texttt{v0.9.6}) & 3-layer 48-via stripline ($2\text{--}12$\,GHz) & 5 / 0.00510 & \multicolumn{3}{l}{$Z_0{=}50.77/50.88\,\Omega$, $\text{Mode\,2 }\alpha{\ge}567.8$\,Np/m, $S_{11}{\le}{-}31.34$\,dB} & PASS / --- \\
+\texttt{p3\_case\_d\_r3} (\texttt{v0.9.7}) & WR-34 5-pole 4-TZ filter (blind rec.) & 9 / 0.00550 & \multicolumn{3}{l}{4/5 checks ($\text{PVS}{=}0.6096$, 4/4 TZs, $\text{BW}{=}335$\,MHz, $S_{11}{=}{-}25.24$\,dB)} & PASS / --- \\
+\texttt{b1\_thru\_sma} (\texttt{v0.11.1}) & 50\,$\Omega$ line + 3D Coax SMA ($1\text{--}10$\,GHz) & 7 / 0.01114 & \multicolumn{3}{l}{Coax $Z_0{=}49.996/50.030\,\Omega$, $S_{11}{\le}{-}28.43$\,dB, $|S_{21}|{\ge}{-}0.57$\,dB} & PASS / --- \\
+\texttt{m1\_r2} (\texttt{v0.12.0}) & X-band 3-pole SIW BPF (76 vias) & 6 / 0.00542 & \multicolumn{3}{l}{$9.8\text{--}10.2$\,GHz: $S_{11}{\le}{-}16.21$\,dB, $S_{21}{\ge}{-}2.018$\,dB, SB $-41.22/{-}24.55$\,dB} & PASS / --- \\
+\texttt{m2\_r2} (\texttt{v0.12.0}) & Ka-band WR-34 H-Tee (CNC STEP) & 2 / 0.00912 & \multicolumn{3}{l}{$24.5\text{--}25.5$\,GHz: $S_{11}{\le}{-}21.47$\,dB, $S_{21}/S_{31}{\ge}{-}3.05/{-}3.03$\,dB, imb $0.020$\,dB} & PASS / STEP \\
+\texttt{siw\_bpf\_10g\_sma} (\texttt{v0.12.1/v0.12.3}) & SIW BPF + $2\times$ SMA + Tool~\#21 de-emb. & 5 / 0.00341 & \multicolumn{3}{l}{Loaded $S_{11}{\le}{-}14.55$, $S_{21}{\ge}{-}2.25$\,dB; de-emb.\ $S_{21}$ RMS err $0.371$\,dB vs.\ \texttt{m1\_r2}} & PASS / Fab \\
+\texttt{wilkinson\_1to4\_sma} (\texttt{v0.12.1}) & 5-port 1:4 Wilkinson + $5\times$ SMA + $3\times 0603$ & 7 / 0.00981 & \multicolumn{3}{l}{$2.8\text{--}3.2$\,GHz: $S_{11}{\le}{-}14.91$\,dB ($-18.61$@3G), split $[-6.30, -6.24]$\,dB ($\Delta{=}0.091$)} & PASS / Fab \\
+\texttt{rat\_race\_3p5g} (\texttt{v0.12.2/v0.12.3}) & $180^\circ$ Rat-Race hybrid ($3.5$\,GHz) & 8 / 0.01125 & \multicolumn{3}{l}{$3.5$\,GHz: $S_{11}{=}{-}21.69$, $S_{21}/S_{41}{=}{-}3.11/{-}3.23$, $S_{31}{=}{-}40.55$\,dB, $\Delta\phi{=}{-}167.8^\circ$} & PASS / Fab(3) \\
+\texttt{patch\_array\_2x2\_5p8g} (\texttt{v0.12.2}) & $2\times 2$ H-tree inset patch array ($5.8$\,GHz) & 18 / 0.01693 & \multicolumn{3}{l}{Resonant $f_{\text{res}}{=}5.75$\,GHz ($S_{11,\min}{=}{-}23.47$\,dB), $S_{11}(5.8\,\text{GHz}){=}{-}12.82$\,dB} & PASS / Fab \\
+\texttt{siw\_coupler\_10g} (\texttt{v0.12.3}) & 64-via Riblet SIW coupler ($10$\,GHz) & 6 / 0.00748 & \multicolumn{3}{l}{Best bal.\ $10.5$\,GHz (from $11.5$): $S_{11}{=}{-}16.22$, $S_{21}/S_{31}{=}{-}3.81/{-}3.99$, $S_{41}{=}{-}17.15$\,dB, $-89.4^\circ$} & PASS / Fab \\
+\midrule
+\multicolumn{7}{@{}l}{\textbf{Part III: \texttt{v0.12.3} Dual-Audit Optimization Hardening Impact (Zero New Features)}} \\
+\midrule
+\multicolumn{3}{@{}l}{\textbf{Engineering Target}} & \multicolumn{2}{l}{\textbf{Before (\texttt{v0.12.2})}} & \multicolumn{2}{l@{}}{\textbf{After (\texttt{v0.12.3})}} \\
+\midrule
+\multicolumn{3}{@{}l}{Hollow-copper OCCT STEP export (\texttt{rat\_race\_3p5g})} & \multicolumn{2}{l}{2 solids (top ring dropped)} & \multicolumn{2}{l@{}}{\textbf{3 \texttt{MANIFOLD\_SOLID\_BREP} solids} (Face + inner wires)} \\
+\multicolumn{3}{@{}l}{2.5D SIW+SMA 3D visual/bbox audit (\texttt{siw\_bpf\_10g\_sma})} & \multicolumn{2}{l}{False-pos.\ \texttt{sma\_pin\_short\_to\_ground}} & \multicolumn{2}{l@{}}{\textbf{\texttt{checks\_passed=True} (0 defects)}; thin-sub pin guard} \\
+\multicolumn{3}{@{}l}{Schema + runtime startup (\texttt{capabilities.py} / MCP)} & \multicolumn{2}{l}{1.088\,s cold import; 73,474-char schema} & \multicolumn{2}{l@{}}{\textbf{0.310\,s (\textbf{$-$71.5\%})}; \textbf{47,547-char schema (\textbf{$-$35.3\%})}} \\
+\multicolumn{3}{@{}l}{Verification suite coverage} & \multicolumn{2}{l}{189 CI pytest + 6 DSH node tests} & \multicolumn{2}{l@{}}{\textbf{191 CI pytest + 26 subtests + 13 physics + 6 DSH node PASS}} \\
+\bottomrule
+\end{tabular}%
+}
+\caption{Full-stack declarative modeling, physics-closure benchmarks, HFSS 2026.1 hardware verification, and \texttt{v0.12.3} hardening summary (\texttt{v0.9.6--v0.12.3}). $^\dagger$Under \texttt{v0.10.2} DFM re-audit, Arm~A's lone \texttt{v0.10.1} pass failed \texttt{LUMPED\_UNREALISTIC\_FOOTPRINT} and $50\,\Omega$ launch-width checks. Fab = 6-layer DXF + OCCT STEP + BOM CSV/JSON.}
+\label{tab:v0123_fullstack}
+\end{table*}

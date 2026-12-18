@@ -1,0 +1,26 @@
+\begin{table*}[t]
+\centering\scriptsize\setlength{\tabcolsep}{2.8pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\textbf{Artifact / Run (\texttt{v0.12.x})} & \textbf{Stage / Ver.} & \textbf{Conv.\ (Passes / Tets / $\Delta S$)} & \textbf{AEDT SHA-256 (12h)} & \textbf{Touchstone SHA-256 (12h)} & \textbf{Audit / Fab} & \textbf{Archive Directory} \\
+\midrule
+\texttt{m1\_r2} (SIW BPF) & \texttt{v0.12.0} direct & 6p / 29,802 / 0.00542 & \texttt{0813c3764176} & \texttt{3fd231ce5ac5} (\texttt{.s2p}) & PASS / --- & \texttt{verify\_v0120\_phase\_a/m1\_siw\_bpf\_10g/m1\_r2} \\
+\texttt{m2\_r2} (WR-34 Tee) & \texttt{v0.12.0} direct & 2p / 3,222 / 0.00912 & \texttt{330470dc09d8} & \texttt{18b52347b610} (\texttt{.s6p}) & PASS / STEP & \texttt{verify\_v0120\_phase\_a/m2\_wr34\_tee\_25g/m2\_r2} \\
+\texttt{M1\_siw\_bpf\_10g\_\_C\_\_dsf} & \texttt{v0.12.0} DSH & 6p / 29,802 / 0.00542 & \texttt{ac19d52dbdd6} & \texttt{ccb96195b6cd} (\texttt{.s2p}) & PASS / --- & \texttt{bench\_v0120\_fullstack\_dsh/.../M1\_...\_dsf\_r2} \\
+\texttt{M1\_siw\_bpf\_10g\_\_C\_\_glm} & \texttt{v0.12.0} DSH & 6p / 29,802 / 0.00542 & \texttt{e34d5f919dee} & \texttt{c4bff58f13ce} (\texttt{.s2p}) & PASS / --- & \texttt{bench\_v0120\_fullstack\_dsh/.../M1\_...\_glm\_r2} \\
+\texttt{M2\_wr34\_tee\_25g\_\_C\_\_dsf} & \texttt{v0.12.0} DSH & 2p / 3,222 / 0.00912 & \texttt{d1182d8aabd3} & \texttt{62585f0b108c} (\texttt{.s6p}) & PASS / STEP & \texttt{bench\_v0120\_fullstack\_dsh/.../M2\_...\_dsf\_r2} \\
+\texttt{M2\_wr34\_tee\_25g\_\_C\_\_glm} & \texttt{v0.12.0} DSH & 2p / 3,222 / 0.00912 & \texttt{6e24ef866aad} & \texttt{b43077ad3662} (\texttt{.s6p}) & PASS / STEP & \texttt{bench\_v0120\_fullstack\_dsh/.../M2\_...\_glm\_r2} \\
+\texttt{sma\_1x\_fixture} & \texttt{v0.12.1} Phase~B & 4p / 4,751 / 0.01052 & \texttt{a53a644bcf47} & \texttt{77f0cefb061e} (\texttt{.s2p}) & PASS / --- & \texttt{verify\_v0121\_phase\_b/sma\_1x\_fixture} \\
+\texttt{sma\_2x\_thru} & \texttt{v0.12.1} Phase~B & 4p / 6,927 / 0.00746 & \texttt{5f73f0bee628} & \texttt{acb2506ce942} (\texttt{.s2p}) & Tool~\#21 / --- & \texttt{verify\_v0121\_phase\_b/sma\_2x\_thru} \\
+\texttt{siw\_bpf\_10g\_sma} & \texttt{v0.12.1/3} Ph.~B & 5p / 38,795 / 0.00341 & \texttt{06e6befc3513} & \texttt{5b0225018d76} (\texttt{.s2p}) & PASS / Fab & \texttt{verify\_v0121\_phase\_b/siw\_bpf\_10g\_sma} \\
+\texttt{wilkinson\_1to4\_sma} & \texttt{v0.12.1} Phase~B & 7p / 26,063 / 0.00981 & \texttt{98dcec38dd83} & \texttt{4c0749e4730f} (\texttt{.s5p}) & PASS / Fab & \texttt{verify\_v0121\_phase\_b/wilkinson\_1to4\_sma} \\
+\texttt{rat\_race\_3p5g} & \texttt{v0.12.2/3} Ph.~C & 8p / 15,033 / 0.01125 & \texttt{853800fd5492} & \texttt{fb3c7118b29c} (\texttt{.s4p}) & PASS / Fab(3) & \texttt{verify\_v0122\_phase\_c/rat\_race\_3p5g} \\
+\texttt{patch\_array\_2x2\_5p8g} & \texttt{v0.12.2} Phase~C & 18p / 115,892 / 0.01693 & \texttt{7c78a5aa2b19} & \texttt{39a4c559f036} (\texttt{.s1p}) & PASS / Fab & \texttt{verify\_v0122\_phase\_c/patch\_array\_2x2\_5p8g} \\
+\texttt{siw\_coupler\_10g} & \texttt{v0.12.3} Phase~C & 6p / 25,523 / 0.00748 & \texttt{886be6743f53} & \texttt{37296d38b5d3} (\texttt{.s4p}) & PASS / Fab & \texttt{verify\_v0122\_phase\_c/siw\_coupler\_10g} \\
+\bottomrule
+\end{tabular}%
+}
+\caption{Disk-verified HFSS 2026.1 SHA-256 provenance and adaptive mesh convergence telemetry for all 13 Phase-IV (\texttt{v0.12.0--v0.12.3}) full-wave verification artifacts under \texttt{runs/rf\_agent/}. Full run summaries are stored in \texttt{verify\_v0120\_summary.json}, \texttt{bench\_v0120\_fullstack\_dsh/summary.json}, \texttt{verify\_v0121\_summary.json}, and \texttt{verify\_v0122\_summary.json}.}
+\label{tab:v0123_prov}
+\end{table*}
