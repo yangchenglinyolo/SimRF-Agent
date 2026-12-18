@@ -181,6 +181,11 @@ def build_sma_edge_launch_hfss(
 
     ptfe_mat = _ensure_sma_ptfe_material(app, sp)
     z_c = float(t_cu) + tab_t / 2.0
+    if z_c - r_in <= -float(h_mm) + 0.02:
+        raise ValueError(
+            f"Substrate height {h_mm} mm is too thin for edge-launch SMA r_in={r_in} mm "
+            f"(pin bottom z={z_c - r_in:.3f} mm conflicts with ground z={-float(h_mm):.3f} mm)"
+        )
     pin_in_ov = 0.15
 
     if axis == "X":
@@ -194,8 +199,8 @@ def build_sma_edge_launch_hfss(
         x_claw = (px - 0.15) if sx < 0 else (px - claw_l)
         z_flange_lo = min(z_c - r_body, -float(h_mm) - float(t_cu) - claw_t)
         z_flange_hi = z_c + r_body
-        bore_x0 = (bx_start - 0.05) if sx < 0 else px
-        bore_len = barrel_l + 0.05
+        bore_x0 = (bx_start - 0.05) if sx < 0 else (px - 0.05)
+        bore_len = barrel_l + 0.1
 
         pin_cyl = m.create_cylinder("X", [_mm(bx_start), _mm(py), _mm(z_c)], _mm(r_in), _mm(barrel_l), name=f"SMA_{pname}_Pin", material="copper")
         pin_tab = m.create_box(
@@ -233,8 +238,8 @@ def build_sma_edge_launch_hfss(
         y_claw = (py - 0.15) if sy < 0 else (py - claw_l)
         z_flange_lo = min(z_c - r_body, -float(h_mm) - float(t_cu) - claw_t)
         z_flange_hi = z_c + r_body
-        bore_y0 = (by_start - 0.05) if sy < 0 else py
-        bore_len = barrel_l + 0.05
+        bore_y0 = (by_start - 0.05) if sy < 0 else (py - 0.05)
+        bore_len = barrel_l + 0.1
 
         pin_cyl = m.create_cylinder("Y", [_mm(px), _mm(by_start), _mm(z_c)], _mm(r_in), _mm(barrel_l), name=f"SMA_{pname}_Pin", material="copper")
         pin_tab = m.create_box(

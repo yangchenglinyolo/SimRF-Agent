@@ -2015,7 +2015,7 @@ def touchstone_calibrate(args: dict[str, Any]) -> dict[str, Any]:
     substrate = args.get("substrate") if isinstance(args.get("substrate"), dict) else None
     out = layout_circuit_25d.calibrate_from_hfss(geom, str(tpath), bands, substrate=substrate)
     out["artifact"] = artifact_label
-    # Enforce compact <= 4000-char output budget (AGENTS.md Rule 7).
+    # Enforce compact <= 4000-char tool-output budget for low-latency DSH context turns.
     if len(json.dumps(out, ensure_ascii=False)) > 3950:
         out["top_gate_sensitivities"] = list(out.get("top_gate_sensitivities") or [])[:3]
         out["recommended_adjustments"] = list(out.get("recommended_adjustments") or [])[:4]
@@ -2163,7 +2163,8 @@ def _resolve_compile_out_dir(args: dict[str, Any], key_obj: Any, prefix: str = "
         cand = Path(str(raw_out))
         spill_dir = (cand if cand.is_absolute() else repo_root / cand).resolve()
         if not (spill_dir.is_relative_to(runs_root) or spill_dir.is_relative_to(tmp_root)):
-            spill_dir = tmp_root / f"{prefix}_layouts"
+            key = _hashlib.sha256(json.dumps({"out": str(cand), "key": key_obj}, sort_keys=True, default=str).encode("utf-8")).hexdigest()[:12]
+            spill_dir = tmp_root / f"{prefix}_{key}"
     else:
         key = _hashlib.sha256(json.dumps(key_obj, sort_keys=True, default=str).encode("utf-8")).hexdigest()[:12]
         spill_dir = tmp_root / f"{prefix}_{key}"

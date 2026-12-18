@@ -192,7 +192,7 @@ def _export_planar_step(
     all_vias: list[dict[str, Any]],
 ) -> tuple[str, str | None]:
     try:
-        from build123d import Align, Box, Compound, Cylinder, Location, Plane, Polygon, export_step, extrude
+        from build123d import Align, Box, Compound, Cylinder, Face, Location, Plane, Polygon, Wire, export_step, extrude
     except ImportError:
         return "skipped_no_build123d", None
 
@@ -218,11 +218,13 @@ def _export_planar_step(
             ext_pts = [(float(x), float(y)) for x, y in poly.exterior.coords[:-1]]
             holes = [[(float(x), float(y)) for x, y in h.coords[:-1]] for h in getattr(poly, "interiors", []) if len(h.coords) >= 4]
             if len(ext_pts) >= 3:
-                try:
-                    face = Plane.XY * Polygon(*ext_pts, holes=holes) if holes else Plane.XY * Polygon(*ext_pts)
-                    solids.append(extrude(face, amount=t_cu))
-                except Exception:
-                    pass
+                if holes:
+                    outer_w = Wire.make_polygon([(x, y, 0.0) for x, y in ext_pts])
+                    inner_ws = [Wire.make_polygon([(x, y, 0.0) for x, y in h]) for h in holes]
+                    face = Face(outer_w, inner_ws)
+                else:
+                    face = Plane.XY * Polygon(*ext_pts)
+                solids.append(extrude(face, amount=t_cu))
 
     via_h = h_sub + 2.0 * t_cu
     for v in all_vias:

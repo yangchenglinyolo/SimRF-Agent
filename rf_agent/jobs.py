@@ -4,6 +4,7 @@ from contextlib import contextmanager
 from datetime import datetime, timezone
 import hashlib
 import json
+import logging
 from pathlib import Path
 import os
 import re
@@ -11,6 +12,7 @@ import shutil
 import sqlite3
 import subprocess
 import sys
+import tempfile
 import time
 from typing import Any
 from uuid import uuid4
@@ -408,15 +410,19 @@ def prune_hfss_solver_caches(
                         pruned.append(str(item))
     if staging_dir:
         st = Path(staging_dir).resolve()
-        allowed_roots = [Path(r"C:\hfss_work\rfa").resolve()]
-        default_m4 = Path(r"D:\Users\admin\Desktop\com\srf\dsh_m4")
-        if default_m4.parent.exists():
-            allowed_roots.append(default_m4.resolve())
+        allowed_roots = [Path(r"C:\hfss_work\rfa").resolve(), (Path(tempfile.gettempdir()) / "rf_hfss_work").resolve()]
         for env_key in ("RF_SOLVER_WORK_DIR", "RF_SOLVER_WORK_DIR_V3", "RF_SOLVER_WORK_DIR_V4"):
             env_work = os.environ.get(env_key, "").strip()
             if env_work:
-                allowed_roots.append(Path(env_work).resolve())
-        if st.exists() and not _is_protected_path(st) and any(root in st.parents for root in allowed_roots):
+                p_env = Path(env_work).resolve()
+                if len(p_env.parts) >= 2:
+                    allowed_roots.append(p_env)
+        if (
+            st.exists()
+            and not _is_protected_path(st)
+            and len(st.parts) >= 3
+            and any(st.parent == root or root in st.parents for root in allowed_roots)
+        ):
             if rmtree_safe(st):
                 pruned.append(str(st))
     return {"enabled": True, "pruned_dirs": pruned}
@@ -471,16 +477,21 @@ def _prune_job_caches(
             archive_dirs.append(builder.ARCHIVE / str(result["current_run"]))
 
     staging_dirs: list[Path] = []
-    work_root = Path(work_base)
-    if row_kind == "m4_trial" and opts.get("trial_name"):
-        staging_dirs.append(work_root / str(opts["trial_name"]))
-    elif row_kind == "m4_audit_3d" and opts.get("device_id"):
-        staging_dirs.append(work_root / f"_3d_{str(opts['device_id'])[:12]}")
-    elif row_kind in ("planar_candidate", "a_short_match", "build", "repair", "standalone", *NATIVE_DEVICE_JOBS):
-        if work_root.is_dir():
-            for cand in work_root.glob(f"{job_id}*"):
-                if cand.is_dir():
-                    staging_dirs.append(cand)
+    work_root = Path(work_base).resolve()
+    if len(work_root.parts) >= 2:
+        if row_kind == "m4_trial" and opts.get("trial_name"):
+            cand = (work_root / str(opts["trial_name"])).resolve()
+            if cand.parent == work_root:
+                staging_dirs.append(cand)
+        elif row_kind == "m4_audit_3d" and opts.get("device_id"):
+            cand = (work_root / f"_3d_{str(opts['device_id'])[:12]}").resolve()
+            if cand.parent == work_root:
+                staging_dirs.append(cand)
+        elif row_kind in ("planar_candidate", "a_short_match", "build", "repair", "standalone", *NATIVE_DEVICE_JOBS):
+            if work_root.is_dir():
+                for cand in work_root.glob(f"{job_id}*"):
+                    if cand.is_dir() and cand.resolve().parent == work_root:
+                        staging_dirs.append(cand)
 
     prev_prune = os.environ.get("RF_AUTO_PRUNE_AEDTRESULTS")
     prev_work = os.environ.get("RF_SOLVER_WORK_DIR")
@@ -655,10 +666,13 @@ def _record_m4_trial_changelog(job_id: str, opts: dict[str, Any], result: dict[s
         md_path = scope_dir / "DESIGN_CHANGELOG.md"
         existing: list[dict[str, Any]] = []
         if jsonl_path.is_file():
-            for line in jsonl_path.read_text(encoding="utf-8").splitlines():
+            for lineno, line in enumerate(jsonl_path.read_text(encoding="utf-8").splitlines(), 1):
                 line = line.strip()
                 if line:
-                    existing.append(json.loads(line))
+                    try:
+                        existing.append(json.loads(line))
+                    except json.JSONDecodeError as exc:
+                        logging.getLogger(__name__).warning("Skipping corrupt changelog line %d in %s: %s", lineno, jsonl_path, exc)
         sc_raw = opts.get("structural_change")
         if isinstance(sc_raw, str):
             sc_list = [sc_raw.strip()] if sc_raw.strip() else []
@@ -682,11 +696,9 @@ def _record_m4_trial_changelog(job_id: str, opts: dict[str, Any], result: dict[s
             "model": result.get("model_path"),
             "touchstone": result.get("touchstone_path"),
         }
+        with jsonl_path.open("a", encoding="utf-8") as fh:
+            fh.write(json.dumps(entry, ensure_ascii=False, allow_nan=False) + "\n")
         existing.append(entry)
-        jsonl_path.write_text(
-            "".join(json.dumps(e, ensure_ascii=False, allow_nan=False) + "\n" for e in existing),
-            encoding="utf-8",
-        )
         lines = [
             f"# M4 Trial Change Log (`{scope_dir.name}`)",
             "",
@@ -705,8 +717,8 @@ def _record_m4_trial_changelog(job_id: str, opts: dict[str, Any], result: dict[s
             )
         lines.append("")
         md_path.write_text("\n".join(lines), encoding="utf-8")
-    except Exception:
-        pass
+    except Exception as exc:
+        logging.getLogger(__name__).warning("Failed to record M4 trial changelog for %s: %s", job_id, exc)
 
 
 def _execute(base, job_id):
@@ -841,7 +853,13 @@ def _drain(base):
                     if not wdir:
                         from .m1_m4_tools import DEFAULT_M4_WORK_DIR
                         wdir = DEFAULT_M4_WORK_DIR
-                    wdirs = [Path(wdir)]
+                    wbase = Path(wdir)
+                    tname = str(opts.get("trial_name") or "").strip()
+                    cand = (wbase / tname).resolve() if tname else None
+                    if cand is not None and cand.parent == wbase.resolve() and cand.exists():
+                        wdirs = [cand]
+                    else:
+                        wdirs = [wbase]
                 except Exception:
                     wdirs = None
             argv = [_worker_python(), "-B", "-m", "rf_agent.jobs", "--base", str(base), "_execute", row["id"]]
@@ -885,14 +903,14 @@ def _learn_completed_job(base, job_id):
 def worker(*, base=BASE):
     base = Path(base).resolve()
     base.mkdir(parents=True, exist_ok=True)
-    while True:
+    for _attempt in range(2):
         with _worker_lock(base) as owner:
-            if owner:
-                _drain(base)
+            if not owner:
                 return
+            _drain(base)
         with _db(base) as db:
-            if not db.execute("SELECT 1 FROM jobs WHERE state='queued' LIMIT 1").fetchone(): return
-        time.sleep(0.4)
+            if not db.execute("SELECT 1 FROM jobs WHERE state='queued' LIMIT 1").fetchone():
+                return
 
 
 def main(argv=None):

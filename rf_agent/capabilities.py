@@ -15,15 +15,34 @@ import time
 from typing import Callable
 import uuid
 
-from jsonschema import Draft202012Validator
-import numpy as np
-
-from . import builder, device_families, feedback_loop, general_rf_tools, jobs, m1_m4_tools, web_data
+from . import builder, device_families, jobs, m1_m4_tools, web_data
 from .conversation import MAX_MESSAGE_CHARS, MAX_TURNS
-from .trial_advice import advise
-from .field_diagnostics import inspect_fields
-from .field_job import submit as submit_field_export
 from .tool_policy import ID, ToolError, ToolPolicy, host_policy, unique_object
+
+
+def _feedback_loop_mod():
+    from . import feedback_loop
+    return feedback_loop
+
+
+def _advise_call(policy, **kwargs):
+    from .trial_advice import advise
+    return advise(policy, **kwargs)
+
+
+def _inspect_fields_call(policy, **kwargs):
+    from .field_diagnostics import inspect_fields
+    return inspect_fields(policy, **kwargs)
+
+
+def _submit_field_export_call(policy, **kwargs):
+    from .field_job import submit as submit_field_export
+    return submit_field_export(policy, **kwargs)
+
+
+def _design_assist_call(policy, **kwargs):
+    from . import general_rf_tools
+    return general_rf_tools.handle_design_assist(policy, **kwargs)
 
 
 def _object(properties, required=()):
@@ -32,7 +51,7 @@ def _object(properties, required=()):
 
 _CASE_ID = {"type": "string", "pattern": r"^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$(?![\s\S])"}
 _ID = {"type": "string", "pattern": rf"^{ID}$(?![\s\S])"}
-_DIM = {"type": "number", "exclusiveMinimum": 0, "maximum": 45, "description": "Millimetres on the 0.1 mm grid."}
+_DIM = {"type": "number", "exclusiveMinimum": 0, "maximum": 45}
 _FREQUENCY = {"type": "number", "exclusiveMinimum": 0, "description": "Center frequency in GHz."}
 _GEOMETRY = {"oneOf": [_object({
     "design_id": _ID, "revision": {"type": "integer", "minimum": 1},
@@ -107,7 +126,7 @@ def _job_output(job, *, include_result=True):
     elif job["kind"] == "build":
         if result["run_id"] != job["id"]:
             raise ValueError("Native build receipt refers to a different run")
-        verified = feedback_loop.inspect_run(builder.ARCHIVE / job["id"])
+        verified = _feedback_loop_mod().inspect_run(builder.ARCHIVE / job["id"])
         if any(result[k] != verified["evidence"][k] for k in
                ("model_path", "touchstone_path", "model_sha256", "touchstone_sha256")):
             raise ValueError("Native build receipt differs from the verified archive")
@@ -155,7 +174,7 @@ def _job_output(job, *, include_result=True):
         audit = result.pop("model_audit", None)
         if result != json.loads(journal.read_bytes()):
             raise ValueError("Job result and archived trajectory disagree")
-        verified = feedback_loop.verify_trajectory(journal)
+        verified = _feedback_loop_mod().verify_trajectory(journal)
         output.update(run_id=verified["current_run"], all_constraints_passed=verified["all_constraints_passed"],
                       repair_solves=verified["repair_solves"], evidence=verified["evidence"],
                       trajectory_path=str(journal), decisions=[{
@@ -175,7 +194,7 @@ def _job_output(job, *, include_result=True):
         journal = builder.ARCHIVE / "feedback" / workflow / "trajectory.json"
         if Path(result["trajectory_path"]).resolve() != journal.resolve():
             raise ValueError("Design result refers to a different feedback trajectory")
-        verified = feedback_loop.verify_trajectory(journal)
+        verified = _feedback_loop_mod().verify_trajectory(journal)
         if (
             result["current_run"] != verified["current_run"]
             or result["current_evidence"] != verified["evidence"]
@@ -590,7 +609,7 @@ def _stage_workflow_audit(policy, plan_id, require_structural_log=True):
     return _stage_call(staged_build.audit_workflow, plan_id, require_structural_log=bool(require_structural_log))
 
 
-_TERMINAL_JOB_STATES = ("completed", "failed", "timed_out", "interrupted", "canceled", "rejected")
+_TERMINAL_JOB_STATES = ("completed", "failed", "timed_out", "interrupted")
 
 
 def _job_status(policy, job_id, wait_seconds=0):
@@ -1932,7 +1951,7 @@ _TOOLS = {
                                         "items":{"type":"string", "minLength":1,"maxLength":240}},
                  "remaining_solves": {"type":"integer", "minimum":0, "maximum":50},
                  "candidates": {"type":"array", "maxItems":12, "items":_TRIAL_CHOICE}},
-                ("device_id","archive_dir")), advise, {"status": {"type":"string"}}),
+                ("device_id","archive_dir")), _advise_call, {"status": {"type": "string"}}),
     "rf_field_export": Tool(
         "Optional queued postprocessing of a saved native job copy or archive_dir (.aedt + .aedtresults). One matched excitation at 1 W, 0 deg. No solve. Pass completed archive_dir to rf_field_compare.",
         _object({"run_id": {"type": "string", "pattern": "^j_[0-9a-f]{18}$"},
@@ -1944,13 +1963,13 @@ _TOOLS = {
                  "points_mm": {"type":"array", "minItems":1,"maxItems":512,
                                "items":{"type":"array", "items":{"type":"number"}, "minItems":3,"maxItems":3}}},
                 ("request_id","quantity","solution","frequency_ghz","excitation","component")),
-        submit_field_export, _JOB, ("queue","solver","archive"), lambda args: 0),
+        _submit_field_export_call, _JOB, ("queue","solver","archive"), lambda args: 0),
     "rf_field_compare": Tool(
         "Optional, read-only. Inspect saved field_samples.json or compare two HFSS samples on identical coordinates. No solve or acceptance decision.",
         _object({"archive_dir": {"type": "string", "minLength": 1, "maxLength": 240},
                  "compare_dir": {"type": "string", "minLength": 1, "maxLength": 240},
                  "limit": {"type": "integer", "minimum": 1, "maximum": 20}}, ("archive_dir",)),
-        inspect_fields, {"status": {"type": "string"}}),
+        _inspect_fields_call, {"status": {"type": "string"}}),
     "rf_m4_list_devices": Tool(
         "M4 non-array complex/mmWave/IEEE device catalog (exact 9 devices; arrays excluded) with live HFSS reproduction and 3D audit status.",
         _object({"archive_scope": _ID}),
@@ -2278,51 +2297,40 @@ _TOOLS = {
         _submit_m4_trial, _JOB, ("queue", "solver", "archive"), lambda args: 1,
     ),
     "rf_dual_hybrid_coverage": Tool(
-        "Replay the solved HFSS states of a center-frozen command table. Measure sampled phase winding, "
-        "power ordering and phase overlap. Use paired reference cases to propose missing codes or an "
-        "intermediate power row. Replay bias corrections and independent mesh checks across the band.",
+        "Replay solved HFSS states of a center-frozen dual-hybrid codebook; measure phase winding, tier power ordering, and overlap.",
         _object({
             "case_id": _CASE_ID,
-            "power_resolution": {"type": "boolean", "description": "Calibrate the nearest physical power command once at 3500 MHz. Evaluate worst power tracking error and phase changes across all used tiers, with preferred_power and band_mhz."},
-            "coverage_only": {"type":"boolean","description":"Measure phase span on consecutive frozen commands at native direct points without requiring uniform spacing or using phase_step_deg as a pass criterion."},
-            "audit_phase_gaps": {"type":"boolean","description":"Enumerate possible positive phase travel between frozen code anchors. Add preferred_power to check overlapping phase ranges on common port references, discrete same-code tier switches and power ratios."},
-            "audit_command_changes": {"type":"boolean","description":"Bound the number of measured fixed commands that must change across the same frequencies to remove positive-step or power-endpoint conflicts. Use with phase_step_deg and preferred_power. Keeps the original role of intermediate tiers."},
-            "calibrate_switch_phase": {"type":"boolean","description":"Select the nearest measured high-tier phase at 3500 MHz for each low-tier code. Hold the high command fixed across band_mhz and report phase displacement and preferred_power endpoint coverage against the unchanged lookup."},
-            "audit_high_power": {"type":"boolean","description":"Compare the best fixed high-tier power floor with the strongest measured command at the limiting frequency. Check common native matrix frequencies, reflected and unreturned power and the switch phase of each fixed control against the center lookup. Supply band_mhz and preferred_power."},
-            "band_mhz": {"type": "array", "minItems": 2, "maxItems": 2,
-                         "items": {"type": "integer"},
-                         "description": "Inclusive solved endpoints in MHz bracketing 3500. Replay the corrected three-level table without changing codes."},
-            "phase_step_deg": {"type":"number","exclusiveMinimum":0,"maximum":180,
-                               "description":"Inclusive maximum absolute adjacent phase step in degrees. Use with phase_goal_deg for joint verification of the fixed two-level command grid. A local mesh repeat or sparse code sequence can establish individual violations."},
-            "phase_goal_deg": {"type":"number","exclusiveMinimum":0,"maximum":720,
-                               "description":"Required overlap of the middle and high power commands, in degrees."},
-            "preferred_power": {"type":"array","minItems":2,"maxItems":2,
-                                "items":{"type":"number","exclusiveMinimum":0,"maximum":1},
-                                "description":"Lower and upper output/input power ratios. With phase_step_deg and phase_goal_deg, check both endpoints at each identical frozen code and report missing measurements."},
-            "intermediate_power": {
-                "type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 1,
-                "description": "Target output-to-incident power ratio at the center frequency. "
-                               "Requires a paired reference case spanning that power at each sampled code.",
-            },
+            "power_resolution": {"type": "boolean", "description": "Calibrate physical power commands at 3500 MHz over preferred_power and band_mhz."},
+            "coverage_only": {"type": "boolean", "description": "Measure phase span on frozen commands without uniform-step gating."},
+            "audit_phase_gaps": {"type": "boolean", "description": "Audit phase gaps between frozen anchors and tier overlaps."},
+            "audit_command_changes": {"type": "boolean", "description": "Bound fixed-command changes needed for monotone step/power endpoints."},
+            "calibrate_switch_phase": {"type": "boolean", "description": "Hold high-tier command fixed at nearest 3500 MHz phase across band_mhz."},
+            "audit_high_power": {"type": "boolean", "description": "Compare high-tier power floor against peak command over band_mhz and preferred_power."},
+            "band_mhz": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "integer"}, "description": "Solved endpoints in MHz bracketing 3500."},
+            "phase_step_deg": {"type": "number", "exclusiveMinimum": 0, "maximum": 180, "description": "Max adjacent phase step in degrees."},
+            "phase_goal_deg": {"type": "number", "exclusiveMinimum": 0, "maximum": 720, "description": "Required phase overlap in degrees."},
+            "preferred_power": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "number", "exclusiveMinimum": 0, "maximum": 1}, "description": "Output/incident power ratio bounds."},
+            "intermediate_power": {"type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 1, "description": "Target center power ratio."},
         }, ("case_id",)),
         _dual_hybrid_coverage,
         {"rows": {"type": "array"}, "evidence": {"type": "array"}},
     ),
-    "rf_dual_hybrid_feedback": Tool("Use verified dual-hybrid HFSS controls and fixed-bias ADS scans to propose physical changes. Replay matching, phase-branch inductance and absorber trials. Compare matched and loaded linewidth effects, audit readout-port and interstage-spacing trials, and recover branch voltages and return currents from stored complex fields. Compare adjacent commands on matched signal and ground cuts, replay finite component power limits, and check inductance changes against directly solved parent boards. Replay published ADS method cards for coupled-line, tandem and Lange alternatives on frozen phase commands. Open the original ADS datasets to replay a registered HFSS-board fixed-table sweep and its shared phase reference.",
-                                   _object({"case_id": _CASE_ID, "attenuation_db": {"type": "number", "minimum": 0, "maximum": 100},
-                                            "phase_deg": {"type": "number", "minimum": -360, "maximum": 360},
-                                            "paired": {"type": "boolean", "description": "On a paired-mesh phase case, return the absolute power of both fixed commands and signed power ripple. With audit_sweep on the printed tandem six-port, rank adjacent commands. On the original ordered split, the same combination compares the two increments across the archived adaptive passes. On synthesis cases, add a fixed-resistor two-capacitor state."},
-                                            "same_phase_power": {"type":"object","additionalProperties":False,"properties":{
-                                                "target_interval_deg":{"type":"array","minItems":2,"maxItems":2,"items":{"type":"number"}},
-                                                "max_error_deg":{"type":"number","minimum":0}},
-                                                "description":"Compare high-minus-low power at every nearest-code switching interval and isolated tie. Omit options to use the registered common interval; optional inclusive tolerance bounds both phase errors."},
-                                            "table_variant": {"type":"string","enum":["center_only","three_anchor","step_repair"],"description":"Select the registered two-rail codebook by its design frequencies, with all other frequencies held out."},
-                                            "power_code": {"type":"integer", "minimum":0, "maximum":127, "description":"Fixed command for the retimed paired power ledger; supply together with power_mhz."},
-                                            "power_mhz": {"type":"integer", "minimum":3400, "maximum":3600, "multipleOf":4, "description":"Registered paired power sample in MHz."},
-                                            "diagnose_load_power": {"type":"boolean","description":"Plan a matched four-port resistor readout and same-drive intact-field check at verified power-order minima. On a two-mesh adjacent-command case, compare matched-port power and complex input impedance at 3.50 and 3.60 GHz."},
-                                            "audit_sweep": {"type":"boolean","description":"For the dual-bias phase-power locus, compute rotation-invariant empty angle arcs at power thresholds and recover actual ordered steps from native ADS. Audit limiting frequencies. For load-feed trials select both sweep minima and neighboring samples. After the direct check, separate the reflected and residual contributions to the power margin. For transverse widths compare port power and input impedance. For spacing select discrete frequencies and field controls. On a tandem terminal-voltage audit, predict a held-out branch command using impedance scales derived from the saved copper overlap."},
-                                            "prioritize_transfer": {"type":"boolean", "description":"On a loaded high-tier power case, evaluate a bilateral lossless matching bound. On the first shared-mesh phase case, preregister holdout predictions. On other synthesis and power cases, prioritize center transmission, isolate a phase branch or select the weakest high-tier command."}}, ("case_id",)), _dual_hybrid_feedback,
-                                   {"observed": {"type": "object"}, "evidence": {"type": "array"}}),
+    "rf_dual_hybrid_feedback": Tool(
+        "Propose physical dual-hybrid adjustments from verified HFSS controls and ADS datasets.",
+        _object({"case_id": _CASE_ID, "attenuation_db": {"type": "number", "minimum": 0, "maximum": 100},
+                 "phase_deg": {"type": "number", "minimum": -360, "maximum": 360},
+                 "paired": {"type": "boolean", "description": "Inspect paired-mesh power ripple or rank tandem/synthesis commands."},
+                 "same_phase_power": {"type": "object", "additionalProperties": False, "properties": {
+                     "target_interval_deg": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "number"}},
+                     "max_error_deg": {"type": "number", "minimum": 0}},
+                     "description": "Compare high-vs-low power at nearest-code intervals."},
+                 "table_variant": {"type": "string", "enum": ["center_only", "three_anchor", "step_repair"]},
+                 "power_code": {"type": "integer", "minimum": 0, "maximum": 127},
+                 "power_mhz": {"type": "integer", "minimum": 3400, "maximum": 3600, "multipleOf": 4},
+                 "diagnose_load_power": {"type": "boolean", "description": "Inspect matched four-port resistor power and Zin at power minima."},
+                 "audit_sweep": {"type": "boolean", "description": "Audit ordered dual-bias arcs, limiting frequencies, and impedance scales."},
+                 "prioritize_transfer": {"type": "boolean", "description": "Evaluate transfer matching bound or holdout predictions."}}, ("case_id",)), _dual_hybrid_feedback,
+        {"observed": {"type": "object"}, "evidence": {"type": "array"}}),
     "rf_plan_tandem_coupon": Tool("Map a registered tandem ADS netlist to two physical folded copper nets, check clearances and preserve all four port reference planes.",
                               _object({"case_id": _MESSAGE, "model": _MESSAGE, "check_board_launches":{"type":"boolean"},
                                        "fold_pitch_mm":{"type":"number","exclusiveMinimum":0}}, ("case_id","model")), _tandem_coupon_plan,
@@ -2533,22 +2541,28 @@ _TOOLS = {
         _JOB,
     ),
     "rf_design_assist": Tool(
-        "Optional fused read-only RF design assistant. Actions & payload keys: "
-        "(1) action='microstrip': {freq_ghz, z0_ohm (number or list) | width_mm/widths_mm | (z0e_ohm,z0o_ohm) | (length_mm,freqs_ghz), optional er,h_mm,t_mm,tand}; "
-        "(2) action='preflight': {board_mm:[xmin,ymin,xmax,ymax], traces:[{name,width_mm,points}], ports:[{name,axis:'X'|'Y',x,y,width}], optional vias,resistors,lc} OR PlanarGraphIR {components,connections,ports}; "
-        "(3) action='compile_topology': PlanarGraphIR | Solid3DIR | {template:'branchline'|'wilkinson'|'wilkinson_1to4'|'wilkinson_unequal'|'rat_race'|'patch_array_2x2'|'siw_bpf'|'siw_coupler'|'coupled_line_bpf'|'hairpin_bpf'|'wr34_hplane_tee'|'waveguide_iris_filter', optional f0_ghz,attach_sma_connectors,export_fab,render_3d}; "
-        "(4) action='prescreen': 1D {n_ports:2..6, start_ghz, stop_ghz, points, elements:[...], optional bands, sweep, optimize}, 2.5D {geometry:{board_mm,traces,ports,...}, start_ghz, stop_ghz, points, optional substrate, bands, optimize:true|{max_evals}}, OR analytical initial-value synthesis {synthesize:'dual_band_unequal_wilkinson'|'dual_band_stub_unequal'|'siw_bpf'|'wr34_hplane_tee', ...}; "
-        "(5) action='diagnose': {touchstone_path|artifact_id, bands:[{name,band_ghz:[lo,hi],...gates}], optional topology_kind:'siw_bpf'|'wr34_hplane_tee', current_params} (active-trial HFSS Touchstone readout with Smith-chart/dispersion diagnostics); "
-        "(6) action='calibrate': {touchstone_path|artifact_id, geometry, bands, optional substrate} (HFSS-calibrated 2.5D Space-Mapping surrogate & candidate geometry sensitivity advice). "
-        "Circuit/extrapolation outputs are advisory only, never HFSS verified.",
+        "Optional fused read-only RF design assistant (`microstrip`, `preflight`, `compile_topology`, `prescreen`, `diagnose`, `calibrate`). "
+        "Pass `{'describe_schema': true}` to `compile_topology` or invalid payload for full key hints. Advisory/circuit outputs are never HFSS verified.",
         _object({
             "action": {"type": "string", "enum": ["microstrip", "preflight", "compile_topology", "prescreen", "diagnose", "calibrate"]},
             "payload": {"type": "object"},
         }, ("action", "payload")),
-        general_rf_tools.handle_design_assist,
+        _design_assist_call,
         {"action": {"type": "string"}, "status": {"type": "string"}},
     ),
 }
+
+_INPUT_VALIDATORS: dict = {}
+_OUTPUT_VALIDATORS: dict = {}
+
+
+def _cached_validator(cache: dict, name: str, schema: dict):
+    val = cache.get(name)
+    if val is None:
+        from jsonschema import Draft202012Validator
+        val = Draft202012Validator(schema)
+        cache[name] = val
+    return val
 
 
 def tool_specs(policy=None, *, catalog=False):
@@ -2575,15 +2589,19 @@ def _normalize_lossless_json(obj):
     """Canonicalize negative zero (-0.0 -> 0.0) and numpy/tuple values for strict lossless JSON hosts."""
     if isinstance(obj, bool):
         return obj
-    if isinstance(obj, np.bool_):
-        return bool(obj)
-    if isinstance(obj, np.integer):
-        return int(obj)
-    if isinstance(obj, (float, np.floating)):
-        val = float(obj)
-        if not math.isfinite(val):
-            return None
-        return 0.0 if val == 0.0 else val
+    if isinstance(obj, float):
+        return None if not math.isfinite(obj) else (0.0 if obj == 0.0 else obj)
+    if isinstance(obj, int):
+        return obj
+    if type(obj).__module__ == "numpy":
+        import numpy as _np
+        if isinstance(obj, _np.bool_):
+            return bool(obj)
+        if isinstance(obj, _np.integer):
+            return int(obj)
+        if isinstance(obj, _np.floating):
+            val = float(obj)
+            return None if not math.isfinite(val) else (0.0 if val == 0.0 else val)
     if isinstance(obj, dict):
         return {k: _normalize_lossless_json(v) for k, v in obj.items()}
     if isinstance(obj, (list, tuple)):
@@ -2608,7 +2626,7 @@ def invoke(name, arguments, *, policy=None):
         raise _fail("INVALID_INPUT", "Arguments must be finite JSON values") from exc
     if len(encoded) > _MAX_INPUT:
         raise _fail("INVALID_INPUT", "Tool input exceeds 32 KiB")
-    error = next(Draft202012Validator(tool.input_schema).iter_errors(arguments), None)
+    error = next(_cached_validator(_INPUT_VALIDATORS, name, tool.input_schema).iter_errors(arguments), None)
     if error is not None:
         raise _fail("INVALID_INPUT", error.message[:240], error.json_path)
     args = dict(arguments)
@@ -2644,7 +2662,7 @@ def invoke(name, arguments, *, policy=None):
     else:
         result = tool.handler(policy, **args)
     result = _normalize_lossless_json(result)
-    if not Draft202012Validator(tool.output_schema).is_valid(result):
+    if not _cached_validator(_OUTPUT_VALIDATORS, name, tool.output_schema).is_valid(result):
         raise _fail("INVALID_RESULT", "The backend result does not satisfy the RF tool schema")
     try:
         json.dumps(result, allow_nan=False)

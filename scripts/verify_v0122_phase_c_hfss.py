@@ -237,6 +237,7 @@ def main() -> int:
         max_passes=22,
         airbox_margin_xy_mm=22.0,
         airbox_margin_z_mm=26.0,
+        reuse_if_solved=True,
     )
     pa_info["metrics"] = _summarize_patch_array(pa_ts)
     print("PATCH_ARRAY_2X2 DONE:", pa_info["metrics"])

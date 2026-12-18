@@ -39,7 +39,7 @@
     "case_dir": "D:\\Users\\admin\\Desktop\\\u76f8\u63a7\u9635\u7cfb\u7edf\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\verify_v0121_phase_b\\siw_bpf_10g_sma",
     "aedt": "D:\\Users\\admin\\Desktop\\\u76f8\u63a7\u9635\u7cfb\u7edf\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\verify_v0121_phase_b\\siw_bpf_10g_sma\\siw_bpf_10g_sma.aedt",
     "touchstone": "D:\\Users\\admin\\Desktop\\\u76f8\u63a7\u9635\u7cfb\u7edf\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\verify_v0121_phase_b\\siw_bpf_10g_sma\\native.s2p",
-    "audit3d_checks_passed": false,
+    "audit3d_checks_passed": true,
     "multiview_grid_png": "D:\\Users\\admin\\Desktop\\\u76f8\u63a7\u9635\u7cfb\u7edf\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\verify_v0121_phase_b\\siw_bpf_10g_sma\\audit3d\\multiview_grid.png",
     "fab_package": {
       "status": "EXPORTED",

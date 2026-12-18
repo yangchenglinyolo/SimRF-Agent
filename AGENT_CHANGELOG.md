@@ -2,6 +2,36 @@
 
 > Auto-managed by `scripts/agent_version.py`. Every version stores verified SHA-256 snapshots under `runs/rf_agent/agent_versions/<version>/` for deterministic rollback.
 
+## v0.12.3 - Batch 1-3 Optimization Hardening: Hollow STEP, SIW+SMA Audit, SIW Physics, Jobs & DSH Ergonomics (2026-12-18T03:18:14.111202+00:00)
+
+- **Summary**: Fixed fab_export hollow-ring copper STEP drop via OCCT Face+Wire.make_polygon; fixed 2.5D SIW+SMA ground-short false positive and added thin-substrate pin clearance check; fixed multilayer SMA substrate span and AirBox expansion; updated pyproject packaging to include rf_agent and base numpy/shapely deps; tuned build_siw_coupler_graph aperture and fringing compensation; vectorized 3-pole coupling matrix solver and fixed waveguide_siw_physics unbracketed -3 dB edge finder, y_io clamp order, anti-cycle loop reset, scaled tolerances, and bare excepts; vectorized dissipation_eigenmodes and bounded Bode-Fano out-of-band; eliminated worker busy-polling, silent changelog loss, and unsafe prune paths in jobs.py; lazy-imported capabilities.py (-71.5% cold import), cached JSON schema validators, and slimmed MCP schemas (-35.3%); fixed DSH plugin pattern hints, dynamic rf_job_status timeouts, AbortError handling, and temp screenshot inlining; removed hardcoded Desktop paths and synced README_en.md.
+- **Verification**: CI 22 pytest suites: 191 passed, 26 subtests passed, 0 failed; test_physics_reduction.py: 13 passed; DSH plugin node --test: 6 passed, 0 failed; siw_bpf_10g_sma audit3d checks_passed=True (0 defects); rat_race_3p5g STEP MANIFOLD_SOLID_BREP=3; HFSS 2026.1 siw_coupler_10g re-solve best balance shifted 11.5->10.5 GHz (S11=-16.22 dB, S21=-3.805 dB, S31=-3.989 dB, S41=-17.15 dB, quad=-89.39 deg, audit3d=True); capabilities cold import 1.088s->0.310s, MCP schema 73474->47547 chars.
+- **Rollback**: `python scripts/agent_version.py rollback v0.12.3`
+- **Files**:
+  - `pyproject.toml` (`sha256:77b61e0aac6e`, 1094 bytes)
+  - `README.md` (`sha256:021d13bb218b`, 22731 bytes)
+  - `README_en.md` (`sha256:67fc1e457f9b`, 22126 bytes)
+  - `rf_agent/capabilities.py` (`sha256:4ec9151a6711`, 172651 bytes)
+  - `rf_agent/devices_v4/parametric_hfss_v4.py` (`sha256:31708a33f322`, 52482 bytes)
+  - `rf_agent/devices_v4/unified_planar_builder.py` (`sha256:e02fc45fac14`, 65594 bytes)
+  - `rf_agent/general_rf_tools.py` (`sha256:d274be9585cd`, 123085 bytes)
+  - `rf_agent/integrations/dsh/rf-agent.mjs` (`sha256:de6c15a10bed`, 15226 bytes)
+  - `rf_agent/integrations/dsh/plugin.test.mjs` (`sha256:e95f88f65117`, 11126 bytes)
+  - `rf_agent/jobs.py` (`sha256:2d033b36bef6`, 47162 bytes)
+  - `rf_agent/m1_m4_tools.py` (`sha256:83cd763a1476`, 183906 bytes)
+  - `rf_agent/modeling/fab_export.py` (`sha256:0253098db4db`, 19666 bytes)
+  - `rf_agent/modeling/pcells.py` (`sha256:5f8aeebce571`, 74473 bytes)
+  - `rf_agent/modeling/sma_launch.py` (`sha256:0d757325e267`, 14106 bytes)
+  - `rf_agent/physics_reduction.py` (`sha256:7c23010756f4`, 101021 bytes)
+  - `rf_agent/visual_self_check.py` (`sha256:f4037d4c5ec5`, 69942 bytes)
+  - `rf_agent/waveguide_siw_physics.py` (`sha256:6c242f32d176`, 47107 bytes)
+  - `scripts/verify_v0122_phase_c_hfss.py` (`sha256:d1854abaa54f`, 9080 bytes)
+  - `tests/test_physics_reduction.py` (`sha256:8080f0af0a26`, 63221 bytes)
+  - `tests/test_rf_jobs.py` (`sha256:6d14548b8a69`, 18930 bytes)
+  - `tests/test_v0121_sma_fab_deembed.py` (`sha256:ac56376b9a4c`, 9125 bytes)
+  - `tests/test_v0122_templates_f0_autosynth.py` (`sha256:fb6f7a061c71`, 6295 bytes)
+  - `tests/test_waveguide_siw_physics.py` (`sha256:911ec77b33c7`, 10329 bytes)
+
 ## v0.12.2 - New templates rat_race/patch_array_2x2/siw_coupler + f0_ghz auto-synthesis (2026-12-17T18:42:49.933368+00:00)
 
 - **Summary**: Added rat_race (180-deg hybrid), patch_array_2x2 (1-port H-tree corporate-fed inset patch array), and siw_coupler (Riblet short-slot SIW coupler with separator fence DRC) to compile_topology; added f0_ghz auto-synthesis to wilkinson_1to4, coupled_line_bpf, and hairpin_bpf; updated CI and packaging (pyproject.toml ezdxf/version 0.12.2, ci.yml, .gitignore).

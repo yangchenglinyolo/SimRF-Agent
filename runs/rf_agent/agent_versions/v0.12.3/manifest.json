@@ -1,0 +1,125 @@
+{
+  "schema": "rfdesignbench.agent_version.v1",
+  "version": "v0.12.3",
+  "timestamp": "2026-12-18T03:18:14.111202+00:00",
+  "title": "Batch 1-3 Optimization Hardening: Hollow STEP, SIW+SMA Audit, SIW Physics, Jobs & DSH Ergonomics",
+  "summary": "Fixed fab_export hollow-ring copper STEP drop via OCCT Face+Wire.make_polygon; fixed 2.5D SIW+SMA ground-short false positive and added thin-substrate pin clearance check; fixed multilayer SMA substrate span and AirBox expansion; updated pyproject packaging to include rf_agent and base numpy/shapely deps; tuned build_siw_coupler_graph aperture and fringing compensation; vectorized 3-pole coupling matrix solver and fixed waveguide_siw_physics unbracketed -3 dB edge finder, y_io clamp order, anti-cycle loop reset, scaled tolerances, and bare excepts; vectorized dissipation_eigenmodes and bounded Bode-Fano out-of-band; eliminated worker busy-polling, silent changelog loss, and unsafe prune paths in jobs.py; lazy-imported capabilities.py (-71.5% cold import), cached JSON schema validators, and slimmed MCP schemas (-35.3%); fixed DSH plugin pattern hints, dynamic rf_job_status timeouts, AbortError handling, and temp screenshot inlining; removed hardcoded Desktop paths and synced README_en.md.",
+  "evidence": "CI 22 pytest suites: 191 passed, 26 subtests passed, 0 failed; test_physics_reduction.py: 13 passed; DSH plugin node --test: 6 passed, 0 failed; siw_bpf_10g_sma audit3d checks_passed=True (0 defects); rat_race_3p5g STEP MANIFOLD_SOLID_BREP=3; HFSS 2026.1 siw_coupler_10g re-solve best balance shifted 11.5->10.5 GHz (S11=-16.22 dB, S21=-3.805 dB, S31=-3.989 dB, S41=-17.15 dB, quad=-89.39 deg, audit3d=True); capabilities cold import 1.088s->0.310s, MCP schema 73474->47547 chars.",
+  "files": [
+    {
+      "path": "pyproject.toml",
+      "sha256": "77b61e0aac6e7e606fa821f60b9536c52d916d6f77c52e9704afca92885515eb",
+      "bytes": 1094
+    },
+    {
+      "path": "README.md",
+      "sha256": "021d13bb218b78f9d449d45436b313f06ca50a553841fe6a2ead87beaa2da2cc",
+      "bytes": 22731
+    },
+    {
+      "path": "README_en.md",
+      "sha256": "67fc1e457f9b65c7ddc382f388752ec9ad591272ef8b1f90b35ec6795523b5f1",
+      "bytes": 22126
+    },
+    {
+      "path": "rf_agent/capabilities.py",
+      "sha256": "4ec9151a67110e4bb306d6995b5704e8ae761d5c121ac4d6e1cf6b7ddb6c24ba",
+      "bytes": 172651
+    },
+    {
+      "path": "rf_agent/devices_v4/parametric_hfss_v4.py",
+      "sha256": "31708a33f322687946f0cef07de68126688bc3542cec7e9e8afc3f604ec5991f",
+      "bytes": 52482
+    },
+    {
+      "path": "rf_agent/devices_v4/unified_planar_builder.py",
+      "sha256": "e02fc45fac145fd5bc67e5de81b6ad125ab45709697a664e2d6ac8d4b707f425",
+      "bytes": 65594
+    },
+    {
+      "path": "rf_agent/general_rf_tools.py",
+      "sha256": "d274be9585cd6086ef8418ed2a24e8a3c1d82f06ae792c035cdc7d5061988716",
+      "bytes": 123085
+    },
+    {
+      "path": "rf_agent/integrations/dsh/rf-agent.mjs",
+      "sha256": "de6c15a10bed927f0925c82f3f2b53ec490debfbbb127822c9f658cc08ab11ca",
+      "bytes": 15226
+    },
+    {
+      "path": "rf_agent/integrations/dsh/plugin.test.mjs",
+      "sha256": "e95f88f651177f59ce81aae36362da60ac1d7cee9314d09e861d95ede2c95dec",
+      "bytes": 11126
+    },
+    {
+      "path": "rf_agent/jobs.py",
+      "sha256": "2d033b36bef66e1de0bd08e9bf4d70a9b2af82f1fb8b5f48d4a40a41f78d72dd",
+      "bytes": 47162
+    },
+    {
+      "path": "rf_agent/m1_m4_tools.py",
+      "sha256": "83cd763a14767d61013638f07dc6abc062f7ff481fa85371fc93a8c25f233dab",
+      "bytes": 183906
+    },
+    {
+      "path": "rf_agent/modeling/fab_export.py",
+      "sha256": "0253098db4dbc59a27ca4b971a266bc46f691e1b1a28d801ce6dbc8e83ace94a",
+      "bytes": 19666
+    },
+    {
+      "path": "rf_agent/modeling/pcells.py",
+      "sha256": "5f8aeebce571002a769e1f0b3742ade8e2427e2a7695ad3e2573b41872863be3",
+      "bytes": 74473
+    },
+    {
+      "path": "rf_agent/modeling/sma_launch.py",
+      "sha256": "0d757325e267af3634693ac6c2cc5936d1dd174835a187b24b4e72c39c8de23e",
+      "bytes": 14106
+    },
+    {
+      "path": "rf_agent/physics_reduction.py",
+      "sha256": "7c23010756f46bee0dbb087af6f5f4a2aacb0b2f508a18c6d52dac93591bdd1e",
+      "bytes": 101021
+    },
+    {
+      "path": "rf_agent/visual_self_check.py",
+      "sha256": "f4037d4c5ec50a038b35c9acd26569ec3b100403575240f2a6dd1732efb51cf8",
+      "bytes": 69942
+    },
+    {
+      "path": "rf_agent/waveguide_siw_physics.py",
+      "sha256": "6c242f32d176603152fabbf573ca2e325d302f4415d359849688dacbd9ee6f7f",
+      "bytes": 47107
+    },
+    {
+      "path": "scripts/verify_v0122_phase_c_hfss.py",
+      "sha256": "d1854abaa54f5985fedb46e2446e80f7bf3a54d0eaf4832c131d7a030f042bef",
+      "bytes": 9080
+    },
+    {
+      "path": "tests/test_physics_reduction.py",
+      "sha256": "8080f0af0a264f878d0fbf08e0c57dd92db5e4eff8cb4215eb09dc61d9cd2615",
+      "bytes": 63221
+    },
+    {
+      "path": "tests/test_rf_jobs.py",
+      "sha256": "6d14548b8a69e04bbe8bc09eb1efece3198b540978042ff9702210a324e32868",
+      "bytes": 18930
+    },
+    {
+      "path": "tests/test_v0121_sma_fab_deembed.py",
+      "sha256": "ac56376b9a4c5dfcd704fe99cd668c3e7c500d4c1669452606b35209cd443588",
+      "bytes": 9125
+    },
+    {
+      "path": "tests/test_v0122_templates_f0_autosynth.py",
+      "sha256": "fb6f7a061c718b7d09f2f6721b7bbef589203e8138fcf914bf7eb30aef679be1",
+      "bytes": 6295
+    },
+    {
+      "path": "tests/test_waveguide_siw_physics.py",
+      "sha256": "911ec77b33c7904d188a70747da01e2c93491c192e09e4a236b7e48f0444e797",
+      "bytes": 10329
+    }
+  ]
+}

@@ -75,6 +75,7 @@
       "bom_json_path": "D:\\Users\\admin\\Desktop\\\u76f8\u63a7\u9635\u7cfb\u7edf\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\verify_v0122_phase_c\\patch_array_2x2_5p8g_compile\\fab\\bom.json",
       "bom_items": 1
     },
+    "reused_existing": true,
     "metrics": {
       "f_res_ghz": 5.75,
       "min_s11_db": -23.471,
@@ -93,7 +94,7 @@
       "out_dir": "D:\\Users\\admin\\Desktop\\\u76f8\u63a7\u9635\u7cfb\u7edf\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\verify_v0122_phase_c\\siw_coupler_10g_compile\\fab",
       "dxf_path": "D:\\Users\\admin\\Desktop\\\u76f8\u63a7\u9635\u7cfb\u7edf\\RFDesignBench Evaluating Simulation-Grounded Language Agents for RF Engineering Design\\runs\\rf_agent\\verify_v0122_phase_c\\siw_coupler_10g_compile\\fab\\siw_coupler_10g.dxf",
       "copper_polygons": 1,
-      "via_drills": 66,
+      "via_drills": 64,
       "layers": [
         "BOARD_OUTLINE",
         "TOP_COPPER",
@@ -111,19 +112,19 @@
     "metrics": {
       "at_10ghz": {
         "freq_ghz": 10.0,
-        "S11_db": -12.239,
-        "S21_thru_db": -3.648,
-        "S31_cpl_db": -4.697,
-        "S41_iso_db": -13.051,
-        "quad_phase_deg": -94.62
+        "S11_db": -12.022,
+        "S21_thru_db": -3.6,
+        "S31_cpl_db": -4.841,
+        "S41_iso_db": -12.603,
+        "quad_phase_deg": -97.03
       },
       "at_best_balance": {
-        "freq_ghz": 11.5,
-        "S11_db": -23.857,
-        "S21_thru_db": -3.592,
-        "S31_cpl_db": -3.934,
-        "S41_iso_db": -25.721,
-        "quad_phase_deg": -90.14
+        "freq_ghz": 10.5,
+        "S11_db": -16.22,
+        "S21_thru_db": -3.805,
+        "S31_cpl_db": -3.989,
+        "S41_iso_db": -17.15,
+        "quad_phase_deg": -89.39
       }
     }
   }

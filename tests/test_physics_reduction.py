@@ -106,9 +106,11 @@ def test_tools_1_to_8_synthetic_first_principles():
     assert t4["mean_tau_g_ps"] == pytest.approx(250.0, abs=1.0)
     assert t4["group_delay_diff_ps"] == pytest.approx(100.0, abs=1.0)
 
-    # Tool 5: High-Q load hits Bode-Fano limit across 28.6% FBW
+    # Tool 5: High-Q load hits Bode-Fano limit across 28.6% FBW; out-of-band returns available=False
     t5 = bode_fano_limit(_make_ts(freqs, s_lossy), target_band_ghz=(3.0, 4.0), s11_limit_db=-15.0, load_q_override=12.0)
     assert t5["near_physical_limit"] is True
+    t5_oob = bode_fano_limit(_make_ts(freqs, s_lossy), target_band_ghz=(10.0, 11.0))
+    assert t5_oob["available"] is False and t5_oob["out_of_band"] is True
 
     # Tool 6: Inductive vs capacitive quadrant + steep notch slope > 150 dB/GHz
     s_notch = np.zeros((freqs.size, 2, 2), dtype=np.complex128)

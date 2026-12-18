@@ -55,12 +55,12 @@ def _siw_effective_params(
     wall_pitch_mm: float,
     wall_drill_mm: float,
 ) -> tuple[float, float, float]:
-    """Deslandes-Wu equivalent waveguide width a_eff (mm) & TE10 cutoff f_c (GHz)."""
+    """Refined Deslandes-Wu equivalent waveguide width a_eff (mm) & TE10 cutoff f_c (GHz)."""
     # Via fence centerlines in build_siw_bpf_graph sit at +/- (siw_width_mm/2 - 0.7)
     center_sep = max(2.0, float(siw_width_mm) - 1.4)
     d = float(wall_drill_mm)
     p = max(float(wall_pitch_mm), 0.1)
-    a_eff = center_sep - (d * d) / (0.95 * p) + 0.1 * (d * d) / max(center_sep, 1.0)
+    a_eff = center_sep - 1.08 * (d * d) / p + 0.1 * (d * d) / max(center_sep, 1.0)
     a_eff = max(a_eff, 1.0)
     fc_ghz = _C_MM_GHZ / (2.0 * a_eff * math.sqrt(max(er, 1.0)))
     return center_sep, a_eff, fc_ghz
@@ -111,7 +111,9 @@ def synthesize_siw_bpf_initial(
 ) -> dict[str, Any]:
     """Synthesize initial 0.1 mm-grid Chebyshev inductive-post SIW BPF parameters for `siw_bpf` template."""
     f0 = float(f0_ghz)
-    bw = max(0.05 * f0, float(bw_ghz))
+    bw_req = float(bw_ghz)
+    bw = max(0.05 * f0, bw_req)
+    bw_clamped = bw > bw_req + 1e-9
     ncav = max(2, min(5, int(n_cavities)))
     sub = {**_DEFAULT_SUB, **(substrate or {})}
     er = float(sub["er"])
@@ -134,9 +136,10 @@ def synthesize_siw_bpf_initial(
     i_drill = float(iris_drill_mm) if iris_drill_mm is not None else (0.6 if w_drill >= 0.45 else round(w_drill + 0.1, 2))
 
     if siw_width_mm is None:
-        # Target single-mode TE10 cutoff fc ~ 0.68 * f0 for strong lower stopband cutoff & 2*fc above upper stopband
+        # Target single-mode TE10 cutoff fc ~ 0.68 * f0 using the same refined Deslandes-Wu correction as _siw_effective_params
         a_eff_target = _C_MM_GHZ / (2.0 * (0.68 * f0) * math.sqrt(er))
-        via_comp = (w_drill**2) / (0.95 * max(eff_pitch, 0.2))
+        approx_sep = a_eff_target + 1.08 * (w_drill**2) / max(eff_pitch, 0.2)
+        via_comp = 1.08 * (w_drill**2) / max(eff_pitch, 0.2) - 0.1 * (w_drill**2) / max(approx_sep, 1.0)
         siw_w = _snap(a_eff_target + via_comp + 1.4, grid_mm)
     else:
         siw_w = _snap(siw_width_mm, grid_mm)
@@ -210,6 +213,7 @@ def synthesize_siw_bpf_initial(
         "analytical_telemetry": {
             "target_f0_ghz": f0,
             "target_bw_ghz": round(bw, 4),
+            "bw_clamped": bw_clamped,
             "post_center_sep_mm": round(center_sep, 3),
             "a_eff_mm": round(a_eff, 3),
             "fc_te10_ghz": round(fc_ghz, 3),
@@ -220,29 +224,39 @@ def synthesize_siw_bpf_initial(
     }
 
 
-def _interp_3db_band(freqs: np.ndarray, s21_db: np.ndarray) -> tuple[float, float, float, float, float, float]:
-    """Sub-grid linearly interpolated -3 dB edges, center frequency, BW, peak S21, and peak freq."""
+def _interp_3db_band_checked(freqs: np.ndarray, s21_db: np.ndarray) -> tuple[float, float, float, float, float, float, bool]:
+    """Sub-grid linearly interpolated -3 dB edges, center frequency, BW, peak S21, peak freq, and bracketed flag."""
     i_pk = int(np.argmax(s21_db))
     s21_pk = float(s21_db[i_pk])
     f_pk = float(freqs[i_pk])
-    thr = max(s21_pk - 3.0, -15.0)
+    thr = s21_pk - 3.0
     f_l = float(freqs[0])
+    found_l = False
     for i in range(i_pk, 0, -1):
         if s21_db[i - 1] <= thr <= s21_db[i]:
             denom = max(float(s21_db[i] - s21_db[i - 1]), 1e-9)
             t = (thr - float(s21_db[i - 1])) / denom
             f_l = float(freqs[i - 1] + t * (freqs[i] - freqs[i - 1]))
+            found_l = True
             break
     f_r = float(freqs[-1])
+    found_r = False
     for i in range(i_pk, len(freqs) - 1):
         if s21_db[i] >= thr >= s21_db[i + 1]:
             denom = min(float(s21_db[i + 1] - s21_db[i]), -1e-9)
             t = (thr - float(s21_db[i])) / denom
             f_r = float(freqs[i] + t * (freqs[i + 1] - freqs[i]))
+            found_r = True
             break
-    if f_r <= f_l:
-        return f_pk, f_pk, f_pk, 0.0, s21_pk, f_pk
-    return f_l, f_r, 0.5 * (f_l + f_r), max(0.02, f_r - f_l), s21_pk, f_pk
+    bracketed = bool(found_l and found_r and f_r > f_l)
+    if not bracketed:
+        return f_pk, f_pk, f_pk, 0.0, s21_pk, f_pk, False
+    return f_l, f_r, 0.5 * (f_l + f_r), max(0.02, f_r - f_l), s21_pk, f_pk, True
+
+
+def _interp_3db_band(freqs: np.ndarray, s21_db: np.ndarray) -> tuple[float, float, float, float, float, float]:
+    """Sub-grid linearly interpolated -3 dB edges, center frequency, BW, peak S21, and peak freq."""
+    return _interp_3db_band_checked(freqs, s21_db)[:6]
 
 
 def _sim_3pole_bpf_db(
@@ -253,31 +267,33 @@ def _sim_3pole_bpf_db(
     qe: float,
     qu: float,
 ) -> tuple[np.ndarray, np.ndarray]:
-    """Evaluate 3-resonator bandpass coupling matrix S11/S21 (dB) allowing asynchronous f_outer vs f_mid."""
-    s11_db = np.empty(len(freqs_ghz), dtype=float)
-    s21_db = np.empty(len(freqs_ghz), dtype=float)
+    """Evaluate 3-resonator bandpass coupling matrix S11/S21 (dB) vectorized across frequencies."""
+    fv = np.maximum(np.asarray(freqs_ghz, dtype=float), 0.05)
+    nf = len(fv)
     inv_qe = 1.0 / max(float(qe), 1e-3)
     inv_qu = 1.0 / max(float(qu), 1.0)
     jk = 1j * float(k12)
     fo = max(float(f_outer), 0.1)
     fm = max(float(f_mid), 0.1)
-    for i, f in enumerate(freqs_ghz):
-        fv = max(float(f), 0.05)
-        po = 1j * (fv / fo - fo / fv) + inv_qu
-        pm = 1j * (fv / fm - fm / fv) + inv_qu
-        mat = np.array(
-            [
-                [po + inv_qe, jk, 0.0],
-                [jk, pm, jk],
-                [0.0, jk, po + inv_qe],
-            ],
-            dtype=complex,
-        )
-        inv_mat = np.linalg.inv(mat)
-        s21 = (2.0 * inv_qe) * inv_mat[2, 0]
-        s11 = 1.0 - (2.0 * inv_qe) * inv_mat[0, 0]
-        s11_db[i] = 20.0 * math.log10(max(abs(s11), 1e-12))
-        s21_db[i] = 20.0 * math.log10(max(abs(s21), 1e-12))
+
+    po = 1j * (fv / fo - fo / fv) + inv_qu
+    pm = 1j * (fv / fm - fm / fv) + inv_qu
+    mats = np.zeros((nf, 3, 3), dtype=np.complex128)
+    mats[:, 0, 0] = po + inv_qe
+    mats[:, 2, 2] = po + inv_qe
+    mats[:, 1, 1] = pm
+    mats[:, 0, 1] = jk
+    mats[:, 1, 0] = jk
+    mats[:, 1, 2] = jk
+    mats[:, 2, 1] = jk
+
+    rhs = np.zeros((nf, 3, 1), dtype=np.complex128)
+    rhs[:, 0, 0] = 1.0
+    sol = np.linalg.solve(mats, rhs)[..., 0]
+    s21 = (2.0 * inv_qe) * sol[:, 2]
+    s11 = 1.0 - (2.0 * inv_qe) * sol[:, 0]
+    s11_db = 20.0 * np.log10(np.maximum(np.abs(s11), 1e-12))
+    s21_db = 20.0 * np.log10(np.maximum(np.abs(s21), 1e-12))
     return s11_db, s21_db
 
 
@@ -300,9 +316,9 @@ def _extract_siw_3pole_coupling_matrix(
     if int(np.sum(mask)) < 5:
         return None
     fm = freqs[mask]
-    s11_h = s11_db[mask]
+    s11_h = np.maximum(s11_db[mask], -40.0)
     s21_h = s21_db[mask]
-    w_pb = np.where((fm >= float(f_lo) - 0.1) & (fm <= float(f_hi) + 0.1), 2.0, 1.0)
+    w_pb = np.where((fm >= float(f_lo) - 0.25 * bw) & (fm <= float(f_hi) + 0.25 * bw), 2.0, 1.0)
     f_span = max(0.6 * f0 / 10.0, 1.5 * bw)
 
     def _loss(vec: np.ndarray) -> float:
@@ -316,7 +332,8 @@ def _extract_siw_3pole_coupling_matrix(
         ):
             return 1e6
         p11, p21 = _sim_3pole_bpf_db(fm, fo, fmid, k, qe, qu)
-        return float(np.mean(w_pb * ((p11 - s11_h) ** 2 + 2.0 * (p21 - s21_h) ** 2)))
+        p11_c = np.maximum(p11, -40.0)
+        return float(np.mean(w_pb * ((p11_c - s11_h) ** 2 + 2.0 * (p21 - s21_h) ** 2)))
 
     k_guess = max(0.015, min(0.12, 1.15 * (bw / max(f0, 0.5))))
     starts = [
@@ -385,7 +402,7 @@ def diagnose_siw_bpf_touchstone(
             sb_hi_max = round(float(np.max(s21_db[m_h])), 3)
 
     # Interpolated global passband peak & -3 dB window
-    f1_meas, f2_meas, f_meas, bw_meas, s21_pk, f_pk = _interp_3db_band(freqs, s21_db)
+    f1_meas, f2_meas, f_meas, bw_meas, s21_pk, f_pk, bw_bracketed = _interp_3db_band_checked(freqs, s21_db)
 
     # Extract current SIW parameters cleanly
     sub = {**_DEFAULT_SUB, **(substrate or current_params.get("substrate") or {})}
@@ -404,12 +421,14 @@ def diagnose_siw_bpf_touchstone(
 
     _, a_eff, fc_ghz = _siw_effective_params(siw_w, er, wall_pitch, wall_drill)
     df_ghz = f_target - f_meas
+    bw_scale = bw_target / 0.4
 
     # Analytic dispersion slope df/dL (negative: longer cavity lowers f0)
     f_ref = max(f_meas, fc_ghz * 1.05)
     df_dl = -max(0.2, (f_ref * f_ref - fc_ghz * fc_ghz) / (f_ref * max(L_cav, 2.0)))
     slope_src = "analytic_dispersion"
     prev_max_s11_pb: float | None = None
+    prev_round_error: str | None = None
     if prev_params and prev_touchstone_path and Path(prev_touchstone_path).is_file():
         try:
             pts = parse_touchstone(prev_touchstone_path, n_ports=2)
@@ -419,15 +438,15 @@ def diagnose_siw_bpf_touchstone(
             p21 = 20.0 * np.log10(np.maximum(np.abs(pS[:, 1, 0]), 1e-12))
             pm_pb = (pf >= f_lo - 1e-6) & (pf <= f_hi + 1e-6)
             prev_max_s11_pb = float(np.max(p11[pm_pb])) if np.any(pm_pb) else float(np.max(p11))
-            _, _, pf_meas, _, _, _ = _interp_3db_band(pf, p21)
+            _, _, pf_meas, _, _, _, p_brack = _interp_3db_band_checked(pf, p21)
             dL_prev = 0.5 * ((L_cav - float(prev_params["L_cav_mm"])) + (L_mid - float(prev_params.get("L_mid_mm", prev_params["L_cav_mm"]))))
-            if abs(dL_prev) >= 0.08 and abs(f_meas - pf_meas) >= 0.02:
+            if bw_bracketed and p_brack and abs(dL_prev) >= 0.08 and abs(f_meas - pf_meas) >= 0.05 * bw_target:
                 emp_slope = (f_meas - pf_meas) / dL_prev
                 if -3.0 <= emp_slope <= -0.15:
                     df_dl = emp_slope
                     slope_src = "two_point_hfss_secant"
-        except Exception:
-            pass
+        except (OSError, ValueError, KeyError, IndexError) as exc:
+            prev_round_error = f"{type(exc).__name__}: {exc}"
 
     # In-band S11 shape metrics
     s11_lo = float(np.interp(f_lo, freqs, s11_db))
@@ -436,6 +455,7 @@ def diagnose_siw_bpf_touchstone(
     m_inner = (freqs >= f_lo + 0.2 * bw_target - 1e-6) & (freqs <= f_hi - 0.2 * bw_target + 1e-6)
     s11_inner_max = float(np.max(s11_db[m_inner])) if np.any(m_inner) else s11_mid
 
+    # Empirically calibrated finite-Qu SIW 3 dB-to-passband BW ratios (validated on M1 Qu~167 HFSS solves)
     bw_ratio_target = {2: 1.70, 3: 1.58, 4: 1.44, 5: 1.36}.get(n_cav, 1.55)
     bw_3db_target = bw_ratio_target * bw_target
     max_y_iris = y_wall - iris_drill - 0.3
@@ -449,13 +469,14 @@ def diagnose_siw_bpf_touchstone(
     cm_extracted: dict[str, Any] | None = None
 
     cm = None
-    if n_cav == 3 and s21_pk >= -6.0 and abs(f_meas - f_target) <= 0.45:
+    if n_cav == 3 and s21_pk >= -6.0 and abs(f_meas - f_target) <= max(0.15, 1.125 * bw_target):
         cm = _extract_siw_3pole_coupling_matrix(freqs, s11_db, s21_db, f_lo, f_hi)
 
     if cm is not None:
         g = _CHEBYSHEV_0P1DB[3]
         fbw = bw_target / max(f_target, 0.5)
         k12_target = 1.25 * fbw / math.sqrt(g[1] * g[2])
+        # Empirical finite-Qu 3-pole SIW Qe*k12 (~0.72 calibrated on M1 10 GHz Qu~167 HFSS solve)
         qe_target = 0.72 / max(k12_target, 1e-4)
         cm_extracted = {
             **cm,
@@ -487,7 +508,7 @@ def diagnose_siw_bpf_touchstone(
 
         if cm["Qe"] < 0.82 * qe_target or cm["Qe"] > 1.18 * qe_target:
             dy_io = max(-0.3, min(0.3, _snap(-math.log(qe_target / max(cm["Qe"], 1.0)) / 5.4, grid_mm)))
-            next_y_io = _snap(max(next_y_mid + 0.3, min(max_y_iris, y_io + dy_io)), grid_mm)
+            next_y_io = _snap(min(max_y_iris, max(y_io + dy_io, next_y_mid + 0.3)), grid_mm)
             if next_y_io != y_io:
                 actions.append(f"CM Qe={cm['Qe']:.2f} vs target {qe_target:.2f} -> adjust y_io {y_io:.1f}->{next_y_io:.1f} mm")
 
@@ -513,7 +534,7 @@ def diagnose_siw_bpf_touchstone(
             elif pname == "y_mid_mm":
                 next_y_mid = _snap(max(0.8, min(max_y_iris, y_mid + delta)), grid_mm)
             elif pname == "y_io_mm":
-                next_y_io = _snap(max(next_y_mid + 0.3, min(max_y_iris, y_io + delta)), grid_mm)
+                next_y_io = _snap(min(max_y_iris, max(y_io + delta, next_y_mid + 0.3)), grid_mm)
 
         if max_s11_pb > -14.0 and (next_L_cav, next_L_mid, next_y_io, next_y_mid) == (L_cav, L_mid, y_io, y_mid):
             _apply_ranked_step(res_ranked[0])
@@ -527,12 +548,16 @@ def diagnose_siw_bpf_touchstone(
                 _snap(float(prev_params["y_mid_mm"]), grid_mm),
             )
             if (next_L_cav, next_L_mid, next_y_io, next_y_mid) == prev_4:
-                next_L_cav, next_L_mid, next_y_io, next_y_mid = L_cav, L_mid, y_io, y_mid
+                found_alt = False
                 for alt in res_ranked[1:] + res_ranked[:1]:
+                    next_L_cav, next_L_mid, next_y_io, next_y_mid = L_cav, L_mid, y_io, y_mid
                     _apply_ranked_step(alt)
                     if (next_L_cav, next_L_mid, next_y_io, next_y_mid) not in (prev_4, (L_cav, L_mid, y_io, y_mid)):
                         actions.append(f"Anti-cycle guard avoided prev_params -> step {alt[1]} by {alt[2]:+.1f} mm")
+                        found_alt = True
                         break
+                if not found_alt:
+                    next_L_cav, next_L_mid, next_y_io, next_y_mid = L_cav, L_mid, y_io, y_mid
 
         w_tap_max = _snap(min(siw_w - 2.2, 0.42 * a_eff), grid_mm)
         if max_s11_pb > -14.0 and (next_L_cav, next_L_mid, next_y_io, next_y_mid) == (L_cav, L_mid, y_io, y_mid) and w_tap < w_tap_max:
@@ -540,7 +565,7 @@ def diagnose_siw_bpf_touchstone(
             actions.append(f"Cavity & coupling aligned; adjust taper w_taper_end {w_tap:.1f}->{next_w_tap:.1f} mm")
     else:
         dL_step = 0.0
-        if abs(df_ghz) >= 0.055:
+        if abs(df_ghz) >= 0.1375 * bw_target:
             dL_raw = df_ghz / df_dl
             dL_step = max(-1.5, min(1.5, _snap(dL_raw, grid_mm)))
         elif max_s11_pb > -14.0 and abs(s11_lo - s11_hi) >= 3.5:
@@ -590,20 +615,20 @@ def diagnose_siw_bpf_touchstone(
 
         if not used_bisection:
             # 1) Inter-cavity coupling y_mid (bandwidth & stopband control, decoupled from center hump)
-            if sb_hi_max is not None and sb_hi_max > -20.0 and abs(df_ghz) <= 0.35:
+            if sb_hi_max is not None and sb_hi_max > -20.0 and abs(df_ghz) <= 0.875 * bw_target:
                 next_y_mid = _snap(max(0.8, y_mid - 0.2), grid_mm)
                 actions.append(f"Upper stopband {sb_hi_max:.2f} > -20 dB near target f0 -> tighten y_mid {y_mid:.1f}->{next_y_mid:.1f} mm")
-            elif bw_meas > 1.18 * bw_3db_target and s21_pk > -3.0:
+            elif bw_bracketed and bw_meas > 1.18 * bw_3db_target and s21_pk > -3.0:
                 next_y_mid = _snap(max(0.8, y_mid - 0.2), grid_mm)
                 actions.append(f"Measured 3dB BW {bw_meas:.2f} > 1.18*target {bw_3db_target:.2f} GHz -> reduce y_mid {y_mid:.1f}->{next_y_mid:.1f} mm")
-            elif bw_meas > 1.09 * bw_3db_target and max_s11_pb > -14.0 and s21_pk > -3.0:
+            elif bw_bracketed and bw_meas > 1.09 * bw_3db_target and max_s11_pb > -14.0 and s21_pk > -3.0:
                 next_y_mid = _snap(max(0.8, y_mid - 0.1), grid_mm)
                 actions.append(f"3dB BW {bw_meas:.2f} slightly above target {bw_3db_target:.2f} GHz -> trim y_mid {y_mid:.1f}->{next_y_mid:.1f} mm")
-            elif (s21_pk < -3.0 or (0.0 < bw_meas < 0.80 * bw_3db_target)) and abs(df_ghz) <= 0.35:
+            elif (s21_pk < -3.0 or (bw_bracketed and 0.0 < bw_meas < 0.80 * bw_3db_target)) and abs(df_ghz) <= 0.875 * bw_target:
                 next_y_io = _snap(min(max_y_iris, y_io + 0.2), grid_mm)
                 next_y_mid = _snap(min(max_y_iris, y_mid + 0.2), grid_mm)
                 actions.append(f"Under-coupled/narrow passband (peak={s21_pk:.2f} dB, BW={bw_meas:.2f} GHz) -> widen y_io/y_mid by +0.2 mm")
-            elif max(s11_lo, s11_hi) > -14.0 and s11_mid <= -15.0 and 0.0 < bw_meas < 1.02 * bw_3db_target:
+            elif max(s11_lo, s11_hi) > -14.0 and s11_mid <= -15.0 and bw_bracketed and 0.0 < bw_meas < 1.02 * bw_3db_target:
                 next_y_mid = _snap(min(max_y_iris, y_mid + 0.1), grid_mm)
                 actions.append(f"Edges fail ({max(s11_lo, s11_hi):.1f} dB) while center is deep ({s11_mid:.1f} dB) -> widen y_mid {y_mid:.1f}->{next_y_mid:.1f} mm")
 
@@ -613,7 +638,7 @@ def diagnose_siw_bpf_touchstone(
                 next_L_mid = _snap(max(3.0, L_mid + dL_step), grid_mm)
 
             if abs(dL_step) >= 0.1:
-                if abs(df_ghz) >= 0.055:
+                if abs(df_ghz) >= 0.1375 * bw_target:
                     actions.insert(0, f"Center f_meas={f_meas:.3f} vs {f_target:.3f} GHz (df={df_ghz:+.3f} GHz) -> step L_cav/L_mid by {dL_step:+.1f} mm")
                 else:
                     actions.insert(0, f"Passband RL edge skew (S11 lo={s11_lo:.1f}, hi={s11_hi:.1f} dB) -> trim L_cav/L_mid by {dL_step:+.1f} mm")
@@ -622,9 +647,9 @@ def diagnose_siw_bpf_touchstone(
             if next_y_io == y_io:
                 if s11_inner_max > -10.5 and s21_pk >= -3.0:
                     next_y_io = _snap(min(max_y_iris, y_io + 0.2), grid_mm)
-                elif s11_inner_max > -14.0 and s21_pk >= -3.0 and abs(df_ghz) <= 0.20:
+                elif s11_inner_max > -14.0 and s21_pk >= -3.0 and abs(df_ghz) <= 0.50 * bw_target:
                     next_y_io = _snap(min(max_y_iris, y_io + 0.1), grid_mm)
-                elif max_s11_pb > -14.0 and s21_pk >= -2.5 and abs(df_ghz) <= 0.15 and next_y_mid == y_mid and abs(dL_step) < 0.05:
+                elif max_s11_pb > -14.0 and s21_pk >= -2.5 and abs(df_ghz) <= 0.375 * bw_target and next_y_mid == y_mid and abs(dL_step) < 0.05:
                     next_y_io = _snap(min(max_y_iris, y_io + 0.1), grid_mm)
             next_y_io = _snap(min(max_y_iris, max(next_y_io, next_y_mid + 0.3)), grid_mm)
 
@@ -658,6 +683,7 @@ def diagnose_siw_bpf_touchstone(
             "measured_3db_center_ghz": round(f_meas, 4),
             "measured_3db_band_ghz": [round(f1_meas, 4), round(f2_meas, 4)],
             "measured_3db_bw_ghz": round(bw_meas, 4),
+            "bw_3db_bracketed": bw_bracketed,
             "passband_max_s11_db": round(max_s11_pb, 3),
             "passband_min_s21_db": round(min_s21_pb, 3),
             "stopband_lo_max_s21_db": sb_lo_max,
@@ -669,6 +695,7 @@ def diagnose_siw_bpf_touchstone(
             "disclaimer": _G2_LABEL,
             "dispersion_slope_ghz_per_mm": round(df_dl, 4),
             "slope_source": slope_src,
+            **({"prev_round_error": prev_round_error} if prev_round_error else {}),
             **({"coupling_matrix_extracted": cm_extracted} if cm_extracted is not None else {}),
             "action_summary": actions,
             "recommended_next_params": {
@@ -871,7 +898,8 @@ def diagnose_waveguide_hplane_tee_touchstone(
         [_deembed_tee_junction_gamma(float(fk), complex(sk), x_iris, p_iris, t_iris, a, x_junc_mm=x_junc) for fk, sk in zip(f_band, s11_band)],
         dtype=complex,
     )
-    gamma_junc_f0 = _deembed_tee_junction_gamma(f0, s11_f0_c, x_iris, p_iris, t_iris, a, x_junc_mm=x_junc)
+    f_sampled_0 = float(freqs[i0])
+    gamma_junc_f0 = _deembed_tee_junction_gamma(f_sampled_0, s11_f0_c, x_iris, p_iris, t_iris, a, x_junc_mm=x_junc)
     mag_gamma_junc = min(0.995, float(abs(gamma_junc_f0)))
 
     # Broadband minimax grid search on exact 0.1 mm grid using vectorized thick-iris ABCD model
@@ -912,6 +940,7 @@ def diagnose_waveguide_hplane_tee_touchstone(
     # Adjust septum depth ONLY if broadband minimax target cannot reach <= -21.5 dB with current junction Gamma
     next_d = d_sep
     notes: list[str] = []
+    prev_round_error_wg: str | None = None
     if pred_max_s11_db > -21.5:
         step_d = -0.4 if d_sep >= 0.54 * a else 0.4
         if prev_params and prev_touchstone_path and Path(prev_touchstone_path).is_file():
@@ -923,7 +952,7 @@ def diagnose_waveguide_hplane_tee_touchstone(
                     pS = np.asarray(pts["S"], dtype=complex)[:, idx_te10, :][:, :, idx_te10]
                     pi0 = int(np.argmin(np.abs(pf - f0)))
                     prev_g = _deembed_tee_junction_gamma(
-                        f0,
+                        float(pf[pi0]),
                         complex(pS[pi0, 0, 0]),
                         float(prev_params["x_iris_mm"]),
                         float(prev_params["p_iris_mm"]),
@@ -933,8 +962,8 @@ def diagnose_waveguide_hplane_tee_touchstone(
                     )
                     dg_dd = (mag_gamma_junc - float(abs(prev_g))) / (d_sep - prev_d)
                     step_d = -0.4 if dg_dd > 0 else 0.4
-            except Exception:
-                pass
+            except (OSError, ValueError, KeyError, IndexError) as exc:
+                prev_round_error_wg = f"{type(exc).__name__}: {exc}"
         next_d = _snap(max(0.38 * a, min(0.78 * a, d_sep + step_d)), grid_mm)
         notes.append(
             f"Thick-iris broadband minimax ({pred_max_s11_db:.1f} dB > -21.5 dB; |Gamma_junc|={mag_gamma_junc:.3f}) -> step d_sep {d_sep:.1f}->{next_d:.1f} mm"
@@ -979,6 +1008,7 @@ def diagnose_waveguide_hplane_tee_touchstone(
             "lambda_g_f0_mm": round(lg0, 3),
             "bare_junction_gamma_mag": round(mag_gamma_junc, 4),
             "predicted_minimax_s11_db": round(pred_max_s11_db, 3),
+            **({"prev_round_error": prev_round_error_wg} if prev_round_error_wg else {}),
             "action_summary": notes,
             "recommended_next_params": {
                 "d_sep_mm": next_d,

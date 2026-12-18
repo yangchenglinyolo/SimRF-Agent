@@ -190,3 +190,26 @@ def test_tool21_fixture_deembedding_exact_synthetic_cascade(tmp_path, monkeypatc
     assert out["reference_dut"]["s21_rms_err_db"] < 1e-4
     assert out["reference_dut"]["s11_rms_err_db"] < 1e-4
     assert p_out.is_file()
+
+
+def test_siw_sma_3d_integrity_no_false_positive_and_catches_thin_sub_short():
+    """evaluate_3d_solid_integrity clears via-merged Ground with 0.762mm SIW+SMA yet catches 0.254mm pin-to-GND short."""
+    from rf_agent.visual_self_check import evaluate_3d_solid_integrity
+
+    def _solids_for(h_mm: float) -> dict[str, dict]:
+        return {
+            "Substrate": {"material": "ro4350b", "bounding_box": [0.0, 0.0, -h_mm, 40.0, 25.0, 0.0]},
+            "Ground": {"material": "copper", "bounding_box": [0.0, 0.0, -h_mm - 0.035, 40.0, 25.0, 0.0]},
+            "SignalCopper": {"material": "copper", "bounding_box": [0.0, 6.0, 0.0, 40.0, 19.0, 0.035]},
+            "SMA_P1_Pin": {"material": "copper", "bounding_box": [-5.0, 11.965, -0.475, 1.6, 13.235, 0.795]},
+            "SMA_P1_Body": {"material": "copper", "bounding_box": [-5.0, 9.85, -h_mm - 0.635, 2.0, 15.15, 2.81]},
+            "SMA_P1_Cap": {"material": "copper", "bounding_box": [-5.5, 9.85, -2.49, -5.0, 15.15, 2.81]},
+        }
+
+    sheets = {"SMA_P1_PortSheet": {"bounding_box": [-5.0, 10.39, -1.95, -5.0, 14.61, 2.27]}}
+    res_ok = evaluate_3d_solid_integrity(_solids_for(0.762), sheets, is_waveguide=False)
+    assert res_ok["passed"] is True, res_ok
+
+    res_short = evaluate_3d_solid_integrity(_solids_for(0.254), sheets, is_waveguide=False)
+    assert res_short["passed"] is False
+    assert "sma_pin_short_to_ground:SMA_P1_Pin" in res_short["short_circuit_defects"]

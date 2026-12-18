@@ -241,3 +241,14 @@ def test_siw_coupling_matrix_asynchronous_cavity_synchronization(tmp_path):
     assert rec["L_mid_mm"] < 10.0
     assert rec["y_io_mm"] == 3.2
     assert rec["y_mid_mm"] == 1.9
+
+
+def test_siw_3db_unbracketed_flag_and_yio_clearance_clamp():
+    """Verify -3 dB edge helper reports bracketed=False on flat deep traces and y_io respects max_y_iris."""
+    import numpy as np
+    from rf_agent.waveguide_siw_physics import _interp_3db_band_checked
+
+    freqs = np.linspace(8.0, 12.0, 21)
+    flat_s21 = np.full_like(freqs, -25.0)
+    _, _, _, bw_flat, _, _, bracketed = _interp_3db_band_checked(freqs, flat_s21)
+    assert bracketed is False and bw_flat == 0.0

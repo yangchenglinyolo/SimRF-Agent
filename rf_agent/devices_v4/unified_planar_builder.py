@@ -965,8 +965,14 @@ def _build_multilayer_3d(
         }
 
     attach_sma = bool(lay.get("attach_sma_connectors", False))
-    h_tot_ml = float(info["dielectrics"][-1]["z_top"])
-    t_sig_ml = float(info["copper_layers"][-1]["t_mm"])
+    z_bot_diel = float(info["dielectrics"][0]["z_bot"])
+    z_top_diel = float(info["dielectrics"][-1]["z_top"])
+    h_tot_ml = max(0.05, z_top_diel - z_bot_diel)
+    top_sigs = [c for c in info["copper_layers"] if c["role"] == "signal" and abs(float(c["z0"]) - z_top_diel) <= 1e-4]
+    t_sig_ml = float(top_sigs[-1]["t_mm"] if top_sigs else info["copper_layers"][-1]["t_mm"])
+    if attach_sma or any(str(p.get("type", "lumped")).lower() == "sma" for p in info["ports"]):
+        if not top_sigs:
+            raise ValueError("Edge-launch SMA requires a top-surface signal layer on the top dielectric interface")
     port_records, wave_ports, max_modes, flush_planes = _create_ports(
         app,
         m,
@@ -983,15 +989,20 @@ def _build_multilayer_3d(
     )
 
     # 7. AirBox (flush on wave-port planes so wave ports sit on outer radiation-free boundary)
+    from rf_agent.modeling.sma_launch import sma_airbox_expansion
+
+    sma_box = sma_airbox_expansion(info["ports"], info["board"], h_tot_ml, t_sig_ml, attach_all=attach_sma)
     margin_xy = float(meta.get("airbox_margin_xy_mm", AIR_PAD_MM))
     margin_z = float(meta.get("airbox_margin_z_mm", AIR_PAD_MM))
     z_min_board = min(c["z0"] for c in info["copper_layers"])
     z_max_board = max(c["z1"] for c in info["copper_layers"])
-    ax0 = bx0 if (0, round(bx0, 6)) in flush_planes else bx0 - margin_xy
-    ax1 = bx1 if (0, round(bx1, 6)) in flush_planes else bx1 + margin_xy
-    ay0 = by0 if (1, round(by0, 6)) in flush_planes else by0 - margin_xy
-    ay1 = by1 if (1, round(by1, 6)) in flush_planes else by1 + margin_xy
-    outer = (ax0, ay0, z_min_board - margin_z, ax1, ay1, z_max_board + margin_z)
+    ax0 = bx0 if (0, round(bx0, 6)) in flush_planes else min(bx0, sma_box[0]) - margin_xy
+    ax1 = bx1 if (0, round(bx1, 6)) in flush_planes else max(bx1, sma_box[3]) + margin_xy
+    ay0 = by0 if (1, round(by0, 6)) in flush_planes else min(by0, sma_box[1]) - margin_xy
+    ay1 = by1 if (1, round(by1, 6)) in flush_planes else max(by1, sma_box[4]) + margin_xy
+    az0 = min(z_min_board, sma_box[2]) - margin_z
+    az1 = max(z_max_board, sma_box[5]) + margin_z
+    outer = (ax0, ay0, az0, ax1, ay1, az1)
     air = _create_airbox_compat(hf, app, outer, flush_planes if flush_planes else None)
     _style(air, "AirBox")
 

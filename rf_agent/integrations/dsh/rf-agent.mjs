@@ -1,7 +1,7 @@
 import { execFile } from 'node:child_process'
 import { randomBytes } from 'node:crypto'
 import { appendFileSync, existsSync, lstatSync, mkdirSync, readFileSync, realpathSync, writeFileSync } from 'node:fs'
-import { homedir } from 'node:os'
+import { homedir, tmpdir } from 'node:os'
 import { dirname, isAbsolute, join, relative, resolve, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -32,19 +32,23 @@ function toolError(code, message, retryable = false) {
   return new Error(JSON.stringify({ code, field: null, message, retryable }))
 }
 
-function backend(args, payload, signal) {
+function backend(args, payload, signal, timeoutMs = 60000) {
   return new Promise((accept, reject) => {
     const child = execFile(python, ['-X', 'utf8', '-B', '-m', 'rf_agent.capabilities', ...args],
-      { cwd: root, windowsHide: true, shell: false, signal, timeout: 60000, maxBuffer: 8 * 1024 * 1024, encoding: 'utf8' },
+      { cwd: root, windowsHide: true, shell: false, signal, timeout: timeoutMs, maxBuffer: 8 * 1024 * 1024, encoding: 'utf8' },
       (error, stdout, stderr) => {
         let response
-        const isTimeout = Boolean(error && (error.killed || error.signal === 'SIGTERM' || error.code === 'ETIMEDOUT'))
+        const isAborted = Boolean(signal?.aborted || error?.name === 'AbortError' || error?.code === 'ABORT_ERR')
+        const isTimeout = Boolean(!isAborted && error && (error.killed || error.signal === 'SIGTERM' || error.code === 'ETIMEDOUT'))
         try { response = JSON.parse(stdout) }
         catch {
           const hint = (stderr || '').trim().split(/\r?\n/).slice(-1)[0]?.slice(0, 120)
           const suffix = hint ? ` (${hint})` : ''
+          if (isAborted) {
+            return reject(toolError('RF_BACKEND_ABORTED', 'RF backend call was canceled by caller.' + suffix, false))
+          }
           if (isTimeout) {
-            return reject(toolError('RF_BACKEND_TIMEOUT', 'RF backend call timed out after 60s; check queue or retry with same request_id.' + suffix, true))
+            return reject(toolError('RF_BACKEND_TIMEOUT', `RF backend call timed out after ${Math.round(timeoutMs / 1000)}s; check queue or retry with same request_id.` + suffix, true))
           }
           return reject(error
             ? toolError('RF_BACKEND_UNAVAILABLE', 'RF backend did not return a receipt. Retry submissions with the same request_id.' + suffix, true)
@@ -54,8 +58,11 @@ function backend(args, payload, signal) {
           return reject(new Error(JSON.stringify(response.error)))
         }
         if (error) {
+          if (isAborted) {
+            return reject(toolError('RF_BACKEND_ABORTED', 'RF backend call was canceled by caller.', false))
+          }
           return reject(isTimeout
-            ? toolError('RF_BACKEND_TIMEOUT', 'RF backend call timed out after 60s; check queue or retry with same request_id.', true)
+            ? toolError('RF_BACKEND_TIMEOUT', `RF backend call timed out after ${Math.round(timeoutMs / 1000)}s; check queue or retry with same request_id.`, true)
             : toolError('RF_BACKEND_UNAVAILABLE', 'RF backend process did not complete', true))
         }
         accept(response)
@@ -92,7 +99,7 @@ if (!Array.isArray(catalog) || catalog.some(spec => !Array.isArray(spec.writeRoo
 function dshSchema(schema) {
   const { minimum, maximum, exclusiveMinimum, exclusiveMaximum, multipleOf, pattern, minLength, maxLength,
     minItems, maxItems, uniqueItems, ...converted } = schema
-  const limits = Object.entries({ minimum, maximum, exclusiveMinimum, exclusiveMaximum, multipleOf, minLength, maxLength,
+  const limits = Object.entries({ minimum, maximum, exclusiveMinimum, exclusiveMaximum, multipleOf, pattern, minLength, maxLength,
     minItems, maxItems, uniqueItems }).filter(([, value]) => value !== undefined)
   if (limits.length) {
     const details = limits.map(([key, value]) => key + '=' + value).join(', ')
@@ -234,7 +241,8 @@ function buildRenderBlocks(toolName, value) {
       const lst = lstatSync(pngPath)
       if (lst.isSymbolicLink() || !lst.isFile() || lst.size <= 0 || lst.size > 1500000) continue
       const realPng = realpathSync(pngPath)
-      if (seen.has(realPng) || !inside(join(root, 'runs'), realPng)) continue
+      const realTmp = realpathSync(tmpdir())
+      if (seen.has(realPng) || !(inside(join(root, 'runs'), realPng) || inside(realTmp, realPng))) continue
       seen.add(realPng)
       blocks.push({ type: 'image', mimeType: 'image/png', data: readFileSync(realPng).toString('base64') })
     } catch {}
@@ -268,7 +276,11 @@ export function apply(ctx) {
           if (submit && !submissionsAllowed(ctx, exec.agent, spec)) {
             throw toolError('RF_JOB_WRITE_DENIED', 'The host or DSH session has not authorized RF job submission')
           }
-          const response = await backend([], { name: spec.name, arguments: args }, exec.signal)
+          const waitSec = Number(args?.wait_seconds)
+          const timeoutMs = (spec.name === 'rf_job_status' && Number.isFinite(waitSec) && waitSec > 0)
+            ? Math.min(120000, waitSec * 1000 + 30000)
+            : 60000
+          const response = await backend([], { name: spec.name, arguments: args }, exec.signal, timeoutMs)
           if (response?.ok !== true || !response.result || typeof response.result !== 'object') {
             throw toolError('INVALID_RESULT', 'Invalid RF capability result')
           }

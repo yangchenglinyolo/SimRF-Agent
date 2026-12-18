@@ -88,26 +88,16 @@ def dissipation_eigenmodes(ts_parsed: dict[str, Any], passivity_tol: float = 0.0
     n_f, n_ports, _ = s_mat.shape
     eye = np.eye(n_ports, dtype=np.complex128)
 
-    min_eig = float("inf")
-    min_freq = float(freqs[0])
-    max_eig = -float("inf")
-    max_freq = float(freqs[0])
-    max_vec = np.zeros(n_ports, dtype=np.complex128)
-    max_vec[0] = 1.0
-
-    for k in range(n_f):
-        sf = s_mat[k]
-        d_mat = eye - np.conj(sf).T @ sf
-        d_herm = 0.5 * (d_mat + np.conj(d_mat).T)
-        evals, evecs = np.linalg.eigh(d_herm)
-        f_k = float(freqs[k])
-        if float(evals[0]) < min_eig:
-            min_eig = float(evals[0])
-            min_freq = f_k
-        if float(evals[-1]) > max_eig:
-            max_eig = float(evals[-1])
-            max_freq = f_k
-            max_vec = evecs[:, -1]
+    d_stack = eye[None, :, :] - np.einsum("fki,fkj->fij", np.conj(s_mat), s_mat)
+    d_herm = 0.5 * (d_stack + np.conj(np.swapaxes(d_stack, -1, -2)))
+    evals_all, evecs_all = np.linalg.eigh(d_herm)
+    min_flat = int(np.argmin(evals_all[:, 0]))
+    max_flat = int(np.argmax(evals_all[:, -1]))
+    min_eig = float(evals_all[min_flat, 0])
+    min_freq = float(freqs[min_flat])
+    max_eig = float(evals_all[max_flat, -1])
+    max_freq = float(freqs[max_flat])
+    max_vec = evecs_all[max_flat, :, -1]
 
     # Phase-normalize dominant eigenvector to its largest magnitude entry
     idx_dom = int(np.argmax(np.abs(max_vec)))
@@ -124,7 +114,10 @@ def dissipation_eigenmodes(ts_parsed: dict[str, Any], passivity_tol: float = 0.0
         if even_proj >= 0.85:
             lossiest_mode = "even_in_phase"
         elif float(np.abs(np.sum(max_vec))) <= 0.30 * math.sqrt(n_ports):
-            lossiest_mode = "odd_anti_phase"
+            # Distinguish true ~180-deg anti-phase differential modes from quadrature/circular/mixed null-sum modes
+            sig_entries = [max_vec[idx] for idx in range(n_ports) if abs(max_vec[idx]) > 0.15 * float(np.max(v_abs))]
+            all_real_bipolar = all(abs(abs(np.angle(e)) - math.pi) < 0.45 or abs(np.angle(e)) < 0.45 for e in sig_entries)
+            lossiest_mode = "odd_anti_phase" if all_real_bipolar else "non_even"
         else:
             lossiest_mode = "mixed_mode"
 
@@ -426,6 +419,17 @@ def bode_fano_limit(
     s_mat = np.asarray(ts_parsed["S"], dtype=np.complex128)
     z0 = float(ts_parsed.get("z0_ohm", 50.0))
     idx, out_of_band = _band_indices_with_flag(freqs, target_band_ghz)
+    if out_of_band:
+        return {
+            "tool": "tool_5_bode_fano",
+            "available": False,
+            "advisory_only": True,
+            "circuit_level_prediction_unverified_by_hfss": True,
+            "out_of_band": True,
+            "out_of_band_fallback": False,
+            "port_index": int(port_index),
+            "reason": "no_sweep_points_in_target_band",
+        }
     f_lo, f_hi = float(freqs[idx[0]]), float(freqs[idx[-1]])
     f0 = 0.5 * (f_lo + f_hi)
     fbw = max((f_hi - f_lo) / max(f0, 1e-6), 1e-4)

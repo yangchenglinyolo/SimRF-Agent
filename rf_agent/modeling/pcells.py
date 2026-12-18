@@ -1364,12 +1364,13 @@ def build_siw_coupler_graph(
     via_comp = (w_drill**2) / (0.95 * max(eff_pitch, 0.2))
     ch_w = snap_grid((a_eff_target + via_comp + 0.7) if siw_ch_width_mm is None else float(siw_ch_width_mm), grid_mm)
     a_eff_1 = max(2.0, ch_w - 0.7 - via_comp)
-    a_eff_2 = 2.0 * a_eff_1
+    # Open coupling aperture has two outer via walls and no center via wall -> subtract via_comp only once
+    a_eff_2 = max(4.0, 2.0 * (ch_w - 0.7) - via_comp)
 
     k_diel = (2.0 * math.pi * f0 * math.sqrt(er)) / _C_MM_GHZ
     beta10 = math.sqrt(max(k_diel**2 - (math.pi / a_eff_2) ** 2, 1e-6))
     beta20 = math.sqrt(max(k_diel**2 - (2.0 * math.pi / a_eff_2) ** 2, 1e-6))
-    l_slot_auto = math.pi / (2.0 * max(beta10 - beta20, 1e-4))
+    l_slot_auto = max(3.0, math.pi / (2.0 * max(beta10 - beta20, 1e-4)) - 0.14 * a_eff_1)
     l_slot = max(3.0, snap_grid(l_slot_auto if L_slot_mm is None else float(L_slot_mm), grid_mm))
 
     w_tap = max(w50 + 0.4, min(ch_w - 1.6, snap_grid((0.40 * a_eff_1) if w_taper_end_mm is None else float(w_taper_end_mm), grid_mm)))

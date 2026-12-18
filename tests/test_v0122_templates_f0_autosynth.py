@@ -26,6 +26,9 @@ def test_rat_race_template_f0_scaling_and_fab_export(tmp_path):
     )
     assert r35["passed"] is True, r35
     assert r35["port_count"] == 4
+    if r35["fab_package"].get("step_status") == "exported":
+        step_txt = Path(r35["fab_package"]["step_path"]).read_text(encoding="utf-8", errors="ignore")
+        assert step_txt.count("MANIFOLD_SOLID_BREP") >= 3  # substrate + bottom GND + hollow ring copper
     doc = ezdxf.readfile(r35["fab_package"]["dxf_path"])
     assert {"BOARD_OUTLINE", "TOP_COPPER", "PORTS_SILKSCREEN"}.issubset({l.dxf.name for l in doc.layers})
     with Path(r35["fab_package"]["bom_csv_path"]).open("r", encoding="utf-8") as f:

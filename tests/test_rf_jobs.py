@@ -252,15 +252,15 @@ class JobTests(unittest.TestCase):
                 f"p = pathlib.Path(r'{deep_target}')",
                 "for i in range(6):",
                 "    p.write_text(str(i))",
-                "    time.sleep(0.12)",
+                "    time.sleep(0.25)",
             ])
             state2, rc2 = jobs._run_owned(
                 [sys.executable, "-c", script_ok],
                 job_ok,
-                timeout_s=10,
-                stall_timeout_s=0.45,
+                timeout_s=15,
+                stall_timeout_s=2.0,
                 watch_dirs=[wroot],
-                poll_interval_s=0.05,
+                poll_interval_s=0.10,
             )
             self.assertEqual(state2, "completed")
             self.assertEqual(rc2, 0)

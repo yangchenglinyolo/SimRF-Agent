@@ -189,8 +189,15 @@ def evaluate_3d_solid_integrity(
 
     sub_bbs = [[float(x) for x in solids[n]["bounding_box"]] for n in sub_names]
     gnd_bbs = [[float(x) for x in solids[n]["bounding_box"]] for n in gnd_names]
+    sub_zmin = min((bb[2] for bb in sub_bbs), default=None)
     gnd_zmin = min((bb[2] for bb in gnd_bbs), default=None)
-    gnd_zmax = min((bb[5] for bb in gnd_bbs), default=None)
+    gnd_zmax = max((bb[5] for bb in gnd_bbs), default=None)
+    # Bottom-ground reference plane excluding SIW fence vias that are united into Ground and reach z=0
+    bottom_gnd_bbs = [
+        [bb[0], bb[1], bb[2], bb[3], bb[4], min(bb[5], sub_zmin) if sub_zmin is not None else bb[5]]
+        for bb in gnd_bbs
+        if sub_zmin is None or bb[2] <= sub_zmin + 1e-3
+    ] or gnd_bbs
 
     for gname in gnd_names:
         gbb = [float(x) for x in solids[gname]["bounding_box"]]
@@ -206,7 +213,7 @@ def evaluate_3d_solid_integrity(
             if sub_bbs and not any(_bbox_overlaps_3d(mbb, sbb, tol=tol_mm) for sbb in sub_bbs):
                 floating.append(f"floating_solid:{mname}")
             if (gnd_zmin is not None and mbb[5] <= gnd_zmin + 1e-4) or any(
-                _bbox_overlaps_3d(mbb, gbb, tol=-1e-4) for gbb in gnd_bbs
+                _bbox_overlaps_3d(mbb, gbb, tol=-1e-4) for gbb in bottom_gnd_bbs
             ):
                 short_circuit.append(f"short_to_ground:{mname}")
 
@@ -220,7 +227,7 @@ def evaluate_3d_solid_integrity(
             if sn_l.endswith("_pin"):
                 if sig_bbs and not any(_bbox_overlaps_3d(sbb, bb, tol=tol_mm) for bb in sig_bbs):
                     floating.append(f"floating_sma_pin:{sn}")
-                if any(_bbox_overlaps_3d(sbb, gbb, tol=-1e-4) for gbb in gnd_bbs):
+                if any(_bbox_overlaps_3d(sbb, gbb, tol=-1e-4) for gbb in bottom_gnd_bbs):
                     short_circuit.append(f"sma_pin_short_to_ground:{sn}")
             elif sn_l.endswith("_body"):
                 if gnd_bbs and not any(_bbox_overlaps_3d(sbb, gbb, tol=tol_mm) for gbb in gnd_bbs):
@@ -235,11 +242,12 @@ def evaluate_3d_solid_integrity(
         if ("0805" in n or n.lower().startswith("r_") or bool(re.match(r"^(?:R\d+|RLC|Res)", n, re.I)))
         and not bool(re.fullmatch(r"P\d+(?:_sheet)?", n, re.I))
     ]
+    z_gnd_plane = sub_zmin if sub_zmin is not None else gnd_zmax
     for rname in res_names:
         rbb = [float(x) for x in sheets[rname]["bounding_box"]]
         if sig_bbs and not any(_bbox_overlaps_3d(rbb, sbb, tol=tol_mm) for sbb in sig_bbs):
             floating.append(f"floating_component:{rname}")
-        if gnd_zmax is not None and "shunt" not in rname.lower() and rbb[2] <= gnd_zmax + 1e-4:
+        if z_gnd_plane is not None and "shunt" not in rname.lower() and rbb[2] <= z_gnd_plane + 1e-4:
             short_circuit.append(f"component_shorted_to_ground:{rname}")
 
     # Port sheets

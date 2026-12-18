@@ -157,7 +157,7 @@ python -m rf_agent.integrations.dsh.pack_desktop
 
 <a id="preprint"></a>
 
-## 📄 RFDesignBench 预印本、基准与四层 RAG（`v0.9.1` – `v0.12.2`）
+## 📄 RFDesignBench 预印本、基准与四层 RAG（`v0.9.1` – `v0.12.3`）
 
 - **预印本与事实底座**：完整技术报告见 [`paper/preprint_arxiv/main.pdf`](paper/preprint_arxiv/main.pdf)（[LaTeX 源码](paper/preprint_arxiv/main.tex) · Tier-2 事实清单 [`preprint_facts_v091.json`](runs/rf_agent/bench_v080/preprint_facts_v091.json) · Phase-III 建模实证 [`phase_b_summary.json`](runs/rf_agent/modeling_v0111_phase_b_verify/phase_b_summary.json) · `v0.12.0–v0.12.2` 验证摘要 [`verify_v0120`](runs/rf_agent/verify_v0120_phase_a/verify_v0120_summary.json) / [`DSH v0.12.0`](runs/rf_agent/bench_v0120_fullstack_dsh/summary.json) / [`verify_v0121`](runs/rf_agent/verify_v0121_phase_b/verify_v0121_summary.json) / [`verify_v0122`](runs/rf_agent/verify_v0122_phase_c/verify_v0122_summary.json)）。
 - **Tier-2 全波 HFSS 闭环基准（$n=24$ 配对 / 74 条轨迹 / 237 次 HFSS 2026.1 求解）**：`Arm D v0.9.1` 将 Pass@4 由 `7/24 (29.2%)` 提升至 **`12/24 (50.0%)`**，预检阻塞轮次由 `14` 降至 **`0`**，中位最差归一化裕量由 `-0.3083` 改善为 **`+0.2013`**（[`tier2_n24_report.md`](runs/rf_agent/bench_v080/tier2_n24_report.md)）。
@@ -172,9 +172,10 @@ python -m rf_agent.integrations.dsh.pack_desktop
 - **`RF-Agent v0.12.1`（SMA 间距 DRC、一键 DXF/STEP/BOM 制造包与 21 号两端口去嵌）**：
   - 新增 3D 同轴 SMA 边沿端口碰撞/最小间距 DRC（`check_sma_port_clearance`），`export_fab=True` 一键输出六层 DXF（含过孔钻孔圆）、`build123d` OCCT STEP 实体与 BOM CSV/JSON，并实现 `Tool #21`（`deembed_two_port_fixtures`）；
   - HFSS 2026.1 实测：`sma_2x_thru` 去嵌后 `9.8–10.2 GHz` `s21_center = -0.15 dB`（`max_s11 = -22.996 dB`），带双 SMA 接头的 `siw_bpf_10g_sma`（76 过孔 DXF/STEP/BOM）去嵌与参考本体 `S21 RMS 误差 = 0.37057 dB`，5 端口同轴 SMA 扇出 `wilkinson_1to4_sma` 在 `2.8–3.2 GHz` 实测 `max_s11 = -14.906 dB`（3 GHz `-18.612 dB`）、四路最大不平衡仅 `0.091 dB`（[`verify_v0121_summary.json`](runs/rf_agent/verify_v0121_phase_b/verify_v0121_summary.json)）。
-- **`RF-Agent v0.12.2`（`rat_race`、`patch_array_2x2`、`siw_coupler` 新模板与 `f0_ghz` 自动综合）**：
+- **`RF-Agent v0.12.2–v0.12.3`（`rat_race`、`patch_array_2x2`、`siw_coupler` 新模板、`f0_ghz` 自动综合与全栈优化加固）**：
   - 新增 `rat_race`（180° 环形电桥）、`patch_array_2x2`（单口 H 型等长馈电 2×2 嵌入式贴片阵）与 `siw_coupler`（Riblet 短缝隙 SIW 耦合器）三类参数化模板，并为 `wilkinson_1to4`、`coupled_line_bpf` 与 `hairpin_bpf` 增加 `f0_ghz` 自动尺寸综合；
-  - HFSS 2026.1 实测全部首次编译即收敛并附全套制造导出：`rat_race_3p5g` 在 `3.5 GHz` 测得 `S11 = -21.687 dB`、`S21 = -3.108 dB`、`S41 = -3.234 dB`、隔离 `S31 = -40.546 dB`、差相 `-167.84°`；`patch_array_2x2_5p8g` 谐振 `5.75 GHz`（`min_s11 = -23.471 dB`、`5.8 GHz -12.817 dB`）；`siw_coupler_10g`（66 过孔 DXF/STEP/BOM）在 `11.5 GHz` 最佳平衡点测得 `S11 = -23.857 dB`、`S21 = -3.592 dB`、`S31 = -3.934 dB`、`S41 = -25.721 dB`、正交相位 `-90.14°`（`10 GHz`: `-94.62°`），三者均通过四视图 3D 审计（[`verify_v0122_summary.json`](runs/rf_agent/verify_v0122_phase_c/verify_v0122_summary.json)）。
+  - HFSS 2026.1 实测全部首次编译即收敛并附全套制造导出：`rat_race_3p5g` 在 `3.5 GHz` 测得 `S11 = -21.687 dB`、`S21 = -3.108 dB`、`S41 = -3.234 dB`、隔离 `S31 = -40.546 dB`、差相 `-167.84°`（`rat_race_3p5g.step` 含 `3` 完整 B-Rep 实体）；`patch_array_2x2_5p8g` 谐振 `5.75 GHz`（`min_s11 = -23.471 dB`、`5.8 GHz -12.817 dB`）；`siw_coupler_10g`（64 过孔 DXF/STEP/BOM）在 `10.5 GHz` 最佳平衡点测得 `S11 = -16.22 dB`、`S21 = -3.805 dB`、`S31 = -3.989 dB`、`S41 = -17.15 dB`、正交相位 `-89.39°`，三者均通过四视图 3D 审计（[`verify_v0122_summary.json`](runs/rf_agent/verify_v0122_phase_c/verify_v0122_summary.json)）；
+  - `v0.12.3` 完成 Opus + 交叉审稿三批工程/物理/性能加固（修复带孔铜层 STEP 丢铜、2.5D SIW+SMA 3D 审计误报、`siw_bpf_10g_sma` 审计转为全过、`capabilities.py` 延迟导入将冷启动由 `1.088s` 降至 `0.310s` 且 MCP Schema 体积缩减 `35.3%`、DSH 插件保留 `pattern` 校验并按 `wait_seconds` 动态放宽超时）。
 - **四层离线 RAG 知识库（[`hub/rag/`](hub/rag/README.md)）**：随附 L1–L4 共 `465` 张卡片、锁定 `10,056` 条项目来源条目与便携只读 SQLite FTS5 索引（[`rf_knowledge.sqlite3`](hub/rag/rf_knowledge.sqlite3)，约 `5.4 MB`），可通过 `pytest tests/test_rag_portable.py -q` 与 `.\hub\rag\rag.ps1 search` 离线验证和检索。
 
 <a id="workflow"></a>

@@ -4,13 +4,15 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "rfdesignbench"
-version = "0.12.2"
+version = "0.12.3"
 description = "Simulation-grounded RF design evaluation and tooling"
 requires-python = ">=3.10"
 dependencies = [
     "PyYAML>=6,<7",
     "jsonschema>=4",
+    "numpy>=2,<3",
     "pydantic>=2,<3",
+    "shapely>=2,<3",
     "pywin32>=306; sys_platform == 'win32'",
 ]
 
@@ -32,7 +34,9 @@ dev = [
 ]
 
 [tool.setuptools.packages.find]
-where = ["src"]
+where = [".", "src"]
+include = ["rf_agent*", "emdesignarena*"]
+exclude = ["rf_agent._backup_*", "tests*", "scripts*", "runs*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

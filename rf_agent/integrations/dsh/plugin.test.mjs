@@ -25,6 +25,7 @@ test('write tools honor DSH workspace roots at admission and recheck permission 
     ['microstrip', 'preflight', 'compile_topology', 'prescreen', 'diagnose', 'calibrate'])
   assert.deepEqual(tools.get('rf_size_device').tool.output.schema.properties.status, { type: 'string', const: 'CANDIDATE' })
   assert.equal(tools.get('rf_job_status').tool.output.schema.properties.state.type, 'string')
+  assert.match(tools.get('rf_job_status').tool.parameters.properties.job_id.description, /pattern=\^j_/)
   const shortStubSchema = tools.get('rf_submit_a_short_match').tool.parameters.properties.stub_length_mm
   assert.equal(shortStubSchema.multipleOf, undefined)
   assert.match(shortStubSchema.description, /multipleOf=0\.5/)

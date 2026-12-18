@@ -154,15 +154,23 @@ Unsolved: `case_d`, a 25 GHz WR34 fifth-order, four-zero waveguide filter with o
 
 <a id="preprint"></a>
 
-## 📄 RFDesignBench Preprint, Benchmark & 4-Layer RAG (`v0.9.1` – `v0.11.1`)
+## 📄 RFDesignBench Preprint, Benchmark & 4-Layer RAG (`v0.9.1` – `v0.12.3`)
 
-- **Preprint & Facts Ledger**: Full technical report in [`paper/preprint_arxiv/main.pdf`](paper/preprint_arxiv/main.pdf) ([LaTeX source](paper/preprint_arxiv/main.tex) · [`preprint_facts_v091.json`](runs/rf_agent/bench_v080/preprint_facts_v091.json) · [`phase_b_summary.json`](runs/rf_agent/modeling_v0111_phase_b_verify/phase_b_summary.json)).
+- **Preprint & Facts Ledger**: Full technical report in [`paper/preprint_arxiv/main.pdf`](paper/preprint_arxiv/main.pdf) ([LaTeX source](paper/preprint_arxiv/main.tex) · [`preprint_facts_v091.json`](runs/rf_agent/bench_v080/preprint_facts_v091.json) · [`phase_b_summary.json`](runs/rf_agent/modeling_v0111_phase_b_verify/phase_b_summary.json) · `v0.12.0–v0.12.2` verification ledgers [`verify_v0120`](runs/rf_agent/verify_v0120_phase_a/verify_v0120_summary.json) / [`DSH v0.12.0`](runs/rf_agent/bench_v0120_fullstack_dsh/summary.json) / [`verify_v0121`](runs/rf_agent/verify_v0121_phase_b/verify_v0121_summary.json) / [`verify_v0122`](runs/rf_agent/verify_v0122_phase_c/verify_v0122_summary.json)).
 - **Tier-2 Full-Wave HFSS Closed-Loop Benchmark ($n=24$ paired / 74 trajectories / 237 HFSS 2026.1 solves)**: `Arm D v0.9.1` raises Pass@4 from `7/24 (29.2%)` to **`12/24 (50.0%)`**, cuts preflight-blocked rounds from `14` to **`0`**, and improves median worst normalized margin from `-0.3083` to **`+0.2013`** ([`tier2_n24_report.md`](runs/rf_agent/bench_v080/tier2_n24_report.md)).
 - **`RF-Agent v0.9.2–v0.9.7` (Visual Self-Check, T5 Closure & WR-34 Recovery)**: `v0.9.2` reached `5/5` on `T3_opus_d092` (`+0.2478`); `v0.9.3–v0.9.5` added compressed tool telemetry, Set-of-Mark multiview visual checks, and analytical dual-band synthesis closing T5 **`8/8 PASS`** on **`t5_synth_r1`** (`0.1 mm` grid, 12 passes, margin `+0.0806`); `v0.9.6` verified 3-layer 48-via stripline `p2_stripline_viafence_v1`; and `v0.9.7` recovered blind `case_d` from `0/5` (`PVS 6.9e-13`) to **`4/5 (PVS 0.6096)`** on `p3_case_d_r3`.
 - **`RF-Agent v0.10.0–v0.11.1` (Declarative 2D/2.5D/3D Modeling, DFM Guards & 3D SMA Launch)**:
   - `compile_topology` unifies port-snapping `PlanarGraphIR`, Deslandes–Wu 2.5D SIW via fences, and `build123d` OCCT/STEP 3D solid modeling across **9 parametric templates** (`wilkinson`, `wilkinson_1to4`, `wilkinson_unequal`, `branchline`, `siw_bpf`, `coupled_line_bpf`, `hairpin_bpf`, `wr34_hplane_tee`, `waveguide_iris_filter`);
   - On Stock DSH benchmarks ([`v0.10.1`](runs/rf_agent/bench_v0101_dsh_e2e/summary.json) · [`v0.10.2 DFM`](runs/rf_agent/bench_v0102_dfm_check/dfm_reaudit_v0101.json) · [`v0.11.0 2.5D/3D`](runs/rf_agent/bench_v0110_fullstack_dsh/summary.json)), `compile_topology` + EIA `0402–1206` SMD / $50\,\Omega$ launch-width / via / SIW DFM guards raised planar **DFM-realizable Pass@4 from `0/6 (0.0%)` to `5/6 (83.3%)`** (cutting geometry blocks `18→7`) and tripled full-stack 2.5D/3D first-try valid geometry from **`1/4 (25.0%)` to `3/4 (75.0%)`**;
   - `v0.11.1` adds `attach_sma_connectors=True` automatic 3D coax edge-launch SMA hardware assembly (`Zo = 49.996 / 50.030 Ω`, `1–10 GHz S11 ≤ -28.43 dB` on `b1_thru_sma`), alongside HFSS-verified `b2a_wilkinson_1to4` (`0.117 dB` spread at `3.5 GHz`) and `b2b_hairpin_bpf` (peak `S21 = -1.214 dB @ 4.19 GHz`), all passing `audit3d` ([`phase_b_summary.json`](runs/rf_agent/modeling_v0111_phase_b_verify/phase_b_summary.json)).
+- **`RF-Agent v0.12.0` (2.5D SIW & 3D Waveguide Physics Closure + DSH 100% Pass@4)**:
+  - Adds 3-pole asynchronous coupling-matrix extraction and Marcuvitz thick-iris waveguide ABCD de-embedding/minimax synthesis, closing HFSS 2026.1 in 2 rounds on both `M1_siw_bpf_10g` (`9.8–10.2 GHz` margin `+0.482`, `max_s11 = -16.21 dB`, `min_s21 = -2.018 dB`, [`verify_v0120_summary.json`](runs/rf_agent/verify_v0120_phase_a/verify_v0120_summary.json)) and `M2_wr34_tee_25g` (`24.5–25.5 GHz` margin `+0.03`, `max_s11 = -21.473 dB`, imbalance `0.0202 dB`);
+  - Stock DSH Full-Stack Benchmark `Arm C` (`auto/deepseek-v4.1-flash` and `auto/glm-5.3-flash`) reaches **`4/4 (100.0%) Pass@4`** with 4/4 first-try valid geometry and 0 preflight blocks ([`bench_v0120_fullstack_dsh/summary.json`](runs/rf_agent/bench_v0120_fullstack_dsh/summary.json)).
+- **`RF-Agent v0.12.1` (SMA Clearance DRC, 1-Click DXF/STEP/BOM Fab Package & Tool #21 De-Embedding)**:
+  - Adds 3D edge-launch SMA pitch/collision DRC (`check_sma_port_clearance`), `export_fab=True` 6-layer DXF + OCCT STEP + BOM CSV/JSON export, and Tool #21 (`deembed_two_port_fixtures`);
+  - HFSS 2026.1 verification: `sma_2x_thru` de-embedded `9.8–10.2 GHz` `s21_center = -0.15 dB` (`max_s11 = -22.996 dB`), dual-SMA `siw_bpf_10g_sma` (76-via DXF/STEP/BOM) matches the intrinsic filter within `s21_rms_err = 0.37057 dB`, and 5-port coax-fed `wilkinson_1to4_sma` achieves `2.8–3.2 GHz` `max_s11 = -14.906 dB` (`-18.612 dB @ 3 GHz`) with `0.091 dB` split imbalance ([`verify_v0121_summary.json`](runs/rf_agent/verify_v0121_phase_b/verify_v0121_summary.json)).
+- **`RF-Agent v0.12.2–v0.12.3` (`rat_race`, `patch_array_2x2`, `siw_coupler` Templates, `f0_ghz` Auto-Synthesis & Hardening)**:
+  - Adds `rat_race` (180° hybrid), `patch_array_2x2` (1-port H-tree corporate-fed inset patch array), and `siw_coupler` (Riblet short-slot SIW coupler, best 3 dB balance at `10.5 GHz`: `S21 = -3.805 dB`, `S31 = -3.989 dB`, `S41 = -17.15 dB`, `quad = -89.39°`), plus `f0_ghz` auto-sizing on `wilkinson_1to4`, `coupled_line_bpf`, and `hairpin_bpf`, all solved cleanly on first compile in HFSS 2026.1 with DXF/STEP/BOM export ([`verify_v0122_summary.json`](runs/rf_agent/verify_v0122_phase_c/verify_v0122_summary.json)), followed by `v0.12.3` optimization hardening (hollow-ring STEP export, 2.5D SIW+SMA 3D audit accuracy with `siw_bpf_10g_sma` `checks_passed=true`, lazy imports `1.088s -> 0.310s`, `-35.3%` MCP schema slimming, and worker queue fixes).
 - **4-Layer Offline RAG ([`hub/rag/`](hub/rag/README.md))**: Ships 465 L1–L4 cards locked across 10,056 sources with a portable read-only SQLite FTS5 index ([`rf_knowledge.sqlite3`](hub/rag/rf_knowledge.sqlite3), ~5.4 MB), verifiable via `pytest tests/test_rag_portable.py -q` and searchable via `.\hub\rag\rag.ps1 search`.
 
 <a id="workflow"></a>
@@ -228,8 +236,8 @@ Note: Outputs from surrogates/extrapolations marked **G2 candidate** are strictl
 
 ## 🧩 Supported Components
 
-- **Planar microstrip**: branch-line coupler, Wilkinson divider, 180° rat-race coupler, quarter-wave transformer, single-stub match
-- **Parameterized templates**: multi-port, SIW, waveguide and antenna
+- **Planar & array microstrip**: branch-line coupler, Wilkinson divider (`wilkinson_1to4`, `wilkinson_unequal`), 180° rat-race hybrid (`rat_race`), 2×2 inset patch array (`patch_array_2x2`), hairpin/coupled-line BPF, quarter-wave transformer, single-stub match
+- **2.5D / 3D / fabrication package**: 2.5D SIW BPF & Riblet short-slot coupler (`siw_coupler`), WR-34 H-plane tee & iris BPF, 3D edge-launch SMA assembly, and one-click DXF/STEP/BOM export
 
 ```powershell
 .\RF-Agent.cmd devices                          # basic microstrip families
